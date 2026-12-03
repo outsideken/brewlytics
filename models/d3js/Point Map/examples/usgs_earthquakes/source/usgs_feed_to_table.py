@@ -11,7 +11,9 @@ the d3 Point Map.
 Inputs
 ------
 inputs.list : list of str
-    JSON objects, merged in order.
+    JSON objects, merged in order: the configuration. It can be the whole
+    model's configuration, shared with the Point Map: this script reads
+    only the two keys below and passes the rest on.
 
     Feed : str, optional
         ``<magnitude>_<period>``: magnitude ``all``, ``1.0``, ``2.5``, ``4.5``
@@ -38,8 +40,15 @@ outputs.table : pandas.DataFrame
     Timor Leste`` becomes ``M 6.8 · Lospalos, Timor Leste``. A title in
     another form is kept whole.
 outputs.string : str
-    Feed Stats (JSON): the feed's title, URL and generation time (UTC),
-    event counts, events by type and the magnitude range.
+    The configuration (JSON), passed on for the next script's List input,
+    with two keys set from this run:
+
+    ICOD : str
+        The time the USGS generated the feed (ISO 8601 UTC): the
+        information cut-off date. It replaces any ICOD given.
+    Feed Stats : dict
+        The feed's title, URL and generation time (UTC), event counts,
+        events by type and the magnitude range.
 
 Notes
 -----
@@ -65,6 +74,8 @@ from brewlytics import *
 ## 2026-12-03 - detail column (depth, magnitude type, PAGER alert) for map popups
 ## 2026-12-03 - every column is text: brew's parquet output failed on numbers
 ##              mixed with blanks (magnitude)
+## 2026-12-03 - outputs.string passes the configuration on, with ICOD from the
+##              feed and the Feed Stats, for the Point Map's List input
 ##
 ################################################################################
 ################################################################################
@@ -198,6 +209,10 @@ def feed_stats(feed, url, table):
             'Events by Type': dict(Counter(table['type']).most_common()),
             'Magnitude Range': [min(mags), max(mags)] if mags else []}
 
+def passed_on(md, stats):
+    """The configuration for the next script: ``md`` with ICOD set to the feed's generation time, and the Feed Stats."""
+    return {**md, 'ICOD': stats['Generated (UTC)'], 'Feed Stats': stats}
+
 ################################################################################
 ## MODEL DATA
 ################################################################################
@@ -218,7 +233,7 @@ stats = feed_stats(feed, url, quakes)
 ################################################################################
 
 outputs.table = quakes
-outputs.string = json.dumps(stats, indent=4)
+outputs.string = json.dumps(passed_on(md, stats), indent=4, ensure_ascii=False)
 
 ################################################################################
 ## SUMMARY

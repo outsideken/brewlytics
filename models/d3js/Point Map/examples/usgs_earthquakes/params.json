@@ -1,4 +1,5 @@
 {
+  "Feed": "all_month",
   "Map Title": "USGS Earthquakes: {n} of magnitude 4.5+ in the past 30 days\nThe largest: {largest}",
   "Map Filename": "USGS_Earthquakes.html",
   "Page Title": "USGS Earthquakes",
@@ -9,11 +10,18 @@
     "NOAA NCEI significant volcanic eruptions": "https://www.ngdc.noaa.gov/hazel/view/hazards/volcano/event-search",
     "PB2002 plate boundaries (Bird 2003; Ahlenius, ODC-BY)": "https://github.com/fraxen/tectonicplates"
   },
+  "Table Roles": [
+    "points",
+    "context",
+    "lines"
+  ],
   "Schema": {
     "points": {
       "label": "title",
       "size": "magnitude",
-      "kind": {"value": "Earthquakes"},
+      "kind": {
+        "value": "Earthquakes"
+      },
       "source": "url",
       "short": "short_title",
       "shade": "depth_km"
