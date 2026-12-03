@@ -112,8 +112,10 @@ and the tests check that it reproduces them exactly.
 * `ICOD` `2026-12-02T20:52:09Z`, the time the USGS generated the feed: the
   information cut-off date. In brew the feed script sets it from the feed
   it read, so a live run shows its own time (see *In brew*).
-* `Feed` `all_month` and `Table Roles` `["points", "context", "lines"]`:
-  read by the feed script and by the map, so one JSON configures both.
+* `Feed` `all_month`, read by the feed script; the map ignores it.
+* `Table Roles` `["points", "context", "lines"]`, read by the map; the
+  feed script passes it on unread. With both in one JSON, it configures
+  the whole model.
 * `Lines Label` `Plate Boundaries`.
 * `Page Title` `USGS Earthquakes`: the name in the browser tab, short
   because tabs cut long names off.
