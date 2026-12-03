@@ -1,0 +1,76 @@
+{
+  "Map Title": "USGS Earthquakes: {n} of magnitude 4.5+ in the past 30 days\nThe largest: {largest}",
+  "Map Filename": "USGS_Earthquakes.html",
+  "Page Title": "USGS Earthquakes",
+  "ICOD": "2026-12-02T20:52:09Z",
+  "Data Sources": {
+    "USGS earthquake feed": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php",
+    "NOAA NCEI volcano locations": "https://www.ngdc.noaa.gov/hazard/volcano.shtml",
+    "NOAA NCEI significant volcanic eruptions": "https://www.ngdc.noaa.gov/hazel/view/hazards/volcano/event-search",
+    "PB2002 plate boundaries (Bird 2003; Ahlenius, ODC-BY)": "https://github.com/fraxen/tectonicplates"
+  },
+  "Schema": {
+    "points": {
+      "label": "title",
+      "size": "magnitude",
+      "kind": {"value": "Earthquakes"},
+      "source": "url",
+      "short": "short_title",
+      "shade": "depth_km"
+    },
+    "tooltip": [
+      "sig",
+      "status",
+      "felt"
+    ]
+  },
+  "Size Label": "Magnitude",
+  "Size Scale": "exponential",
+  "Size Base": 2.83,
+  "Minimum Size": 4.5,
+  "Minimum Size Note": "{n} USGS-reported earthquakes are below this threshold and not shown on this map.",
+  "Minimum Size Reason": "Smaller earthquakes are only reliably detected near dense networks of seismic sensors, most of them in the US. Including them would make those areas look more active than they really are.",
+  "Flag Label": "M 6.0+",
+  "Shade": {
+    "label": "Depth",
+    "unit": "km",
+    "breaks": [
+      70,
+      300
+    ],
+    "colours": [
+      "#a50f15",
+      "#ef3b2c",
+      "#fc9272"
+    ],
+    "dark": [
+      "#ef3b2c",
+      "#fc9272",
+      "#fee0d2"
+    ],
+    "names": [
+      "shallow",
+      "intermediate",
+      "deep"
+    ]
+  },
+  "Context Label": "Volcanoes",
+  "Lines Label": "Plate Boundaries",
+  "Point Noun": "earthquake",
+  "Center Longitude": 150,
+  "Glossary": {
+    "Depth": "How far below the surface the earthquake started. Exactly 10 km usually means the depth couldn't be measured and the USGS fixed it at 10 km.",
+    "USGS impact alert": "The USGS PAGER estimate of an earthquake's toll, given as the higher of two estimates. Green: no deaths and under $1 million losses expected. Yellow: 1-99 deaths or $1-100 million. Orange: 100-999 deaths or $100 million-$1 billion. Red: 1,000+ deaths or over $1 billion.",
+    "mb": "Body-wave magnitude: measured from the first seismic waves to arrive. Used for moderate earthquakes far from the recording stations.",
+    "mww": "Moment magnitude from the W phase: the most reliable measure of a large earthquake's true size.",
+    "mwr": "Moment magnitude from regional stations, used for moderate earthquakes.",
+    "mw": "Moment magnitude: the earthquake's size from how much fault slipped and how far.",
+    "ml": "Local magnitude, the original Richter scale, for nearby earthquakes.",
+    "md": "Duration magnitude: from how long the shaking lasts at nearby stations. Used for small local earthquakes.",
+    "sig": "USGS significance, 0 to over 1,000. It combines magnitude, the strongest shaking reported, the number of 'Did You Feel It?' reports and the estimated impact. The USGS counts 600 or more as significant.",
+    "status": "automatic: located by computer and not yet checked. reviewed: checked by a seismologist.",
+    "felt": "How many people reported feeling the earthquake to the USGS 'Did You Feel It?' service.",
+    "VEI": "Volcanic Explosivity Index, 0 to 8. Each step is about ten times more erupted material: VEI 2 is a moderate explosion; VEI 6, as at Pinatubo in 1991, is colossal.",
+    "last significant eruption": "The most recent eruption in NOAA's Significant Volcanic Eruptions database, which lists eruptions that caused deaths, damage or a tsunami. The volcano may have erupted less harmfully since."
+  }
+}

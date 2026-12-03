@@ -1,0 +1,11 @@
+label,longitude,latitude,size,time,kind,emphasis,detail,source
+Station A,-122.42,37.77,12,2024-05-01T08:00:00Z,Sensor,,Coastal site,https://example.org/a
+Station B,-0.13,51.51,45,2024-05-01T09:30:00Z,Sensor,Y,Above threshold,https://example.org/b
+Station C,139.69,35.69,30,2024-05-02T02:15:00Z,Sensor,,,
+Survey 1,151.21,-33.87,8,2024-05-02T11:00:00Z,Survey,,,
+Survey 2,-58.38,-34.60,20,2024-05-03T16:45:00Z,Survey,,,
+Survey 3,18.42,-33.92,,2024-05-03T18:00:00Z,Survey,,No reading,
+Report 1,77.21,28.61,60,2024-05-04,Report,Y,Above threshold,
+Report 2,37.62,55.76,5,2024-05-04,Report,,,
+Missing place,,,10,2024-05-04,Report,,,
+Bad latitude,10.0,95.0,10,2024-05-04,Report,,,
