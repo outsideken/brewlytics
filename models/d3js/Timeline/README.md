@@ -55,8 +55,10 @@ One table, one row per event. These are the default column names; the
 * `item`: what happened or was found; the mark's name.
 * `time`: a year (`1610`), a month (`1846-09`), a day (`1846-09-23`), or an
   ISO date-time (`2024-01-08T14:03:00Z`). Date-times with an offset are
-  converted to UTC. The page prints each time at its own precision, so a
-  year-only date never looks more exact than it is. Years before 1678 work
+  converted to UTC, and fractional seconds are dropped (`14:03:00.123Z`
+  becomes `14:03:00`). The page prints each time at its own precision, so a
+  year-only date never looks more exact than it is; a date-time shows its
+  seconds unless they are `:00`. Years before 1678 work
   (pandas timestamps can't hold them, so the script keeps times as text).
 * `group`: the row. Blank or absent puts every event on one row, `all`.
 * `kind`: the category for colour, shape and the show/hide chips. The 7
@@ -112,11 +114,13 @@ image resource (opt.) ─┘                                  ─► Timeline Ta
     first. Without it, rows are ordered by their earliest event.
   * **Eras** (optional): shaded bands with a label, e.g.
     `[{"label": "Beta period", "start": "2024-06-01", "end": "2024-09-02"}]`.
-    Leave out `end` to run to the last event.
+    Leave out `end` to run to the last event (the band ends at that
+    event's mark).
 * **`inputs.resources`** (optional): the first `.svg/.png/.jpg/.webp/.gif` is
   embedded beside the title as a data URI, so the page stays one file.
-* **Bad data stops the run.** A time or era that can't be read, or a Schema
-  that names a missing column, raises a `ValueError` that names it.
+* **Bad data stops the run.** An empty events table, a time or era that
+  can't be read, or a Schema that names a missing column raises a
+  `ValueError` that names it.
 
 | brew output | from | contents |
 |---|---|---|
@@ -127,7 +131,8 @@ image resource (opt.) ─┘                                  ─► Timeline Ta
 ## The page
 
 * **Rows**: one per group, in the Group Order. Marks that would overlap are
-  nudged up or down their row.
+  nudged up or down their row, each kept clear of its neighbours by both
+  marks' sizes. A row too crowded to fit them all gets the least overlap.
 * **Marks**: colour and shape by kind; emphasised events are larger and
   labelled.
 * **Eras**: shaded bands behind the rows, labelled at the top.

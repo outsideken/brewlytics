@@ -19,7 +19,8 @@ inputs.tables[0] (or inputs.table) : pandas.DataFrame
         What happened or was found; the mark's name.
     time : str
         When: a year (``1610``), ``YYYY-MM``, ``YYYY-MM-DD``, or an ISO
-        date-time (``2024-01-08T14:03:00Z``; offsets are converted to UTC).
+        date-time (``2024-01-08T14:03:00Z``; offsets are converted to UTC,
+        and fractional seconds are dropped).
     group : str, optional
         The row the event sits on. Blank or absent puts every event on one
         row, ``all``.
@@ -74,13 +75,14 @@ outputs.resource : str
 Raises
 ------
 ValueError
-    If the Schema has an unknown key or names a column the table lacks, or
-    a time or era can't be read.
+    If the events table has no rows, the Schema has an unknown key or names
+    a column the table lacks, or a time or era can't be read.
 
 Notes
 -----
 Times are kept as ISO text with their precision (year, month, day or
 date-time), so years before 1678, which pandas timestamps can't hold, work.
+A date-time keeps whole seconds: ``14:03:00.123Z`` becomes ``14:03:00``.
 """
 
 from brewlytics import *
@@ -97,6 +99,9 @@ from brewlytics import *
 ##==============================================================================
 ## 2026-11-28 - Initial code: events table -> self-contained d3 timeline page;
 ##              Schema, Group Order, Eras and Data Sources parameters
+## 2026-12-03 - Review notes: empty table is a named error; page shows seconds;
+##              open eras end at the last event; marks keyed by row; dodge
+##              spaces marks by their own size
 ##
 ################################################################################
 ################################################################################
@@ -236,6 +241,31 @@ def image_data_uri(path):
     with open(path, 'rb') as f:
         encoded = base64.b64encode(f.read()).decode('ascii')
     return 'data:%s;base64,%s' % (IMAGE_TYPES[os.path.splitext(path)[1].lower()], encoded)
+
+
+def require_rows(table):
+    """
+    Stop the run if the events table is empty.
+
+    Parameters
+    ----------
+    table : pandas.DataFrame
+        The events table.
+
+    Returns
+    -------
+    pandas.DataFrame
+        ``table`` itself.
+
+    Raises
+    ------
+    ValueError
+        If the table has no rows.
+    """
+    if len(table) == 0:
+        raise ValueError('The events table has no rows; a timeline needs at least one event. '
+                         'It has columns: %s' % list(table.columns))
+    return table
 
 
 def strip_cv_types(df):
@@ -389,7 +419,8 @@ def parse_time(text):
     -------
     iso : str
         ``YYYY-MM-DD`` (padded to 4-digit years), with ``THH:MM:SS`` in UTC
-        for a date-time. Sortable as text.
+        for a date-time. Sortable as text. Fractional seconds are dropped,
+        not rounded: ``14:03:00.9`` becomes ``14:03:00``.
     precision : str
         ``year``, ``month``, ``day`` or ``datetime``; how the page prints it.
 
@@ -482,6 +513,27 @@ def read_eras(value):
     if bad:
         raise ValueError('Eras need a start (and optional end) in a time format: %s' % bad)
     return eras
+
+
+def close_eras(eras, events):
+    """
+    End each open era at the last event.
+
+    Parameters
+    ----------
+    eras : list of dict
+        From ``read_eras``; ``end`` is None for an open era.
+    events : pandas.DataFrame
+        Events with ISO ``time``.
+
+    Returns
+    -------
+    list of dict
+        Copies of ``eras`` with every ``end`` set; an open era ends at the
+        latest event's time.
+    """
+    last = events['time'].max()
+    return [{**era, 'end': era['end'] or last} for era in eras]
 
 
 def group_order(events, preferred):
@@ -650,8 +702,9 @@ def timeline_payload(events, order, eras, stats, sources, extras=None):
     Returns
     -------
     dict
-        ``overall``, ``sources``, ``groups``, ``kinds``, ``eras`` and
-        ``events`` (sorted by time, then item).
+        ``overall``, ``sources``, ``groups``, ``kinds``, ``eras`` (open
+        eras closed by ``close_eras``) and ``events`` (sorted by time, then
+        item).
     """
     rows = [{'item': e.item, 'time': e.time, 'precision': e.precision, 'group': e.group,
              'kind': e.kind, 'emphasis': as_bool(e.emphasis), 'detail': e.detail,
@@ -659,7 +712,7 @@ def timeline_payload(events, order, eras, stats, sources, extras=None):
             for e, extra in zip(events.itertuples(index=False), extras or [[]] * len(events))]
     rows.sort(key=lambda r: (r['time'], r['item']))
     return {'overall': stats, 'sources': [{'label': k, 'url': v} for k, v in sources.items()],
-            'groups': order, 'kinds': kind_order(events), 'eras': eras, 'events': rows}
+            'groups': order, 'kinds': kind_order(events), 'eras': close_eras(eras, events), 'events': rows}
 
 
 def render_html(payload, title, image_uri=None, d3_url=D3_URL):
@@ -845,10 +898,13 @@ function when(e) {
   if (e.precision === "year") return String(y);
   if (e.precision === "month") return `${MONTHS[t.getUTCMonth()]} ${y}`;
   if (e.precision === "day") return `${t.getUTCDate()} ${MONTHS[t.getUTCMonth()]} ${y}`;
-  return e.time.replace("T", " ").slice(0, 16) + " UTC";
+  const t2 = e.time.replace("T", " ");                 // seconds only when they aren't :00
+  return (t2.endsWith(":00") ? t2.slice(0, 16) : t2) + " UTC";
 }
 
-const events = data.events.map((e) => ({ ...e, date: toDate(e.time) }));
+// id: the event's row in data.events, so the d3 join key is unique even when item and time repeat
+const events = data.events.map((e, i) => ({ ...e, id: i, date: toDate(e.time) }));
+const key = (e) => e.id;
 const o = data.overall;
 const yearOf = (t) => t.split("-")[0];
 const span = yearOf(o.First) === yearOf(o.Last) ? yearOf(o.First) : `${yearOf(o.First)}\u2013${yearOf(o.Last)}`;
@@ -893,19 +949,23 @@ const clip = svg.append("defs").append("clipPath").attr("id", "plot").append("re
 
 const rowY = (g) => M.top + ROW * rowOf.get(g) + ROW / 2;
 const size = (e) => (e.emphasis ? 120 : 52);
+const radius = (e) => Math.sqrt(size(e) / Math.PI);   // a circle of the mark's area: 4.1 plain, 6.2 emphasised
 
-// place marks on their row, nudged up or down so neighbours don't overlap
+// place marks on their row, nudged up or down so neighbours don't overlap:
+// two marks are kept apart by the sum of their own radii (the mark's stroke draws the gap)
 function dodge(list) {
-  const R = 4.5, STEP = 2 * R, placed = new Map();   // R: radius of a plain mark
+  const placed = new Map();
   for (const e of list) {
-    const px = x(e.date), row = placed.get(e.group) || [];
-    let off = 0;
-    for (const k of [0, -1, 1, -2, 2]) {          // slots up and down the row, nearest first
-      const tryOff = k * STEP;
-      if (Math.abs(tryOff) > ROW / 2 - R) continue;
-      if (!row.some((p) => Math.abs(p.x - px) < STEP && Math.abs(p.off - tryOff) < STEP)) { off = tryOff; break; }
-    }
-    row.push({ x: px, off });
+    const px = x(e.date), r = radius(e), lim = ROW / 2 - r, row = placed.get(e.group) || [];
+    const near = row.filter((p) => Math.abs(p.x - px) < r + p.r);
+    const overlap = (off) => Math.max(0, ...near.map((p) => r + p.r - Math.abs(p.off - off)));
+    // centre, the row's edges, and just clear of each neighbour above or below; nearest first, up before down
+    const tries = [0, -lim, lim, ...near.flatMap((p) => [p.off - r - p.r, p.off + r + p.r])]
+      .filter((off) => Math.abs(off) <= lim + 1e-9)
+      .sort((a, b) => Math.abs(a) - Math.abs(b) || a - b);
+    // the nearest slot that is clear; in a crowded row, the one that overlaps least
+    const off = tries.reduce((best, t) => (overlap(t) < overlap(best) - 1e-6 ? t : best));
+    row.push({ x: px, off, r });
     placed.set(e.group, row);
     e.y = rowY(e.group) + off;
   }
@@ -933,7 +993,7 @@ function draw() {
   const top = M.top, bottom = height - M.bottom;
   const eras = gEras.selectAll("g").data(data.eras).join((en) => { const g = en.append("g").attr("class", "era"); g.append("rect"); g.append("text"); return g; });
   eras.select("rect").attr("x", (d) => x(toDate(d.start))).attr("y", top - 16)
-    .attr("width", (d) => Math.max(0, (d.end ? x(toDate(d.end)) : width) - x(toDate(d.start)))).attr("height", bottom - top + 16);
+    .attr("width", (d) => Math.max(0, x(toDate(d.end)) - x(toDate(d.start)))).attr("height", bottom - top + 16);
   // era labels start at the band's left edge, kept inside the plot
   eras.select("text").attr("x", (d) => Math.max(left, x(toDate(d.start))) + 4).attr("y", top - 5).text((d) => d.label);
 
@@ -945,7 +1005,7 @@ function draw() {
 
   const shown = events.filter((e) => active.has(e.kind));
   dodge(shown);
-  gMarks.selectAll("path").data(shown, (e) => e.item + e.time).join("path")
+  gMarks.selectAll("path").data(shown, key).join("path")
     .attr("class", (e) => "mark" + (e === pinned ? " pinned" : ""))
     .attr("d", (e) => d3.symbol(shape(e.kind), size(e))())
     .attr("fill", (e) => colour(e.kind))
@@ -956,7 +1016,7 @@ function draw() {
   // labels sit to the right of their mark, or to the left near the right edge
   const flip = (e) => x(e.date) > width - M.right - 110;
   const inView = (e) => x(e.date) >= left && x(e.date) <= width - M.right;
-  gLabels.selectAll("text").data(shown.filter((e) => e.emphasis && inView(e)), (e) => e.item + e.time).join("text")
+  gLabels.selectAll("text").data(shown.filter((e) => e.emphasis && inView(e)), key).join("text")
     .attr("class", "mark-label").attr("x", (e) => x(e.date) + (flip(e) ? -9 : 9)).attr("y", (e) => e.y - 7)
     .attr("text-anchor", (e) => (flip(e) ? "end" : "start"))
     .text((e) => `${e.item} ${when(e)}`);
@@ -1011,7 +1071,7 @@ header_image = find_image(getattr(inputs, 'resources', None) or [])  # no resour
 
 ## The events table: the first of inputs.tables, or inputs.table
 wired = list(getattr(inputs, 'tables', None) or [])
-table_in = strip_cv_types(wired[0] if wired else inputs.table)
+table_in = strip_cv_types(require_rows(wired[0] if wired else inputs.table))
 events = add_defaults(select_columns(table_in, schema['events'], EVENT_FIELDS))
 extras = tooltip_values(table_in, schema['tooltip'])
 events = read_times(events)
