@@ -110,8 +110,10 @@ and the tests check that it reproduces them exactly.
   proportion to 2.83^magnitude.
 * `Minimum Size` 4.5, `Minimum Size Note` and `Minimum Size Reason`, as above.
 * `ICOD` `2026-12-02T20:52:09Z`, the time the USGS generated the feed: the
-  information cut-off date. In brew, wire it from the feed script's
-  `Generated (UTC)`.
+  information cut-off date. In brew the feed script sets it from the feed
+  it read, so a live run shows its own time (see *In brew*).
+* `Feed` `all_month` and `Table Roles` `["points", "context", "lines"]`:
+  read by the feed script and by the map, so one JSON configures both.
 * `Lines Label` `Plate Boundaries`.
 * `Page Title` `USGS Earthquakes`: the name in the browser tab, short
   because tabs cut long names off.
@@ -140,6 +142,26 @@ and the tests check that it reproduces them exactly.
 
 ## In brew
 
+```
+configuration JSON ──► USGS Feed to Table ──table──► (analytics) ──► Point Map  (1st table)
+                                          └─string───────────────► Point Map  (List input)
+volcanoes ──► CSV to Table ───────────────────────────────────────► Point Map  (2nd table)
+plate boundaries ──► CSV to Table ────────────────────────────────► Point Map  (3rd table)
+```
+
+* Give the feed script the whole of `params.json` as its configuration.
+  It reads only `Feed` and `Feed URL`. Its string output is that same
+  configuration with `ICOD` set to the time the USGS generated the feed,
+  plus a `Feed Stats` entry (counts, events by type, magnitude range).
+  Wire that string into the Point Map's List input, so the page's ICOD is
+  always the time of the data it shows. The map ignores `Feed`, `Feed URL`
+  and `Feed Stats`; its Map Stats echoes them, which records the feed the
+  page came from.
+* The volcano and plate-boundary tables are `context.csv` and `lines.csv`,
+  uploaded and read with CSV to Table. They are snapshots and don't
+  update with the feed.
+* `Map Title` says "past 30 days" and "4.5+": change it with `Feed` or
+  `Minimum Size`.
 * Set the feed script's `Feed` parameter to `all_month` to match this
   example, or another feed: `all_hour` up to `all_month`, `2.5_week`,
   `4.5_month` and so on. With a `4.5_*` feed the magnitude filter happens
@@ -149,7 +171,8 @@ and the tests check that it reproduces them exactly.
   filters on `type` and `magnitude`.
 * The feed script already gives the popup's `detail`. The one column the
   analytics step adds is `emphasis` (`Y` for the quakes to flag). Without
-  it the map still draws, with no rings.
+  it the map still draws, with no rings; drop `Flag Label` then, or the
+  header names a flag nothing sets.
 * Wire your own volcano table as the context table with a Schema such as
   `{"context": {"label": "Name", "longitude": "Longitude", "latitude": "Latitude", "detail": "Type"}}`.
 

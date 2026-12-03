@@ -99,7 +99,7 @@ def run_feed_script(params):
 
 def test_feed_script_reads_the_snapshot():
     out = run_feed_script({'Feed URL': (FEED_SCRIPT.parent / 'usgs_all_month.geojson.gz').as_uri()})
-    stats, table = json.loads(out.string), out.table
+    stats, table = json.loads(out.string)['Feed Stats'], out.table
     assert (stats['# of Events'], stats['Generated (UTC)']) == (9680, '2026-12-02T20:52:09Z')
     assert stats['Magnitude Range'] == [-1.43, 7.4]
     assert stats['Events by Type']['earthquake'] == 9373 and stats['# Without Magnitude'] == 1
@@ -118,6 +118,28 @@ def test_feed_script_reads_the_snapshot():
     assert list(table['time']) == sorted(table['time'], reverse=True)
     # brew writes the table to parquet, one type per column: a number column with a blank fails there
     assert all(table[c].map(type).eq(str).all() for c in table.columns)
+
+
+def test_feed_script_passes_the_configuration_on_with_icod_from_the_feed():
+    # the example's params.json is the whole model's configuration: the feed script reads Feed / Feed URL
+    # and passes everything on, so its output can be wired straight into the Point Map's List input
+    params = json.loads((EXAMPLES / 'usgs_earthquakes' / 'params.json').read_text(encoding='utf-8'))
+    given = {**params, 'ICOD': '2020-01-01', 'Feed URL': (FEED_SCRIPT.parent / 'usgs_all_month.geojson.gz').as_uri()}
+    passed = json.loads(run_feed_script(given).string)
+    assert passed['ICOD'] == '2026-12-02T20:52:09Z' == params['ICOD']        # the feed's time replaces the one given
+    assert passed['Feed Stats']['# of Events'] == 9680
+    assert {k: v for k, v in passed.items() if k not in ('ICOD', 'Feed Stats')} == \
+        {k: v for k, v in given.items() if k != 'ICOD'}                      # everything else unchanged
+
+
+def test_feed_script_output_configures_the_map(tmp_path):
+    params = json.loads((EXAMPLES / 'usgs_earthquakes' / 'params.json').read_text(encoding='utf-8'))
+    passed = json.loads(run_feed_script({**params, 'Feed URL': (FEED_SCRIPT.parent / 'usgs_all_month.geojson.gz').as_uri()}).string)
+    tables = [run_local.read_table(EXAMPLES / 'usgs_earthquakes' / ('%s.csv' % r)) for r in passed['Table Roles']]
+    stats = json.loads(run_local.run(tables, passed, (), tmp_path).string)
+    assert stats['Overall Stats']['# Mapped'] == 480
+    page = (tmp_path / 'USGS_Earthquakes.html').read_text(encoding='utf-8')
+    assert page == (EXAMPLES / 'usgs_earthquakes' / 'USGS_Earthquakes.html').read_text(encoding='utf-8')   # same page, ICOD included
 
 
 def test_feed_table_converts_to_arrow_as_brew_stores_it():
