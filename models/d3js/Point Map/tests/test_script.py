@@ -387,6 +387,41 @@ def test_glossary_links_whole_terms_only(template_points, run):
 
 
 @pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_glossary_click_finds_terms_with_special_characters(template_points, run):
+    # the link's data-term reaches the click handler decoded (a<b), while termOf is keyed escaped (a&lt;b)
+    glossary = {'a<b': 'd', 'R&D': 'e', 'Depth': 'c'}
+    _, _, page = run(template_points, {**PARAMS, 'Glossary': glossary})
+    esc = re.search(r'(const esc = [^\n]*\n)', page).group(1)
+    term_of = re.search(r'(const termOf = [^\n]*\n)', page).group(1)
+    lookup = re.search(r'const term = (termOf\.get\([^;]*\));', page).group(1).replace('a.dataset.term', 'decoded')
+    probe = ('const glossary = %s;\n' % json.dumps(glossary)) + esc + term_of + \
+        'console.log(JSON.stringify(["a<b", "R&D", "Depth"].map((decoded) => %s)));' % lookup
+    got = json.loads(subprocess.run(['node', '-e', probe], capture_output=True, text=True, check=True).stdout)
+    assert got == ['a<b', 'R&D', 'Depth']
+
+
+def test_table_view_says_when_it_lists_only_the_first_rows(template_points, run):
+    _, _, page = run(template_points)
+    assert 'const TABLE_MAX = 2000;' in page
+    assert 'rows.slice(0, TABLE_MAX)' in page
+    assert '`(the first ${fmt(TABLE_MAX)} of ${fmt(rows.length)})`' in page
+
+
+def test_size_base_zero_is_refused_not_replaced(template_points, run):
+    with pytest.raises(ValueError, match='Size Base must be a number above 0'):
+        run(template_points, {**PARAMS, 'Size Scale': 'exponential', 'Size Base': 0})
+
+
+def test_docstring_names_every_default_role():
+    from pathlib import Path
+    text = (Path(__file__).resolve().parents[1] / 'd3_point_map.py').read_text(encoding='utf-8')
+    doc = text.split('"""')[1]
+    roles = re.search(r"^DEFAULT_ROLES = (\[.*\])$", text, re.M).group(1)
+    assert doc.count(json.dumps(eval(roles))) == 2                    # under inputs.tables and Table Roles
+    assert 'Up to four tables' in doc
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
 def test_popup_labels_latitude_and_longitude(template_points, run):
     _, _, page = run(template_points)
     js = re.search(r'(const hemi = [^\n]*\nconst latLon = [^\n]*\n)', page).group(1)

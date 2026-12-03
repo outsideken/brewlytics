@@ -5,15 +5,15 @@ functional).
 The script reads a table of located points, checks it, summarises it, and
 writes one self-contained interactive HTML page: a world basemap with one
 circle per point, sized by a value and coloured by kind. Optional layers add
-reference points (small grey triangles) and areas of interest (outlined
-polygons). The page has CSS, JavaScript and data inline; d3, topojson-client
+reference points (small grey triangles), areas of interest (outlined
+polygons) and reference lines. The page has CSS, JavaScript and data inline; d3, topojson-client
 and the basemap are loaded from a CDN.
 
 Inputs
 ------
 inputs.tables : list of pandas.DataFrame
-    Up to three tables, in the order the Table Roles parameter gives
-    (default ``["points", "context", "areas"]``). Only ``points`` is
+    Up to four tables, in the order the Table Roles parameter gives
+    (default ``["points", "context", "areas", "lines"]``). Only ``points`` is
     required. Column names below are the defaults; the Schema parameter maps
     them to other names.
 
@@ -75,7 +75,7 @@ inputs.list : list of str
         JSON ``{"label": "url", ...}``, shown as links under the title.
     Table Roles : str or list, optional
         What each wired table is, in wiring order; default
-        ``["points", "context", "areas"]``.
+        ``["points", "context", "areas", "lines"]``.
     Schema : str or dict, optional
         Which of your columns fills each field, per table::
 
@@ -1674,7 +1674,7 @@ tip.on("mouseenter", () => { overTip = true; clearTimeout(hideTimer); })
     const a = ev.target.closest("a.term");
     if (!a) return;
     ev.preventDefault();
-    const term = termOf.get(a.dataset.term);
+    const term = termOf.get(esc(a.dataset.term));                      // the DOM decoded the attribute; the map is keyed escaped
     const node = tip.node();
     gloss.attr("hidden", null).style("top", `${node.offsetTop + node.offsetHeight + 6}px`)
       .html(`<button class="close" aria-label="Close">×</button><b>${esc(term)}</b><div class="meta">${esc(glossary[term])}</div>`);
@@ -2009,6 +2009,7 @@ async function snapshot() {
 d3.select("#snapshot").on("click", () => snapshot().catch((err) => alert("The snapshot could not be made: " + err)));
 
 // table view: the points currently shown
+const TABLE_MAX = 2000;                                                // rows listed; the count says when there are more
 let sortKey = "size", sortDir = -1;
 d3.selectAll("#table th").on("click", function () {
   const k = this.dataset.key;
@@ -2021,8 +2022,8 @@ function table() {
     const c = typeof va === "number" || typeof vb === "number" ? d3.ascending(va ?? -Infinity, vb ?? -Infinity) : d3.ascending(String(va), String(vb));
     return sortDir * c || d3.ascending(a.label, b.label);
   });
-  d3.select("#table-count").text(`(${rows.length})`);
-  d3.select("#table tbody").selectAll("tr").data(rows.slice(0, 2000)).join("tr").html((p) =>
+  d3.select("#table-count").text(rows.length > TABLE_MAX ? `(the first ${fmt(TABLE_MAX)} of ${fmt(rows.length)})` : `(${fmt(rows.length)})`);
+  d3.select("#table tbody").selectAll("tr").data(rows.slice(0, TABLE_MAX)).join("tr").html((p) =>
     `<td>${esc(when(p))}</td><td>${esc(p.label)}${p.emphasis ? " ●" : ""}</td><td>${fmt(p.size)}</td>` +
     (oneKind ? "" : `<td>${esc(p.kind)}</td>`) +
     `<td>${d3.format(".3f")(p.lat)}</td><td>${d3.format(".3f")(p.lon)}</td><td>${esc(p.detail)}</td><td>${safeLink(p.source, "link")}</td>`);
@@ -2052,7 +2053,7 @@ map_filename = html_filename(md['Map Filename'])
 data_sources = as_json(md.get('Data Sources'), {})       # {"Source name": "https://...", ...}
 schema = read_schema(md.get('Schema'))                    # your column names; none = the default names
 basemap = choice(md.get('Basemap'), BASEMAPS, 'Basemap', 'land-110m')
-size_base = float(md.get('Size Base') or 2)
+size_base = float(2 if md.get('Size Base') in (None, '') else md.get('Size Base'))   # 0 stays 0, and fails the check below
 options = {
     'sizeLabel': str(md.get('Size Label') or 'Size'),
     'sizeScale': choice(md.get('Size Scale'), SIZE_SCALES, 'Size Scale', 'area'),

@@ -42,7 +42,8 @@ parameters    ──┘                                   └─► Map Table
 ```
 
 Paste [`d3_point_map.py`](d3_point_map.py) into a **Python Script**
-functional. It needs `pandas` and `shapely`, which brew provides. The page
+functional. It needs `pandas` and `shapely`; it has not yet been run in brew,
+so check that brew has `shapely` before you rely on it. The page
 loads d3, topojson-client and the basemap from a CDN.
 
 **Points table:** one row per point. Other columns pass through to the
