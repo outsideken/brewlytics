@@ -116,6 +116,9 @@ def test_feed_script_reads_the_snapshot():
     assert table['id'].is_unique and not table['id'].str.contains(',').any()     # one id per event
     assert table['time'].str.match(r'^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$').all()
     assert list(table['time']) == sorted(table['time'], reverse=True)
+    # brew writes the table to parquet, one type per column: a number column with a blank fails there
+    assert all(table[c].map(type).eq(str).all() for c in table.columns)
+    pytest.importorskip('pyarrow').Table.from_pandas(table)
 
 
 @pytest.mark.parametrize('feed', ['all_year', 'big_day', 'day'])

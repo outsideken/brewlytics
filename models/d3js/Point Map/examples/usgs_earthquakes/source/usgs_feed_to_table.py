@@ -24,7 +24,7 @@ inputs.list : list of str
 Outputs
 -------
 outputs.table : pandas.DataFrame
-    One row per event, newest first:
+    One row per event, newest first, every value as text:
 
     id, title, short_title, longitude, latitude, depth_km, magnitude, mag_type, time
     (ISO 8601 UTC, ``Z``), type (``earthquake``, ``quarry blast``...),
@@ -63,6 +63,8 @@ from brewlytics import *
 ## 2026-12-02 - Refresh: feed -> typed table for analytics and the d3 Point Map;
 ##              one id per event, times in UTC, events without a magnitude kept
 ## 2026-12-03 - detail column (depth, magnitude type, PAGER alert) for map popups
+## 2026-12-03 - every column is text: brew's parquet output failed on numbers
+##              mixed with blanks (magnitude)
 ##
 ################################################################################
 ################################################################################
@@ -151,9 +153,9 @@ def detail_text(depth, mag_type, alert):
     return ' \u00b7 '.join(p for p in parts if p)
 
 
-def blank(value):
-    """``''`` for None, else the value."""
-    return '' if value is None else value
+def text(value):
+    """The value as text; ``''`` for None. Brew stores a column as one type, so a number column with a blank can't stay numeric."""
+    return '' if value is None else str(value)
 
 
 def feed_table(feed):
@@ -168,17 +170,18 @@ def feed_table(feed):
     Returns
     -------
     pandas.DataFrame
-        Columns ``COLUMNS``; numbers stay numbers, missing values are blank.
+        Columns ``COLUMNS``, every value text (as CSV to Table gives it); missing values are blank.
     """
     rows = []
     for f in feed['features']:
         p = f['properties']
         lon, lat, depth = (f['geometry']['coordinates'] + [None, None, None])[:3]
-        rows.append({'id': f['id'], 'title': p['title'], 'short_title': short_title(p['title']), 'longitude': lon, 'latitude': lat,
-                     'depth_km': blank(depth), 'magnitude': blank(p['mag']), 'mag_type': blank(p['magType']),
-                     'time': utc_iso(p['time']), 'type': blank(p['type']), 'place': blank(p['place']),
-                     'alert': blank(p['alert']), 'tsunami': blank(p['tsunami']), 'felt': blank(p['felt']),
-                     'sig': blank(p['sig']), 'status': blank(p['status']), 'url': blank(p['url']),
+        rows.append({'id': f['id'], 'title': p['title'], 'short_title': short_title(p['title']),
+                     'longitude': text(lon), 'latitude': text(lat),
+                     'depth_km': text(depth), 'magnitude': text(p['mag']), 'mag_type': text(p['magType']),
+                     'time': utc_iso(p['time']), 'type': text(p['type']), 'place': text(p['place']),
+                     'alert': text(p['alert']), 'tsunami': text(p['tsunami']), 'felt': text(p['felt']),
+                     'sig': text(p['sig']), 'status': text(p['status']), 'url': text(p['url']),
                      'detail': detail_text(depth, p['magType'], p['alert'])})
     table = pd.DataFrame(rows, columns=COLUMNS)
     return table.sort_values(['time', 'id'], ascending=[False, True]).reset_index(drop=True)
@@ -186,7 +189,7 @@ def feed_table(feed):
 
 def feed_stats(feed, url, table):
     """Feed Stats: the feed's own metadata plus counts and the magnitude range."""
-    mags = [m for m in table['magnitude'] if m != '']
+    mags = [float(m) for m in table['magnitude'] if m != '']
     return {'Feed': feed['metadata'].get('title', ''),
             'Feed URL': url,
             'Generated (UTC)': utc_iso(feed['metadata']['generated']),
