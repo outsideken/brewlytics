@@ -1,0 +1,1610 @@
+label,longitude,latitude,detail
+West Eifel Volcanic Field,6.85,50.17,Maar · Germany · 600 m · last eruption BC (Holocene)
+Chaine des Puys,2.981,45.786,Cinder cone · France · 1464 m · last eruption BC (Holocene)
+Olot Volcanic Field,2.53,42.17,Pyroclastic cone · Spain · 893 m · last eruption unknown
+Calatrava Volcanic Field,-4.02,38.87,Pyroclastic cones · Spain · 1117 m · last eruption BC (Holocene)
+Campi Flegrei,14.139,40.827,Caldera · Italy · 458 m · last eruption 1500-1699 · last significant eruption 12 Sep 2017: 3 deaths
+Vesuvius,14.426,40.821,Complex volcano · Italy · 1281 m · last eruption 1900-1963 · last significant eruption 27 Mar 1944 (VEI 3): 27 deaths
+Ischia,13.897,40.73,Complex volcano · Italy · 789 m · last eruption AD 1-1499 · last significant eruption 1302
+Stromboli,15.213,38.789,Stratovolcano · Italy · 924 m · last eruption 1964 or later · last significant eruption 4 Jul 2024 (VEI 2)
+Vulcano,14.962,38.404,Stratovolcano · Italy · 500 m · last eruption 1800-1899
+Etna,14.999,37.748,Stratovolcano · Italy · 3357 m · last eruption 1964 or later · last significant eruption 26 Dec 2018 (VEI 2): 28 injuries
+Campi Flegrei del Mar di Sicilia,12.7,37.1,Submarine volcanoes · Italy · -8 m · last eruption 1800-1899
+Marsili,14.399,39.284,Submarine · Italy · -779 m · last eruption BC (Holocene)
+Methana,23.333,37.619,Lava dome · Greece · 380 m · last eruption BC (Holocene)
+Milos,24.439,36.699,"Stratovolcano · Greece · 751 m · last eruption undated, probably Holocene"
+Santorini,25.396,36.404,Shield volcano · Greece · 367 m · last eruption 1900-1963 · last significant eruption 23 Jan 1926 (VEI 2): 48 deaths
+Nisyros,27.155,36.589,Stratovolcano · Greece · 698 m · last eruption 1800-1899
+Kula,28.52,38.58,"Cinder cone · Turkey · 750 m · last eruption undated, probably Holocene"
+Erciyes Volcanic Complex,35.447,38.531,"Stratovolcano · Turkey · 3864 m · last eruption undated, probably Holocene"
+Nemrut Dagi,42.229,38.654,Stratovolcano · Turkey · 2948 m · last eruption AD 1-1499
+Tenduruk Dagi,43.874,39.356,"Shield volcano · Turkey · 3514 m · last eruption undated, probably Holocene"
+Ararat,44.3,39.7,"Stratovolcano · Turkey · 5165 m · last eruption undated, probably Holocene · last significant eruption 2 Jul 1840 (VEI 3): 1900 deaths"
+Kars Plateau,42.9,40.75,Volcanic field · Turkey · 3000 m · last eruption unknown
+Elbrus,42.442,43.351,Stratovolcano · Russia · 5642 m · last eruption AD 1-1499
+Kazbek,44.5,42.7,Stratovolcano · Georgia · 5050 m · last eruption BC (Holocene)
+Kabargin Oth Group,44.0,42.55,"Cinder cone · Georgia · 3650 m · last eruption undated, probably Holocene"
+Unnamed,44.25,42.45,"Cinder cone · Georgia · 3750 m · last eruption undated, probably Holocene"
+Samsari Volcanic Center,43.7,41.542,"Lava cone · Georgia · 3290 m · last eruption undated, probably Holocene"
+Aragats,44.2,40.53,"Stratovolcano · Armenia · 4095 m · last eruption undated, probably Holocene"
+Ghegham Volcanic Ridge,45.0,40.283,"Volcanic field · Armenia · 3597 m · last eruption undated, probably Holocene"
+Vaiyots-Sar,45.497,39.797,"Unknown · Armenia · 2575 m · last eruption undated, probably Holocene"
+Porak,45.74,40.028,Stratovolcano · Armenia · 3029 m · last eruption BC (Holocene)
+Tskhouk-Karckar,45.992,39.742,Pyroclastic cones · Armenia · 3139 m · last eruption BC (Holocene)
+"Tair, Jebel at",41.83,15.55,"Stratovolcano · Yemen · 244 m · last eruption 1800-1899 · last significant eruption 30 Sep 2007 (VEI 3): 7 deaths, 1 injury"
+Zubair Group,42.18,15.05,Shield volcano · Yemen · 191 m · last eruption 1800-1899
+Jalua,39.82,15.042,"Stratovolcano · Eritrea · 713 m · last eruption undated, probably Holocene"
+Alid,39.92,14.88,"Stratovolcano · Eritrea · 904 m · last eruption undated, probably Holocene"
+Gada Ale,40.408,13.975,"Stratovolcano · Ethiopia · 287 m · last eruption undated, probably Holocene"
+Alu-Dalafilla,40.553,13.793,"Fissure vent · Ethiopia · 578 m · last eruption undated, probably Holocene"
+Dalaffilla,40.55,13.792,"Stratovolcano · Ethiopia · 613 m · last eruption undated, probably Holocene"
+Erta Ale,40.666,13.601,Shield volcano · Ethiopia · 585 m · last eruption 1964 or later
+Ale Bagu,40.631,13.512,"Stratovolcano · Ethiopia · 988 m · last eruption undated, probably Holocene"
+Dubbi,41.809,13.579,Stratovolcano · Eritrea · 1625 m · last eruption 1800-1899 · last significant eruption 7 May 1861 (VEI 3): 106 deaths
+Afdera,40.853,13.088,Stratovolcano · Ethiopia · 1250 m · last eruption unknown
+Kurub,41.208,11.88,"Shield volcano · Ethiopia · 625 m · last eruption undated, probably Holocene"
+Gabillema,41.27,11.08,"Stratovolcano · Ethiopia · 1459 m · last eruption undated, probably Holocene"
+Ayelu,40.702,10.082,"Stratovolcano · Ethiopia · 2145 m · last eruption undated, probably Holocene"
+Adwa,40.831,10.063,"Stratovolcano · Ethiopia · 1670 m · last eruption undated, probably Holocene"
+Dofan,40.13,9.35,"Stratovolcano · Ethiopia · 1151 m · last eruption undated, probably Holocene"
+Fentale,39.906,8.985,Stratovolcano · Ethiopia · 2007 m · last eruption 1800-1899 · last significant eruption 1250
+Kone,39.695,8.811,Caldera · Ethiopia · 1380 m · last eruption 1800-1899
+Boset,39.475,8.558,"Stratovolcano · Ethiopia · 2447 m · last eruption undated, probably Holocene"
+Bishoftu Volcanic Field,38.98,8.78,"Fissure vent · Ethiopia · 1850 m · last eruption undated, probably Holocene"
+Gedemsa,39.172,8.363,"Caldera · Ethiopia · 1909 m · last eruption undated, probably Holocene"
+Bora-Bericcio,39.05,8.221,"Pumice cone · Ethiopia · 2267 m · last eruption undated, probably Holocene"
+Bora-Bericha-Tullu Moye,39.081,8.211,Pumice cone · Ethiopia · 2345 m · last eruption 1900-1963 · last significant eruption 1900
+Butajiri-Silti Field,38.35,8.05,"Fissure vent · Ethiopia · 2281 m · last eruption undated, probably Holocene"
+Aluto,38.78,7.77,"Stratovolcano · Ethiopia · 2335 m · last eruption undated, probably Holocene"
+Shala,38.557,7.457,"Stratovolcano · Ethiopia · 2075 m · last eruption undated, probably Holocene"
+Corbetti,38.39,7.193,"Caldera · Ethiopia · 2289 m · last eruption undated, probably Holocene"
+Chiracha,38.12,6.65,Stratovolcano · Ethiopia · 1636 m · last eruption unknown
+Tosa Sucha,37.57,5.92,"Cinder cone · Ethiopia · 1650 m · last eruption undated, probably Holocene"
+Korath Range,35.892,5.117,Tuff cone · Ethiopia · 912 m · last eruption unknown
+Mega Volcanic Field,38.213,3.971,"Pyroclastic cone · Kenya · 1500 m · last eruption undated, probably Holocene"
+Lake Turkana Central Island,36.04,3.496,"Stratovolcano · Kenya · 518 m · last eruption undated, probably Holocene"
+Lake Turkana South Island,36.596,2.636,Stratovolcano · Kenya · 800 m · last eruption 1800-1899
+"Barrier, The",36.57,2.32,Shield volcano · Kenya · 1032 m · last eruption 1900-1963
+Namarunu,36.43,1.98,Shield volcano · Kenya · 817 m · last eruption BC (Holocene)
+Segererua Plateau,37.9,1.57,"Pyroclastic cone · Kenya · 699 m · last eruption undated, probably Holocene"
+Menengai,36.07,-0.2,Shield volcano · Kenya · 2278 m · last eruption BC (Holocene)
+Homa Mountain,34.5,-0.38,"Complex volcano · Kenya · 1751 m · last eruption undated, probably Holocene"
+"Eburru, Ol Doinyo",36.22,-0.65,"Complex volcano · Kenya · 2856 m · last eruption undated, probably Holocene"
+Olkaria,36.292,-0.904,Pumice cone · Kenya · 2434 m · last eruption 1700-1799
+Longonot,36.446,-0.914,Stratovolcano · Kenya · 2776 m · last eruption 1800-1899
+Suswa,36.357,-1.151,"Shield volcano · Kenya · 2356 m · last eruption undated, probably Holocene"
+"Lengai, Ol Doinyo",35.914,-2.764,Stratovolcano · Tanzania · 2962 m · last eruption 1964 or later · last significant eruption 8 Jul 1967 (VEI 3)
+Chyulu Hills,37.88,-2.68,Volcanic field · Kenya · 2188 m · last eruption 1800-1899
+Kilimanjaro,37.35,-3.07,"Stratovolcano · Tanzania · 5895 m · last eruption undated, probably Holocene"
+Meru,36.75,-3.244,Stratovolcano · Tanzania · 4550 m · last eruption 1900-1963
+Kyejo,33.792,-9.229,Stratovolcano · Tanzania · 2176 m · last eruption 1800-1899 · last significant eruption 1800 (VEI 2)
+May-ya-moto,29.33,-0.93,"Fumarole field · Congo, DRC · 950 m · last eruption unknown"
+Nyamulagira,29.2,-1.408,"Shield volcano · Congo, DRC · 3058 m · last eruption 1964 or later · last significant eruption 28 Jan 1938 (VEI 1)"
+Nyiragongo,29.25,-1.52,"Stratovolcano · Congo, DRC · 3470 m · last eruption 1964 or later · last significant eruption 22 May 2021 (VEI 2): 32 deaths"
+Karisimbi,29.45,-1.506,"Stratovolcano · Congo, DRC · 4490 m · last eruption undated, probably Holocene"
+Visoke,29.485,-1.458,Stratovolcano · Rwanda · 3696 m · last eruption 1900-1963
+Muhavura,29.678,-1.383,"Stratovolcano · Uganda · 4103 m · last eruption undated, probably Holocene"
+Bufumbira,29.683,-1.304,Cinder cone · Uganda · 2100 m · last eruption unknown
+Tshibinda,28.75,-2.32,"Cinder cone · Congo, DRC · 1460 m · last eruption undated, probably Holocene"
+Cameroon,9.17,4.203,Stratovolcano · Cameroon · 4095 m · last eruption 1964 or later · last significant eruption 28 Apr 1909 (VEI 2)
+Manengouba,9.83,5.03,"Stratovolcano · Cameroon · 2411 m · last eruption undated, probably Holocene"
+Oku Volcanic Field,10.5,6.25,"Maar · Cameroon · 3011 m · last eruption 1500-1699 · last significant eruption 21 Aug 1986 (VEI 3): 1700 deaths, 300 injuries"
+Ngaoundere Plateau,13.67,7.25,Volcanic field · Cameroon · 0 m · last eruption unknown
+Biu Plateau,12.0,10.75,Volcanic field · Nigeria · 0 m · last eruption unknown
+Haruj,17.5,27.25,"Scoria cone · Libya · 1200 m · last eruption undated, probably Holocene"
+"Tousside, Tarso",16.45,21.03,"Stratovolcano · Chad · 3265 m · last eruption undated, probably Holocene"
+"Voon, Tarso",17.28,20.92,"Stratovolcano · Chad · 3100 m · last eruption undated, probably Holocene"
+"Marra, Jebel",24.27,12.95,Volcanic field · Sudan · 3042 m · last eruption BC (Holocene)
+Kutum Volcanic Field,25.85,14.57,Scoria cone · Sudan · 1779 m · last eruption unknown
+Meidob Volcanic Field,26.47,15.32,Scoria cone · Sudan · 2000 m · last eruption BC (Holocene)
+Bayuda Volcanic Field,32.75,18.33,Cinder cone · Sudan · 670 m · last eruption AD 1-1499
+"Umm Arafieb, Jebel",33.83,18.17,Shield volcano · Sudan · 0 m · last eruption unknown
+Sharat Kovakab,40.858,36.536,"Volcanic field · Syria · 516 m · last eruption undated, probably Holocene"
+Unnamed,37.0,36.67,Unknown · Syria · 0 m · last eruption AD 1-1499
+Unnamed,36.925,33.308,"Volcanic field · Syria · 945 m · last eruption undated, probably Holocene"
+Unnamed,36.258,33.15,"Volcanic field · Syria · 1197 m · last eruption undated, probably Holocene"
+Es Safa,37.15,33.08,Volcanic field · Syria · 979 m · last eruption 1800-1899
+Unnamed,36.425,32.658,"Volcanic field · Syria · 1436 m · last eruption undated, probably Holocene"
+"Rahah, Harrat ar",36.17,27.8,"Volcanic field · Saudi Arabia · 1950 m · last eruption undated, probably Holocene"
+"Uwayrid, Harrat",37.25,27.08,Volcanic field · Saudi Arabia · 1920 m · last eruption AD 1-1499 · last significant eruption 640 (VEI 2)
+"Lunayyir, Harrat",37.75,25.17,Volcanic field · Saudi Arabia · 1370 m · last eruption AD 1-1499
+"Ithnayn, Harrat",40.2,26.58,"Volcanic field · Saudi Arabia · 1625 m · last eruption undated, probably Holocene"
+"Khaybar, Harrat",40.0,25.5,Volcanic field · Saudi Arabia · 2093 m · last eruption AD 1-1499
+"Rahat, Harrat",39.78,23.08,Volcanic field · Saudi Arabia · 1744 m · last eruption AD 1-1499
+"Yar, Jabal",42.83,17.05,Volcanic field · Saudi Arabia · 305 m · last eruption 1800-1899
+"Arhab, Harra of",44.098,15.603,Volcanic field · Yemen · 3100 m · last eruption AD 1-1499 · last significant eruption 500
+"Marha, Jabal el-",44.236,15.245,"Tuff cone · Yemen · 2506 m · last eruption undated, probably Holocene"
+"Haylan, Jabal",45.1,15.4,Volcanic field · Yemen · 1550 m · last eruption BC (Holocene)
+"Dhamar, Harras of",44.67,14.57,Volcanic field · Yemen · 3500 m · last eruption 1900-1963
+Unnamed,45.0,12.25,Submarine volcano · Indian Ocean · 0 m · last eruption unknown
+"Sawad, Harra Es-",46.12,13.58,Volcanic field · Yemen · 1737 m · last eruption AD 1-1499
+Balhaf-Bir Ali Volcanic Field,48.3,14.067,"Volcanic field · Yemen · 604 m · last eruption undated, probably Holocene"
+Bir Borhut,50.935,15.515,Volcanic field · Yemen · 464 m · last eruption unknown
+Unnamed,45.167,39.25,"Volcanic field · Iran · last eruption undated, probably Holocene"
+Damavand,52.109,35.951,"Stratovolcano · Iran · 5670 m · last eruption undated, probably Holocene"
+Qal'eh Hasan Ali,57.57,29.4,Maar · Iran · 0 m · last eruption unknown
+Bazman,60.0,28.07,"Stratovolcano · Iran · 3490 m · last eruption undated, probably Holocene"
+Kuh-e Nader,60.67,28.17,Volcanic field · Iran · 1500 m · last eruption unknown
+Taftan,61.13,28.6,"Stratovolcano · Iran · 3940 m · last eruption undated, probably Holocene"
+Dacht-I-Navar Group,67.92,33.95,"Lava dome · Afghanistan · 3800 m · last eruption undated, probably Holocene"
+Vakak Group,67.97,34.25,"Volcanic field · Afghanistan · 3190 m · last eruption undated, probably Holocene"
+Ormus Islands,57.0,26.0,Submarine volcano · Indian Ocean · 0 m · last eruption 1900-1963
+Karthala,43.38,-11.75,Shield volcano · Comoros · 2361 m · last eruption 1964 or later · last significant eruption 25 Nov 2005 (VEI 3): 1 death
+"Fournaise, Piton de la",55.708,-21.244,Shield volcano · Reunion · 2632 m · last eruption 1964 or later · last significant eruption Aug 1972 (VEI 2): 3 deaths
+Boomerang Seamount,77.822,-37.722,Submarine volcano · Antarctica · -650 m · last eruption 1900-1963
+Heard,73.513,-53.106,Stratovolcano · Heard I. & McDonald Is. · 2745 m · last eruption 1964 or later
+Kerguelen Islands,69.5,-49.58,"Stratovolcano · French Southern & Antarctic Lands · 1840 m · last eruption undated, probably Holocene"
+"Est, Ile de l'",52.2,-46.43,Stratovolcano · French Southern & Antarctic Lands · 1090 m · last eruption unknown
+"Possession, Ile de la",51.75,-46.42,"Stratovolcano · Indian Ocean · 934 m · last eruption undated, probably Holocene"
+"Cochons, Ile Aux",50.23,-46.1,"Stratovolcano · Indian Ocean · 775 m · last eruption undated, probably Holocene"
+Prince Edward Island,37.95,-46.63,"Shield volcano · Indian Ocean · 672 m · last eruption undated, probably Holocene"
+Marion Island,37.75,-46.9,Shield volcano · South Africa · 1230 m · last eruption 1964 or later
+Unnamed,80.75,11.75,Submarine volcano · Indian Ocean · 0 m · last eruption unknown
+Kaikohe-Bay of Islands,173.9,-35.3,Volcanic field · New Zealand · 388 m · last eruption AD 1-1499
+Auckland Volcanic Field,174.81,-36.89,Volcanic field · New Zealand · 260 m · last eruption AD 1-1499
+Taranaki,174.07,-39.3,Stratovolcano · New Zealand · 2518 m · last eruption 1700-1799
+Whakaari/White Island,177.18,-37.52,"Stratovolcano · New Zealand · 294 m · last eruption 1964 or later · last significant eruption 9 Dec 2019 (VEI 2): 22 deaths, 25 injuries"
+Okataina,176.507,-38.157,Lava dome · New Zealand · 1111 m · last eruption 1964 or later · last significant eruption Oct 2015: 1 death
+Reporoa,176.33,-38.42,Caldera · New Zealand · 592 m · last eruption AD 1-1499
+Taupo,175.893,-38.781,Caldera · New Zealand · 760 m · last eruption AD 1-1499 · last significant eruption 20 Mar 1910: 1 death
+Tongariro,175.632,-39.157,Stratovolcano · New Zealand · 1978 m · last eruption 1964 or later
+Ngauruhoe,175.63,-39.158,Stratovolcano · New Zealand · 2291 m · last eruption 1964 or later
+Ruapehu,175.57,-39.28,Stratovolcano · New Zealand · 2797 m · last eruption 1964 or later · last significant eruption 24 Dec 1953: 151 deaths
+Rumble V,178.196,-36.142,"Submarine volcano · New Zealand · -400 m · last eruption undated, probably Holocene"
+Rumble IV,178.05,-36.13,"Submarine volcano · New Zealand · -500 m · last eruption undated, probably Holocene"
+Rumble III,178.478,-35.745,Submarine volcano · New Zealand · -220 m · last eruption 1964 or later
+Healy,178.973,-35.004,Submarine volcano · New Zealand · -980 m · last eruption AD 1-1499
+Brothers,179.075,-34.875,"Submarine volcano · New Zealand · -1350 m · last eruption undated, probably Holocene"
+Curtis Island,-178.556,-30.543,Submarine volcano · New Zealand · 47 m · last eruption unknown
+Brimstone Island,-178.92,-30.23,Submarine volcano · New Zealand · -2000 m · last eruption unknown
+Raoul Island,-177.92,-29.27,Stratovolcano · New Zealand · 516 m · last eruption 1964 or later · last significant eruption 17 Mar 2006 (VEI 1): 1 death
+Unnamed,-177.87,-29.18,Submarine volcano · New Zealand · -560 m · last eruption 1800-1899
+Monowai,-177.188,-25.887,Submarine volcano · New Zealand · -132 m · last eruption 1964 or later
+Unnamed,-175.65,-21.338,Submarine volcano · Tonga · -68 m · last eruption 1900-1963 · last significant eruption Jul 1907 (VEI 0)
+Unnamed,-175.33,-21.07,Not Volcanic · Tonga · 0 m · last eruption 1900-1963
+Unnamed,-175.55,-20.852,Submarine volcano · Tonga · -296 m · last eruption 1964 or later
+Hunga Tonga-Hunga Ha'apai,-175.384,-20.553,"Submarine volcano · Tonga · 114 m · last eruption 1964 or later · last significant eruption 15 Jan 2022 (VEI 6): 6 deaths, 20 injuries"
+Fonuafo'ou,-175.42,-20.32,Submarine volcano · Tonga · -17 m · last eruption 1900-1963
+Tofua,-175.07,-19.75,Caldera · Tonga · 515 m · last eruption 1900-1963 · last significant eruption 30 Aug 1892 (VEI 2)
+Lateiki,-174.87,-19.18,Submarine volcano · Tonga · 43 m · last eruption 1964 or later
+Home Reef,-174.775,-18.992,Submarine volcano · Tonga · -10 m · last eruption 1964 or later
+Late,-174.65,-18.806,Stratovolcano · Tonga · 540 m · last eruption 1800-1899
+Fonualei,-174.317,-18.023,Stratovolcano · Tonga · 188 m · last eruption 1900-1963
+Niuafo'ou,-175.63,-15.6,Shield volcano · Tonga · 260 m · last eruption 1964 or later · last significant eruption 31 Aug 1886 (VEI 4)
+Tafu-Maka,-174.23,-15.37,Submarine volcano · Tonga · -1400 m · last eruption 1964 or later
+West Mata,-173.75,-15.1,Submarine volcano · Tonga · -1174 m · last eruption 1964 or later
+Vailulu'u,-169.058,-14.215,Submarine volcano · United States · -592 m · last eruption unknown
+Ofu-Olosega,-169.618,-14.175,Shield volcano · United States · 639 m · last eruption 1800-1899 · last significant eruption 12 Sep 1866 (VEI 2)
+Tutuila,-170.702,-14.29,"Tuff cone · American Samoa · 653 m · last eruption undated, probably Holocene"
+Upolu,-171.72,-13.935,"Shield volcano · Samoa · 1100 m · last eruption undated, probably Holocene"
+Savaii,-172.525,-13.612,Shield volcano · Samoa · 1858 m · last eruption 1900-1963 · last significant eruption 6 Oct 1907
+Wallis Islands,-176.17,-13.3,"Shield volcano · Wallis & Futuna · 143 m · last eruption undated, probably Holocene"
+Taveuni,-179.964,-16.841,Shield volcano · Fiji · 1241 m · last eruption BC (Holocene)
+Koro,179.4,-17.32,Cinder cone · Fiji · 522 m · last eruption unknown
+Nabukelevu,177.982,-19.118,Lava domes · Fiji · 791 m · last eruption 1500-1699
+St. Andrew Strait,147.35,-2.38,Complex volcano · Papua New Guinea · 270 m · last eruption 1900-1963 · last significant eruption 27 Jun 1953 (VEI 0)
+Baluan,147.28,-2.57,"Stratovolcano · United States · 254 m · last eruption undated, probably Holocene"
+Central Bismarck Sea,147.78,-3.03,Submarine volcano · United States · -1300 m · last eruption 1964 or later
+Bam,144.818,-3.613,Stratovolcano · Papua New Guinea · 685 m · last eruption 1900-1963 · last significant eruption 3 Aug 1954 (VEI 2): 25 deaths
+Manam,145.037,-4.08,Stratovolcano · Papua New Guinea · 1807 m · last eruption 1964 or later · last significant eruption 28 Jun 2019 (VEI 4)
+Karkar,145.976,-4.647,Stratovolcano · Papua New Guinea · 1839 m · last eruption 1964 or later · last significant eruption 8 Mar 1979 (VEI 2): 2 deaths
+Unnamed,146.256,-4.311,Submarine volcano · Papua New Guinea · -2000 m · last eruption unknown
+Long Island,147.12,-5.358,Complex volcano · Papua New Guinea · 1280 m · last eruption 1964 or later · last significant eruption 1660 (VEI 6): 2000 deaths
+Umboi,147.892,-5.592,"Complex volcano · Papua New Guinea · 1335 m · last eruption undated, probably Holocene · last significant eruption 17 Apr 1857"
+Ritter Island,148.115,-5.519,Stratovolcano · Papua New Guinea · 75 m · last eruption 1964 or later · last significant eruption 19 May 2007 (VEI 1)
+Sakar,148.094,-5.414,Stratovolcano · Papua New Guinea · 992 m · last eruption unknown
+Langila,148.42,-5.525,Complex volcano · Papua New Guinea · 1330 m · last eruption 1964 or later
+Garove,149.511,-4.687,"Stratovolcano · Papua New Guinea · 368 m · last eruption undated, probably Holocene"
+Dakataua,150.1,-5.046,Caldera · Papua New Guinea · 408 m · last eruption 1800-1899 · last significant eruption 1895 (VEI 2)
+Bola,150.038,-5.141,"Stratovolcano · Papua New Guinea · 1116 m · last eruption undated, probably Holocene"
+Garua Harbour,150.07,-5.3,Volcanic field · Papua New Guinea · 565 m · last eruption unknown
+Krummel-Garbuna-Welcker,150.027,-5.416,"Stratovolcano · Papua New Guinea · 564 m · last eruption undated, probably Holocene"
+Witori,150.516,-5.575,Caldera · Papua New Guinea · 724 m · last eruption 1900-1963 · last significant eruption 1914 (VEI 3)
+Sulu Range,150.942,-5.5,Hydrothermal field · Papua New Guinea · 610 m · last eruption unknown
+Hargy,151.1,-5.33,Stratovolcano · Papua New Guinea · 1148 m · last eruption AD 1-1499
+Bamus,151.23,-5.2,Stratovolcano · Papua New Guinea · 2248 m · last eruption 1800-1899
+Ulawun,151.33,-5.05,Stratovolcano · Papua New Guinea · 2334 m · last eruption 1964 or later · last significant eruption 26 Jun 2019 (VEI 4): 2 injuries
+Lolobau,151.162,-4.916,Caldera · Papua New Guinea · 878 m · last eruption 1900-1963
+Rabaul,152.194,-4.246,Pyroclastic shield · Papua New Guinea · 688 m · last eruption 1964 or later · last significant eruption 19 Sep 1994 (VEI 3): 5 deaths
+Tavui,152.213,-4.109,Caldera · Papua New Guinea · 200 m · last eruption BC (Holocene)
+Doma Peaks,143.15,-5.9,Stratovolcano · Papua New Guinea · 3568 m · last eruption unknown
+Lamington,148.15,-8.95,Stratovolcano · Papua New Guinea · 1680 m · last eruption 1900-1963 · last significant eruption 21 Jan 1951 (VEI 4): 2942 deaths
+Musa River,148.13,-9.308,Hydrothermal field · Papua New Guinea · 808 m · last eruption unknown
+Victory,149.072,-9.2,Stratovolcano · Papua New Guinea · 1832 m · last eruption 1900-1963 · last significant eruption 1890 (VEI 2)
+Sessagara Hills,149.128,-9.554,Pyroclastic cone · Papua New Guinea · 493 m · last eruption 1900-1963
+Iamalele,150.524,-9.506,"Lava dome · Papua New Guinea · 194 m · last eruption undated, probably Holocene"
+Dawson Strait Group,150.88,-9.62,Volcanic field · Papua New Guinea · 500 m · last eruption AD 1-1499
+Lihir,152.642,-3.125,"Volcanic complex · Papua New Guinea · 700 m · last eruption undated, probably Holocene"
+Ambitle,153.65,-4.08,Stratovolcano · Papua New Guinea · 450 m · last eruption BC (Holocene)
+Tore,154.935,-5.835,"Lava cone · Papua New Guinea · 2175 m · last eruption undated, probably Holocene"
+Balbi,155.001,-5.916,"Stratovolcano · Papua New Guinea · 2715 m · last eruption undated, probably Holocene · last significant eruption 1825"
+Bagana,155.196,-6.137,Lava cone · Papua New Guinea · 1855 m · last eruption 1964 or later · last significant eruption 7 Jul 2023 (VEI 2)
+Loloru,155.62,-6.52,Pyroclastic shield · Papua New Guinea · 1887 m · last eruption BC (Holocene)
+Simbo,156.52,-8.292,Stratovolcano · Solomon Is. · 335 m · last eruption unknown
+Kavachi,157.979,-8.991,Submarine volcano · Solomon Is. · -20 m · last eruption 1964 or later · last significant eruption 1951 (VEI 2)
+Savo,159.82,-9.13,Stratovolcano · Solomon Is. · 485 m · last eruption 1800-1899 · last significant eruption 1840 (VEI 3): 100 deaths
+Tinakula,165.804,-10.386,Stratovolcano · Solomon Is. · 796 m · last eruption 1964 or later · last significant eruption 6 Sep 1971 (VEI 2)
+Suretamatai,167.47,-13.8,Complex volcano · Vanuatu · 921 m · last eruption 1964 or later
+Gaua,167.514,-14.281,Stratovolcano · Vanuatu · 729 m · last eruption 1964 or later
+Ambae,167.835,-15.389,Shield volcano · Vanuatu · 1496 m · last eruption 1964 or later · last significant eruption 30 Mar 2018 (VEI 3): 4 deaths
+Ambrym,168.12,-16.25,Pyroclastic shield · Vanuatu · 1334 m · last eruption 1964 or later · last significant eruption 15 Dec 2018 (VEI 2)
+Lopevi,168.346,-16.507,Stratovolcano · Vanuatu · 1413 m · last eruption 1964 or later
+East Epi,168.389,-16.68,Stratovolcano · Vanuatu · 833 m · last eruption 1964 or later · last significant eruption 31 Jan 2023 (VEI 1)
+Kuwae,168.523,-16.83,Caldera · Vanuatu · -2 m · last eruption 1964 or later · last significant eruption 7 Oct 1958 (VEI 2)
+NE Shepherd Islands,168.592,-16.992,Stratovolcano · Vanuatu · 216 m · last eruption unknown
+Traitor's Head,169.238,-18.754,Stratovolcano · Vanuatu · 817 m · last eruption 1800-1899
+Yasur,169.447,-19.532,Stratovolcano · Vanuatu · 361 m · last eruption 1964 or later · last significant eruption 4 Feb 1995 (VEI 3): 2 deaths
+Aneityum,169.78,-20.2,Stratovolcano · Vanuatu · 852 m · last eruption unknown
+Matthew Island,171.32,-22.33,Stratovolcano · Pacific Ocean · 177 m · last eruption 1900-1963
+Hunter Island,172.05,-22.4,Stratovolcano · Pacific Ocean · 297 m · last eruption 1900-1963
+Unnamed,168.63,-25.78,Submarine volcano · Pacific Ocean · -2400 m · last eruption 1964 or later
+Newer Volcanics Province,142.5,-37.77,Shield volcano · Australia · 1011 m · last eruption BC (Holocene)
+Barren Island,93.858,12.278,Stratovolcano · India · 354 m · last eruption 1964 or later
+Seulawah Agam,95.658,5.448,Stratovolcano · Indonesia · 1810 m · last eruption 1800-1899
+Peuet Sague,96.289,4.903,Complex volcano · Indonesia · 2785 m · last eruption 1964 or later · last significant eruption Sep 1837
+"Telong, Bur ni",96.821,4.769,Stratovolcano · Indonesia · 2617 m · last eruption 1900-1963
+Singkut,98.513,3.238,Stratovolcano · Indonesia · 2181 m · last eruption 1800-1899
+Sinabung,98.392,3.17,"Stratovolcano · Indonesia · 2460 m · last eruption undated, probably Holocene · last significant eruption 7 May 2019 (VEI 4)"
+Toba,98.842,2.608,"Caldera · Indonesia · 2157 m · last eruption undated, probably Holocene"
+Sibualbuali,99.255,1.556,Stratovolcano · Indonesia · 1819 m · last eruption unknown
+Sorikmarapi,99.539,0.686,Stratovolcano · Indonesia · 2145 m · last eruption 1964 or later · last significant eruption 21 May 1892 (VEI 2): 180 deaths
+Talakmau,99.98,0.079,"Complex volcano · Indonesia · 2919 m · last eruption undated, probably Holocene"
+Marapi,100.474,-0.38,"Complex volcano · Indonesia · 2885 m · last eruption 1964 or later · last significant eruption 11 May 2024 (VEI 2): 67 deaths, 33 injuries, 20 missing"
+Tandikat-Singgalang,100.331,-0.39,Stratovolcano · Indonesia · 2854 m · last eruption 1900-1963
+Talang,100.681,-0.979,Stratovolcano · Indonesia · 2575 m · last eruption 1964 or later
+Kerinci,101.264,-1.697,Stratovolcano · Indonesia · 3800 m · last eruption 1964 or later
+Sumbing,101.728,-2.414,Stratovolcano · Indonesia · 2507 m · last eruption 1900-1963
+Hululais,102.239,-3.247,"Compound volcano · Indonesia · 2122 m · last eruption undated, probably Holocene"
+"Daun, Bukit",102.37,-3.38,"Stratovolcano · Indonesia · 2467 m · last eruption undated, probably Holocene"
+Kaba,102.615,-3.522,Stratovolcano · Indonesia · 1940 m · last eruption 1900-1963 · last significant eruption 24 Nov 1833 (VEI 2): 126 deaths
+Dempo,103.121,-4.016,Stratovolcano · Indonesia · 3142 m · last eruption 1964 or later · last significant eruption 1770
+"Lumut Balai, Bukit",103.62,-4.22,"Stratovolcano · Indonesia · 2055 m · last eruption undated, probably Holocene"
+Besar,103.67,-4.43,Stratovolcano · Indonesia · 1899 m · last eruption 1900-1963
+Sekincau Belirang,104.317,-5.107,"Caldera · Indonesia · 1717 m · last eruption undated, probably Holocene"
+Suoh,104.27,-5.25,Maar · Indonesia · 1000 m · last eruption 1900-1963
+Hulubelu,104.59,-5.334,"Caldera · Indonesia · 849 m · last eruption undated, probably Holocene"
+Rajabasa,105.625,-5.78,"Stratovolcano · Indonesia · 1281 m · last eruption undated, probably Holocene"
+Krakatau,105.423,-6.101,"Caldera · Indonesia · 285 m · last eruption 1964 or later · last significant eruption 22 Dec 2018 (VEI 4): 437 deaths, 31943 injuries, 10 missing"
+Pulosari,105.978,-6.343,"Caldera · Indonesia · 1324 m · last eruption undated, probably Holocene"
+Karang,106.05,-6.268,Stratovolcano · Indonesia · 1768 m · last eruption unknown
+Kiaraberes-Gagak,106.65,-6.73,Stratovolcano · Indonesia · 1511 m · last eruption 1900-1963
+Perbakti-Gagak,106.675,-6.75,"Stratovolcano · Indonesia · 1726 m · last eruption undated, probably Holocene"
+Salak,106.733,-6.716,Stratovolcano · Indonesia · 2218 m · last eruption 1900-1963 · last significant eruption 7 Jul 2007: 6 deaths
+Gede-Pangrango,106.983,-6.786,Stratovolcano · Indonesia · 3026 m · last eruption 1900-1963
+Patuha,107.4,-7.162,"Stratovolcano · Indonesia · 2422 m · last eruption undated, probably Holocene"
+Wayang-Windu,107.63,-7.208,"Lava dome · Indonesia · 2182 m · last eruption undated, probably Holocene"
+Tangkuban Parahu,107.6,-6.77,Stratovolcano · Indonesia · 2084 m · last eruption 1964 or later · last significant eruption 1978: 3 deaths
+Papandayan,107.73,-7.32,Stratovolcano · Indonesia · 2665 m · last eruption 1900-1963 · last significant eruption 18 Dec 1924 (VEI 1): 1 death
+Kendang,107.709,-7.245,"Stratovolcano · Indonesia · 2594 m · last eruption undated, probably Holocene"
+Guntur,107.841,-7.143,Complex volcano · Indonesia · 2251 m · last eruption 1800-1899 · last significant eruption 1829 (VEI 2)
+Galunggung,108.058,-7.25,Stratovolcano · Indonesia · 2168 m · last eruption 1964 or later · last significant eruption 17 May 1982 (VEI 4): 68 deaths
+Talagabodas,108.07,-7.208,"Stratovolcano · Indonesia · 2201 m · last eruption undated, probably Holocene"
+"Karaha, Kawah",108.08,-7.12,"Fumarole field · Indonesia · 1155 m · last eruption undated, probably Holocene"
+Ciremai,108.408,-6.895,Stratovolcano · Indonesia · 3039 m · last eruption 1900-1963 · last significant eruption 1698 (VEI 3)
+Slamet,109.208,-7.242,Stratovolcano · Indonesia · 3428 m · last eruption 1964 or later
+Dieng Volcanic Complex,109.879,-7.2,"Complex volcano · Indonesia · 2565 m · last eruption 1964 or later · last significant eruption 1 Jul 2017 (VEI 1): 8 deaths, 11 injuries"
+Sundoro,109.996,-7.302,Stratovolcano · Indonesia · 3147 m · last eruption 1964 or later
+Sumbing,110.07,-7.384,Stratovolcano · Indonesia · 3371 m · last eruption 1700-1799
+Ungaran,110.346,-7.188,"Stratovolcano · Indonesia · 2033 m · last eruption undated, probably Holocene"
+Merbabu,110.44,-7.454,Stratovolcano · Indonesia · 3118 m · last eruption 1700-1799
+Merapi,110.446,-7.54,"Stratovolcano · Indonesia · 2910 m · last eruption 1964 or later · last significant eruption 18 Dec 2017: 8 deaths, 8 injuries"
+Lawu,111.192,-7.625,"Stratovolcano · Indonesia · 3265 m · last eruption undated, probably Holocene"
+Wilis,111.758,-7.808,"Stratovolcano · Indonesia · 2563 m · last eruption undated, probably Holocene"
+Kelud,112.314,-7.935,Stratovolcano · Indonesia · 1730 m · last eruption 1964 or later · last significant eruption 13 Feb 2014 (VEI 4): 7 deaths
+Arjuno-Welirang,112.575,-7.733,Stratovolcano · Indonesia · 3343 m · last eruption 1900-1963
+Semeru,112.922,-8.108,Stratovolcano · Indonesia · 3657 m · last eruption 1964 or later · last significant eruption 4 Dec 2022 (VEI 4)
+Tengger Caldera,112.95,-7.942,Stratovolcano · Indonesia · 2329 m · last eruption 1964 or later · last significant eruption 28 Dec 2010 (VEI 3)
+Lamongan,113.341,-7.981,Stratovolcano · Indonesia · 1641 m · last eruption 1800-1899 · last significant eruption Aug 1869 (VEI 2): 8 deaths
+Iyang-Argapura,113.57,-7.97,"Complex volcano · Indonesia · 3088 m · last eruption undated, probably Holocene"
+Raung,114.056,-8.119,Stratovolcano · Indonesia · 3260 m · last eruption 1964 or later · last significant eruption 1817 (VEI 4)
+Ijen,114.242,-8.058,Stratovolcano · Indonesia · 2769 m · last eruption 1964 or later · last significant eruption 20 Apr 2024: 1 death
+Batur,115.378,-8.24,Caldera · Indonesia · 1711 m · last eruption 1964 or later · last significant eruption 5 Sep 1963 (VEI 2): 2 deaths
+Agung,115.508,-8.343,Stratovolcano · Indonesia · 2997 m · last eruption 1964 or later · last significant eruption 16 May 1963 (VEI 3): 120 deaths
+Rinjani,116.47,-8.42,Stratovolcano · Indonesia · 3726 m · last eruption 1964 or later · last significant eruption 27 Sep 2016 (VEI 2): 44 missing
+Tambora,118.0,-8.25,Stratovolcano · Indonesia · 2850 m · last eruption 1964 or later · last significant eruption 10 Apr 1815 (VEI 7): 60000 deaths
+Sangeang Api,119.07,-8.2,Complex volcano · Indonesia · 1912 m · last eruption 1964 or later
+"Sano, Wai",120.007,-8.735,"Caldera · Indonesia · 1319 m · last eruption undated, probably Holocene"
+Poco Leok,120.48,-8.68,"Unknown · Indonesia · 1675 m · last eruption undated, probably Holocene"
+Inierie,120.95,-8.875,"Stratovolcano · Indonesia · 2245 m · last eruption undated, probably Holocene"
+Inielika,120.98,-8.73,Complex volcano · Indonesia · 1559 m · last eruption 1900-1963
+Ebulobo,121.191,-8.817,Stratovolcano · Indonesia · 2096 m · last eruption 1964 or later
+Iya,121.641,-8.891,"Stratovolcano · Indonesia · 618 m · last eruption 1964 or later · last significant eruption 28 Jan 1969 (VEI 3): 2 deaths, 10 injuries"
+Sukaria Caldera,121.77,-8.792,"Caldera · Indonesia · 1500 m · last eruption undated, probably Holocene"
+Ndete Napu,121.78,-8.72,Fumarole field · Indonesia · 750 m · last eruption unknown
+Kelimutu,121.82,-8.77,Complex volcano · Indonesia · 1639 m · last eruption 1964 or later · last significant eruption 15 May 1995: 1 death
+Paluweh,121.708,-8.32,Stratovolcano · Indonesia · 875 m · last eruption 1964 or later · last significant eruption 10 Aug 2013 (VEI 3): 5 deaths
+Egon,122.455,-8.676,Stratovolcano · Indonesia · 1661 m · last eruption 1900-1963 · last significant eruption 29 Jan 2004 (VEI 1): 1 death
+Ilimuda,122.761,-8.479,"Stratovolcano · Indonesia · 881 m · last eruption undated, probably Holocene"
+Lewotobi,122.775,-8.542,"Stratovolcano · Indonesia · 1703 m · last eruption 1964 or later · last significant eruption 20 Mar 2025 (VEI 2): 1 death, 1 injury"
+Lewotobi Perempuan,122.78,-8.575,Stratovolcano · Indonesia · 1703 m · last eruption 1964 or later
+Leroboleng,122.833,-8.365,Complex volcano · Indonesia · 1095 m · last eruption 1800-1899
+Iliboleng,123.258,-8.342,Stratovolcano · Indonesia · 1659 m · last eruption 1964 or later
+Lewotolok,123.508,-8.274,Stratovolcano · Indonesia · 1431 m · last eruption 1900-1963
+Ililabalekan,123.38,-8.55,"Stratovolcano · Indonesia · 1018 m · last eruption undated, probably Holocene"
+Iliwerung,123.573,-8.532,Complex volcano · Indonesia · 583 m · last eruption 1964 or later · last significant eruption 17 Aug 1983 (VEI 1)
+"Tara, Batu",123.585,-7.791,Stratovolcano · Indonesia · 633 m · last eruption 1800-1899
+Sirung,124.131,-8.497,Complex volcano · Indonesia · 1347 m · last eruption 1964 or later · last significant eruption 1 Dec 1987: 125 deaths
+Yersey,123.95,-7.53,Submarine volcano · Indonesia · -3800 m · last eruption unknown
+Emperor of China,124.22,-6.62,Submarine volcano · Pacific Ocean · -2850 m · last eruption unknown
+Nieuwerkerk,124.675,-6.6,Submarine volcano · Pacific Ocean · -2285 m · last eruption unknown
+Wetar,126.65,-6.642,Stratovolcano · Pacific Ocean · 282 m · last eruption 1500-1699
+Wurlali,128.675,-7.125,"Stratovolcano · Indonesia · 868 m · last eruption 1800-1899 · last significant eruption 21 Jan 1993: 1 death, 12 injuries"
+Teon,129.144,-6.976,Stratovolcano · Pacific Ocean · 728 m · last eruption 1900-1963 · last significant eruption Feb 1660 (VEI 4): 3 deaths
+Nila,129.5,-6.73,Stratovolcano · Pacific Ocean · 781 m · last eruption 1964 or later
+Serua,130.017,-6.312,Stratovolcano · Pacific Ocean · 608 m · last eruption 1900-1963 · last significant eruption 4 Jun 1692 (VEI 4)
+Manuk,130.303,-5.543,"Stratovolcano · Pacific Ocean · 257 m · last eruption undated, probably Holocene"
+Banda Api,129.881,-4.523,Caldera · Pacific Ocean · 596 m · last eruption 1964 or later · last significant eruption 9 May 1988 (VEI 3): 4 deaths
+Colo,121.601,-0.162,Stratovolcano · Indonesia · 404 m · last eruption 1964 or later · last significant eruption 23 Jul 1983 (VEI 4)
+Ambang,124.42,0.75,Complex volcano · Indonesia · 1795 m · last eruption 1800-1899
+Soputan,124.737,1.112,Stratovolcano · Indonesia · 1785 m · last eruption 1964 or later · last significant eruption 8 Feb 1845 (VEI 2): 118 deaths
+Riendengan-Sempu,124.758,1.13,"Caldera · Indonesia · 1549 m · last eruption undated, probably Holocene"
+Tondano Caldera,124.83,1.23,"Caldera · Indonesia · 1202 m · last eruption undated, probably Holocene"
+Lokon-Empung,124.792,1.358,Stratovolcano · Indonesia · 1580 m · last eruption 1964 or later · last significant eruption 17 Jul 2011 (VEI 2): 1 death
+Mahawu,124.865,1.352,"Stratovolcano · Indonesia · 1299 m · last eruption 1964 or later · last significant eruption 12 Jul 1958 (VEI 2): 1 death, 10 injuries"
+Klabat,125.031,1.454,"Stratovolcano · Indonesia · 1968 m · last eruption undated, probably Holocene"
+Tangkoko-Duasudara,125.185,1.518,Stratovolcano · Indonesia · 1334 m · last eruption 1800-1899
+Ruang,125.37,2.3,Stratovolcano · Indonesia · 725 m · last eruption 1900-1963 · last significant eruption 16 Apr 2024
+Karangetang,125.407,2.781,Stratovolcano · Indonesia · 1797 m · last eruption 1964 or later · last significant eruption 7 May 2015 (VEI 2)
+Banua Wuhu,125.491,3.138,Submarine volcano · Indonesia · -5 m · last eruption 1900-1963 · last significant eruption 3 Apr 1919 (VEI 3)
+Awu,125.447,3.689,"Stratovolcano · Indonesia · 1318 m · last eruption 1964 or later · last significant eruption 12 Aug 1966 (VEI 4): 39 deaths, 1000 injuries"
+Unnamed,124.17,3.97,Submarine volcano · Indonesia · -5000 m · last eruption unknown
+Dukono,127.878,1.699,"Complex volcano · Indonesia · 1273 m · last eruption 1964 or later · last significant eruption 7 May 2026: 3 deaths, 15 injuries"
+Tobaru,127.67,1.63,"Unknown · Indonesia · 1035 m · last eruption undated, probably Holocene"
+Ibu,127.63,1.488,Stratovolcano · Indonesia · 1325 m · last eruption 1964 or later
+Gamkonora,127.53,1.38,Stratovolcano · Indonesia · 1635 m · last eruption 1964 or later · last significant eruption 20 May 1673 (VEI 5)
+Todoko-Ranu,127.456,1.239,"Caldera · Indonesia · 979 m · last eruption undated, probably Holocene"
+Gamalama,127.332,0.81,"Stratovolcano · Indonesia · 1714 m · last eruption 1964 or later · last significant eruption 18 Dec 2014 (VEI 2): 1 death, 4 injuries"
+Kie Besi,127.4,0.32,Stratovolcano · Indonesia · 1357 m · last eruption 1964 or later · last significant eruption 29 Jun 1890 (VEI 2)
+Bombalai,117.88,4.4,Pyroclastic cone · Malaysia · 531 m · last eruption unknown
+Bud Dajo,121.07,5.95,Pyroclastic cone · Philippines · 440 m · last eruption 1800-1899
+Balut,125.376,5.398,"Stratovolcano · Philippines · 840 m · last eruption undated, probably Holocene"
+Matutum,125.077,6.36,"Stratovolcano · Philippines · 2262 m · last eruption undated, probably Holocene"
+Apo,125.269,6.989,"Stratovolcano · Philippines · 2938 m · last eruption undated, probably Holocene"
+Makaturing,124.317,7.644,"Stratovolcano · Philippines · 1818 m · last eruption undated, probably Holocene"
+Latukan,124.47,7.65,"Stratovolcano · Philippines · 2338 m · last eruption undated, probably Holocene"
+Ragang,124.507,7.691,Stratovolcano · Philippines · 2790 m · last eruption 1900-1963 · last significant eruption 16 Jan 1873 (VEI 2)
+Musuan,125.07,7.877,Tuff cone · Philippines · 610 m · last eruption 1800-1899
+Camiguin,124.673,9.203,Stratovolcano · Philippines · 1552 m · last eruption 1900-1963 · last significant eruption 1954: 2 deaths
+Paco,125.52,9.593,"Stratovolcano · Philippines · 524 m · last eruption undated, probably Holocene"
+Cuernos de Negros,123.17,9.25,"Stratovolcano · Philippines · 1862 m · last eruption undated, probably Holocene"
+Kanlaon,123.13,10.41,Stratovolcano · Philippines · 2422 m · last eruption 1964 or later · last significant eruption 9 Dec 2024 (VEI 2)
+Mandalagan,123.25,10.65,"Stratovolcano · Philippines · 1885 m · last eruption undated, probably Holocene"
+Silay,123.23,10.77,"Stratovolcano · Philippines · 1510 m · last eruption undated, probably Holocene"
+Cabalian,125.218,10.285,"Stratovolcano · Philippines · 912 m · last eruption undated, probably Holocene"
+Mahagnao,124.888,10.882,"Stratovolcano · Philippines · 860 m · last eruption undated, probably Holocene"
+Biliran,124.535,11.523,Compound volcano · Philippines · 1301 m · last eruption 1900-1963
+Bulusan,124.056,12.769,Stratovolcano · Philippines · 1535 m · last eruption 1964 or later · last significant eruption 23 Feb 2011 (VEI 2): 1 death
+Pocdol Mountains,123.958,13.05,"Compound volcano · Philippines · 1102 m · last eruption undated, probably Holocene"
+Mayon,123.685,13.257,Stratovolcano · Philippines · 2462 m · last eruption 1964 or later · last significant eruption 13 Jan 2018 (VEI 3): 1972 injuries
+Malinao,123.597,13.422,Stratovolcano · Philippines · 1548 m · last eruption unknown
+Banahaw,121.48,14.07,"Complex volcano · Philippines · 2158 m · last eruption undated, probably Holocene"
+San Pablo Volcanic Field,121.3,14.12,"Stratovolcano · Philippines · 1090 m · last eruption undated, probably Holocene"
+Taal,120.998,14.011,Stratovolcano · Philippines · 311 m · last eruption 1964 or later · last significant eruption 12 Jan 2020 (VEI 4): 39 deaths
+Laguna Caldera,121.27,14.42,Fumarole field · Philippines · 743 m · last eruption unknown
+Cagua,122.123,18.222,"Stratovolcano · Philippines · 1133 m · last eruption undated, probably Holocene"
+Camiguin de Babuyanes,121.86,18.83,Stratovolcano · Philippines · 712 m · last eruption 1800-1899
+Didicas,122.202,19.077,Compound volcano · Philippines · 228 m · last eruption 1964 or later · last significant eruption 21 Mar 1969 (VEI 2): 3 deaths
+Babuyan Claro,121.95,19.524,Stratovolcano · Philippines · 1064 m · last eruption 1900-1963
+Smith Volcano,121.94,19.523,Stratovolcano · Philippines · 2090 m · last eruption 1900-1963
+Unnamed,121.75,20.33,Submarine volcano · Philippines · -24 m · last eruption 1800-1899
+Iraya,122.01,20.469,Stratovolcano · Philippines · 1009 m · last eruption AD 1-1499
+Leizhou Bandao,109.78,20.83,"Volcanic field · China · 259 m · last eruption undated, probably Holocene"
+Ly Son Group,109.12,15.38,"Volcanic field · Vietnam · 157 m · last eruption undated, probably Holocene"
+Toroeng Prong,108.0,14.93,Cinder cone · Vietnam · 800 m · last eruption unknown
+Haut Dong Nai,108.2,11.6,Volcanic field · Vietnam · 1000 m · last eruption unknown
+Bas Dong Nai,107.2,10.8,Volcanic field · Vietnam · 392 m · last eruption unknown
+"Cendres, Ile des",109.014,10.158,Submarine volcanoes · Vietnam · -20 m · last eruption 1900-1963 · last significant eruption 2 Mar 1923 (VEI 2)
+Veteran,109.05,9.83,"Submarine volcano · Vietnam · -50 m · last eruption undated, probably Holocene"
+Popa,95.25,20.92,Stratovolcano · Myanmar · 1518 m · last eruption BC (Holocene)
+Lower Chindwin,95.1,22.28,Volcanic field · Myanmar · 385 m · last eruption unknown
+Singu Plateau,95.98,22.7,"Fissure vent · Myanmar · 507 m · last eruption undated, probably Holocene"
+Tengchong,98.5,25.23,Pyroclastic cone · China · 2865 m · last eruption 1500-1699 · last significant eruption 1609
+Unnamed,134.75,20.93,Submarine volcano · Taiwan · -6000 m · last eruption unknown
+Unnamed,121.18,21.83,Submarine volcano · Taiwan · -115 m · last eruption 1800-1899
+Unnamed,121.83,24.0,Submarine volcano · Taiwan · 0 m · last eruption 1800-1899 · last significant eruption 29 Oct 1853 (VEI 2)
+Unnamed,122.33,25.42,Submarine volcano · Taiwan · -100 m · last eruption 1800-1899
+Zengyu,122.458,26.18,Submarine volcano · Taiwan · -418 m · last eruption 1900-1963
+Submarine Volcano NNE of Iriomotejima,123.93,24.57,Submarine volcano · Japan · -200 m · last eruption 1900-1963
+Io-Torishima,128.223,27.881,Complex volcano · Japan · 212 m · last eruption 1964 or later · last significant eruption 1664
+Suwanosejima,129.714,29.638,Stratovolcano · Japan · 796 m · last eruption 1964 or later
+Nakanoshima,129.857,29.859,Stratovolcano · Japan · 979 m · last eruption 1900-1963
+Kuchinoerabujima,130.217,30.443,"Stratovolcano · Japan · 657 m · last eruption 1964 or later · last significant eruption 24 Dec 1933 (VEI 4): 8 deaths, 26 injuries"
+Kikai,130.305,30.793,Caldera · Japan · 704 m · last eruption 1964 or later · last significant eruption 4350 BC (VEI 7)
+Ata,130.57,31.22,Caldera · Japan · 924 m · last eruption AD 1-1499
+Aira,130.659,31.577,Stratovolcano · Japan · 1117 m · last eruption 1964 or later · last significant eruption 4 Sep 2013
+Kirishimayama,130.862,31.934,Shield volcano · Japan · 1700 m · last eruption 1964 or later · last significant eruption 28 Jan 2011 (VEI 3)
+Unzendake,130.299,32.761,Complex volcano · Japan · 1483 m · last eruption 1964 or later · last significant eruption 23 Jun 1993 (VEI 1): 1 death
+Asosan,131.085,32.885,Caldera · Japan · 1592 m · last eruption 1964 or later · last significant eruption 8 Oct 2016 (VEI 3)
+Kujusan,131.249,33.086,Stratovolcano · Japan · 1791 m · last eruption 1964 or later
+Yufu-Tsurumi,131.39,33.282,Lava dome · Japan · 1584 m · last eruption AD 1-1499
+Izu-Tobu,139.098,34.9,Pyroclastic cone · Japan · 1406 m · last eruption 1964 or later
+Hakoneyama,139.021,35.233,Complex volcano · Japan · 1438 m · last eruption BC (Holocene) · last significant eruption 2 Oct 1972: 2 deaths
+Fujisan,138.728,35.361,Stratovolcano · Japan · 3776 m · last eruption 1700-1799 · last significant eruption 16 Dec 1707 (VEI 4)
+Ontakesan,137.48,35.893,"Complex volcano · Japan · 3067 m · last eruption 1964 or later · last significant eruption 27 Sep 2014 (VEI 3): 55 deaths, 70 injuries"
+Hakusan,136.771,36.155,Stratovolcano · Japan · 2702 m · last eruption 1500-1699
+Norikuradake,137.554,36.106,Stratovolcano · Japan · 3026 m · last eruption BC (Holocene)
+Yakedake,137.587,36.227,Stratovolcano · Japan · 2455 m · last eruption 1964 or later · last significant eruption 11 Feb 1995 (VEI 1): 4 deaths
+Midagahara,137.59,36.571,Stratovolcano · Japan · 2621 m · last eruption 1800-1899 · last significant eruption 4 Nov 1967: 2 deaths
+Niigata-Yakeyama,138.036,36.921,Lava dome · Japan · 2400 m · last eruption 1964 or later · last significant eruption 28 Jul 1974 (VEI 2): 3 deaths
+Myokosan,138.114,36.891,Stratovolcano · Japan · 2454 m · last eruption BC (Holocene)
+Asamayama,138.523,36.406,Complex volcano · Japan · 2568 m · last eruption 1964 or later · last significant eruption 18 Aug 1961 (VEI 2): 1 death
+Kusatsu-Shiranesan,138.528,36.618,"Stratovolcano · Japan · 2165 m · last eruption 1964 or later · last significant eruption 23 Jan 2018 (VEI 1): 1 death, 11 injuries"
+Akagisan,139.193,36.56,Stratovolcano · Japan · 1828 m · last eruption AD 1-1499 · last significant eruption 16 Sep 1947: 699 deaths
+Nikko-Shiranesan,139.376,36.799,Shield volcano · Japan · 2578 m · last eruption 1800-1899
+Nasudake,139.963,37.125,Stratovolcano · Japan · 1915 m · last eruption 1900-1963 · last significant eruption 26 Nov 1921: 1 death
+Bandaisan,140.072,37.601,Stratovolcano · Japan · 1816 m · last eruption 1800-1899 · last significant eruption 9 May 1938: 2 deaths
+Adatarayama,140.281,37.647,Stratovolcano · Japan · 1728 m · last eruption 1964 or later · last significant eruption 15 Sep 1997: 4 deaths
+Azumayama,140.244,37.735,Stratovolcano · Japan · 1949 m · last eruption 1964 or later · last significant eruption 7 Jun 1893 (VEI 2): 2 deaths
+Zaozan [Zaosan],140.44,38.144,Complex volcano · Japan · 1841 m · last eruption 1900-1963 · last significant eruption 21 Oct 1867 (VEI 2): 3 deaths
+Naruko,140.734,38.729,Caldera · Japan · 470 m · last eruption AD 1-1499 · last significant eruption 26 Aug 1969: 1 death
+Kurikomayama,140.788,38.961,Stratovolcano · Japan · 1627 m · last eruption 1900-1963
+Chokaisan,140.049,39.099,Stratovolcano · Japan · 2236 m · last eruption 1964 or later · last significant eruption 14 Aug 1801 (VEI 2): 8 deaths
+Akita-Komagatake,140.799,39.761,Stratovolcano · Japan · 1637 m · last eruption 1964 or later
+Iwatesan,141.001,39.853,Complex volcano · Japan · 2038 m · last eruption 1900-1963
+Hachimantai,140.854,39.958,Stratovolcano · Japan · 1613 m · last eruption unknown
+Akita-Yakeyama,140.757,39.964,Complex volcano · Japan · 1366 m · last eruption 1964 or later · last significant eruption 1988: 3 deaths
+Iwakisan,140.303,40.656,Stratovolcano · Japan · 1625 m · last eruption 1800-1899
+Hakkodasan,140.877,40.659,"Stratovolcano · Japan · 1585 m · last eruption undated, probably Holocene · last significant eruption 12 Jul 1997: 3 deaths"
+Osorezan,141.12,41.279,Stratovolcano · Japan · 878 m · last eruption 1700-1799
+Izu-Oshima,139.394,34.724,Stratovolcano · Japan · 746 m · last eruption 1964 or later · last significant eruption 15 Nov 1986 (VEI 3): 1 death
+Niijima,139.27,34.397,Lava dome · Japan · 432 m · last eruption AD 1-1499
+Kozushima,139.153,34.219,Lava dome · Japan · 572 m · last eruption AD 1-1499
+Miyakejima,139.526,34.094,Stratovolcano · Japan · 775 m · last eruption 1964 or later · last significant eruption 27 Jun 2000 (VEI 3): 1 death
+Hachijojima,139.766,33.137,Stratovolcano · Japan · 854 m · last eruption 1500-1699 · last significant eruption 23 Jan 1606 (VEI 2)
+Aogashima,139.759,32.458,Stratovolcano · Japan · 423 m · last eruption 1700-1799 · last significant eruption 18 Apr 1785 (VEI 3): 135 deaths
+Myojinsho,139.918,31.888,Submarine volcano · Japan · 11 m · last eruption 1964 or later · last significant eruption 25 Mar 1953 (VEI 2)
+Sumisujima,140.051,31.44,Submarine volcano · Japan · 136 m · last eruption 1900-1963 · last significant eruption 6 May 2018
+Izu-Torishima,140.303,30.484,Stratovolcano · Japan · 394 m · last eruption 1964 or later · last significant eruption 17 Aug 1939 (VEI 2): 2 deaths
+Kaitoku Seamount,141.096,26.122,Submarine volcano · Japan · -95 m · last eruption 1964 or later
+Kita-Ioto,141.284,25.424,Stratovolcano · Japan · 792 m · last eruption 1900-1963
+Ioto,141.289,24.751,Caldera · Japan · 169 m · last eruption 1964 or later
+Fukutoku-Oka-no-Ba,141.481,24.285,Submarine volcano · Japan · -29 m · last eruption 1964 or later
+Farallon de Pajaros,144.893,20.546,Stratovolcano · United States · 337 m · last eruption 1964 or later
+Asuncion,145.406,19.671,Stratovolcano · United States · 857 m · last eruption 1900-1963 · last significant eruption 1819
+Agrigan,145.67,18.77,Stratovolcano · United States · 965 m · last eruption 1900-1963
+Pagan,145.8,18.13,Stratovolcano · United States · 570 m · last eruption 1964 or later
+Alamagan,145.83,17.6,Stratovolcano · United States · 744 m · last eruption AD 1-1499
+Guguan,145.845,17.307,Stratovolcano · United States · 287 m · last eruption 1800-1899
+Anatahan,145.67,16.35,"Stratovolcano · United States · 790 m · last eruption undated, probably Holocene"
+Esmeralda Bank,145.249,14.958,"Submarine volcano · United States · -74 m · last eruption undated, probably Holocene"
+Forecast Seamount,143.92,13.4,"Submarine volcano · United States · -1456 m · last eruption undated, probably Holocene"
+Seamount X,144.02,13.25,"Submarine volcano · United States · -1230 m · last eruption undated, probably Holocene"
+Oshima-Oshima,139.367,41.51,Stratovolcano · Japan · 732 m · last eruption 1700-1799 · last significant eruption 23 Aug 1741 (VEI 4): 2000 deaths
+Hokkaido-Komagatake,140.677,42.063,"Stratovolcano · Japan · 1131 m · last eruption 1964 or later · last significant eruption 17 Jun 1929 (VEI 4): 2 deaths, 4 injuries"
+Toya,140.839,42.544,"Stratovolcano · Japan · 733 m · last eruption 1964 or later · last significant eruption 24 Oct 1978 (VEI 3): 3 deaths, 2 injuries"
+Shikotsu,141.38,42.688,Caldera · Japan · 1320 m · last eruption 1964 or later · last significant eruption 1804 (VEI 3)
+Tokachidake,142.686,43.418,"Stratovolcano · Japan · 2077 m · last eruption 1964 or later · last significant eruption 29 Jun 1962 (VEI 3): 5 deaths, 11 injuries"
+Taisetsuzan,142.854,43.664,Stratovolcano · Japan · 2291 m · last eruption AD 1-1499 · last significant eruption 18 Jun 1961: 2 deaths
+Akan,144.013,43.384,Caldera · Japan · 1499 m · last eruption 1964 or later
+Kussharo,144.427,43.615,Caldera · Japan · 574 m · last eruption AD 1-1499
+Shiretoko-Iozan,145.161,44.133,Stratovolcano · Japan · 1562 m · last eruption 1900-1963
+Tomariyama [Golovnin],145.504,43.844,Caldera · Russia · 535 m · last eruption 1800-1899
+Raususan [Mendeleev],145.733,43.979,Stratovolcano · Russia · 882 m · last eruption 1800-1899
+Chachadake [Tiatia],146.252,44.353,Stratovolcano · Russia · 1822 m · last eruption 1964 or later
+Berutarubesan [Berutarube],146.932,44.462,"Stratovolcano · Russia · 1221 m · last eruption undated, probably Holocene"
+Etorofu-Atosanupuri [Atosanupuri],147.131,44.808,Stratovolcano · Russia · 1206 m · last eruption 1900-1963
+Hitokappu Volcano Group,147.403,44.857,"Stratovolcano · Russia · 1610 m · last eruption undated, probably Holocene"
+Etorofu-Yakeyama [Grozny Group],147.871,45.012,Complex volcano · Russia · 1158 m · last eruption 1964 or later
+Sashiusudake [Baransky],148.019,45.1,Stratovolcano · Russia · 1125 m · last eruption 1900-1963
+Chirippusan [Chirip],147.92,45.338,Stratovolcano · Russia · 1587 m · last eruption 1800-1899
+Moyorodake [Medvezhia],148.838,45.389,Somma volcano · Russia · 1124 m · last eruption 1964 or later
+Rakkibetsudake [Demon],148.85,45.5,"Stratovolcano · Russia · 1205 m · last eruption undated, probably Holocene"
+Kolokol Group,150.083,46.042,Somma volcano · Russia · 1328 m · last eruption 1964 or later
+Unnamed,150.5,46.1,Submarine volcano · Russia · -100 m · last eruption unknown
+Chirpoi,150.871,46.532,Caldera · Russia · 742 m · last eruption 1964 or later
+Unnamed,151.28,46.47,Submarine volcano · Russia · -502 m · last eruption 1964 or later
+Goriaschaia Sopka,151.75,46.83,Stratovolcano · Russia · 891 m · last eruption 1900-1963
+Zavaritzki Caldera,151.952,46.918,Caldera · Russia · 612 m · last eruption 1900-1963
+Prevo Peak,152.117,47.014,Stratovolcano · Russia · 1360 m · last eruption 1800-1899
+Ketoi,152.475,47.35,Stratovolcano · Russia · 1172 m · last eruption 1900-1963
+Ushishur,152.814,47.513,Caldera · Russia · 357 m · last eruption 1800-1899
+Rasshua,153.02,47.77,Stratovolcano · Russia · 956 m · last eruption 1900-1963
+Unnamed,153.33,48.08,Submarine volcano · Russia · -150 m · last eruption 1900-1963
+Sarychev Peak,153.2,48.092,Stratovolcano · Russia · 1496 m · last eruption 1964 or later · last significant eruption 13 Nov 1946 (VEI 4)
+Raikoke,153.25,48.292,Stratovolcano · Russia · 551 m · last eruption 1900-1963 · last significant eruption 1778 (VEI 4): 15 deaths
+Chirinkotan,153.48,48.98,Stratovolcano · Russia · 724 m · last eruption 1964 or later
+Ekarma,153.93,48.958,Stratovolcano · Russia · 1170 m · last eruption 1964 or later
+Sinarka,154.182,48.873,Stratovolcano · Russia · 911 m · last eruption 1800-1899 · last significant eruption 1872 (VEI 4)
+Kharimkotan,154.508,49.12,Stratovolcano · Russia · 1145 m · last eruption 1900-1963 · last significant eruption 8 Jan 1933 (VEI 5): 2 deaths
+Tao-Rusyr Caldera,154.725,49.34,Stratovolcano · Russia · 1272 m · last eruption 1900-1963
+Nemo Peak,154.808,49.57,Caldera · Russia · 1018 m · last eruption 1900-1963
+Fuss Peak,155.246,50.267,Stratovolcano · Russia · 1742 m · last eruption 1800-1899
+Karpinsky Group,155.373,50.148,Cone · Russia · 1326 m · last eruption 1900-1963
+Chikurachki,155.461,50.324,Stratovolcano · Russia · 1781 m · last eruption 1964 or later
+Vernadskii Ridge,155.97,50.55,"Cinder cone · Russia · 1183 m · last eruption undated, probably Holocene"
+Ebeko,156.014,50.686,Somma volcano · Russia · 1103 m · last eruption 1964 or later
+Alaid,155.565,50.861,Stratovolcano · Russia · 2285 m · last eruption 1964 or later · last significant eruption 27 Apr 1981 (VEI 2)
+Kambalny,156.875,51.306,"Stratovolcano · Russia · 2116 m · last eruption undated, probably Holocene"
+Koshelev,156.753,51.356,Stratovolcano · Russia · 1822 m · last eruption 1500-1699
+Iliinsky,157.203,51.498,Stratovolcano · Russia · 1555 m · last eruption 1900-1963
+Zheltovsky,157.328,51.577,Stratovolcano · Russia · 1926 m · last eruption 1964 or later
+Ksudach,157.572,51.844,Stratovolcano · Russia · 1079 m · last eruption 1900-1963 · last significant eruption 240 (VEI 6)
+Mutnovsky,158.196,52.449,Complex volcano · Russia · 2288 m · last eruption 1900-1963 · last significant eruption Jun 1991: 1 death
+Gorely,158.036,52.555,Caldera · Russia · 1799 m · last eruption 1964 or later
+Opala,157.339,52.543,Caldera · Russia · 2439 m · last eruption AD 1-1499
+Koryaksky,158.712,53.321,Stratovolcano · Russia · 3430 m · last eruption 1900-1963
+Avachinsky,158.836,53.256,Stratovolcano · Russia · 2717 m · last eruption 1964 or later · last significant eruption 9 Aug 1827 (VEI 2)
+Dzenzursky,158.922,53.637,"Compound volcano · Russia · 2285 m · last eruption undated, probably Holocene"
+Zhupanovsky,159.15,53.589,Compound volcano · Russia · 2899 m · last eruption 1900-1963
+Karymsky,159.443,54.049,Stratovolcano · Russia · 1513 m · last eruption 1964 or later · last significant eruption 2 Jan 1996 (VEI 2)
+Maly Semyachik,159.674,54.135,Caldera · Russia · 1527 m · last eruption 1900-1963
+Bolshoi Semiachik,160.02,54.32,Stratovolcano · Russia · 1720 m · last eruption BC (Holocene)
+Taunshits,159.804,54.528,Stratovolcano · Russia · 2301 m · last eruption BC (Holocene)
+Uzon,159.974,54.489,Caldera · Russia · 1617 m · last eruption BC (Holocene)
+Kikhpinych,160.251,54.489,Stratovolcano · Russia · 1515 m · last eruption 1500-1699
+Krasheninnikov,160.27,54.596,Caldera · Russia · 1816 m · last eruption 1500-1699
+Kronotsky,160.533,54.753,Stratovolcano · Russia · 3482 m · last eruption 1900-1963
+Gamchen,160.703,54.974,"Complex volcano · Russia · 2539 m · last eruption undated, probably Holocene"
+Komarov,160.725,55.033,"Stratovolcano · Russia · 2065 m · last eruption undated, probably Holocene"
+Kizimen,160.32,55.131,Stratovolcano · Russia · 2334 m · last eruption 1900-1963
+Tolbachik,160.326,55.832,Shield volcano · Russia · 3611 m · last eruption 1964 or later · last significant eruption 12 Dec 2012 (VEI 3)
+Bezymianny,160.595,55.972,Stratovolcano · Russia · 2882 m · last eruption 1964 or later · last significant eruption 30 Mar 1956 (VEI 5)
+Klyuchevskoy,160.642,56.056,Stratovolcano · Russia · 4754 m · last eruption 1964 or later · last significant eruption 29 Jul 2025
+Sheveluch,161.36,56.653,Stratovolcano · Russia · 3283 m · last eruption 1964 or later · last significant eruption 17 Aug 2024 (VEI 4)
+Ichinsky,157.718,55.678,"Stratovolcano · Russia · 3596 m · last eruption undated, probably Holocene"
+Maly Payalpan,157.98,55.82,"Shield volcano · Russia · 1802 m · last eruption undated, probably Holocene"
+Bolshoi Payalpan,157.78,55.88,"Shield volcano · Russia · 1906 m · last eruption undated, probably Holocene"
+Plosky,158.47,55.2,"Shield volcano · Russia · 1236 m · last eruption undated, probably Holocene"
+Akhtang,158.65,55.43,"Shield volcano · Russia · 1956 m · last eruption undated, probably Holocene"
+Kozyrevsky,158.38,55.58,"Shield volcano · Russia · 2016 m · last eruption undated, probably Holocene"
+Romanovka,158.8,55.65,"Stratovolcano · Russia · 1442 m · last eruption undated, probably Holocene"
+Uksichan,158.38,56.08,"Shield volcano · Russia · 1692 m · last eruption undated, probably Holocene"
+Bolshoi-Kekuknaysky,157.917,56.483,"Shield volcano · Russia · 1401 m · last eruption undated, probably Holocene"
+Kulkev,158.37,56.37,"Shield volcano · Russia · 915 m · last eruption undated, probably Holocene"
+Geodesistoy,158.67,56.33,"Shield volcano · Russia · 1170 m · last eruption undated, probably Holocene"
+Anaun,158.83,56.32,"Stratovolcano · Russia · 1828 m · last eruption undated, probably Holocene"
+Krainy,159.03,56.37,"Shield volcano · Russia · 1554 m · last eruption undated, probably Holocene"
+Kekurny,158.85,56.4,"Shield volcano · Russia · 1377 m · last eruption undated, probably Holocene"
+Eggella,158.52,56.57,"Shield volcano · Russia · 1046 m · last eruption undated, probably Holocene"
+Unnamed,158.95,56.82,"Shield volcano · Russia · 1185 m · last eruption undated, probably Holocene"
+Verkhovoy,159.53,56.52,"Shield volcano · Russia · 1400 m · last eruption undated, probably Holocene"
+Alney-Chashakondzha,159.647,56.656,"Stratovolcano · Russia · 2570 m · last eruption undated, probably Holocene"
+Cherny,159.67,56.82,"Stratovolcano · Russia · 1778 m · last eruption undated, probably Holocene"
+Pogranychny,159.8,56.85,"Shield volcano · Russia · 1427 m · last eruption undated, probably Holocene"
+Zaozerny,159.95,56.88,"Shield volcano · Russia · 1349 m · last eruption undated, probably Holocene"
+Bliznets,159.78,56.97,"Stratovolcano · Russia · 1244 m · last eruption undated, probably Holocene"
+Kebeney,159.93,57.1,"Shield volcano · Russia · 1527 m · last eruption undated, probably Holocene"
+Fedotych,160.4,57.13,"Shield volcano · Russia · 965 m · last eruption undated, probably Holocene"
+Sedanka Lava Field,160.067,57.317,"Shield volcano · Russia · 1399 m · last eruption undated, probably Holocene"
+Gorny Institute,160.2,57.33,"Stratovolcano · Russia · 2125 m · last eruption undated, probably Holocene"
+Leutongey,159.827,57.306,"Shield volcano · Russia · 1318 m · last eruption undated, probably Holocene"
+Tuzovsky,159.967,57.32,"Shield volcano · Russia · 1516 m · last eruption undated, probably Holocene"
+Titila,160.108,57.406,"Shield volcano · Russia · 1523 m · last eruption undated, probably Holocene"
+Mezhdusopochny,160.25,57.47,"Shield volcano · Russia · 1641 m · last eruption undated, probably Holocene"
+Shishel,160.37,57.45,"Shield volcano · Russia · 2525 m · last eruption undated, probably Holocene"
+Elovsky,160.53,57.55,"Shield volcano · Russia · 1381 m · last eruption undated, probably Holocene"
+Alngey,160.418,57.702,"Stratovolcano · Russia · 1822 m · last eruption undated, probably Holocene"
+Uka,160.59,57.706,"Shield volcano · Russia · 1607 m · last eruption undated, probably Holocene"
+Kaileney,160.67,57.8,"Shield volcano · Russia · 1582 m · last eruption undated, probably Holocene"
+Plosky,160.25,57.83,"Shield volcano · Russia · 1255 m · last eruption undated, probably Holocene"
+Bely,160.53,57.88,"Shield volcano · Russia · 2080 m · last eruption undated, probably Holocene"
+Nylgimelkin,160.65,57.97,"Shield volcano · Russia · 1764 m · last eruption undated, probably Holocene"
+Snezhniy,160.8,58.02,"Shield volcano · Russia · 2169 m · last eruption undated, probably Holocene"
+Iktunup,160.77,58.08,"Shield volcano · Russia · 2300 m · last eruption undated, probably Holocene"
+Ostry,160.82,58.18,"Stratovolcano · Russia · 2552 m · last eruption undated, probably Holocene"
+Snegovoy,160.97,58.2,"Shield volcano · Russia · 2169 m · last eruption undated, probably Holocene"
+Severny,160.87,58.28,"Shield volcano · Russia · 1936 m · last eruption undated, probably Holocene"
+Iettunup,161.08,58.4,"Shield volcano · Russia · 1340 m · last eruption undated, probably Holocene"
+Voyampolsky,160.631,58.374,"Shield volcano · Russia · 1103 m · last eruption undated, probably Holocene"
+Southern Sikhote-Alin,135.5,44.5,"Volcanic field · Russia · 0 m · last eruption undated, probably Holocene"
+Udokan Plateau,117.77,56.28,Shield volcano · Russia · 2180 m · last eruption BC (Holocene)
+Vitim Volcanic Field,113.25,53.75,"Cinder cone · Russia · 1250 m · last eruption undated, probably Holocene"
+Tunkin Depression,102.5,51.5,"Volcanic field · Russia · 1200 m · last eruption undated, probably Holocene"
+Jom-Bolok,99.021,52.713,"Cinder cone · Russia · 2047 m · last eruption undated, probably Holocene"
+Azas Plateau,98.303,52.433,"Cinder cone · Russia · 2765 m · last eruption undated, probably Holocene"
+Taryatu-Chulutu,99.95,48.133,"Volcanic field · Mongolia · 2326 m · last eruption undated, probably Holocene"
+Khanuy Gol,102.75,48.67,"Volcanic field · Mongolia · 1886 m · last eruption undated, probably Holocene"
+Bus-Obo,109.08,47.12,Cinder cone · Mongolia · 1162 m · last eruption unknown
+Dariganga Volcanic Field,114.279,45.754,"Cinder cone · Mongolia · 1778 m · last eruption undated, probably Holocene"
+Middle Gobi,106.7,45.28,Cinder cone · Mongolia · 1120 m · last eruption unknown
+Turfan,89.25,42.9,Cone · China · 0 m · last eruption AD 1-1499
+Tianshan Volc Group,82.5,42.5,Volcanic field · China · 0 m · last eruption AD 1-1499
+Ashikule Volcanic Field,81.646,35.742,Pyroclastic cone · China · 5090 m · last eruption 1900-1963
+Unnamed,91.7,35.85,"Volcanic field · China · 5400 m · last eruption undated, probably Holocene"
+Honggeertu,113.111,41.59,Cinder cone · China · 1605 m · last eruption unknown
+Keluo Group,125.92,49.37,"Pyroclastic cone · China · 670 m · last eruption undated, probably Holocene"
+Wudalianchi,126.15,48.722,Volcanic field · China · 597 m · last eruption 1700-1799
+Jingpohu,128.83,44.08,Volcanic field · China · 1000 m · last eruption BC (Holocene)
+Longgang Group,126.5,42.33,Cinder cone · China · 1000 m · last eruption 1700-1799
+Changbaishan,128.08,41.98,Stratovolcano · North Korea · 2744 m · last eruption 1700-1799 · last significant eruption 946 (VEI 7)
+Xianjindao,128.0,41.33,Unknown · North Korea · 0 m · last eruption 1500-1699
+Ch'uga-ryong,127.33,38.33,Shield volcano · North Korea · 452 m · last eruption unknown
+Ulleungdo,130.87,37.5,Stratovolcano · South Korea · 984 m · last eruption BC (Holocene)
+Halla,126.53,33.361,Shield volcano · South Korea · 1919 m · last eruption AD 1-1499
+Larderello,10.87,43.25,Explosion crater · Italy · 500 m · last eruption AD 1-1499
+Vulsini,11.93,42.6,Caldera · Italy · 800 m · last eruption BC (Holocene)
+Colli Albani,12.725,41.757,Caldera · Italy · 949 m · last eruption unknown
+Palinuro,14.83,39.48,Submarine volcano · Italy · -70 m · last eruption BC (Holocene)
+Panarea,15.064,38.638,Stratovolcano · Italy · 399 m · last eruption AD 1-1499
+Lipari,14.933,38.49,Stratovolcanoes · Italy · 590 m · last eruption AD 1-1499
+Pantelleria,12.02,36.77,Shield volcano · Italy · 836 m · last eruption 1800-1899
+Kolumbo,25.483,36.524,Volcanic complex · Greece · -18 m · last eruption 1500-1699 · last significant eruption 6 Dec 1650 (VEI 4)
+Yali,27.14,36.671,"Lava dome · Greece · 180 m · last eruption undated, probably Holocene"
+Karapinar Field,33.6,37.667,Cinder cone · Turkey · 1302 m · last eruption BC (Holocene)
+Hasandag-Keciboyduran,34.17,38.13,"Stratovolcano · Turkey · 3253 m · last eruption undated, probably Holocene"
+Gollu Dag,34.57,38.25,"Lava dome · Turkey · 2143 m · last eruption undated, probably Holocene"
+Acigol-Nevsehir,34.621,38.537,"Maar · Turkey · 1683 m · last eruption undated, probably Holocene"
+Karaca Dag,39.83,37.67,"Shield volcano · Turkey · 1957 m · last eruption undated, probably Holocene"
+Suphan Dagi,42.82,38.92,"Stratovolcano · Turkey · 4434 m · last eruption undated, probably Holocene"
+Girekol,43.33,39.17,"Unknown · Turkey · 0 m · last eruption undated, probably Holocene"
+Buldir,175.911,52.35,"Stratovolcano · United States · 656 m · last eruption undated, probably Holocene"
+Kiska,177.602,52.103,Stratovolcano · United States · 1220 m · last eruption 1964 or later
+Segula,178.136,52.015,"Stratovolcano · United States · 1160 m · last eruption undated, probably Holocene"
+Davidof,178.33,51.97,Stratovolcano · United States · 328 m · last eruption unknown
+Little Sitkin,178.543,51.95,Stratovolcano · United States · 1174 m · last eruption 1800-1899
+Semisopochnoi,179.58,51.93,Stratovolcano · United States · 1221 m · last eruption 1964 or later
+Gareloi,-178.794,51.79,Stratovolcano · United States · 1573 m · last eruption 1964 or later
+Tanaga,-178.146,51.885,Stratovolcano · United States · 1806 m · last eruption 1900-1963
+Takawangha,-178.006,51.873,"Stratovolcano · United States · 1449 m · last eruption undated, probably Holocene"
+Bobrof,-177.438,51.91,Stratovolcano · United States · 738 m · last eruption unknown
+Kanaga,-177.168,51.923,Stratovolcano · United States · 1307 m · last eruption 1964 or later
+Great Sitkin,-176.13,52.076,Stratovolcano · United States · 1740 m · last eruption 1964 or later
+Kasatochi,-175.508,52.177,Stratovolcano · United States · 314 m · last eruption 1964 or later · last significant eruption 8 Aug 2008 (VEI 4)
+Koniuji,-175.13,52.22,Stratovolcano · United States · 273 m · last eruption unknown
+Sergief,-174.93,52.03,Stratovolcano · United States · 560 m · last eruption unknown
+Atka Volcanic Complex,-174.139,52.331,Stratovolcano · United States · 1518 m · last eruption 1964 or later
+Unnamed,-173.5,52.0,Submarine volcano · United States · 0 m · last eruption 1964 or later
+Seguam,-172.51,52.315,Stratovolcano · United States · 1054 m · last eruption 1964 or later
+Amukta,-171.252,52.5,Stratovolcano · United States · 1066 m · last eruption 1964 or later
+Chagulak,-171.13,52.577,"Stratovolcano · United States · 1142 m · last eruption undated, probably Holocene"
+Yunaska,-170.632,52.639,Shield volcano · United States · 550 m · last eruption 1900-1963
+Herbert,-170.111,52.742,"Stratovolcano · United States · 1280 m · last eruption undated, probably Holocene"
+Carlisle,-170.054,52.894,Stratovolcano · United States · 1620 m · last eruption 1800-1899
+Cleveland,-169.944,52.825,Stratovolcano · United States · 1730 m · last eruption 1964 or later · last significant eruption 10 Jun 1944 (VEI 3): 1 death
+Uliaga,-169.77,53.065,Stratovolcano · United States · 888 m · last eruption unknown
+Kagamil,-169.72,52.974,Stratovolcano · United States · 893 m · last eruption 1900-1963
+Vsevidof,-168.693,53.13,Stratovolcano · United States · 2149 m · last eruption 1800-1899 · last significant eruption 11 Mar 1957 (VEI 2)
+Recheschnoi,-168.539,53.157,"Stratovolcano · United States · 1984 m · last eruption undated, probably Holocene"
+Okmok,-168.13,53.43,Shield volcano · United States · 1073 m · last eruption 1964 or later · last significant eruption 29 Aug 1878 (VEI 2)
+Bogoslof,-168.03,53.93,Submarine volcano · United States · 150 m · last eruption 1964 or later
+Makushin,-166.923,53.891,Stratovolcano · United States · 1800 m · last eruption 1964 or later
+Akutan,-165.986,54.134,Stratovolcano · United States · 1303 m · last eruption 1964 or later
+Westdahl,-164.65,54.516,Stratovolcano · United States · 1563 m · last eruption 1964 or later · last significant eruption 1 Mar 1820 (VEI 2)
+Fisher,-164.43,54.65,Stratovolcano · United States · 1112 m · last eruption 1800-1899
+Shishaldin,-163.97,54.756,Stratovolcano · United States · 2857 m · last eruption 1964 or later · last significant eruption 26 Jul 1856
+Isanotski,-163.723,54.765,Stratovolcano · United States · 2446 m · last eruption 1800-1899
+Roundtop,-163.589,54.8,"Stratovolcano · United States · 1871 m · last eruption undated, probably Holocene"
+Amak,-163.147,55.418,Stratovolcano · United States · 547 m · last eruption 1700-1799
+Frosty,-162.835,55.067,"Stratovolcano · United States · 1728 m · last eruption undated, probably Holocene"
+Emmons Lake Volcanic Center,-162.045,55.352,"Caldera · United States · 1534 m · last eruption undated, probably Holocene"
+Pavlof,-161.894,55.417,Stratovolcano · United States · 2493 m · last eruption 1964 or later
+Pavlof Sister,-161.854,55.457,Stratovolcano · United States · 2142 m · last eruption 1700-1799
+Dana,-161.214,55.641,Stratovolcano · United States · 1354 m · last eruption BC (Holocene)
+Kupreanof,-159.797,56.011,Stratovolcano · United States · 1895 m · last eruption 1964 or later
+Veniaminof,-159.38,56.17,Stratovolcano · United States · 2507 m · last eruption 1964 or later · last significant eruption 1750 BC (VEI 6)
+Black Peak,-158.785,56.552,Stratovolcano · United States · 1032 m · last eruption BC (Holocene) · last significant eruption 1900 BC (VEI 6)
+Aniakchak,-158.17,56.88,Caldera · United States · 1341 m · last eruption 1900-1963 · last significant eruption 1645 BC (VEI 6)
+Yantarni,-157.185,57.019,Stratovolcano · United States · 1345 m · last eruption BC (Holocene)
+Chiginagak,-156.99,57.135,Stratovolcano · United States · 2221 m · last eruption 1964 or later
+Kialagvik,-156.745,57.203,"Stratovolcano · United States · 1677 m · last eruption undated, probably Holocene"
+Ugashik-Peulik,-156.368,57.751,Stratovolcano · United States · 1474 m · last eruption 1800-1899
+Martin,-155.361,58.172,Stratovolcano · United States · 1863 m · last eruption 1900-1963
+Mageik,-155.253,58.195,Stratovolcano · United States · 2165 m · last eruption 1900-1963
+Trident,-155.1,58.236,Stratovolcano · United States · 1864 m · last eruption 1964 or later
+Katmai,-154.953,58.279,Stratovolcano · United States · 2047 m · last eruption 1900-1963
+Novarupta,-155.159,58.266,Caldera · United States · 841 m · last eruption 1900-1963 · last significant eruption 6 Sep 1912 (VEI 6): 2 deaths
+Griggs,-155.092,58.354,"Stratovolcano · United States · 2317 m · last eruption undated, probably Holocene"
+Snowy Mountain,-154.682,58.336,"Stratovolcano · United States · 2162 m · last eruption undated, probably Holocene"
+Denison,-154.449,58.418,Stratovolcano · United States · 2287 m · last eruption unknown
+Steller,-154.39,58.43,Unknown · United States · 2279 m · last eruption unknown
+Kukak,-154.355,58.453,"Stratovolcano · United States · 2043 m · last eruption undated, probably Holocene"
+Kaguyak,-154.025,58.611,Stratovolcano · United States · 901 m · last eruption BC (Holocene)
+Fourpeaked,-153.672,58.77,Stratovolcano · United States · 2105 m · last eruption unknown
+Douglas,-153.542,58.855,"Stratovolcano · United States · 2140 m · last eruption undated, probably Holocene"
+Augustine,-153.435,59.363,Lava dome · United States · 1218 m · last eruption 1964 or later · last significant eruption 6 Oct 1883 (VEI 4): 8 deaths
+Iliamna,-153.09,60.032,Stratovolcano · United States · 3053 m · last eruption 1900-1963
+Redoubt,-152.742,60.485,Stratovolcano · United States · 3108 m · last eruption 1964 or later · last significant eruption 23 Mar 2009 (VEI 3)
+Spurr,-152.251,61.299,Stratovolcano · United States · 3374 m · last eruption 1964 or later · last significant eruption 17 Sep 1992 (VEI 4): 1 death
+Hayes,-152.411,61.64,Stratovolcano · United States · 3034 m · last eruption AD 1-1499
+Espenberg,-164.33,66.35,Volcanic field · United States · 243 m · last eruption BC (Holocene)
+Imuruk Lake,-163.92,65.6,Shield volcano · United States · 610 m · last eruption AD 1-1499
+Kookooligit Mountains,-170.43,63.6,"Shield volcano · United States · 673 m · last eruption undated, probably Holocene"
+St. Michael,-162.12,63.45,"Shield volcano · United States · 715 m · last eruption undated, probably Holocene"
+Ingakslugwat Hills,-164.47,61.43,"Cinder cone · United States · 190 m · last eruption undated, probably Holocene"
+Imuruk Lake,-163.45,65.517,"Shield volcano · United States · 610 m · last eruption undated, probably Holocene"
+Sanford,-144.13,62.22,Shield volcano · United States · 4949 m · last eruption unknown
+Wrangell,-144.017,62.006,Shield volcano · United States · 4278 m · last eruption 1900-1963
+Churchill,-141.75,61.38,Stratovolcano · United States · 5005 m · last eruption AD 1-1499 · last significant eruption 847 (VEI 6)
+Edgecumbe,-135.75,57.05,Stratovolcano · United States · 970 m · last eruption BC (Holocene)
+Duncan Canal,-133.1,56.5,"Unknown · United States · 15 m · last eruption undated, probably Holocene"
+Tlevak Strait-Suemez Island,-133.3,55.25,"Volcanic field · United States · 50 m · last eruption undated, probably Holocene"
+Behm Canal-Rudyerd Bay,-131.0,55.35,Cinder cone · United States · 500 m · last eruption unknown
+Fort Selkirk,-137.38,62.93,"Volcanic field · Canada · 1239 m · last eruption undated, probably Holocene"
+Alligator Lake,-135.42,60.42,"Volcanic field · Canada · 2217 m · last eruption undated, probably Holocene"
+Atlin Volcanic Field,-133.358,59.708,Cinder cone · Canada · 1880 m · last eruption 1800-1899
+Heart Peaks,-131.97,58.6,"Shield volcano · Canada · 2012 m · last eruption undated, probably Holocene"
+Level Mountain,-131.35,58.42,"Shield volcano · Canada · 2164 m · last eruption undated, probably Holocene"
+Edziza,-130.63,57.72,Stratovolcano · Canada · 2786 m · last eruption AD 1-1499
+Spectrum Range,-130.68,57.43,"Shield volcano · Canada · 2430 m · last eruption undated, probably Holocene"
+Hoodoo Mountain,-131.28,56.78,"Subglacial volcano · Canada · 1850 m · last eruption undated, probably Holocene"
+Iskut-Unuk River Cones,-130.75,56.567,Cinder cone · Canada · 1880 m · last eruption 1800-1899
+Tseax River Cone,-128.899,55.111,Pyroclastic cone · Canada · 612 m · last eruption 1700-1799 · last significant eruption 1730
+Crow Lagoon,-130.23,54.7,"Pyroclastic cone · Canada · 335 m · last eruption undated, probably Holocene"
+Milbanke Sound Group,-128.723,52.498,"Cinder cone · Canada · 233 m · last eruption undated, probably Holocene"
+Satah Mountain,-124.7,52.47,"Volcanic field · Canada · 1921 m · last eruption undated, probably Holocene"
+Nazko,-123.732,52.928,Cinder cone · Canada · 1238 m · last eruption BC (Holocene)
+Wells Gray-Clearwater,-120.57,52.33,Cinder cone · Canada · 2576 m · last eruption 1500-1699
+Silverthrone,-126.113,51.518,"Caldera · Canada · 2860 m · last eruption undated, probably Holocene"
+Bridge River Cones,-123.4,50.8,"Volcanic field · Canada · 2500 m · last eruption undated, probably Holocene"
+Meager,-123.5,50.63,Complex volcano · Canada · 2680 m · last eruption BC (Holocene)
+Garibaldi Lake,-123.0,49.933,"Volcanic field · Canada · 2316 m · last eruption undated, probably Holocene"
+Garibaldi,-123.0,49.85,Stratovolcano · Canada · 2678 m · last eruption BC (Holocene)
+Baker,-121.813,48.777,Stratovolcano · United States · 3285 m · last eruption 1800-1899
+Glacier Peak,-121.113,48.112,Stratovolcano · United States · 3213 m · last eruption 1700-1799
+Rainier,-121.76,46.853,Stratovolcano · United States · 4392 m · last eruption 1800-1899
+Adams,-121.49,46.206,Stratovolcano · United States · 3742 m · last eruption AD 1-1499
+St. Helens,-122.18,46.2,Stratovolcano · United States · 2549 m · last eruption 1964 or later · last significant eruption 18 May 1980 (VEI 5): 61 deaths
+West Crater,-122.08,45.88,Volcanic field · United States · 1329 m · last eruption BC (Holocene)
+Indian Heaven,-121.82,45.93,Shield volcano · United States · 1806 m · last eruption BC (Holocene)
+Hood,-121.695,45.374,Stratovolcano · United States · 3426 m · last eruption 1800-1899 · last significant eruption 25 Dec 1980: 1 death
+Jefferson,-121.8,44.674,Stratovolcano · United States · 3199 m · last eruption AD 1-1499
+Blue Lake Crater,-121.769,44.413,Maar · United States · 1136 m · last eruption BC (Holocene)
+Sand Mountain Field,-121.93,44.38,Cinder cone · United States · 1664 m · last eruption BC (Holocene)
+Belknap,-121.841,44.285,Shield volcano · United States · 2095 m · last eruption AD 1-1499
+Three Sisters,-121.767,44.133,Complex volcano · United States · 3159 m · last eruption AD 1-1499
+South Sister,-121.77,44.1,Complex volcano · United States · 3157 m · last eruption BC (Holocene)
+Bachelor,-121.688,43.979,Stratovolcano · United States · 2763 m · last eruption BC (Holocene)
+Davis Lake,-121.82,43.57,Volcanic field · United States · 2163 m · last eruption BC (Holocene)
+Newberry,-121.229,43.722,Shield volcano · United States · 2434 m · last eruption AD 1-1499
+Devils Garden,-120.861,43.512,Volcanic field · United States · 1698 m · last eruption unknown
+Squaw Ridge Field,-120.754,43.472,Volcanic field · United States · 1711 m · last eruption unknown
+Four Craters Lava Field,-120.669,43.361,Volcanic field · United States · 1501 m · last eruption unknown
+Cinnamon Butte,-122.111,43.241,Cinder cone · United States · 1958 m · last eruption unknown
+Crater Lake,-122.107,42.942,Caldera · United States · 2487 m · last eruption BC (Holocene)
+Diamond Craters,-118.75,43.1,Volcanic field · United States · 1435 m · last eruption unknown
+Jordan Craters,-117.46,43.147,"Volcanic field · United States · 1473 m · last eruption undated, probably Holocene"
+Shasta,-122.193,41.409,Stratovolcano · United States · 4317 m · last eruption 1700-1799
+Medicine Lake,-121.554,41.611,Shield volcano · United States · 2412 m · last eruption AD 1-1499
+Brushy Butte,-121.443,41.178,Shield volcano · United States · 1174 m · last eruption unknown
+Big Cave,-121.365,40.955,Shield volcano · United States · 1259 m · last eruption unknown
+Twin Buttes,-121.6,40.78,Cinder cone · United States · 1631 m · last eruption unknown
+Tumble Buttes,-121.55,40.68,Cinder cone · United States · 2191 m · last eruption unknown
+Lassen Volcanic Center,-121.508,40.492,Stratovolcano · United States · 3187 m · last eruption 1900-1963
+Eagle Lake Field,-120.83,40.63,Fissure vent · United States · 1652 m · last eruption unknown
+Clear Lake Volcanic Field,-122.77,38.97,"Volcanic field · United States · 1439 m · last eruption undated, probably Holocene"
+Mono Lake Volcanic Field,-119.03,38.0,Cinder cone · United States · 2121 m · last eruption 1700-1799
+Mono-Inyo Craters,-119.029,37.804,Lava dome · United States · 2796 m · last eruption AD 1-1499
+Inyo Craters,-119.02,37.692,Lava dome · United States · 2629 m · last eruption AD 1-1499
+Mammoth Mountain,-119.032,37.631,"Cinder cone · United States · 3369 m · last eruption undated, probably Holocene"
+Ubehebe Craters,-117.45,37.02,"Maar · United States · 752 m · last eruption undated, probably Holocene"
+Golden Trout Creek,-118.32,36.358,Volcanic field · United States · 2886 m · last eruption BC (Holocene)
+Coso Volc Field,-117.82,36.03,Lava dome · United States · 2400 m · last eruption unknown
+Lavic Lake,-116.625,34.75,"Volcanic field · United States · 1495 m · last eruption undated, probably Holocene"
+Salton Buttes,-115.616,33.197,"Cinder cone · United States · -40 m · last eruption undated, probably Holocene"
+Black Butte Crater Lava Field,-114.352,43.183,Cinder cone · United States · 1478 m · last eruption unknown
+Craters of the Moon,-113.493,43.371,Cinder cone · United States · 2005 m · last eruption BC (Holocene)
+Wapi Lava Field,-113.217,42.886,Shield volcano · United States · 1597 m · last eruption BC (Holocene)
+Hell's Half Acre,-112.45,43.492,Shield volcano · United States · 1632 m · last eruption BC (Holocene)
+Yellowstone,-110.67,44.43,Caldera · United States · 2805 m · last eruption BC (Holocene) · last significant eruption 9 Jun 2016: 1 death
+Soda Lakes,-118.878,39.525,"Lava dome · United States · 1251 m · last eruption Quaternary, before the Holocene"
+Santa Clara,-113.625,37.257,"Volcanic field · United States · 1465 m · last eruption undated, probably Holocene"
+Bald Knoll,-112.408,37.328,Cinder cone · United States · 2135 m · last eruption unknown
+Markagunt Plateau,-112.67,37.58,Volcanic field · United States · 2840 m · last eruption AD 1-1499
+Black Rock Desert,-112.5,38.97,Volcanic field · United States · 1800 m · last eruption AD 1-1499
+Dotsero,-107.036,39.661,Maar · United States · 2230 m · last eruption BC (Holocene)
+Uinkaret Field,-113.13,36.38,"Volcanic field · United States · 1555 m · last eruption undated, probably Holocene"
+San Francisco Volcanic Field,-111.678,35.347,Cinder cone · United States · 3850 m · last eruption AD 1-1499
+Carrizozo,-105.93,33.78,"Cinder cone · United States · 1731 m · last eruption undated, probably Holocene"
+Zuni-Bandera,-108.0,34.8,Volcanic field · United States · 2550 m · last eruption BC (Holocene)
+Endeavour Segment,-129.1,47.95,Submarine volcano · Pacific Ocean · -2050 m · last eruption 1964 or later
+Cleft Segment,-130.3,44.83,Submarine volcano · Pacific Ocean · -2140 m · last eruption 1964 or later
+Unnamed,-124.25,31.75,Submarine volcano · Pacific Ocean · -2533 m · last eruption unknown
+Escanaba Segment,-127.5,40.98,Submarine volcano · Pacific Ocean · -1700 m · last eruption BC (Holocene)
+Unnamed,-124.25,31.75,Submarine volcano? · Pacific Ocean · -2533 m · last eruption unknown
+Kama'ehuakanaloa,-155.27,18.92,Submarine volcano · United States · -975 m · last eruption 1964 or later
+Kilauea,-155.287,19.421,Shield volcano · United States · 1222 m · last eruption 1964 or later · last significant eruption 16 Jul 2018: 23 injuries
+Mauna Loa,-155.608,19.475,Shield volcano · United States · 4170 m · last eruption 1964 or later · last significant eruption 29 Sep 1919 (VEI 0)
+Mauna Kea,-155.47,19.82,Shield volcano · United States · 4205 m · last eruption BC (Holocene)
+Hualalai,-155.87,19.692,Shield volcano · United States · 2523 m · last eruption 1800-1899 · last significant eruption 1800 (VEI 0): 2 deaths
+Haleakala,-156.25,20.708,Shield volcano · United States · 3055 m · last eruption 1700-1799
+Unnamed,-158.75,21.75,Submarine volcano · United States · -3000 m · last eruption unknown
+Unnamed,-163.83,23.58,Submarine volcano · United States · -4000 m · last eruption 1900-1963
+Unnamed,-104.3,9.82,Submarine volcano · Pacific Ocean · -2500 m · last eruption 1964 or later
+Galapagos Rift,-86.15,0.792,Submarine volcano · Pacific Ocean · -2430 m · last eruption 1964 or later
+Teahitia,-148.821,-17.564,"Submarine volcano · France · -1743 m · last eruption undated, probably Holocene"
+Rocard,-148.586,-17.662,"Submarine volcano · France · -2515 m · last eruption undated, probably Holocene"
+Moua Pihaa,-148.525,-18.325,"Submarine volcano · France · -312 m · last eruption undated, probably Holocene"
+Mehetia,-148.068,-17.874,"Stratovolcano · France · 389 m · last eruption undated, probably Holocene"
+Macdonald,-140.25,-28.98,Submarine volcano · Antarctica · -39 m · last eruption 1964 or later
+Unnamed,-140.3,-53.9,Submarine volcano · Pacific Ocean · -1000 m · last eruption unknown
+Northern EPR at 10.7°N,-103.58,10.73,Submarine volcano · Pacific Ocean · -2900 m · last eruption 1964 or later
+Northern EPR at 9.8°N,-104.3,9.83,Submarine volcano · Pacific Ocean · -2500 m · last eruption 1964 or later
+Galapagos Rift,-86.15,0.792,Submarine volcano · Pacific Ocean · -2430 m · last eruption 1900-1963
+Southern EPR at 8°S,-107.95,-8.27,Submarine volcano · Pacific Ocean · -2800 m · last eruption 1900-1963
+Southern EPR-Segment K,-113.206,-17.436,Submarine volcano · Pacific Ocean · -2566 m · last eruption 1900-1963
+Southern EPR-Segment J,-113.35,-18.175,Submarine volcano · Pacific Ocean · -2650 m · last eruption 1800-1899
+Southern EPR-Segment I,-113.42,-18.53,Submarine volcano · Pacific Ocean · -2600 m · last eruption 1900-1963
+Antipodes Island,178.767,-49.683,Pyroclastic cones · New Zealand · 402 m · last eruption unknown
+Hollister Ridge,-139.845,-53.998,Submarine volcano · Pacific Ocean · -1000 m · last eruption unknown
+Udintsev Transform,-143.373,-56.153,Submarine volcano · Pacific Ocean · -5700 m · last eruption unknown
+"Prieto, Cerro",-115.305,32.418,Lava dome · Mexico · 223 m · last eruption unknown
+Tres Virgenes,-112.591,27.47,Stratovolcano · Mexico · 1934 m · last eruption BC (Holocene)
+Barcena,-110.82,19.3,Cinder cone · Mexico · 332 m · last eruption 1900-1963
+Ceboruco,-104.508,21.125,Stratovolcano · Mexico · 2280 m · last eruption 1800-1899 · last significant eruption 930 (VEI 6)
+Colima,-103.62,19.514,Stratovolcano · Mexico · 3850 m · last eruption 1964 or later · last significant eruption 20 Jan 1913 (VEI 4): 13 deaths
+Paricutin Volcanic Field,-102.25,19.48,Cinder cone · Mexico · 3860 m · last eruption 1900-1963
+Michoacan-Guanajuato,-101.75,19.85,Cinder cone · Mexico · 3860 m · last eruption 1900-1963 · last significant eruption 20 Feb 1943 (VEI 4): 103 deaths
+"Toluca, Nevado de",-99.758,19.108,Stratovolcano · Mexico · 4680 m · last eruption BC (Holocene)
+Chichinautzin,-99.16,19.139,Volcanic field · Mexico · 3938 m · last eruption AD 1-1499
+Popocatepetl,-98.622,19.023,Stratovolcano · Mexico · 5393 m · last eruption 1964 or later · last significant eruption 22 Jun 2022 (VEI 2): 1 death
+"Orizaba, Pico de",-97.27,19.03,Stratovolcano · Mexico · 5564 m · last eruption 1500-1699
+San Martin,-95.2,18.57,Shield volcano · Mexico · 1650 m · last eruption 1700-1799
+"Chichon, El",-93.23,17.36,Tuff cone · Mexico · 1150 m · last eruption 1964 or later · last significant eruption 27 May 1982 (VEI 5): 1 death
+Tacana,-92.109,15.132,Stratovolcano · Mexico · 4064 m · last eruption 1964 or later
+Tajumulco,-91.903,15.043,"Stratovolcano · Guatemala · 4203 m · last eruption undated, probably Holocene"
+Santa Maria,-91.552,14.757,Stratovolcano · Guatemala · 3745 m · last eruption 1964 or later · last significant eruption 19 Jul 1990 (VEI 3): 4 deaths
+Almolonga,-91.519,14.797,Stratovolcano · Guatemala · 3173 m · last eruption 1800-1899
+Atitlan,-91.186,14.583,Stratovolcano · Guatemala · 3535 m · last eruption 1800-1899
+Toliman,-91.189,14.612,"Stratovolcano · Guatemala · 3158 m · last eruption undated, probably Holocene"
+Acatenango,-90.876,14.501,Stratovolcano · Guatemala · 3976 m · last eruption 1964 or later
+Fuego,-90.88,14.473,"Stratovolcano · Guatemala · 3763 m · last eruption 1964 or later · last significant eruption 3 Jun 2018 (VEI 2): 201 deaths, 27 injuries, 229 missing"
+Agua,-90.743,14.465,"Stratovolcano · Guatemala · 3760 m · last eruption undated, probably Holocene · last significant eruption 11 Sep 1541: 1300 deaths"
+Pacaya,-90.601,14.382,Complex volcano · Guatemala · 2569 m · last eruption 1964 or later · last significant eruption Mar 2021 (VEI 1)
+Tecuamburro,-90.407,14.156,Stratovolcano · Guatemala · 1845 m · last eruption BC (Holocene)
+Moyuta,-90.1,14.03,"Stratovolcano · Guatemala · 1662 m · last eruption undated, probably Holocene"
+Flores,-89.992,14.308,"Volcanic field · Guatemala · 1600 m · last eruption undated, probably Holocene"
+Chingo,-89.73,14.12,"Stratovolcano · Guatemala · 1775 m · last eruption undated, probably Holocene"
+"Santiago, Cerro",-89.87,14.33,"Volcanic field · Guatemala · 1192 m · last eruption undated, probably Holocene"
+Suchitan,-89.78,14.4,"Stratovolcano · Guatemala · 2042 m · last eruption undated, probably Holocene"
+Ixtepeque,-89.68,14.42,"Lava dome · Guatemala · 1292 m · last eruption undated, probably Holocene"
+Ipala,-89.63,14.55,"Stratovolcano · Guatemala · 1650 m · last eruption undated, probably Holocene"
+Chiquimula Volcanic Field,-89.55,14.83,"Cinder cone · Guatemala · 1192 m · last eruption undated, probably Holocene"
+Quezaltepeque,-89.45,14.57,"Volcanic field · Guatemala · 1200 m · last eruption undated, probably Holocene"
+Apaneca Range,-89.742,13.872,"Stratovolcano · El Salvador · 2028 m · last eruption undated, probably Holocene"
+Santa Ana,-89.63,13.853,Stratovolcano · El Salvador · 2381 m · last eruption 1900-1963 · last significant eruption 1 Oct 2005 (VEI 3): 2 deaths
+Izalco,-89.633,13.813,Stratovolcano · El Salvador · 1950 m · last eruption 1964 or later · last significant eruption 29 Oct 1920 (VEI 3)
+San Marcelino,-89.63,13.853,Stratovolcano · El Salvador · 2381 m · last eruption 1900-1963
+San Salvador,-89.294,13.734,Stratovolcano · El Salvador · 1893 m · last eruption 1900-1963 · last significant eruption 7 Jun 1917 (VEI 3): 325 deaths
+Ilopango,-89.053,13.672,Caldera · El Salvador · 450 m · last eruption 1800-1899 · last significant eruption 450 (VEI 6): 30000 deaths
+San Vicente,-88.837,13.595,"Stratovolcano · El Salvador · 2182 m · last eruption undated, probably Holocene"
+Tecapa,-88.502,13.494,"Stratovolcano · El Salvador · 1593 m · last eruption undated, probably Holocene"
+Chinameca,-88.33,13.478,"Stratovolcano · El Salvador · 1300 m · last eruption undated, probably Holocene"
+San Miguel,-88.269,13.434,Stratovolcano · El Salvador · 2130 m · last eruption 1964 or later
+Conchagua,-87.853,13.277,Stratovolcano · El Salvador · 1250 m · last eruption unknown
+Conchaguita,-87.765,13.22,Stratovolcano · El Salvador · 550 m · last eruption 1800-1899
+"Tigre, Isla del",-87.639,13.274,"Stratovolcano · Honduras · 774 m · last eruption undated, probably Holocene"
+"Zacate Grande, Isla",-87.63,13.33,"Stratovolcano · Honduras · 640 m · last eruption undated, probably Holocene"
+"Yojoa, Lago",-87.983,14.964,"Volcanic field · Honduras · 1060 m · last eruption undated, probably Holocene"
+Utila Island,-86.9,16.1,"Pyroclastic cone · Honduras · 74 m · last eruption undated, probably Holocene"
+Cosiguina,-87.57,12.98,Stratovolcano · Nicaragua · 872 m · last eruption 1800-1899 · last significant eruption 3 Aug 1951
+San Cristobal,-87.004,12.702,Stratovolcano · Nicaragua · 1745 m · last eruption 1964 or later · last significant eruption 30 Oct 1998: 1620 deaths
+Telica,-86.84,12.606,Stratovolcano · Nicaragua · 1036 m · last eruption 1964 or later
+Rota,-86.75,12.55,"Stratovolcano · Nicaragua · 832 m · last eruption undated, probably Holocene"
+"Negro, Cerro",-86.702,12.506,"Cinder cone · Nicaragua · 728 m · last eruption 1964 or later · last significant eruption 10 Apr 1992 (VEI 3): 11 deaths, 50 injuries"
+Las Pilas-El Hoyo Complex,-86.679,12.492,Complex volcano · Nicaragua · 1088 m · last eruption 1900-1963
+Momotombo,-86.539,12.423,Stratovolcano · Nicaragua · 1270 m · last eruption 1900-1963
+Masaya,-86.169,11.984,Caldera · Nicaragua · 594 m · last eruption 1964 or later · last significant eruption 4050 BC (VEI 6)
+Mombacho,-85.968,11.826,"Stratovolcano · Nicaragua · 1344 m · last eruption undated, probably Holocene · last significant eruption 1570: 400 deaths"
+Concepcion,-85.622,11.538,Stratovolcano · Nicaragua · 1700 m · last eruption 1964 or later
+Maderas,-85.515,11.446,"Stratovolcano · Nicaragua · 1394 m · last eruption undated, probably Holocene · last significant eruption 27 Sep 1996: 6 deaths"
+"Azul, Volcan",-83.87,12.53,"Cinder cone · Nicaragua · 201 m · last eruption undated, probably Holocene"
+Orosi,-85.473,10.98,Stratovolcano · Costa Rica · 1659 m · last eruption unknown
+Rincon de la Vieja,-85.324,10.83,Complex volcano · Costa Rica · 1916 m · last eruption 1964 or later · last significant eruption 6 Nov 1966 (VEI 3)
+Miravalles,-85.153,10.748,Stratovolcano · Costa Rica · 2028 m · last eruption 1900-1963
+Poas,-84.233,10.2,Stratovolcano · Costa Rica · 2697 m · last eruption 1964 or later
+Barva,-84.1,10.135,Complex volcano · Costa Rica · 2906 m · last eruption BC (Holocene)
+Irazu,-83.852,9.979,Stratovolcano · Costa Rica · 3436 m · last eruption 1964 or later · last significant eruption 2 May 2019
+Turrialba,-83.767,10.025,Stratovolcano · Costa Rica · 3340 m · last eruption 1800-1899
+Baru,-82.543,8.808,Complex volcano · Panama · 3474 m · last eruption 1500-1699
+"Valle, El",-80.17,8.58,Stratovolcano · Panama · 1185 m · last eruption unknown
+"Ruiz, Nevado del",-75.324,4.892,"Stratovolcano · Colombia · 5279 m · last eruption 1964 or later · last significant eruption 13 Nov 1985 (VEI 3): 23080 deaths, 10000 injuries"
+"Tolima, Nevado del",-75.33,4.658,Stratovolcano · Colombia · 5215 m · last eruption 1900-1963
+Machin,-75.389,4.487,Stratovolcano · Colombia · 2749 m · last eruption AD 1-1499
+"Huila, Nevado del",-76.03,2.93,Stratovolcano · Colombia · 5364 m · last eruption 1500-1699 · last significant eruption 20 Nov 2008 (VEI 3): 10 deaths
+Purace,-76.4,2.32,Stratovolcano · Colombia · 4650 m · last eruption 1964 or later · last significant eruption 26 May 1949 (VEI 2): 17 deaths
+Dona Juana,-76.936,1.5,Stratovolcano · Colombia · 4137 m · last eruption 1900-1963 · last significant eruption 14 Aug 1936: 18 deaths
+Galeras,-77.37,1.22,Complex volcano · Colombia · 4276 m · last eruption 1964 or later · last significant eruption 14 Jan 1993 (VEI 2): 9 deaths
+Azufral,-77.68,1.08,Stratovolcano · Colombia · 4070 m · last eruption BC (Holocene)
+Cumbal,-77.87,0.95,Stratovolcano · Colombia · 4764 m · last eruption 1900-1963
+Chiles-Cerro Negro,-77.938,0.817,Stratovolcano · Ecuador · 4698 m · last eruption 1900-1963
+Reventador,-77.656,-0.077,Stratovolcano · Ecuador · 3562 m · last eruption 1964 or later · last significant eruption 3 Nov 2002 (VEI 4)
+Guagua Pichincha,-78.598,-0.171,Stratovolcano · Ecuador · 4784 m · last eruption 1964 or later · last significant eruption 5 Oct 1999 (VEI 3): 2 deaths
+Antisana,-78.141,-0.481,Stratovolcano · Ecuador · 5753 m · last eruption 1800-1899
+Sumaco,-77.626,-0.538,Stratovolcano · Ecuador · 3990 m · last eruption 1800-1899
+Cotopaxi,-78.436,-0.677,Stratovolcano · Ecuador · 5911 m · last eruption 1900-1963 · last significant eruption 25 Jun 1877 (VEI 4): 340 deaths
+Quilotoa,-78.904,-0.859,Caldera · Ecuador · 3914 m · last eruption AD 1-1499 · last significant eruption 1280 (VEI 6)
+Tungurahua,-78.442,-1.467,Stratovolcano · Ecuador · 5023 m · last eruption 1964 or later · last significant eruption Apr 2011 (VEI 3)
+Sangay,-78.341,-2.005,Stratovolcano · Ecuador · 5286 m · last eruption 1964 or later · last significant eruption 5 Mar 2021 (VEI 2)
+Fernandina,-91.55,-0.37,Shield volcano · Ecuador · 1476 m · last eruption 1964 or later
+Wolf,-91.35,0.02,Shield volcano · Ecuador · 1710 m · last eruption 1964 or later
+Darwin,-91.28,-0.18,Shield volcano · Ecuador · 1330 m · last eruption 1800-1899
+Alcedo,-91.12,-0.43,Shield volcano · Ecuador · 1130 m · last eruption 1964 or later
+"Negra, Sierra",-91.17,-0.83,Shield volcano · Ecuador · 1124 m · last eruption 1964 or later
+"Azul, Cerro",-91.408,-0.92,Shield volcano · Ecuador · 1640 m · last eruption 1964 or later · last significant eruption 13 Apr 1943 (VEI 3): 1 death
+Pinta,-90.75,0.58,Shield volcano · Ecuador · 780 m · last eruption 1900-1963
+Marchena,-90.47,0.33,Shield volcano · Ecuador · 343 m · last eruption 1964 or later
+Santiago,-90.77,-0.22,Shield volcano · Ecuador · 920 m · last eruption 1900-1963
+San Cristobal,-89.5,-0.88,"Shield volcano · Ecuador · 759 m · last eruption undated, probably Holocene"
+Kimsachata-Oroscocha,-71.363,-14.131,"Stratovolcano · Peru · 3848 m · last eruption undated, probably Holocene"
+"Misti, El",-71.409,-16.294,Stratovolcano · Peru · 5822 m · last eruption 1700-1799
+Ubinas,-70.897,-16.345,Stratovolcano · Peru · 5608 m · last eruption 1964 or later · last significant eruption 1 Sep 2013 (VEI 2)
+Huaynaputina,-70.854,-16.614,Stratovolcano · Peru · 4679 m · last eruption 1500-1699 · last significant eruption 19 Feb 1600 (VEI 6): 1500 deaths
+Tutupaca,-70.372,-17.026,Stratovolcano · Peru · 5801 m · last eruption 1900-1963
+Yucamane,-70.196,-17.184,Stratovolcano · Peru · 5495 m · last eruption 1700-1799
+"Casiri, Nevados",-69.789,-17.485,"Stratovolcano · Peru · 5650 m · last eruption undated, probably Holocene"
+Tacora,-69.773,-17.721,"Stratovolcano · Chile · 5960 m · last eruption undated, probably Holocene"
+Guallatiri,-69.092,-18.42,Stratovolcano · Chile · 6071 m · last eruption 1900-1963
+Isluga,-68.83,-19.15,Stratovolcano · Chile · 5550 m · last eruption 1900-1963
+Irruputuncu,-68.55,-20.73,Stratovolcano · Bolivia · 5163 m · last eruption 1964 or later
+Olca-Paruma,-68.413,-20.939,Stratovolcano · Bolivia · 5705 m · last eruption 1800-1899
+"Azufre, Cerro del",-68.237,-21.787,"Stratovolcano · Bolivia · 5846 m · last eruption undated, probably Holocene"
+San Pedro-San Pablo,-68.391,-21.888,Stratovolcano · Chile · 6142 m · last eruption 1900-1963
+Putana,-67.853,-22.557,Stratovolcano · Chile · 5884 m · last eruption 1964 or later
+Lascar,-67.73,-23.37,Stratovolcano · Chile · 5592 m · last eruption 1964 or later
+Llullaillaco,-68.53,-24.72,Stratovolcano · Argentina · 6739 m · last eruption 1800-1899
+Lastarria,-68.507,-25.168,"Stratovolcano · Chile · 5706 m · last eruption undated, probably Holocene"
+"Ojos del Salado, Nevados",-68.541,-27.109,"Stratovolcano · Argentina · 6879 m · last eruption undated, probably Holocene"
+Copiapo,-69.13,-27.3,Stratovolcano · Chile · 6052 m · last eruption unknown
+Tuzgle,-66.48,-24.05,Stratovolcano · Argentina · 5486 m · last eruption unknown
+Aracar,-67.783,-24.29,Stratovolcano · Argentina · 6095 m · last eruption unknown
+Antofagasta Volcanic Field,-67.4,-26.12,"Scoria cones · Argentina · 3495 m · last eruption undated, probably Holocene"
+"Condor, El",-68.361,-26.632,"Stratovolcano · Argentina · 6373 m · last eruption undated, probably Holocene"
+Peinado,-68.116,-26.623,"Stratovolcano · Argentina · 5741 m · last eruption undated, probably Holocene"
+"Blanco, Cerro",-67.746,-26.766,"Caldera · Argentina · 4670 m · last eruption undated, probably Holocene"
+Tipas,-68.561,-27.196,"Complex volcano · Argentina · 6658 m · last eruption undated, probably Holocene"
+San Felix,-80.12,-26.27,"Shield volcano · Chile · 183 m · last eruption undated, probably Holocene"
+Robinson Crusoe,-78.85,-33.658,Shield volcano · Chile · 922 m · last eruption 1800-1899
+Unnamed,-78.78,-33.622,Submarine volcano · Chile · 0 m · last eruption 1800-1899
+Unnamed,-76.83,-33.62,Submarine volcano · Chile · -642 m · last eruption unknown · last significant eruption 12 Feb 1839 (VEI 2)
+Tupungatito,-69.797,-33.425,Stratovolcano · Chile · 5660 m · last eruption 1964 or later
+San Jose,-69.895,-33.789,Stratovolcano · Argentina · 6070 m · last eruption 1900-1963
+Tinguiririca,-70.352,-34.814,Stratovolcano · Chile · 4280 m · last eruption 1900-1963
+Planchon-Peteroa,-70.568,-35.223,Caldera · Chile · 3977 m · last eruption 1964 or later
+Descabezado Grande,-70.75,-35.58,Stratovolcano · Chile · 3953 m · last eruption 1900-1963
+"Azul, Cerro",-70.761,-35.653,Stratovolcano · Chile · 3788 m · last eruption 1964 or later
+"Chillan, Nevados de",-71.378,-36.868,Stratovolcano · Chile · 3180 m · last eruption 1964 or later
+Antuco,-71.349,-37.406,Stratovolcano · Chile · 2979 m · last eruption 1800-1899
+Copahue,-71.183,-37.856,Stratovolcano · Chile · 2953 m · last eruption 1964 or later
+Lonquimay,-71.586,-38.379,Stratovolcano · Chile · 2832 m · last eruption 1964 or later · last significant eruption 25 Dec 1988 (VEI 3): 1 death
+Llaima,-71.729,-38.692,Stratovolcano · Chile · 3125 m · last eruption 1964 or later · last significant eruption 9 Feb 1937 (VEI 2): 3 deaths
+Villarrica,-71.93,-39.42,Stratovolcano · Chile · 2847 m · last eruption 1964 or later · last significant eruption 29 Oct 1971 (VEI 2): 15 deaths
+Mocho-Choshuenco,-72.027,-39.927,Stratovolcano · Chile · 2422 m · last eruption 1900-1963
+Carran-Los Venados,-72.07,-40.35,Pyroclastic cone · Chile · 1114 m · last eruption 1964 or later · last significant eruption 26 Jul 1955 (VEI 4): 2 deaths
+Puyehue-Cordon Caulle,-72.117,-40.59,"Stratovolcano · Chile · 2236 m · last eruption undated, probably Holocene · last significant eruption 4 Jun 2011 (VEI 4)"
+Puntiagudo-Cordon Cenizos,-72.264,-40.969,Stratovolcano · Chile · 2493 m · last eruption 1800-1899
+Osorno,-72.496,-41.105,Stratovolcano · Chile · 2659 m · last eruption 1800-1899
+Calbuco,-72.618,-41.33,Stratovolcano · Chile · 1974 m · last eruption 1900-1963 · last significant eruption 22 Apr 2015 (VEI 4)
+Huequi,-72.578,-42.377,Stratovolcano · Chile · 1318 m · last eruption 1900-1963
+Michinmahuida,-72.445,-42.799,Stratovolcano · Chile · 2452 m · last eruption 1800-1899
+Yanteles,-72.782,-43.469,Stratovolcano · Chile · 1790 m · last eruption 1800-1899
+Lautaro,-73.504,-49.019,Stratovolcano · Chile · 3542 m · last eruption 1900-1963
+"Burney, Monte",-73.4,-52.33,Stratovolcano · Chile · 1758 m · last eruption 1900-1963
+Pali-Aike Volcanic Field,-69.698,-52.082,Cinder cone · Chile · 282 m · last eruption BC (Holocene)
+Fueguino,-70.262,-54.97,"Lava dome · Chile · 157 m · last eruption undated, probably Holocene"
+Saba,-63.23,17.63,Stratovolcano · Netherlands · 887 m · last eruption 1500-1699
+"Quill, The",-62.96,17.478,Stratovolcano · Netherlands · 601 m · last eruption AD 1-1499
+Liamuiga,-62.8,17.37,Stratovolcano · St. Kitts & Nevis · 1156 m · last eruption AD 1-1499 · last significant eruption 8 Feb 1843 (VEI 0)
+Nevis Peak,-62.58,17.15,"Stratovolcano · Netherlands · 985 m · last eruption undated, probably Holocene"
+Soufriere Hills,-62.18,16.72,Stratovolcano · Montserrat · 915 m · last eruption 1964 or later · last significant eruption 20 May 2006 (VEI 3)
+Soufriere Guadeloupe,-61.664,16.044,Stratovolcano · Guadeloupe · 1467 m · last eruption 1964 or later · last significant eruption 17 Feb 1843
+Unnamed,-61.28,16.13,Submarine volcano · Netherlands · -7 m · last eruption 1800-1899
+"Diables, Morne aux",-61.43,15.612,"Stratovolcano · Dominica · 861 m · last eruption undated, probably Holocene"
+"Diablotins, Morne",-61.397,15.503,"Stratovolcano · Dominica · 1430 m · last eruption undated, probably Holocene"
+"Trois Pitons, Morne",-61.33,15.37,Lava dome · Dominica · 1387 m · last eruption 1800-1899
+"Plat Pays, Morne",-61.341,15.255,Stratovolcano · Dominica · 940 m · last eruption 1500-1699
+Pelee,-61.166,14.809,Stratovolcano · Martinique · 1372 m · last eruption 1900-1963 · last significant eruption 30 Aug 1902 (VEI 4): 1500 deaths
+Qualibou,-61.05,13.83,Caldera · St. Lucia · 777 m · last eruption 1700-1799
+Soufriere St. Vincent,-61.18,13.33,Stratovolcano · St. Vincent & the Grenadines · 1220 m · last eruption 1964 or later · last significant eruption 9 Apr 2021 (VEI 4)
+Kick 'em Jenny,-61.64,12.3,Submarine volcano · Netherlands · -185 m · last eruption 1964 or later · last significant eruption 24 Oct 1965 (VEI 0)
+St. Catherine,-61.67,12.15,"Stratovolcano · Grenada · 840 m · last eruption undated, probably Holocene"
+Piparo,-61.0,10.0,Mud volcano · Trinidad · 140 m · last eruption 1964 or later · last significant eruption 3 Nov 1911
+Snaefellsjokull,-23.783,64.8,Stratovolcano · Iceland · 1446 m · last eruption AD 1-1499
+Helgrindur,-23.283,64.866,"Pyroclastic cone · Iceland · 986 m · last eruption undated, probably Holocene"
+Ljosufjoll,-22.483,64.9,Fissure vent · Iceland · 1063 m · last eruption AD 1-1499
+Reykjaneshryggur,-23.33,63.67,Submarine volcanoes · Iceland · 80 m · last eruption 1964 or later
+Reykjanes,-22.717,63.817,Crater rows · Iceland · 140 m · last eruption AD 1-1499 · last significant eruption 18 Dec 2023: 1 death
+Krysuvik-Trolladyngja,-22.067,63.917,Crater rows · Iceland · 360 m · last eruption AD 1-1499 · last significant eruption 1151 (VEI 1)
+Brennisteinsfjoll,-21.783,63.933,Crater rows · Iceland · 610 m · last eruption AD 1-1499
+Hengill,-21.416,64.083,Crater rows · Iceland · 803 m · last eruption AD 1-1499
+Grimsnes,-20.883,64.05,Crater rows · Iceland · 200 m · last eruption BC (Holocene)
+Prestahnukur,-20.666,64.583,Subglacial volcano · Iceland · 1385 m · last eruption BC (Holocene)
+Oddnyjarhnjukur-Langjokull,-19.7,64.85,Stratovolcano · Iceland · 1100 m · last eruption AD 1-1499
+Hofsjokull,-18.766,64.833,"Subglacial volcano · Iceland · 1765 m · last eruption undated, probably Holocene"
+Kristnitokugigar,-21.42,63.98,Crater rows · Iceland · 301 m · last eruption unknown
+Vestmannaeyjar,-20.266,63.416,Submarine volcano · Iceland · 283 m · last eruption 1964 or later · last significant eruption 27 Jan 1973 (VEI 3): 1 death
+Eyjafjallajokull,-19.633,63.633,Stratovolcano · Iceland · 1651 m · last eruption 1964 or later · last significant eruption 31 Mar 2010 (VEI 2): 2 deaths
+Katla,-19.083,63.633,Subglacial volcano · Iceland · 1490 m · last eruption 1900-1963 · last significant eruption 9 Jul 2011
+Tindfjallajokull,-19.716,63.783,"Stratovolcano · Iceland · 1464 m · last eruption undated, probably Holocene"
+Torfajokull,-19.122,63.892,Stratovolcano · Iceland · 1280 m · last eruption AD 1-1499
+Hekla,-19.666,63.983,Stratovolcano · Iceland · 1490 m · last eruption 1964 or later · last significant eruption 17 Aug 1980 (VEI 3)
+Mundafell,-19.7,63.98,Stratovolcano · Iceland · 1491 m · last eruption 1964 or later
+Krakagiger,-19.7,63.98,Stratovolcano · Iceland · 1491 m · last eruption 1964 or later
+Lambafit,-19.4,64.08,Crater rows · Iceland · 550 m · last eruption 1964 or later
+Lakagigar,-17.33,64.42,Caldera · Iceland · 1725 m · last eruption 1964 or later
+Trollagigar,-18.13,64.43,Crater rows · Iceland · 1000 m · last eruption 1800-1899
+Thordarhyrna,-17.6,62.27,Stratovolcano · Iceland · 1659 m · last eruption 1900-1963
+Grimsvotn,-17.316,64.416,Caldera · Iceland · 1719 m · last eruption 1964 or later · last significant eruption 30 Sep 1996 (VEI 3)
+Bardarbunga,-17.516,64.633,Stratovolcano · Iceland · 2000 m · last eruption 1900-1963 · last significant eruption 1 Feb 1729 (VEI 1)
+Tungnafellsjokull,-17.916,64.75,"Stratovolcano · Iceland · 1523 m · last eruption undated, probably Holocene"
+Kverkfjoll,-16.647,64.653,Stratovolcano · Iceland · 1930 m · last eruption 1964 or later
+Askja,-16.783,65.033,Stratovolcano · Iceland · 1080 m · last eruption 1900-1963 · last significant eruption 29 Mar 1875 (VEI 5)
+Fremrinamar,-16.666,65.416,Stratovolcano · Iceland · 970 m · last eruption BC (Holocene)
+Krafla,-16.728,65.715,Caldera · Iceland · 800 m · last eruption 1964 or later · last significant eruption 27 Apr 1977 (VEI 1)
+Theistareykir,-16.967,65.883,Shield volcano · Iceland · 563 m · last eruption BC (Holocene)
+Tjornes Fracture Zone,-17.118,66.309,Submarine volcano · Iceland · -75 m · last eruption 1800-1899
+Manareyjar,-17.1,66.3,Submarine volcano · Iceland · 0 m · last eruption 1800-1899
+Oraefajokull,-16.65,64.0,Stratovolcano · Iceland · 2010 m · last eruption 1700-1799 · last significant eruption 3 Aug 1727 (VEI 4): 3 deaths
+Esjufjoll,-16.583,64.25,Stratovolcano · Iceland · 1620 m · last eruption 1900-1963 · last significant eruption 5 Sep 1927 (VEI 1): 1 death
+Kolbeinsey Ridge,-18.5,66.67,Submarine volcano · Iceland · 5 m · last eruption 1700-1799
+Jan Mayen,-8.155,71.082,Stratovolcano · Jan Mayen · 2197 m · last eruption 1964 or later
+Unnamed,-65.6,88.27,Submarine volcano · Arctic Ocean · -1500 m · last eruption 1900-1963
+East Gakkel Ridge at 85°E,85.25,85.608,"Submarine volcano · Arctic Ocean · -3800 m · last eruption undated, probably Holocene"
+Unnamed,-27.75,66.0,Submarine volcano · Atlantic Ocean · -108 m · last eruption 1700-1799
+Unnamed,-34.5,49.0,Submarine volcano · Atlantic Ocean · -1650 m · last eruption 1800-1899
+Unnamed,-25.83,39.95,Submarine volcano · Atlantic Ocean · -2835 m · last eruption unknown
+Pico Fracture Zone,-38.08,38.75,Submarine volcano · Atlantic Ocean · -4200 m · last eruption 1800-1899
+Fayal,-28.713,38.576,Stratovolcano · Portugal · 1041 m · last eruption 1900-1963 · last significant eruption 24 Apr 1672 (VEI 2): 3 deaths
+Pico,-28.4,38.47,Stratovolcano · Portugal · 2351 m · last eruption 1700-1799 · last significant eruption 1 Feb 1718 (VEI 2): 2 deaths
+Sao Jorge,-28.08,38.65,Fissure vent · Portugal · 1053 m · last eruption 1900-1963 · last significant eruption 1 May 1808 (VEI 1): 9 deaths
+Graciosa,-27.97,39.02,"Stratovolcano · Portugal · 402 m · last eruption undated, probably Holocene"
+Terceira,-27.32,38.73,Stratovolcano · Portugal · 1023 m · last eruption 1964 or later
+Don Joao de Castro Bank,-26.63,38.23,Submarine volcano · Portugal · -13 m · last eruption 1700-1799
+Sete Cidades,-25.785,37.865,Stratovolcano · Portugal · 842 m · last eruption 1800-1899
+Agua de Pau,-25.47,37.77,Stratovolcano · Portugal · 947 m · last eruption 1500-1699
+Furnas,-25.32,37.77,Stratovolcano · Portugal · 805 m · last eruption 1500-1699 · last significant eruption 3 Sep 1630 (VEI 4): 200 deaths
+Monaco Bank,-25.88,37.6,Submarine volcano · Portugal · -197 m · last eruption 1900-1963
+Madeira,-16.97,32.73,Shield volcano · Portugal · 1862 m · last eruption BC (Holocene)
+La Palma,-17.83,28.57,Stratovolcano · Spain · 2426 m · last eruption 1964 or later · last significant eruption 19 Sep 2021 (VEI 3): 1 death
+Hierro,-18.03,27.73,Shield volcano · Spain · 1500 m · last eruption 1700-1799
+Tenerife,-16.641,28.271,Stratovolcano · Spain · 3715 m · last eruption 1900-1963 · last significant eruption 5 May 1706 (VEI 2)
+Gran Canaria,-15.58,28.0,Fissure vent · Spain · 1950 m · last eruption BC (Holocene)
+Fuerteventura,-14.02,28.358,"Fissure vent · Spain · 529 m · last eruption undated, probably Holocene"
+Lanzarote,-13.63,29.03,Fissure vent · Spain · 670 m · last eruption 1800-1899 · last significant eruption 1 Sep 1730 (VEI 2)
+Fogo,-24.35,14.95,Stratovolcano · Cape Verde · 2829 m · last eruption 1964 or later · last significant eruption 23 Nov 2014 (VEI 2)
+Brava,-24.704,14.851,"Stratovolcano · Cape Verde · 956 m · last eruption undated, probably Holocene"
+Santo Antao,-25.17,17.07,"Stratovolcano · Cape Verde · 1979 m · last eruption undated, probably Holocene"
+Unnamed,-21.83,7.0,Submarine volcano · Atlantic Ocean · -1415 m · last eruption unknown
+Unnamed,-21.45,4.2,Submarine volcano · Atlantic Ocean · -2900 m · last eruption unknown
+Romanche Fracture Zone,-19.596,-0.433,Submarine volcano · Atlantic Ocean · -1528 m · last eruption 1800-1899
+Unnamed,-24.5,-3.5,Submarine volcano · Atlantic Ocean · -5300 m · last eruption unknown
+Ascension,-14.37,-7.95,"Stratovolcano · Atlantic Ocean · 858 m · last eruption undated, probably Holocene"
+Tristan da Cunha,-12.28,-37.092,Stratovolcano · Atlantic Ocean · 2060 m · last eruption 1900-1963
+Bouvet,3.351,-54.408,Shield volcano · Bouvet I. · 741 m · last eruption BC (Holocene)
+Thompson Island,5.5,-53.93,Submarine volcano · Atlantic Ocean · 0 m · last eruption unknown
+Buckle Island,163.25,-66.78,Stratovolcano · Antarctica · 1239 m · last eruption 1800-1899
+Erebus,167.17,-77.53,Stratovolcano · Antarctica · 3794 m · last eruption 1964 or later
+Deception Island,-60.637,-62.957,Caldera · Antarctica · 602 m · last eruption 1964 or later · last significant eruption 4 Dec 1967 (VEI 3)
+Bridgeman Island,-56.713,-62.063,Stratovolcano · Antarctica · 240 m · last eruption unknown
+Seal Nunataks Group,-60.05,-65.03,Pyroclastic cone · Antarctica · 368 m · last eruption 1800-1899
+Lindenberg Island,-60.05,-65.03,Pyroclastic cone · Antarctica · 368 m · last eruption unknown
+Southern Thule,-27.225,-59.442,Stratovolcano · Antarctica · 1075 m · last eruption 1964 or later
+Bristol Island,-26.533,-59.017,Stratovolcano · Antarctica · 1100 m · last eruption 1900-1963
+Saunders,-26.483,-57.8,Stratovolcano · Antarctica · 843 m · last eruption 1800-1899
+Candlemas Island,-26.67,-57.08,Stratovolcano · Antarctica · 550 m · last eruption 1900-1963
+Hodson,-27.176,-56.712,"Stratovolcano · Antarctica · 835 m · last eruption undated, probably Holocene"
+Leskov Island,-28.14,-56.656,"Stratovolcano · Antarctica · 190 m · last eruption undated, probably Holocene"
+Zavodovski,-27.57,-56.3,Stratovolcano · Antarctica · 551 m · last eruption 1800-1899
+Protector Seamounts,-28.167,-55.912,Submarine volcano · Antarctica · -55 m · last eruption 1900-1963
+Zukur,42.75,14.02,"Shield volcano · Yemen · 624 m · last eruption undated, probably Holocene · last significant eruption 21 Sep 1679"
+Hanish,42.73,13.72,"Shield volcano · Yemen · 422 m · last eruption undated, probably Holocene"
+Dallol,40.3,14.242,Explosion crater · Ethiopia · -48 m · last eruption 1900-1963
+Bora Ale,40.6,13.725,"Stratovolcano · Ethiopia · 668 m · last eruption undated, probably Holocene"
+Hayli Gubbi,40.722,13.51,"Shield volcano · Ethiopia · 493 m · last eruption undated, probably Holocene · last significant eruption 23 Nov 2025"
+Nabro,41.7,13.37,Stratovolcano · Eritrea · 2218 m · last eruption unknown · last significant eruption 22 Jun 2011 (VEI 4): 31 deaths
+Mallahle,41.65,13.27,Stratovolcano · Ethiopia · 1875 m · last eruption unknown
+Sork Ale,41.725,13.18,Stratovolcano · Ethiopia · 1611 m · last eruption unknown
+Asavyo,41.599,13.098,"Shield volcano · Ethiopia · 1338 m · last eruption undated, probably Holocene"
+Mat Ala,41.161,13.106,"Shield volcano · Ethiopia · 493 m · last eruption undated, probably Holocene"
+Tat Ali,41.063,13.284,"Shield volcano · Ethiopia · 655 m · last eruption undated, probably Holocene"
+Borawli,40.987,13.304,"Stratovolcano · Ethiopia · 784 m · last eruption undated, probably Holocene"
+Ma Alalta,40.185,13.013,"Stratovolcano · Ethiopia · 1745 m · last eruption undated, probably Holocene"
+Alayta,40.573,12.888,Shield volcano · Ethiopia · 1496 m · last eruption 1900-1963 · last significant eruption 4 Aug 1907 (VEI 2)
+Dabbahu,40.48,12.595,"Stratovolcano · Ethiopia · 1401 m · last eruption undated, probably Holocene"
+Dabbayra,40.07,12.38,"Shield volcano · Ethiopia · 1302 m · last eruption undated, probably Holocene"
+Manda Hararo,40.82,12.17,"Shield volcano · Ethiopia · 600 m · last eruption undated, probably Holocene"
+Groppo,40.242,11.816,"Stratovolcano · Ethiopia · 852 m · last eruption undated, probably Holocene"
+Manda Gargori,41.48,11.75,"Fissure vents · Ethiopia · 700 m · last eruption undated, probably Holocene"
+Borawli Complex,41.45,11.63,"Lava dome · Ethiopia · 875 m · last eruption undated, probably Holocene"
+Manda-Inakir,42.2,12.38,Fissure vent · Ethiopia · 600 m · last eruption 1900-1963
+Mousa Alli,42.404,12.469,"Stratovolcano · Djibouti · 1993 m · last eruption undated, probably Holocene"
+Gufa,42.53,12.55,"Volcanic field · Eritrea · 600 m · last eruption undated, probably Holocene"
+Assab Volcanic Field,42.43,12.95,"Volcanic field · Eritrea · 987 m · last eruption undated, probably Holocene"
+Ardoukoba,42.47,11.58,Fissure vent · Djibouti · 298 m · last eruption 1964 or later
+Dama Ali,41.63,11.28,Shield volcano · Ethiopia · 1068 m · last eruption 1500-1699 · last significant eruption 14 Feb 1631: 50 deaths
+Yangudi,41.042,10.58,"Complex volcano · Ethiopia · 1383 m · last eruption undated, probably Holocene"
+Hertali,40.33,9.78,"Fissure vent · Ethiopia · 900 m · last eruption undated, probably Holocene"
+Liado Hayk,40.28,9.57,Maar · Ethiopia · 878 m · last eruption unknown
+Beru,39.75,8.95,"Volcanic field · Ethiopia · 1100 m · last eruption undated, probably Holocene"
+Unnamed,39.63,8.7,"Pyroclastic cone · Ethiopia · 1300 m · last eruption undated, probably Holocene"
+Unnamed,38.95,8.62,"Fissure vent · Ethiopia · 1800 m · last eruption undated, probably Holocene"
+Melkassa,39.35,8.43,"Pyroclastic cone · Ethiopia · 1765 m · last eruption undated, probably Holocene"
+Unnamed,39.062,8.013,"Fissure vent · Ethiopia · 1886 m · last eruption undated, probably Holocene"
+East Ziway,38.902,7.874,"Fissure vent · Ethiopia · 1889 m · last eruption undated, probably Holocene"
+Bilate River Field,38.1,7.07,"Maar · Ethiopia · 1700 m · last eruption undated, probably Holocene"
+Tepi,35.43,7.42,"Shield volcano · Ethiopia · 2728 m · last eruption undated, probably Holocene"
+Hobicha Caldera,37.83,6.78,Caldera · Ethiopia · 1800 m · last eruption unknown
+Northern Lake Abaya Volcanic Field,37.97,6.76,Volcanic field · Ethiopia · 1594 m · last eruption unknown
+East Chamo Basin,37.713,5.708,"Cinder cone · Ethiopia · 1150 m · last eruption undated, probably Holocene"
+Lake Turkana North Island,36.046,4.063,"Tuff cone · Kenya · 490 m · last eruption undated, probably Holocene"
+Marsabit,37.97,2.32,Shield volcano · Kenya · 1707 m · last eruption unknown
+Emuruangogolak,36.33,1.5,Shield volcano · Kenya · 1285 m · last eruption 1900-1963
+Silali,36.23,1.15,Shield volcano · Kenya · 1528 m · last eruption BC (Holocene)
+Paka,36.18,0.92,Shield volcano · Kenya · 1697 m · last eruption BC (Holocene)
+Korosi,36.12,0.77,"Shield volcano · Kenya · 1446 m · last eruption undated, probably Holocene"
+Ol Kokwe,36.075,0.62,"Shield volcano · Kenya · 1130 m · last eruption undated, probably Holocene"
+Nyambeni Hills,37.87,0.23,"Shield volcano · Kenya · 750 m · last eruption undated, probably Holocene"
+Elmenteita Badlands,36.249,-0.546,"Pyroclastic cone · Kenya · 2126 m · last eruption undated, probably Holocene"
+Igwisi Hills,31.933,-4.889,"Tuff cone · Tanzania · 1146 m · last eruption undated, probably Holocene"
+Unnamed,33.57,-8.63,"Pyroclastic cone · Tanzania · 0 m · last eruption undated, probably Holocene"
+SW Usangu Basin,33.8,-8.75,"Lava dome · Tanzania · 2179 m · last eruption undated, probably Holocene"
+Ngozi,33.552,-9.004,"Caldera · Tanzania · 2614 m · last eruption undated, probably Holocene"
+Izumbwe-Mpoli,33.4,-8.93,"Pyroclastic cone · Tanzania · 1568 m · last eruption undated, probably Holocene"
+Rungwe,33.668,-9.135,"Stratovolcano · Tanzania · 2953 m · last eruption undated, probably Holocene"
+Fort Portal,30.25,0.7,"Tuff cone · Uganda · 1615 m · last eruption undated, probably Holocene"
+Kyatwa,30.25,0.45,Tuff cone · Uganda · 1430 m · last eruption unknown
+Katwe-Kikorongo,29.92,-0.08,"Tuff cone · Uganda · 1067 m · last eruption undated, probably Holocene"
+Bunyaruguru,30.08,-0.2,"Explosion crater · Uganda · 1554 m · last eruption undated, probably Holocene"
+Katunga,30.191,-0.471,"Tuff cone · Uganda · 1707 m · last eruption undated, probably Holocene"
+Sao Tome,6.72,0.32,Shield volcano · Sao Tome & Principe · 2024 m · last eruption unknown
+San Carlos,8.52,3.35,"Shield volcano · Equatorial Guinea · 2260 m · last eruption undated, probably Holocene"
+San Joaquin,8.63,3.35,"Shield volcano · Equatorial Guinea · 2009 m · last eruption undated, probably Holocene"
+Santa Isabel,8.762,3.588,Shield volcano · Equatorial Guinea · 2999 m · last eruption 1900-1963
+Tombel Graben,9.717,4.758,"Cinder cones · Cameroon · 500 m · last eruption undated, probably Holocene"
+Todra Volcanic Field,8.5,17.68,"Volcanic field · Chad · 1780 m · last eruption undated, probably Holocene"
+Tin Zaouatene Volcanic Field,2.83,19.83,"Volcanic field · Mali · 700 m · last eruption undated, probably Holocene"
+In Ezzane Volc Field,10.833,23.0,Volcanic field · Algeria · last eruption unknown
+Tahalra Volcanic Field,5.0,22.67,"Pyroclastic cones · Algeria · 1467 m · last eruption undated, probably Holocene"
+Atakor Volcanic Field,5.83,23.33,"Scoria cones · Algeria · 2918 m · last eruption undated, probably Holocene"
+Manzaz Volcanic Field,5.83,23.92,"Scoria cones · Algeria · 1672 m · last eruption undated, probably Holocene"
+Wau-en-Namus,17.55,25.05,Caldera · Libya · 547 m · last eruption unknown
+"Toh, Tarso",16.33,21.33,"Volcanic field · Chad · 2000 m · last eruption undated, probably Holocene"
+"Koussi, Emi",18.53,19.8,"Stratovolcano · Chad · 3415 m · last eruption undated, probably Holocene"
+"Ash Shaam, Harrat",37.583,32.333,"Volcanic field · Saudi Arabia · 1100 m · last eruption undated, probably Holocene"
+"Kishb, Harrat",41.38,22.8,"Volcanic field · Saudi Arabia · 1475 m · last eruption undated, probably Holocene"
+"Birk, Harrat al",41.63,18.37,"Volcanic field · Saudi Arabia · 587 m · last eruption undated, probably Holocene"
+Sahand,46.43,37.75,"Stratovolcano · Iran · 3707 m · last eruption undated, probably Holocene"
+Sabalan,47.835,38.268,"Stratovolcano · Iran · 4784 m · last eruption undated, probably Holocene"
+"Grille, La",43.33,-11.47,"Shield volcano · Comoros · 1087 m · last eruption undated, probably Holocene"
+Mayotte,45.17,-12.83,Shield · France · 660 m · last eruption 1964 or later
+Ambre-Bobaomby,49.15,-12.6,"Volcanic field · Madagascar · 1475 m · last eruption undated, probably Holocene"
+Nosy-Be,48.48,-13.32,"Cinder cone · Madagascar · 214 m · last eruption undated, probably Holocene"
+Ankaizina Field,48.67,-14.3,"Cinder cone · Madagascar · 2878 m · last eruption undated, probably Holocene"
+Itasy Volcanic Field,46.7,-19.033,Scoria cone · Madagascar · 1800 m · last eruption BC (Holocene)
+Vakinankaratra,46.942,-19.85,"Cinder cone · Madagascar · 2644 m · last eruption undated, probably Holocene"
+Amsterdam Island,77.52,-37.83,"Stratovolcano · Indian Ocean · 881 m · last eruption undated, probably Holocene"
+St. Paul,77.53,-38.72,Stratovolcano · Indian Ocean · 268 m · last eruption 1700-1799
+McDonald Islands,72.6,-53.03,Complex volcano · Indian Ocean · 230 m · last eruption 1964 or later
+Whangarei,174.27,-35.75,Cinder cone · New Zealand · 397 m · last eruption unknown
+Mayor Island,176.25,-37.28,Shield volcano · New Zealand · 355 m · last eruption BC (Holocene)
+Maroa,176.08,-38.42,Caldera · New Zealand · 897 m · last eruption AD 1-1499
+Clark,177.839,-36.446,"Submarine volcano · New Zealand · -860 m · last eruption undated, probably Holocene"
+Tangaroa,178.028,-36.321,"Submarine volcano · New Zealand · -600 m · last eruption undated, probably Holocene"
+Rumble II West,178.527,-35.353,"Submarine volcano · New Zealand · -1200 m · last eruption undated, probably Holocene"
+Wright,-179.18,-31.85,"Submarine volcanoes · New Zealand · -900 m · last eruption undated, probably Holocene"
+Havre Seamount,-179.033,-31.08,Submarine · New Zealand · -897 m · last eruption 1964 or later
+Macauley,-178.475,-30.21,"Caldera · New Zealand · 238 m · last eruption undated, probably Holocene · last significant eruption 4360 BC (VEI 6)"
+Giggenbach,-178.712,-30.036,"Submarine volcano · New Zealand · -65 m · last eruption undated, probably Holocene"
+Unnamed,-177.02,-24.8,"Submarine volcano · Tonga · -385 m · last eruption undated, probably Holocene"
+Unnamed,-175.75,-21.15,"Submarine volcano · Tonga · -65 m · last eruption undated, probably Holocene"
+Kao,-175.016,-19.668,"Stratovolcano · Tonga · 1009 m · last eruption undated, probably Holocene"
+Unnamed,-174.365,-18.325,Submarine volcano · Tonga · -40 m · last eruption 1964 or later
+Tafahi,-173.72,-15.85,Submarine volcano · Tonga · 546 m · last eruption 1964 or later
+Curacoa,-173.67,-15.62,Submarine volcano · Tonga · -33 m · last eruption 1900-1963
+Dugong,-175.725,-15.431,Submarine · Tonga · -1170 m · last eruption unknown
+Lobster,-176.283,-15.333,Submarine · Tonga · -1500 m · last eruption unknown
+Niuatahi,-174.003,-15.379,Caldera · Tonga · -1270 m · last eruption unknown
+Ta'u,-169.454,-14.23,"Shield volcano · United States · 931 m · last eruption undated, probably Holocene"
+Malumalu,-169.787,-14.601,Stratovolcano · United States · -145 m · last eruption unknown
+Blup Blup,144.605,-3.507,"Stratovolcano · Papua New Guinea · 402 m · last eruption undated, probably Holocene"
+Kadovar,144.588,-3.608,"Stratovolcano · Papua New Guinea · 365 m · last eruption undated, probably Holocene · last significant eruption 9 Feb 2018 (VEI 2)"
+Boisa,144.963,-3.994,"Stratovolcano · Papua New Guinea · 240 m · last eruption undated, probably Holocene"
+Hankow Reef,146.717,-4.883,Unknown · Papua New Guinea · -5 m · last eruption unknown
+Unnamed,148.57,-5.2,Submarine volcano · Papua New Guinea · 0 m · last eruption unknown
+Mundua,149.339,-4.624,"Complex volcano · Papua New Guinea · 171 m · last eruption undated, probably Holocene"
+Lolo,150.509,-5.466,Stratovolcano · Papua New Guinea · 796 m · last eruption unknown
+Unnamed,150.85,-4.75,Submarine volcano · Papua New Guinea · 0 m · last eruption unknown
+Crater Mountain,145.08,-6.58,Stratovolcano · Papua New Guinea · 3233 m · last eruption unknown
+Yelia,145.858,-7.05,Stratovolcano · Papua New Guinea · 3384 m · last eruption unknown
+Koranga,146.708,-7.33,"Explosion crater · Papua New Guinea · 1500 m · last eruption undated, probably Holocene"
+Madilogo,147.57,-9.2,"Pyroclastic cone · Papua New Guinea · 850 m · last eruption undated, probably Holocene"
+Hydrographers Range,148.37,-9.0,"Stratovolcano · Papua New Guinea · 1915 m · last eruption undated, probably Holocene"
+Managlase Plateau,148.33,-9.08,"Volcanic field · Papua New Guinea · 1342 m · last eruption undated, probably Holocene"
+Sessagara,149.151,-9.549,"Unknown · Papua New Guinea · 493 m · last eruption undated, probably Holocene"
+Goodenough,150.246,-9.358,"Volcanic field · Papua New Guinea · 220 m · last eruption undated, probably Holocene"
+Billy Mitchell,155.225,-6.09,Pyroclastic shield · Papua New Guinea · 1544 m · last eruption 1500-1699 · last significant eruption 1580 (VEI 6)
+Takuan Group,155.608,-6.442,"Volcanic complex · Papua New Guinea · 2210 m · last eruption undated, probably Holocene"
+Kana Keoki,157.03,-8.75,"Submarine volcano · Solomon Is. · -700 m · last eruption undated, probably Holocene"
+Coleman Seamount,157.16,-8.841,"Submarine volcano · Solomon Is. · -717 m · last eruption undated, probably Holocene"
+Unnamed,158.03,-8.92,"Submarine volcanoes · Solomon Is. · -240 m · last eruption undated, probably Holocene"
+Gallego,159.73,-9.35,Volcanic field · Solomon Is. · 1000 m · last eruption unknown
+Motlav,167.67,-13.67,"Stratovolcano · Vanuatu · 411 m · last eruption undated, probably Holocene"
+Mere Lava,168.05,-14.45,"Stratovolcano · Vanuatu · 1028 m · last eruption undated, probably Holocene"
+Nguna-Emau,168.353,-17.452,"Stratovolcano · Vanuatu · 589 m · last eruption undated, probably Holocene"
+Gemini-Oscostar,170.13,-20.957,Submarine volcano · Vanuatu · -33 m · last eruption 1964 or later
+McBride Volcanic Province,144.567,-18.367,Volcanic field · Australia · 1020 m · last eruption BC (Holocene)
+Narcondum,94.28,13.43,"Stratovolcano · India · 710 m · last eruption undated, probably Holocene"
+Imun,98.93,2.15,Unknown · Indonesia · 1505 m · last eruption unknown
+Lubukraya,99.209,1.478,Stratovolcano · Indonesia · 1862 m · last eruption unknown
+Malintang,99.67,0.47,"Stratovolcano · Indonesia · 1983 m · last eruption undated, probably Holocene"
+Sarik-Gajah,100.189,0.074,Pyroclastic cone · Indonesia · 737 m · last eruption unknown
+Hutapanjang,101.6,-2.33,"Stratovolcano · Indonesia · 2021 m · last eruption undated, probably Holocene"
+Hutapanjang,101.6,-2.333,"Stratovolcano · Indonesia · 2021 m · last eruption undated, probably Holocene"
+Pendan,102.02,-2.82,"Unknown · Indonesia · 0 m · last eruption undated, probably Holocene"
+Patah,103.306,-4.257,Unknown · Indonesia · 2836 m · last eruption unknown
+Ranau,103.925,-4.871,Caldera · Indonesia · 1854 m · last eruption unknown
+Malabar,107.65,-7.13,Stratovolcano · Indonesia · 2343 m · last eruption unknown
+Tampomas,107.961,-6.764,"Stratovolcano · Indonesia · 1690 m · last eruption undated, probably Holocene"
+Telomoyo,110.4,-7.362,"Stratovolcano · Indonesia · 1864 m · last eruption undated, probably Holocene"
+Muria,110.88,-6.62,Stratovolcano · Indonesia · 1625 m · last eruption BC (Holocene)
+Kawi-Butak,112.45,-7.92,"Stratovolcano · Indonesia · 2651 m · last eruption undated, probably Holocene"
+Penanggungan,112.62,-7.616,"Stratovolcano · Indonesia · 1631 m · last eruption undated, probably Holocene"
+Malang Plain,112.68,-8.02,"Maar · Indonesia · 680 m · last eruption undated, probably Holocene"
+Lurus,113.58,-7.7,Complex volcano · Indonesia · 539 m · last eruption unknown
+Baluran,114.37,-7.85,Stratovolcano · Indonesia · 1247 m · last eruption unknown
+Buyan-Bratan,115.133,-8.283,"Caldera · Indonesia · 2244 m · last eruption undated, probably Holocene"
+Ranakah,120.53,-8.637,Lava dome · Indonesia · 2288 m · last eruption 1964 or later
+Tarakan,127.825,1.832,"Pyroclastic cone · Indonesia · 317 m · last eruption undated, probably Holocene"
+Jailolo,127.439,1.08,"Stratovolcano · Indonesia · 993 m · last eruption undated, probably Holocene"
+Hiri,127.32,0.9,"Stratovolcano · Indonesia · 630 m · last eruption undated, probably Holocene"
+Kie Matubu,127.403,0.662,"Stratovolcano · Indonesia · 1713 m · last eruption undated, probably Holocene"
+Mare,127.4,0.57,"Unknown · Indonesia · 308 m · last eruption undated, probably Holocene"
+Moti,127.411,0.454,"Stratovolcano · Indonesia · 927 m · last eruption undated, probably Holocene"
+Tigalalu,127.42,0.07,"Unknown · Indonesia · 422 m · last eruption undated, probably Holocene"
+Amasing,127.496,-0.525,"Stratovolcano · Indonesia · 1006 m · last eruption undated, probably Holocene"
+Bibinoi,127.725,-0.761,"Stratovolcano · Indonesia · 932 m · last eruption undated, probably Holocene"
+Melebingoy,124.892,6.113,Stratovolcano · Philippines · 1824 m · last eruption 1500-1699 · last significant eruption 6 Sep 1995: 60 deaths
+Leonard Range,126.047,7.382,"Stratovolcano · Philippines · 1080 m · last eruption undated, probably Holocene"
+Kalatungan,124.8,7.95,"Stratovolcano · Philippines · 2824 m · last eruption undated, probably Holocene"
+Malindang,123.63,8.22,"Stratovolcano · Philippines · 2404 m · last eruption undated, probably Holocene"
+Balatocan,124.92,8.8,"Compound volcano · Philippines · 2450 m · last eruption undated, probably Holocene"
+Masaraga,123.598,13.31,"Stratovolcano · Philippines · 1294 m · last eruption undated, probably Holocene"
+Iriga,123.451,13.458,Stratovolcano · Philippines · 1138 m · last eruption 1500-1699
+Isarog,123.38,13.658,"Stratovolcano · Philippines · 1966 m · last eruption undated, probably Holocene"
+Malindig,122.018,13.24,"Stratovolcano · Philippines · 1157 m · last eruption undated, probably Holocene"
+Mariveles,120.482,14.527,Stratovolcano · Philippines · 1388 m · last eruption BC (Holocene)
+Natib,120.4,14.72,Stratovolcano · Philippines · 1253 m · last eruption unknown
+Pinatubo,120.35,15.13,Stratovolcano · Philippines · 1486 m · last eruption 1964 or later · last significant eruption 4 Oct 1993: 14 deaths
+Arayat,120.742,15.2,"Stratovolcano · Philippines · 1026 m · last eruption undated, probably Holocene"
+Amorong,120.805,15.828,"Unknown · Philippines · 376 m · last eruption undated, probably Holocene"
+Santo Tomas,120.55,16.33,Stratovolcano · Philippines · 2260 m · last eruption unknown
+Patoc,120.98,17.147,"Stratovolcano · Philippines · 1865 m · last eruption undated, probably Holocene"
+Ambalatungan Group,121.1,17.32,"Compound volcano · Philippines · 2329 m · last eruption undated, probably Holocene · last significant eruption 1952 (VEI 1): 12 deaths"
+Hainan Volcanic Field,110.229,19.905,Pyroclastic cones · China · 196 m · last eruption 1900-1963
+Unnamed,132.25,19.17,Submarine volcano · Taiwan · -10 m · last eruption unknown
+Kueishantao,121.953,24.841,"Stratovolcano · Taiwan · 361 m · last eruption Quaternary, before the Holocene"
+Tatun Volcanic Group,121.553,25.178,"Stratovolcano · China · 1120 m · last eruption Quaternary, before the Holocene"
+Yokoatejima,128.997,28.797,"Stratovolcano · Japan · 495 m · last eruption undated, probably Holocene"
+Akusekijima,129.594,29.465,Stratovolcanoes · Japan · 555 m · last eruption unknown
+Kuchino-shima,129.93,29.97,Stratovolcano · Japan · 627 m · last eruption BC (Holocene)
+Kuchinoshima,129.926,29.968,Stratovolcanoes · Japan · 628 m · last eruption AD 1-1499
+Yonemaru-Sumiyoshiike,130.592,31.771,Maar · Japan · 40 m · last eruption BC (Holocene)
+Fukue,128.849,32.657,Shield volcanoes · Japan · 315 m · last eruption BC (Holocene)
+Abu,131.517,34.483,Shield volcano · Japan · 641 m · last eruption unknown
+Sanbesan,132.622,35.141,Caldera · Japan · 1126 m · last eruption BC (Holocene)
+Oki-Dogo,133.334,36.176,"Shield volcano · Japan · 151 m · last eruption undated, probably Holocene"
+Yokodake,138.32,36.087,"Stratovolcano · Japan · 2480 m · last eruption undated, probably Holocene"
+Akandanayama,137.573,36.2,Stratovolcano · Japan · 2109 m · last eruption unknown
+Washiba-Kumonotaira,137.594,36.408,Shield volcano · Japan · 2924 m · last eruption BC (Holocene)
+Shiga,138.519,36.688,"Shield volcano · Japan · 2041 m · last eruption undated, probably Holocene"
+Harunasan,138.851,36.477,Stratovolcano · Japan · 1449 m · last eruption AD 1-1499
+Hiuchigatake,139.285,36.955,Stratovolcano · Japan · 2356 m · last eruption 1500-1699
+Nantaisan,139.491,36.765,"Stratovolcano · Japan · 2486 m · last eruption undated, probably Holocene"
+Omanago Group,139.476,36.807,"Lava dome · Japan · 2341 m · last eruption undated, probably Holocene"
+Takaharayama,139.777,36.9,Stratovolcano · Japan · 1795 m · last eruption unknown
+Numazawa,139.566,37.444,Shield volcano · Japan · 835 m · last eruption BC (Holocene)
+Hijiori,140.162,38.599,Caldera · Japan · 552 m · last eruption BC (Holocene)
+Megata,139.73,39.95,Maar · Japan · 160 m · last eruption BC (Holocene)
+Towada,140.88,40.51,Caldera · Japan · 1011 m · last eruption AD 1-1499
+Toshima,139.279,34.52,Stratovolcano · Japan · 508 m · last eruption unknown
+Mikurajima,139.602,33.874,Submarine volcano · Japan · 851 m · last eruption unknown
+Kurose Hole,139.68,33.4,Submarine volcano · Japan · -114 m · last eruption unknown
+Kita-Bayonnaise,139.85,32.1,Submarine volcano · Japan · -360 m · last eruption unknown
+Sofugan,140.342,29.794,Submarine volcano · Japan · 99 m · last eruption unknown · last significant eruption 8 Oct 2023
+Suiyo Seamount,140.633,28.575,Submarine volcano · Japan · -991 m · last eruption unknown
+Mokuyo Seamount,140.572,28.327,"Submarine volcano · Japan · -933 m · last eruption undated, probably Holocene"
+Doyo Seamount,140.8,27.68,"Submarine volcano · Japan · -590 m · last eruption undated, probably Holocene"
+Nishinoshima,140.874,27.247,Caldera · Japan · 100 m · last eruption 1900-1963
+Kaikata Seamount,140.929,26.667,"Submarine volcano · Japan · -165 m · last eruption undated, probably Holocene"
+Unnamed,144.483,26.133,Submarine volcano? · Japan · -3200 m · last eruption unknown
+Kita-Fukutokutai,141.417,24.417,Submarine volcano · Japan · -73 m · last eruption unknown
+Minami-Hiyoshi,141.935,23.5,Submarine volcano · Japan · -107 m · last eruption 1964 or later
+Nikko,142.326,23.078,Submarine volcano · Japan · -392 m · last eruption unknown
+Fukujin,143.47,21.93,Submarine volcano · Japan · -217 m · last eruption 1964 or later
+Kasuga 1,143.71,21.765,Submarine volcano · Japan · -598 m · last eruption unknown
+Kasuga 2,143.637,21.6,Submarine volcano · United States · -274 m · last eruption unknown
+NW Eifuku,144.043,21.485,Submarine volcano · United States · -1535 m · last eruption unknown
+Daikoku,144.194,21.324,"Submarine volcano · Japan · -323 m · last eruption undated, probably Holocene"
+Unnamed,142.9,21.0,Submarine volcano? · United States · last eruption unknown
+Unnamed,143.2,20.3,Submarine volcano? · United States · last eruption unknown
+Ahyi,145.03,20.42,"Submarine volcano · United States · -75 m · last eruption undated, probably Holocene"
+Supply Reef,145.1,20.13,Submarine volcano · United States · -8 m · last eruption 1964 or later
+Maug Islands,145.22,20.02,"Stratovolcano · United States · 227 m · last eruption undated, probably Holocene"
+Zealandia Bank,145.85,16.88,"Stratovolcano · United States · 0 m · last eruption undated, probably Holocene · last significant eruption 29 May 2010"
+Sarigan,145.78,16.708,"Stratovolcano · United States · 538 m · last eruption undated, probably Holocene"
+South Sarigan Seamount,145.78,16.58,Submarine · United States · -184 m · last eruption 1964 or later
+East Diamante,145.67,15.93,Submarine volcano · United States · -127 m · last eruption 1964 or later
+Ruby,145.572,15.605,Submarine volcano · United States · -174 m · last eruption 1900-1963
+NW Rota-1,144.775,14.601,Submarine volcano · United States · -517 m · last eruption 1964 or later
+Mariana Back-Arc Segment at 15.5°N,144.506,15.406,Submarine · United States · -4100 m · last eruption 1964 or later
+Esan,141.166,41.805,Stratovolcano · Japan · 618 m · last eruption 1800-1899 · last significant eruption 18 Nov 1846 (VEI 1)
+Niseko,140.659,42.875,"Stratovolcano · Japan · 1308 m · last eruption undated, probably Holocene"
+Yoteizan,140.812,42.827,Stratovolcano · Japan · 1888 m · last eruption BC (Holocene)
+Kuttara,141.16,42.491,Stratovolcano · Japan · 549 m · last eruption 1800-1899
+Rishirizan,141.242,45.179,Stratovolcano · Japan · 1721 m · last eruption BC (Holocene)
+Maruyama,143.031,43.418,Lava dome · Japan · 2013 m · last eruption 1800-1899
+Shikaribetsu Group,143.08,43.28,"Lava dome · Japan · 1430 m · last eruption undated, probably Holocene"
+Mashu,144.561,43.572,Caldera · Japan · 857 m · last eruption AD 1-1499
+Rausudake,145.122,44.076,Stratovolcano · Japan · 1660 m · last eruption 1800-1899
+Tenchozan,145.086,44.044,Crater rows · Japan · 1046 m · last eruption unknown
+Ruruidake [Smirnov],146.139,44.454,"Stratovolcano · Russia · 1486 m · last eruption undated, probably Holocene"
+Moekeshiwan [Lvinaya Past],146.994,44.608,Stratovolcano · Russia · 528 m · last eruption BC (Holocene)
+Unnamed,147.019,45.022,Submarine volcano · Russia · -195 m · last eruption unknown
+Odamoisan [Tebenkov],147.918,45.028,Stratovolcano · Russia · 1208 m · last eruption unknown
+Rucharuyama [Golets-Tornyi Group],148.35,45.25,Pyroclastic cone · Russia · 442 m · last eruption unknown
+Ivao Group,149.676,45.759,"Cinder cone · Russia · 1426 m · last eruption undated, probably Holocene"
+Rudakov,149.819,45.874,Stratovolcano · Russia · 532 m · last eruption unknown
+Tri Sestry,149.92,45.93,Stratovolcano · Russia · 998 m · last eruption unknown
+Milna,151.786,46.815,"Somma volcano · Russia · 1504 m · last eruption undated, probably Holocene"
+Uratman,152.25,47.12,"Somma volcano · Russia · 678 m · last eruption undated, probably Holocene"
+Srednii,152.893,47.586,"Submarine volcano · Russia · 36 m · last eruption undated, probably Holocene"
+Shirinki,154.98,50.2,"Stratovolcano · Russia · 761 m · last eruption undated, probably Holocene"
+Lomonosov Group,155.43,50.25,"Cinder cone · Russia · 1681 m · last eruption undated, probably Holocene"
+Mashkovtsev,156.72,51.1,"Stratovolcano · Russia · 503 m · last eruption undated, probably Holocene"
+Yavinsky,156.629,51.533,"Cinder cone · Russia · 646 m · last eruption undated, probably Holocene"
+Diky Greben,156.978,51.452,Lava dome · Russia · 1040 m · last eruption AD 1-1499
+Kurile Lake,157.12,51.45,Caldera · Russia · 81 m · last eruption BC (Holocene)
+Kell,157.35,51.65,"Stratovolcano · Russia · 900 m · last eruption undated, probably Holocene"
+Belenkaya,157.27,51.75,"Stratovolcano · Russia · 892 m · last eruption undated, probably Holocene"
+Ozernoy,157.38,51.88,"Shield volcano · Russia · 562 m · last eruption undated, probably Holocene"
+Olkoviy Volcanic Group,157.53,52.02,"Volcanic field · Russia · 681 m · last eruption undated, probably Holocene"
+Khodutka,157.711,52.062,Stratovolcano · Russia · 2039 m · last eruption BC (Holocene)
+Piratkovsky,157.849,52.113,"Stratovolcano · Russia · 1322 m · last eruption undated, probably Holocene"
+Ostanets,157.322,52.146,"Shield volcano · Russia · 719 m · last eruption undated, probably Holocene"
+Otdelniy,157.435,52.221,"Shield volcano · Russia · 814 m · last eruption undated, probably Holocene"
+Golaya,157.787,52.263,"Shield volcano · Russia · 858 m · last eruption undated, probably Holocene"
+Asacha,157.827,52.355,"Pyroclastic cone · Russia · 1910 m · last eruption undated, probably Holocene"
+Visokiy,157.933,52.435,"Shield volcano · Russia · 1227 m · last eruption undated, probably Holocene"
+Unnamed,157.02,52.57,"Cinder cone · Russia · 610 m · last eruption undated, probably Holocene"
+Tolmachev Dol,157.58,52.63,"Cinder cone · Russia · 1021 m · last eruption undated, probably Holocene"
+Vilyuchinsky,158.28,52.7,Stratovolcano · Russia · 2173 m · last eruption BC (Holocene) · last significant eruption 1981
+Barkhatnaya Sopka,158.24,52.802,Lava dome · Russia · 874 m · last eruption BC (Holocene)
+Unnamed,158.52,52.92,"Shield volcano · Russia · 450 m · last eruption undated, probably Holocene"
+Unnamed,158.3,52.88,"Shield volcano · Russia · 700 m · last eruption undated, probably Holocene"
+Bolshe-Bannaya,157.78,52.9,"Lava dome · Russia · 1200 m · last eruption undated, probably Holocene"
+Veer,158.448,53.753,Stratovolcano · Russia · 520 m · last eruption BC (Holocene)
+Kostakan,158.052,53.833,Stratovolcano · Russia · 1150 m · last eruption BC (Holocene)
+Bakening,158.07,53.905,Stratovolcano · Russia · 2278 m · last eruption 1964 or later
+Zavaritsky,158.385,53.905,Cinder cones · Russia · 1567 m · last eruption BC (Holocene)
+Akademia Nauk,159.45,53.98,Stratovolcanoes · Russia · 1180 m · last eruption 1900-1963
+Schmidt,160.63,54.92,"Shield volcano · Russia · 2020 m · last eruption undated, probably Holocene"
+Vysoky,160.765,55.064,"Stratovolcano · Russia · 2129 m · last eruption undated, probably Holocene"
+Unnamed,161.75,55.92,Cinder cone · Russia · 0 m · last eruption unknown
+Udina,160.527,55.758,"Stratovolcano · Russia · 2886 m · last eruption undated, probably Holocene"
+Zimina,160.603,55.862,"Stratovolcano · Russia · 3057 m · last eruption undated, probably Holocene"
+Kamen,160.593,56.02,"Stratovolcano · Russia · 4585 m · last eruption undated, probably Holocene"
+Ushkovsky,160.509,56.113,Compound volcano · Russia · 3943 m · last eruption 1800-1899
+Piip,167.33,55.42,Submarine volcano · Russia · -300 m · last eruption BC (Holocene)
+Khangar,157.407,54.761,Stratovolcano · Russia · 1967 m · last eruption BC (Holocene)
+Cherpuk Group,157.47,55.55,Pyroclastic cones · Russia · 1868 m · last eruption BC (Holocene)
+Shisheika,161.09,57.153,Lava dome · Russia · 355 m · last eruption BC (Holocene)
+Terpuk,159.83,57.2,Shield volcano · Russia · 765 m · last eruption BC (Holocene)
+Kinenin,160.97,57.35,Maar · Russia · 583 m · last eruption AD 1-1499
+Bliznetsy,161.37,57.35,Lava cone · Russia · 265 m · last eruption BC (Holocene)
+Spokoiny,160.82,58.13,Stratovolcano · Russia · 2171 m · last eruption BC (Holocene)
+Arxan-Chaihe,120.8,47.45,Cinder cones · China · 1677 m · last eruption unknown
+Moffett,-176.747,51.944,"Stratovolcano · United States · 1196 m · last eruption undated, probably Holocene"
+Korovin,-174.166,52.381,Stratovolcano(es) · United States · 1518 m · last eruption 1964 or later
+Tana,-169.77,52.83,"Stratovolcanoes · United States · 1170 m · last eruption undated, probably Holocene"
+Dutton,-162.276,55.183,"Stratovolcano · United States · 1465 m · last eruption undated, probably Holocene"
+Stepovak Bay 2,-160.041,55.913,"Cinder cone · United States · 1323 m · last eruption undated, probably Holocene"
+Stepovak Bay 3,-160.002,55.929,Cinder cone · United States · 1555 m · last eruption unknown
+Stepovak Bay 4,-159.954,55.954,Stratovolcano · United States · 1557 m · last eruption unknown
+Stepovak Bay Group,-160.017,55.917,Volcanic field · United States · 1633 m · last eruption unknown
+Ukinrek Maars,-156.52,57.834,Maar · United States · 91 m · last eruption 1964 or later
+Unnamed,-155.411,57.87,"Lava dome · United States · 402 m · last eruption undated, probably Holocene"
+St. Paul Island,-170.213,57.167,Shield · United States · 203 m · last eruption BC (Holocene)
+Buzzard Creek,-148.433,64.062,Tuff rings · United States · 830 m · last eruption BC (Holocene)
+Gordon,-143.08,62.13,"Cinder cone · United States · 2755 m · last eruption undated, probably Holocene"
+Tuya Volcanic Field,-130.58,59.37,"Volcanic field · Canada · 2123 m · last eruption undated, probably Holocene"
+Cayley Volcanic Field,-123.28,50.12,Volcanic field · Canada · 2375 m · last eruption unknown
+Red Hill,-108.83,34.25,Volcanic field · United States · 2300 m · last eruption BC (Holocene)
+West Valley Segment,-128.64,48.78,Submarine · Canada · -2550 m · last eruption unknown
+Cobb Segment,-129.33,46.88,Submarine volcano · Pacific Ocean · -2100 m · last eruption 1964 or later
+CoAxial Segment,-129.58,46.52,Submarine · Pacific Ocean · -2400 m · last eruption 1964 or later
+Axial Seamount,-130.0,45.95,Submarine volcano · Pacific Ocean · -1410 m · last eruption 1964 or later
+North Gorda Ridge Segment,-126.78,42.67,Submarine volcano · Pacific Ocean · -3000 m · last eruption 1900-1963
+Jackson Segment,-127.05,42.15,Submarine · Pacific Ocean · -3100 m · last eruption unknown
+East Blanco Depression,-129.879,44.267,Submarine · Pacific Ocean · -3000 m · last eruption unknown
+Adams Seamount,-129.27,-25.37,Submarine · Pacific Ocean · -39 m · last eruption BC (Holocene)
+Northern EPR at 17°N,-105.32,16.55,Submarine · Pacific Ocean · -2700 m · last eruption BC (Holocene)
+Northern EPR at 16°N,-105.43,15.83,Submarine volcano · Pacific Ocean · -2300 m · last eruption BC (Holocene)
+Pinacate,-113.5,31.85,"Cinder cone · Mexico · 1183 m · last eruption undated, probably Holocene"
+San Quintin Volcanic Field,-115.996,30.468,"Cinder cone · Mexico · 260 m · last eruption undated, probably Holocene"
+"San Luis, Isla",-114.408,29.973,"Tuff cone · Mexico · 183 m · last eruption undated, probably Holocene"
+Jaraguay Volcanic Field,-114.5,29.33,"Cinder cone · Mexico · 960 m · last eruption undated, probably Holocene"
+Coronado,-113.513,29.08,"Stratovolcano · Mexico · 440 m · last eruption undated, probably Holocene"
+Guadalupe,-118.28,29.07,"Shield volcano · Mexico · 1100 m · last eruption undated, probably Holocene"
+San Borja Volcanic Field,-113.75,28.5,"Cinder cone · Mexico · 1360 m · last eruption undated, probably Holocene"
+Unnamed,-115.0,28.0,Submarine volcano · Mexico · 0 m · last eruption unknown
+"Tortuga, Isla",-111.881,27.438,"Shield volcano · Mexico · 224 m · last eruption undated, probably Holocene"
+Comondu-La Purisima,-111.92,26.0,Volcanic field · Mexico · 780 m · last eruption unknown
+Socorro,-110.95,18.78,Shield volcano · Mexico · 1050 m · last eruption 1964 or later
+Durango Volcanic Field,-104.45,24.15,"Cinder cone · Mexico · 2075 m · last eruption undated, probably Holocene"
+"Isabel, Isla",-105.886,21.848,"Stratovolcano · Mexico · 95 m · last eruption undated, probably Holocene"
+Sanganguey,-104.73,21.45,"Stratovolcano · Mexico · 2340 m · last eruption undated, probably Holocene"
+Mascota Volcanic Field,-104.817,20.567,"Shield volcano · Mexico · 2525 m · last eruption undated, probably Holocene"
+Zitacuaro-Valle de Bravo,-100.25,19.4,Stratovolcano · Mexico · 3500 m · last eruption AD 1-1499
+Jocotitlan,-99.758,19.73,Stratovolcano · Mexico · 3900 m · last eruption AD 1-1499
+Papayo,-98.7,19.308,"Lava dome · Mexico · 3600 m · last eruption undated, probably Holocene"
+Iztaccihuatl,-98.642,19.179,"Stratovolcano · Mexico · 5230 m · last eruption undated, probably Holocene"
+"Malinche, La",-98.032,19.231,Stratovolcano · Mexico · 4461 m · last eruption BC (Holocene)
+Serdan-Oriental,-97.47,19.27,"Tuff cone · Mexico · 3485 m · last eruption undated, probably Holocene"
+"Humeros, Los",-97.45,19.68,Caldera · Mexico · 3150 m · last eruption unknown
+"Atlixcos, Los",-96.527,19.81,"Shield volcano · Mexico · 775 m · last eruption undated, probably Holocene"
+Naolinco Volcanic Field,-96.75,19.67,"Pyroclastic cone · Mexico · 2000 m · last eruption undated, probably Holocene"
+Cofre de Perote,-97.15,19.492,Shield volcano · Mexico · 4282 m · last eruption AD 1-1499
+"Gloria, La",-97.25,19.33,"Volcanic field · Mexico · 3500 m · last eruption undated, probably Holocene"
+"Cumbres, Las",-97.27,19.15,Stratovolcano · Mexico · 3940 m · last eruption BC (Holocene)
+Cuilapa-Barbarena,-90.4,14.33,"Volcanic field · Guatemala · 1454 m · last eruption undated, probably Holocene"
+Jumaytepeque,-90.271,14.34,"Volcanic field · Guatemala · 1802 m · last eruption undated, probably Holocene"
+Tahual,-89.9,14.43,"Stratovolcano · Guatemala · 1716 m · last eruption undated, probably Holocene"
+San Diego,-89.48,14.27,"Volcanic field · El Salvador · 781 m · last eruption undated, probably Holocene"
+"Singuil, Cerro",-89.631,14.054,"Cinder cone · El Salvador · 926 m · last eruption undated, probably Holocene"
+Coatepeque Caldera,-89.55,13.87,"Caldera · El Salvador · 746 m · last eruption undated, probably Holocene"
+"Cinotepeque, Cerro",-89.25,14.02,"Volcanic field · El Salvador · 665 m · last eruption undated, probably Holocene"
+Guazapa,-89.12,13.9,"Stratovolcano · El Salvador · 1438 m · last eruption undated, probably Holocene"
+Apastepeque Field,-88.77,13.72,"Volcanic field · El Salvador · 700 m · last eruption undated, probably Holocene"
+Taburete,-88.532,13.435,"Stratovolcano · El Salvador · 1172 m · last eruption undated, probably Holocene"
+Usulutan,-88.471,13.419,"Stratovolcano · El Salvador · 1449 m · last eruption undated, probably Holocene"
+"Tigre, El",-88.43,13.47,"Stratovolcano · El Salvador · 1640 m · last eruption undated, probably Holocene"
+"Aramuaca, Laguna",-88.105,13.428,"Maar · El Salvador · 181 m · last eruption undated, probably Holocene"
+Apoyeque,-86.342,12.242,Pyroclastic shield · Nicaragua · 518 m · last eruption BC (Holocene) · last significant eruption 50 BC (VEI 6)
+Nejapa-Miraflores,-86.32,12.12,"Fissure vent · Nicaragua · 360 m · last eruption undated, probably Holocene"
+Granada,-85.979,11.9,"Fissure vent · Nicaragua · 250 m · last eruption undated, probably Holocene"
+Zapatera,-85.82,11.73,"Shield volcano · Nicaragua · 629 m · last eruption undated, probably Holocene"
+Esteli,-86.4,13.17,Fissure vent · Nicaragua · 899 m · last eruption unknown
+"Ciguatepe, Cerro El",-86.142,12.53,Stratovolcano · Nicaragua · 603 m · last eruption unknown
+"Lajas, Las",-85.73,12.3,Shield volcano · Nicaragua · 926 m · last eruption unknown
+Tenorio,-85.015,10.673,"Stratovolcano · Costa Rica · 1916 m · last eruption undated, probably Holocene"
+Arenal,-84.703,10.463,"Stratovolcano · Costa Rica · 1670 m · last eruption 1964 or later · last significant eruption 23 Aug 2000 (VEI 3): 2 deaths, 1 injury"
+Platanar,-84.366,10.3,"Stratovolcano · Costa Rica · 2267 m · last eruption undated, probably Holocene"
+Romeral,-75.363,5.203,Stratovolcano · Colombia · 3769 m · last eruption 1700-1799
+"Bravo, Cerro",-75.293,5.091,Stratovolcano · Colombia · 3985 m · last eruption 1700-1799
+Santa Isabel,-75.365,4.818,Shield volcano · Colombia · 4944 m · last eruption BC (Holocene)
+Sotara,-76.592,2.108,"Stratovolcano · Colombia · 4400 m · last eruption undated, probably Holocene"
+Petacas,-76.78,1.57,Lava dome · Colombia · 3280 m · last eruption unknown
+Soche,-77.58,0.552,Stratovolcano · Ecuador · 3955 m · last eruption BC (Holocene)
+Chachimbiro,-78.287,0.468,Caldera · Ecuador · 4106 m · last eruption BC (Holocene)
+Cuicocha,-78.364,0.308,Stratovolcano · Ecuador · 3246 m · last eruption unknown
+Imbabura,-78.183,0.258,Compound volcano · Ecuador · 4609 m · last eruption 1700-1799
+Mojanda,-78.27,0.13,Stratovolcanoes · Ecuador · 4263 m · last eruption unknown
+Cayambe,-77.986,0.029,Compound volcano · Ecuador · 5790 m · last eruption 1700-1799
+Pululahua,-78.49,0.046,Caldera · Ecuador · 3360 m · last eruption BC (Holocene)
+Atacazo,-78.617,-0.353,Stratovolcano · Ecuador · 4463 m · last eruption BC (Holocene)
+Chacana,-78.25,-0.375,Caldera · Ecuador · 4643 m · last eruption 1700-1799
+Aliso,-78.0,-0.53,Stratovolcano · Ecuador · 4267 m · last eruption BC (Holocene)
+Iliniza,-78.716,-0.662,"Stratovolcano · Ecuador · 5162 m · last eruption undated, probably Holocene"
+Chimborazo,-78.817,-1.469,Stratovolcano · Ecuador · 6261 m · last eruption AD 1-1499
+Licto,-78.614,-1.786,"Scoria cone · Ecuador · 3322 m · last eruption undated, probably Holocene"
+Altar,-78.42,-1.67,Stratovolcano · Ecuador · 5321 m · last eruption unknown · last significant eruption 13 Oct 2000: 13 deaths
+Ecuador,-91.546,-0.02,"Shield volcano · Ecuador · 790 m · last eruption undated, probably Holocene"
+Genovesa,-89.958,0.32,"Shield volcano · Ecuador · 64 m · last eruption undated, probably Holocene"
+Santa Cruz,-90.33,-0.62,"Shield volcano · Ecuador · 864 m · last eruption undated, probably Holocene"
+"Auquihuato, Cerro",-73.18,-15.07,"Stratovolcano · Peru · 4980 m · last eruption undated, probably Holocene"
+Sara Sara,-73.45,-15.33,"Cinder cone · Peru · 5522 m · last eruption undated, probably Holocene"
+Coropuna,-72.65,-15.52,Stratovolcano · Peru · 6377 m · last eruption 1964 or later · last significant eruption 29 May 1990 (VEI 3)
+Andahua-Orcopampa,-72.33,-15.42,"Lava dome · Peru · 4713 m · last eruption undated, probably Holocene"
+Huambo,-72.08,-15.78,"Stratovolcano · Peru · 4554 m · last eruption undated, probably Holocene"
+Sabancaya,-71.857,-15.787,Stratovolcanoes · Peru · 5960 m · last eruption 1964 or later
+"Chachani, Nevado",-71.53,-16.191,Stratovolcano · Peru · 5626 m · last eruption unknown
+"Nicholson, Cerro",-71.754,-16.261,"Cinder cone · Peru · 2525 m · last eruption undated, probably Holocene"
+Ticsani,-70.598,-16.759,"Stratovolcano · Peru · 5382 m · last eruption undated, probably Holocene"
+Taapaca,-69.5,-18.1,"Lava dome · Chile · 5860 m · last eruption undated, probably Holocene"
+Parinacota,-69.142,-18.166,Stratovolcano · Bolivia · 6336 m · last eruption unknown
+Tambo Quemado,-68.75,-18.62,Maar · Bolivia · 4215 m · last eruption unknown
+Tata Sabaya,-68.53,-19.13,Unknown · Chile · 5430 m · last eruption unknown
+"Jayu Khota, Laguna",-67.432,-19.463,"Maars · Bolivia · 3650 m · last eruption undated, probably Holocene"
+Jatun Mundo Quri Warani,-66.48,-19.78,Lava domes · Bolivia · 5438 m · last eruption unknown
+Pampa Luxsar,-68.2,-20.85,"Volcanic field · Bolivia · 5543 m · last eruption undated, probably Holocene"
+"Yumia, Cerro",-67.5,-21.5,Cone · Bolivia · 4050 m · last eruption unknown
+Sairecabur,-67.891,-22.719,"Stratovolcano · Bolivia · 5961 m · last eruption undated, probably Holocene"
+Licancabur,-67.88,-22.83,"Stratovolcano · Chile · 5916 m · last eruption undated, probably Holocene"
+Guayaques,-67.566,-22.895,"Lava dome · Bolivia · 5598 m · last eruption undated, probably Holocene"
+Purico Complex,-67.75,-23.0,"Pyroclastic shield · Chile · 5703 m · last eruption undated, probably Holocene"
+Colachi,-67.645,-23.236,"Stratovolcano · Chile · 5631 m · last eruption undated, probably Holocene"
+Acamarachi,-67.618,-23.292,Stratovolcano · Chile · 6023 m · last eruption unknown
+"Overo, Cerro",-67.67,-23.52,"Maar · Chile · 4555 m · last eruption undated, probably Holocene"
+Chiliques,-67.7,-23.58,Stratovolcano · Chile · 5778 m · last eruption unknown
+Cordon de Puntas Negras,-67.534,-23.743,"Stratovolcano · Chile · 5852 m · last eruption undated, probably Holocene"
+Miniques,-67.77,-23.82,"Stratovolcano · Chile · 5910 m · last eruption undated, probably Holocene"
+"Tujle, Cerro",-67.95,-23.83,"Stratovolcano · Chile · 3550 m · last eruption undated, probably Holocene"
+Caichinque,-67.74,-23.949,"Maar · Chile · 4458 m · last eruption undated, probably Holocene"
+Tilocalar,-68.13,-23.97,"Stratovolcano · Chile · 3109 m · last eruption undated, probably Holocene"
+"Negrillar, El",-68.25,-24.18,Pyroclastic cone · Chile · 3500 m · last eruption unknown
+Pular,-68.054,-24.188,Stratovolcano · Argentina · 6233 m · last eruption 1964 or later
+Socompa,-68.246,-24.396,Stratovolcano · Argentina · 6031 m · last eruption BC (Holocene)
+"Negrillar, La",-68.59,-24.319,Pyroclastic cone · Chile · 4220 m · last eruption unknown
+Corrida de Cori Volcanic Field,-68.367,-25.083,"Stratovolcano · Argentina · 5451 m · last eruption undated, probably Holocene"
+Cordon del Azufre,-68.521,-25.336,"Complex volcano · Argentina · 5481 m · last eruption undated, probably Holocene"
+"Bayo Gorbea, Cerro",-68.588,-25.414,"Complex volcano · Argentina · 5413 m · last eruption undated, probably Holocene"
+"Nevada, Sierra",-68.58,-26.48,"Stratovolcano · Argentina · 6173 m · last eruption undated, probably Holocene"
+Falso Azufre,-68.37,-26.8,"Scoria cone · Argentina · 5906 m · last eruption undated, probably Holocene"
+"Incahuasi, Nevado de",-68.296,-27.033,"Complex volcano · Argentina · 6638 m · last eruption undated, probably Holocene"
+"Solo, El",-68.713,-27.105,"Complex volcano · Argentina · 6205 m · last eruption undated, probably Holocene"
+Unnamed,-68.266,-25.078,Pyroclastic cone · Argentina · 4652 m · last eruption unknown
+Rapa Nui,-109.356,-27.114,"Shield volcanoes · Chile · 501 m · last eruption undated, probably Holocene"
+Maipo,-69.832,-34.164,Caldera · Argentina · 5323 m · last eruption 1900-1963
+Palomo,-70.295,-34.608,"Stratovolcano · Chile · 4860 m · last eruption undated, probably Holocene"
+"Atuel, Caldera del",-69.921,-34.592,"Caldera · Argentina · 5189 m · last eruption undated, probably Holocene"
+Risco Plateado,-69.981,-34.917,Stratovolcano · Argentina · 4999 m · last eruption unknown
+Infiernillo,-69.9,-35.123,"Lava dome · Chile · 3007 m · last eruption undated, probably Holocene"
+Calabozos,-70.496,-35.558,"Caldera · Chile · 3508 m · last eruption undated, probably Holocene"
+"Maule, Laguna del",-70.492,-36.058,"Stratovolcano · Chile · 2162 m · last eruption undated, probably Holocene"
+San Pedro-Pellado,-70.849,-35.989,"Stratovolcano · Chile · 3621 m · last eruption undated, probably Holocene"
+"Longavi, Nevado de",-71.164,-36.196,"Stratovolcano · Chile · 3175 m · last eruption undated, probably Holocene"
+"Blancas, Lomas",-71.009,-36.286,"Stratovolcano · Chile · 2268 m · last eruption undated, probably Holocene"
+"Resago, Volcan",-70.903,-36.461,"Cinder cone · Chile · 1890 m · last eruption undated, probably Holocene"
+Payun Matru,-69.241,-36.422,"Shield volcano · Argentina · 3715 m · last eruption undated, probably Holocene"
+Domuyo,-70.432,-36.638,Stratovolcano · Argentina · 4702 m · last eruption unknown
+Tromen,-70.03,-37.142,"Stratovolcano · Argentina · 3978 m · last eruption undated, probably Holocene"
+Tromen Volcanic Plateau,-70.033,-37.144,"Pyroclastic cone · Argentina · 4114 m · last eruption undated, probably Holocene"
+Puesto Cortaderas,-69.617,-37.567,"Pyroclastic cone · Argentina · 970 m · last eruption undated, probably Holocene"
+Trolon,-70.906,-37.738,Lava domes · Argentina · 2360 m · last eruption unknown
+Callaqui,-71.45,-37.92,Stratovolcano · Chile · 3164 m · last eruption 1964 or later
+"Mariñaqui, Laguna",-71.167,-38.255,"Stratovolcano · Chile · 2108 m · last eruption undated, probably Holocene"
+Tolhuaca,-71.645,-38.31,"Stratovolcano · Chile · 2739 m · last eruption undated, probably Holocene"
+Tralihue,-70.898,-38.509,"Cinder cone · Chile · 2448 m · last eruption undated, probably Holocene"
+"Blanca, Laguna",-70.37,-39.02,Volcanic field · Argentina · 1700 m · last eruption unknown
+Sollipulli,-71.52,-38.97,Caldera · Chile · 2282 m · last eruption AD 1-1499
+Caburgua-Huelemolle,-71.75,-39.25,Cinder cone · Chile · 1652 m · last eruption BC (Holocene)
+Quetrupillan,-71.722,-39.496,Caldera · Chile · 2360 m · last eruption 1800-1899
+Lanin,-71.502,-39.637,"Stratovolcano · Argentina · 3776 m · last eruption undated, probably Holocene"
+Huanquihue Group,-71.58,-39.887,"Pyroclastic cone · Argentina · 2189 m · last eruption undated, probably Holocene"
+"Pantojo, Cerro",-71.95,-40.77,"Stratovolcano · Chile · 1897 m · last eruption undated, probably Holocene"
+Antillanca Volcanic Complex,-72.15,-40.783,"Stratovolcano · Chile · 1979 m · last eruption undated, probably Holocene"
+Tronador,-71.885,-41.157,Stratovolcano · Chile · 3478 m · last eruption unknown
+Cayutue-La Vigueria,-72.27,-41.3,Pyroclastic cones · Chile · 506 m · last eruption BC (Holocene)
+Cayute-La Vigueria,-72.27,-41.25,"Pyroclastic cone · Chile · 506 m · last eruption undated, probably Holocene"
+Yate,-72.396,-41.755,"Stratovolcano · Chile · 2187 m · last eruption undated, probably Holocene"
+Hornopiren,-72.431,-41.874,Stratovolcano · Chile · 1572 m · last eruption unknown
+Apagado,-72.58,-41.88,"Cinder cone · Argentina · 1210 m · last eruption undated, probably Holocene"
+Crater Basalt Volcanic Field,-70.194,-42.018,"Cinder cones · Argentina · 1344 m · last eruption undated, probably Holocene"
+Chaiten,-72.651,-42.835,Caldera · Chile · 1122 m · last eruption 1964 or later · last significant eruption 2 May 2008 (VEI 4): 1 death
+Corcovado,-72.794,-43.189,Stratovolcanoes · Chile · 1826 m · last eruption BC (Holocene)
+Palena Volcanic Group,-72.83,-43.42,Stratovolcano · Chile · 2991 m · last eruption 1800-1899
+Melimoyu,-72.88,-44.08,"Cinder cone · Chile · 2400 m · last eruption undated, probably Holocene"
+Puyuhuapi,-72.53,-44.3,"Stratovolcano · Chile · 524 m · last eruption undated, probably Holocene"
+Mentolat,-73.08,-44.7,"Cinder cone · Chile · 1660 m · last eruption undated, probably Holocene"
+Cay,-72.984,-45.059,Stratovolcano · Chile · 2090 m · last eruption unknown
+Maca,-73.17,-45.1,"Stratovolcano · Chile · 2960 m · last eruption undated, probably Holocene"
+"Hudson, Cerro",-72.97,-45.9,Stratovolcano · Chile · 1905 m · last eruption 1964 or later · last significant eruption 8 Aug 1991 (VEI 5)
+Río Murta,-72.667,-46.167,Pyroclastic cones · Chile · last eruption unknown
+Arenales,-73.483,-47.2,Stratovolcano · Chile · 3437 m · last eruption 1900-1963
+"Viedma, Volcan",-73.28,-49.358,Subglacial volcano · Argentina · 1300 m · last eruption 1964 or later
+Aguilera,-73.75,-50.33,Stratovolcano · Chile · 2546 m · last eruption BC (Holocene)
+Reclus,-73.58,-50.964,Stratovolcano · Chile · 1403 m · last eruption BC (Holocene)
+Meullin,-73.05,-45.22,Volcanic field · Chile · 1080 m · last eruption unknown
+"Watt, Morne",-61.305,15.307,Stratovolcanoes · Dominica · 1224 m · last eruption 1900-1963
+Eldey,-23.0,63.733,Submarine · Iceland · 70 m · last eruption 1900-1963
+Fagradalsfjall,-22.258,63.895,Fissure vent · Iceland · 250 m · last eruption 1964 or later
+Hromundartindur,-21.333,64.083,Stratovolcano · Iceland · 550 m · last eruption unknown
+Thordarhyrna,-17.617,64.267,Stratovolcano · Iceland · 1650 m · last eruption 1900-1963
+Heidarspordar,-16.817,65.583,Fissure vent · Iceland · 490 m · last eruption BC (Holocene)
+Snaefell,-15.56,64.798,Stratovolcano · Iceland · 1833 m · last eruption unknown
+Flores,-31.216,39.462,Stratovolcano · Portugal · 914 m · last eruption BC (Holocene)
+Corvo,-31.111,39.699,"Stratovolcano · Portugal · 718 m · last eruption undated, probably Holocene"
+Picos Fissural Volcanic System,-25.67,37.78,Pyroclastic cone · Portugal · 350 m · last eruption 1500-1699
+Trindade,-29.331,-20.514,"Stratovolcano · Atlantic Ocean · 600 m · last eruption undated, probably Holocene"
+Walvis Ridge at 33°S,-5.22,-32.958,Submarine · Atlantic Ocean · -1200 m · last eruption 1964 or later
+Nightingale Island,-12.48,-37.42,Stratovolcano · United Kingdom · 365 m · last eruption 1964 or later
+Young Island,162.47,-66.42,"Stratovolcano · Antarctica · 1340 m · last eruption undated, probably Holocene"
+Sturge Island,164.83,-67.4,Stratovolcano · Antarctica · 1167 m · last eruption unknown
+"Pleiades, The",165.5,-72.67,Stratovolcano · Antarctica · 3040 m · last eruption BC (Holocene)
+Unnamed,164.58,-73.45,Scoria cone · Antarctica · 2987 m · last eruption unknown
+Melbourne,164.7,-74.35,Stratovolcano · Antarctica · 2732 m · last eruption 1700-1799
+Unnamed,163.0,-76.83,Submarine volcano · Antarctica · -500 m · last eruption unknown
+Morning,163.53,-78.5,"Shield volcano · Antarctica · 2723 m · last eruption undated, probably Holocene"
+Royal Society Range,163.33,-78.25,Cinder cone · Antarctica · 3000 m · last eruption unknown
+Berlin,-136.0,-76.05,"Shield volcano · Antarctica · 3478 m · last eruption undated, probably Holocene"
+Andrus,-132.33,-75.8,Shield volcano · Antarctica · 2978 m · last eruption unknown
+Waesche,-126.88,-77.17,Shield volcano · Antarctica · 3292 m · last eruption unknown
+Siple,-126.67,-73.43,Shield volcano · Antarctica · 3110 m · last eruption unknown
+Toney Mountain,-115.83,-75.8,Shield volcano · Antarctica · 3595 m · last eruption unknown
+Takahe,-112.08,-76.28,Shield volcano · Antarctica · 3460 m · last eruption BC (Holocene)
+Hudson Mountains,-99.42,-74.33,Stratovolcano · Antarctica · 749 m · last eruption unknown
+Peter I Island,-90.58,-68.85,"Shield volcano · Antarctica · 1640 m · last eruption undated, probably Holocene"
+Penguin Island,-57.93,-62.1,Stratovolcano · Antarctica · 180 m · last eruption 1900-1963
+Paulet,-55.78,-63.579,"Cinder cone · Antarctica · 353 m · last eruption undated, probably Holocene"
+Montagu Island,-26.374,-58.445,Shield volcano · Antarctica · 1370 m · last eruption 1964 or later
+Mount Haddington Volc Field,-57.75,-64.15,Shield · Antarctica · 1630 m · last eruption unknown
+Melville,-57.67,-62.02,Stratovolcano · Antarctica · 549 m · last eruption unknown

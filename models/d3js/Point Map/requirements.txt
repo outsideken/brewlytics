@@ -1,0 +1,3 @@
+# What the brew script needs (brew provides them; listed for local runs and CI).
+pandas
+shapely
