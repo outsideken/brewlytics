@@ -118,7 +118,12 @@ def test_feed_script_reads_the_snapshot():
     assert list(table['time']) == sorted(table['time'], reverse=True)
     # brew writes the table to parquet, one type per column: a number column with a blank fails there
     assert all(table[c].map(type).eq(str).all() for c in table.columns)
-    pytest.importorskip('pyarrow').Table.from_pandas(table)
+
+
+def test_feed_table_converts_to_arrow_as_brew_stores_it():
+    pa = pytest.importorskip('pyarrow')
+    out = run_feed_script({'Feed URL': (FEED_SCRIPT.parent / 'usgs_all_month.geojson.gz').as_uri()})
+    pa.Table.from_pandas(out.table)
 
 
 @pytest.mark.parametrize('feed', ['all_year', 'big_day', 'day'])

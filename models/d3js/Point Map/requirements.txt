@@ -1,3 +1,3 @@
-# What the brew script needs (brew provides them; listed for local runs and CI).
+# What the brew script needs, for local runs and CI (whether brew has shapely is not yet checked).
 pandas
 shapely
