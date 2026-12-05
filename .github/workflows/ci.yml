@@ -79,8 +79,8 @@ jobs:
       - name: Test
         run: python -m pytest -v tests
 
-  d3js-point-map:
-    name: d3js Point Map (${{ matrix.name }})
+  d3js-bubble-map:
+    name: d3js Bubble Map (${{ matrix.name }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -96,7 +96,7 @@ jobs:
             requirements: requirements-floor.txt
     defaults:
       run:
-        working-directory: models/d3js/Point Map
+        working-directory: models/d3js/Bubble Map
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

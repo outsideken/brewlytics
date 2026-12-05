@@ -122,7 +122,7 @@ def test_feed_script_reads_the_snapshot():
 
 def test_feed_script_passes_the_configuration_on_with_icod_from_the_feed():
     # the example's params.json is the whole model's configuration: the feed script reads Feed / Feed URL
-    # and passes everything on, so its output can be wired straight into the Point Map's List input
+    # and passes everything on, so its output can be wired straight into the Bubble Map's List input
     params = json.loads((EXAMPLES / 'usgs_earthquakes' / 'params.json').read_text(encoding='utf-8'))
     given = {**params, 'ICOD': '2020-01-01', 'Feed URL': (FEED_SCRIPT.parent / 'usgs_all_month.geojson.gz').as_uri()}
     passed = json.loads(run_feed_script(given).string)
@@ -158,7 +158,7 @@ def test_feed_script_names_a_bad_feed(feed):
 EXAMPLE_WORDS = re.compile(r'earthquake|quake|usgs|magnitude|seismic|volcan|tsunami|pager|noaa', re.IGNORECASE)
 
 
-@pytest.mark.parametrize('name', ['d3_point_map.py', 'run_local.py', 'template/points.csv', 'template/context.csv',
+@pytest.mark.parametrize('name', ['d3_bubble_map.py', 'run_local.py', 'template/points.csv', 'template/context.csv',
                                   'template/areas.csv', 'template/params.json'])
 def test_reusable_files_are_dataset_agnostic(name):
     hits = sorted({m.group(0).lower() for m in EXAMPLE_WORDS.finditer((HERE / name).read_text())})
