@@ -1,0 +1,1018 @@
+FID,station,field,was,now,why
+1,Pascagoula,Country,USA,United States,"current common English name, no abbreviation"
+1,Pascagoula,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+2,Freeport,Country,USA,United States,"current common English name, no abbreviation"
+2,Freeport,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+3,Maputo,ISO3,,MOZ,added: the ISO 3166-1 alpha-3 code of the country
+4,Mtunzini,ISO3,,ZAF,added: the ISO 3166-1 alpha-3 code of the country
+5,Toliara,ISO3,,MDG,added: the ISO 3166-1 alpha-3 code of the country
+6,Dar es Salaam,ISO3,,TZA,added: the ISO 3166-1 alpha-3 code of the country
+7,Mombasa,ISO3,,KEN,added: the ISO 3166-1 alpha-3 code of the country
+8,Djibouti,Country,Republic of Djibouti,Djibouti,one spelling per country
+8,Djibouti,ISO3,,DJI,added: the ISO 3166-1 alpha-3 code of the country
+9,Jeddah,ISO3,,SAU,added: the ISO 3166-1 alpha-3 code of the country
+10,Ras Sudar,Name,Ras Sudar,Ras Sudr,misspelt
+10,Ras Sudar,ISO3,,EGY,added: the ISO 3166-1 alpha-3 code of the country
+11,Marseille,ISO3,,FRA,added: the ISO 3166-1 alpha-3 code of the country
+12,Mumbai,ISO3,,IND,added: the ISO 3166-1 alpha-3 code of the country
+13,London,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+14,Sesimbra,ISO3,,PRT,added: the ISO 3166-1 alpha-3 code of the country
+15,Chipiona,ISO3,,ESP,added: the ISO 3166-1 alpha-3 code of the country
+16,Buenavista,Country,Spain (Canary Islands),Spain,one spelling per country
+16,Buenavista,ISO3,,ESP,added: the ISO 3166-1 alpha-3 code of the country
+17,Dakar,ISO3,,SEN,added: the ISO 3166-1 alpha-3 code of the country
+18,Abidjan,Country,Cote d'Ivoire,Côte d'Ivoire,official spelling
+18,Abidjan,ISO3,,CIV,added: the ISO 3166-1 alpha-3 code of the country
+19,Accra,ISO3,,GHA,added: the ISO 3166-1 alpha-3 code of the country
+20,Cotonou,ISO3,,BEN,added: the ISO 3166-1 alpha-3 code of the country
+21,Lagos,ISO3,,NGA,added: the ISO 3166-1 alpha-3 code of the country
+22,Douala,ISO3,,CMR,added: the ISO 3166-1 alpha-3 code of the country
+23,Libreville,ISO3,,GAB,added: the ISO 3166-1 alpha-3 code of the country
+24,Cacuaco,ISO3,,AGO,added: the ISO 3166-1 alpha-3 code of the country
+25,Melkbosstrand,ISO3,,ZAF,added: the ISO 3166-1 alpha-3 code of the country
+26,Saint-Paul,Country,Reunion,Réunion,official spelling
+26,Saint-Paul,ISO3,,REU,added: the ISO 3166-1 alpha-3 code of the country
+27,Baie du Jacotet,ISO3,,MUS,added: the ISO 3166-1 alpha-3 code of the country
+28,Penang,ISO3,,MYS,added: the ISO 3166-1 alpha-3 code of the country
+29,Al Fujaurah,Name,Al Fujaurah,Al Fujairah,misspelt
+29,Al Fujaurah,Country,UAE,United Arab Emirates,"current common English name, no abbreviation"
+29,Al Fujaurah,ISO3,,ARE,added: the ISO 3166-1 alpha-3 code of the country
+30,Port Sudan,ISO3,,SDN,added: the ISO 3166-1 alpha-3 code of the country
+31,Massawa,ISO3,,ERI,added: the ISO 3166-1 alpha-3 code of the country
+32,Mogadishu,ISO3,,SOM,added: the ISO 3166-1 alpha-3 code of the country
+33,Swakopmunt,Name,Swakopmunt,Swakopmund,misspelt
+33,Swakopmunt,ISO3,,NAM,added: the ISO 3166-1 alpha-3 code of the country
+34,Luanda,ISO3,,AGO,added: the ISO 3166-1 alpha-3 code of the country
+35,Pointe-Noire,Name,Pointe-Noire,Muanda,"named for a place it is not at: Pointe-Noire is in the Republic of the Congo; the point is at Muanda, where WACS lands in the DR Congo"
+35,Pointe-Noire,Country,Muanda,Democratic Republic of the Congo,"a country, not a town"
+35,Pointe-Noire,ISO3,,COD,added: the ISO 3166-1 alpha-3 code of the country
+36,Lomé,ISO3,,TGO,added: the ISO 3166-1 alpha-3 code of the country
+37,Cape Verde,Name,Cape Verde,Praia,named for a place it is not at: Cape Verde is the country; the point is at Praia
+37,Cape Verde,Country,Praia da Quebra Canela,Cabo Verde,"a beach in Praia, not a country; Cabo Verde is the official name since 2013"
+37,Cape Verde,ISO3,,CPV,added: the ISO 3166-1 alpha-3 code of the country
+38,Casablanca,ISO3,,MAR,added: the ISO 3166-1 alpha-3 code of the country
+39,Nouakchott,ISO3,,MRT,added: the ISO 3166-1 alpha-3 code of the country
+40,Banjul,Country, The Gambia,Gambia,one spelling per country
+40,Banjul,ISO3,,GMB,added: the ISO 3166-1 alpha-3 code of the country
+41,Conkary,Name,Conkary,Conakry,misspelt
+41,Conkary,ISO3,,GIN,added: the ISO 3166-1 alpha-3 code of the country
+42,Freetown,ISO3,,SLE,added: the ISO 3166-1 alpha-3 code of the country
+43,Monrovia,ISO3,,LBR,added: the ISO 3166-1 alpha-3 code of the country
+44,Vigo,ISO3,,ESP,added: the ISO 3166-1 alpha-3 code of the country
+45,El Medano,Name,El Medano,El Médano,"local spelling, with its accents"
+45,El Medano,ISO3,,ESP,added: the ISO 3166-1 alpha-3 code of the country
+46,Funchal,Country,Madeira Islands,Portugal,"a country, not islands"
+46,Funchal,ISO3,,PRT,added: the ISO 3166-1 alpha-3 code of the country
+47,Norden,ISO3,,DEU,added: the ISO 3166-1 alpha-3 code of the country
+48,Katwijk,ISO3,,NLD,added: the ISO 3166-1 alpha-3 code of the country
+49,Saint-Valery-en-Caux,ISO3,,FRA,added: the ISO 3166-1 alpha-3 code of the country
+50,Widemouth Bay,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+51,Tuckerton,Country,USA,United States,"current common English name, no abbreviation"
+51,Tuckerton,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+52,Pennant Point,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+53,Vestmannaeyjar,ISO3,,ISL,added: the ISO 3166-1 alpha-3 code of the country
+54,Tjørnuvík,ISO3,,FRO,added: the ISO 3166-1 alpha-3 code of the country
+55,Redcar,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+56,Westerland,ISO3,,DEU,added: the ISO 3166-1 alpha-3 code of the country
+57,Blaabjerg,Name,Blaabjerg,Blåbjerg,"local spelling, with its accents"
+57,Blaabjerg,ISO3,,DNK,added: the ISO 3166-1 alpha-3 code of the country
+58,Lannion,ISO3,,FRA,added: the ISO 3166-1 alpha-3 code of the country
+59,Shirley,Country,USA,United States,"current common English name, no abbreviation"
+59,Shirley,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+60,Manasquan,Country,USA,United States,"current common English name, no abbreviation"
+60,Manasquan,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+61,Bellport,Country,USA,United States,"current common English name, no abbreviation"
+61,Bellport,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+62,Wall Township,Country,USA,United States,"current common English name, no abbreviation"
+62,Wall Township,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+63,Highbridge,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+64,Lynn,Country,USA,United States,"current common English name, no abbreviation"
+64,Lynn,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+65,Herring Cove,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+66,Dublin,ISO3,,IRL,added: the ISO 3166-1 alpha-3 code of the country
+67,Southport,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+68,Beverwijk,ISO3,,NLD,added: the ISO 3166-1 alpha-3 code of the country
+69,Porthcurno,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+70,Alexandria,ISO3,,EGY,added: the ISO 3166-1 alpha-3 code of the country
+71,Tartus,ISO3,,SYR,added: the ISO 3166-1 alpha-3 code of the country
+72,Ses Covetes,Country,Spain (Majorca),Spain,one spelling per country
+72,Ses Covetes,ISO3,,ESP,added: the ISO 3166-1 alpha-3 code of the country
+73,El Djemila,ISO3,,DZA,added: the ISO 3166-1 alpha-3 code of the country
+74,Petchaburi,Name,Petchaburi,Phetchaburi,Royal Thai romanisation
+74,Petchaburi,ISO3,,THA,added: the ISO 3166-1 alpha-3 code of the country
+75,Mersing,ISO3,,MYS,added: the ISO 3166-1 alpha-3 code of the country
+76,Changi,ISO3,,SGP,added: the ISO 3166-1 alpha-3 code of the country
+77,Lantau,ISO3,,HKG,added: the ISO 3166-1 alpha-3 code of the country
+78,Batangas,ISO3,,PHL,added: the ISO 3166-1 alpha-3 code of the country
+79,Toucheng,ISO3,,TWN,added: the ISO 3166-1 alpha-3 code of the country
+80,Pusan,Name,Pusan,Busan,Revised Romanization of Korean (2000)
+80,Pusan,ISO3,,KOR,added: the ISO 3166-1 alpha-3 code of the country
+81,Miyazaki,ISO3,,JPN,added: the ISO 3166-1 alpha-3 code of the country
+82,Chongming,ISO3,,CHN,added: the ISO 3166-1 alpha-3 code of the country
+83,Shantou,ISO3,,CHN,added: the ISO 3166-1 alpha-3 code of the country
+84,Chikura,ISO3,,JPN,added: the ISO 3166-1 alpha-3 code of the country
+85,Kitaibaraki,ISO3,,JPN,added: the ISO 3166-1 alpha-3 code of the country
+86,Kuantan,ISO3,,MYS,added: the ISO 3166-1 alpha-3 code of the country
+87,Katong,ISO3,,SGP,added: the ISO 3166-1 alpha-3 code of the country
+88,Chania,ISO3,,GRC,added: the ISO 3166-1 alpha-3 code of the country
+89,Geroskipou,ISO3,,CYP,added: the ISO 3166-1 alpha-3 code of the country
+90,Port Moresby,ISO3,,PNG,added: the ISO 3166-1 alpha-3 code of the country
+91,Sydney,ISO3,,AUS,added: the ISO 3166-1 alpha-3 code of the country
+92,Miami,Country,USA,United States,"current common English name, no abbreviation"
+92,Miami,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+93,Cancun,Name,Cancun,Cancún,"local spelling, with its accents"
+93,Cancun,ISO3,,MEX,added: the ISO 3166-1 alpha-3 code of the country
+94,Tulum,ISO3,,MEX,added: the ISO 3166-1 alpha-3 code of the country
+95,Ladyville,ISO3,,BLZ,added: the ISO 3166-1 alpha-3 code of the country
+96,Puerto Barrios,ISO3,,GTM,added: the ISO 3166-1 alpha-3 code of the country
+97,Puerto Cortes,Name,Puerto Cortes,Puerto Cortés,"local spelling, with its accents"
+97,Puerto Cortes,ISO3,,HND,added: the ISO 3166-1 alpha-3 code of the country
+98,Trojillo,Name,Trojillo,Trujillo,misspelt
+98,Trojillo,ISO3,,HND,added: the ISO 3166-1 alpha-3 code of the country
+99,Puerto Lempira,ISO3,,HND,added: the ISO 3166-1 alpha-3 code of the country
+100,Puerto Cabezas,ISO3,,NIC,added: the ISO 3166-1 alpha-3 code of the country
+101,Bluefields,ISO3,,NIC,added: the ISO 3166-1 alpha-3 code of the country
+102,Puerto Limon,Name,Puerto Limon,Puerto Limón,"local spelling, with its accents"
+102,Puerto Limon,ISO3,,CRI,added: the ISO 3166-1 alpha-3 code of the country
+103,Maria Chiquita,Name,Maria Chiquita,María Chiquita,"local spelling, with its accents"
+103,Maria Chiquita,ISO3,,PAN,added: the ISO 3166-1 alpha-3 code of the country
+104,Ustupo,ISO3,,PAN,added: the ISO 3166-1 alpha-3 code of the country
+105,Cartagena,ISO3,,COL,added: the ISO 3166-1 alpha-3 code of the country
+106,Riohacha,ISO3,,COL,added: the ISO 3166-1 alpha-3 code of the country
+107,Punto Fijo,ISO3,,VEN,added: the ISO 3166-1 alpha-3 code of the country
+108,Willemstad,Country,Netherlands Antilles,Curaçao,Netherlands Antilles was dissolved in 2010
+108,Willemstad,ISO3,,CUW,added: the ISO 3166-1 alpha-3 code of the country
+109,San Juan,ISO3,,PRI,added: the ISO 3166-1 alpha-3 code of the country
+110,Punta Cana,ISO3,,DOM,added: the ISO 3166-1 alpha-3 code of the country
+111,Puerto Plata,ISO3,,DOM,added: the ISO 3166-1 alpha-3 code of the country
+112,Providenciales,ISO3,,TCA,added: the ISO 3166-1 alpha-3 code of the country
+113,Crooked Island,ISO3,,BHS,added: the ISO 3166-1 alpha-3 code of the country
+114,Cat Island,ISO3,,BHS,added: the ISO 3166-1 alpha-3 code of the country
+115,Nassau,ISO3,,BHS,added: the ISO 3166-1 alpha-3 code of the country
+116,Las Toninas,ISO3,,ARG,added: the ISO 3166-1 alpha-3 code of the country
+117,Fortaleza,ISO3,,BRA,added: the ISO 3166-1 alpha-3 code of the country
+118,Lisbon,ISO3,,PRT,added: the ISO 3166-1 alpha-3 code of the country
+119,Conil,ISO3,,ESP,added: the ISO 3166-1 alpha-3 code of the country
+120,Hams Bluff,Country,Virgin Islands,United States Virgin Islands,the stations are on St Croix and St Thomas
+120,Hams Bluff,ISO3,,VIR,added: the ISO 3166-1 alpha-3 code of the country
+121,Port Castries,Country,St Lucia,Saint Lucia,one spelling per country
+121,Port Castries,ISO3,,LCA,added: the ISO 3166-1 alpha-3 code of the country
+122,Bridgetown,ISO3,,BRB,added: the ISO 3166-1 alpha-3 code of the country
+123,Boca Raton,Country,USA,United States,"current common English name, no abbreviation"
+123,Boca Raton,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+124,St David's,ISO3,,BMU,added: the ISO 3166-1 alpha-3 code of the country
+125,Punta Gorda,ISO3,,VEN,added: the ISO 3166-1 alpha-3 code of the country
+126,Rio de Janeiro,ISO3,,BRA,added: the ISO 3166-1 alpha-3 code of the country
+127,Shima,ISO3,,JPN,added: the ISO 3166-1 alpha-3 code of the country
+128,Maruyama,ISO3,,JPN,added: the ISO 3166-1 alpha-3 code of the country
+129,Tumon,ISO3,,GUM,added: the ISO 3166-1 alpha-3 code of the country
+130,Tanguisson,ISO3,,GUM,added: the ISO 3166-1 alpha-3 code of the country
+131,Beirut,ISO3,,LBN,added: the ISO 3166-1 alpha-3 code of the country
+132,Varna,ISO3,,BGR,added: the ISO 3166-1 alpha-3 code of the country
+133,Odesa,ISO3,,UKR,added: the ISO 3166-1 alpha-3 code of the country
+134,Novorossiysk,ISO3,,RUS,added: the ISO 3166-1 alpha-3 code of the country
+135,Chung Hom Kok,ISO3,,HKG,added: the ISO 3166-1 alpha-3 code of the country
+136,Nasugbu,ISO3,,PHL,added: the ISO 3166-1 alpha-3 code of the country
+137,Fangshan,ISO3,,TWN,added: the ISO 3166-1 alpha-3 code of the country
+138,Tamsui,ISO3,,TWN,added: the ISO 3166-1 alpha-3 code of the country
+139,Nanhui District,ISO3,,CHN,added: the ISO 3166-1 alpha-3 code of the country
+140,Vung Tau,Name,Vung Tau,Vũng Tàu,"local spelling, with its accents"
+140,Vung Tau,ISO3,,VNM,added: the ISO 3166-1 alpha-3 code of the country
+141,Hawaii,Country,USA,United States,"current common English name, no abbreviation"
+141,Hawaii,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+142,Los Angeles,Country,USA,United States,"current common English name, no abbreviation"
+142,Los Angeles,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+143,Redondo Beach,Country,USA,United States,"current common English name, no abbreviation"
+143,Redondo Beach,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+144,Hillsboro,Country,USA,United States,"current common English name, no abbreviation"
+144,Hillsboro,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+145,Pentaskhinos,ISO3,,CYP,added: the ISO 3166-1 alpha-3 code of the country
+146,Ayia Napa,ISO3,,CYP,added: the ISO 3166-1 alpha-3 code of the country
+147,Nahariya,ISO3,,ISR,added: the ISO 3166-1 alpha-3 code of the country
+148,West Palm Beach,Country, ,United States,blank in the layer
+148,West Palm Beach,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+149,Magens Bay,Country,Virgin Islands,United States Virgin Islands,the stations are on St Croix and St Thomas
+149,Magens Bay,ISO3,,VIR,added: the ISO 3166-1 alpha-3 code of the country
+150,Las Palmas de Gran Canaria,Country,Gran Canaria (Spain),Spain,one spelling per country
+150,Las Palmas de Gran Canaria,ISO3,,ESP,added: the ISO 3166-1 alpha-3 code of the country
+151,Palermo,ISO3,,ITA,added: the ISO 3166-1 alpha-3 code of the country
+152,Hollywood,Country,USA,United States,"current common English name, no abbreviation"
+152,Hollywood,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+153,Ponta Delgada,Country,Azores,Portugal,"a country, not islands"
+153,Ponta Delgada,ISO3,,PRT,added: the ISO 3166-1 alpha-3 code of the country
+154,Mazara del Vallo,ISO3,,ITA,added: the ISO 3166-1 alpha-3 code of the country
+155,Bandon,Country,USA,United States,"current common English name, no abbreviation"
+155,Bandon,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+156,San Luis Obispo (AT&T),Country,USA,United States,"current common English name, no abbreviation"
+156,San Luis Obispo (AT&T),ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+157,Okinawa,ISO3,,JPN,added: the ISO 3166-1 alpha-3 code of the country
+158,Thorpeness,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+159,Bruges,ISO3,,BEL,added: the ISO 3166-1 alpha-3 code of the country
+160,Castricum,ISO3,,NLD,added: the ISO 3166-1 alpha-3 code of the country
+161,Landeyjarsandur,ISO3,,ISL,added: the ISO 3166-1 alpha-3 code of the country
+162,Dumai,ISO3,,IDN,added: the ISO 3166-1 alpha-3 code of the country
+163,Malacca Town,ISO3,,MYS,added: the ISO 3166-1 alpha-3 code of the country
+164,Tseung Kwan O,ISO3,,HKG,added: the ISO 3166-1 alpha-3 code of the country
+165,Qingdao,ISO3,,CHN,added: the ISO 3166-1 alpha-3 code of the country
+166,Pali,Name,Pali,Bali,"Pali is now spelt Bali (Bali District, New Taipei)"
+166,Pali,ISO3,,TWN,added: the ISO 3166-1 alpha-3 code of the country
+167,Capepisa,ISO3,,PHL,added: the ISO 3166-1 alpha-3 code of the country
+168,Taean,ISO3,,KOR,added: the ISO 3166-1 alpha-3 code of the country
+169,Ajigaura,ISO3,,JPN,added: the ISO 3166-1 alpha-3 code of the country
+170,Tortola,ISO3,,VGB,added: the ISO 3166-1 alpha-3 code of the country
+171,Anguilla,ISO3,,AIA,added: the ISO 3166-1 alpha-3 code of the country
+172,St Martin,Country,Netherlands Antilles,Sint Maarten,Netherlands Antilles was dissolved in 2010
+172,St Martin,ISO3,,SXM,added: the ISO 3166-1 alpha-3 code of the country
+173,Basseterre,ISO3,,KNA,added: the ISO 3166-1 alpha-3 code of the country
+174,Dickenson Bay,Country,Antigua,Antigua and Barbuda,"the country, not the island"
+174,Dickenson Bay,ISO3,,ATG,added: the ISO 3166-1 alpha-3 code of the country
+175,Montserrat,ISO3,,MSR,added: the ISO 3166-1 alpha-3 code of the country
+176,Baillif,ISO3,,GLP,added: the ISO 3166-1 alpha-3 code of the country
+177,Canefield,ISO3,,DMA,added: the ISO 3166-1 alpha-3 code of the country
+178,Martinique,ISO3,,MTQ,added: the ISO 3166-1 alpha-3 code of the country
+179,St. Lucia,Country,St. Lucia,Saint Lucia,one spelling per country
+179,St. Lucia,ISO3,,LCA,added: the ISO 3166-1 alpha-3 code of the country
+180,Kingstown,Country,St. Vincent,Saint Vincent and the Grenadines,one spelling per country
+180,Kingstown,ISO3,,VCT,added: the ISO 3166-1 alpha-3 code of the country
+181,Port Salines,Name,Port Salines,Point Salines,misspelt
+181,Port Salines,ISO3,,GRD,added: the ISO 3166-1 alpha-3 code of the country
+182,Trinidad,Country,Trinidad,Trinidad and Tobago,"the country, not the island"
+182,Trinidad,ISO3,,TTO,added: the ISO 3166-1 alpha-3 code of the country
+183,Funningsfjørður,ISO3,,FRO,added: the ISO 3166-1 alpha-3 code of the country
+184,Reykjavík,ISO3,,ISL,added: the ISO 3166-1 alpha-3 code of the country
+185,Seyðisfjörður,ISO3,,ISL,added: the ISO 3166-1 alpha-3 code of the country
+186,Dunnet Bay,Country,Scotland,United Kingdom,"a country, not a nation within it"
+186,Dunnet Bay,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+187,Edinburgh,Country,Scotland,United Kingdom,"a country, not a nation within it"
+187,Edinburgh,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+188,Tórshavn,ISO3,,FRO,added: the ISO 3166-1 alpha-3 code of the country
+189,Domburg,ISO3,,NLD,added: the ISO 3166-1 alpha-3 code of the country
+190,Aldeburgh,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+191,Catania,ISO3,,ITA,added: the ISO 3166-1 alpha-3 code of the country
+192,St George's Bay,ISO3,,MLT,added: the ISO 3166-1 alpha-3 code of the country
+193,St Paul's Bay,ISO3,,MLT,added: the ISO 3166-1 alpha-3 code of the country
+194,Nuuk,ISO3,,GRL,added: the ISO 3166-1 alpha-3 code of the country
+195,Qaqortoq,ISO3,,GRL,added: the ISO 3166-1 alpha-3 code of the country
+196,Chennai (Madras),Name,Chennai (Madras),Chennai,Madras was renamed Chennai in 1996
+196,Chennai (Madras),ISO3,,IND,added: the ISO 3166-1 alpha-3 code of the country
+197,Tuas,ISO3,,SGP,added: the ISO 3166-1 alpha-3 code of the country
+198,Makaha,Name,Makaha,Mākaha,"local spelling, with its accents (Hawaiian)"
+198,Makaha,Country,Hawaii,United States,"a country, not a state"
+198,Makaha,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+199,Point Arena,Country,USA,United States,"current common English name, no abbreviation"
+199,Point Arena,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+200,Mangalia,ISO3,,ROU,added: the ISO 3166-1 alpha-3 code of the country
+201,Istanbul,Country,Turkey,Türkiye,renamed at the UN in 2022
+201,Istanbul,ISO3,,TUR,added: the ISO 3166-1 alpha-3 code of the country
+202,Yeroskipou,Name,Yeroskipou,Geroskipou,one spelling for one place (also FID 89)
+202,Yeroskipou,ISO3,,CYP,added: the ISO 3166-1 alpha-3 code of the country
+203,Tel Aviv,ISO3,,ISR,added: the ISO 3166-1 alpha-3 code of the country
+204,Half-Moon Bay,ISO3,,CYM,added: the ISO 3166-1 alpha-3 code of the country
+205,Tolu,Name,Tolu,Tolú,"local spelling, with its accents"
+205,Tolu,ISO3,,COL,added: the ISO 3166-1 alpha-3 code of the country
+206,Koropi,ISO3,,GRC,added: the ISO 3166-1 alpha-3 code of the country
+207,Haifa,ISO3,,ISR,added: the ISO 3166-1 alpha-3 code of the country
+208,Miura,ISO3,,JPN,added: the ISO 3166-1 alpha-3 code of the country
+209,Pacific City,Name,Pacific City,Carpenterville,"named for a place it is not at; named from its coordinates with OpenStreetMap (Nominatim reverse geocoding, Overpass for the nearest settlement): Curry County, Oregon, 3 km from the hamlet of Carpenterville; Pacific City is 330 km north"
+209,Pacific City,Country,USA,United States,"current common English name, no abbreviation"
+209,Pacific City,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+210,Seward,Country,USA,United States,"current common English name, no abbreviation"
+210,Seward,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+211,Lowestoft,Country,UK,United Kingdom,one spelling per country
+211,Lowestoft,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+212,Tysvær,ISO3,,NOR,added: the ISO 3166-1 alpha-3 code of the country
+213,Harbor Pointe,Country,USA,United States,"current common English name, no abbreviation"
+213,Harbor Pointe,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+214,Grover Beach,Country,USA,United States,"current common English name, no abbreviation"
+214,Grover Beach,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+215,Broadstairs,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+216,Seaford,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+217,Veules-les-Roses,ISO3,,FRA,added: the ISO 3166-1 alpha-3 code of the country
+218,Arica,ISO3,,CHL,added: the ISO 3166-1 alpha-3 code of the country
+219,Lurin,Name,Lurin,Lurín,"local spelling, with its accents"
+219,Lurin,ISO3,,PER,added: the ISO 3166-1 alpha-3 code of the country
+220,Punta Carnero,ISO3,,ECU,added: the ISO 3166-1 alpha-3 code of the country
+221,Battery Pratt,ISO3,,PAN,added: the ISO 3166-1 alpha-3 code of the country
+222,Barranquilla,ISO3,,COL,added: the ISO 3166-1 alpha-3 code of the country
+223,Baby Beach,ISO3,,ABW,added: the ISO 3166-1 alpha-3 code of the country
+224,Butler's Bay,Country,St Croix,United States Virgin Islands,"a country, not an island"
+224,Butler's Bay,ISO3,,VIR,added: the ISO 3166-1 alpha-3 code of the country
+225,Koksijde,ISO3,,BEL,added: the ISO 3166-1 alpha-3 code of the country
+226,Egmond aan Zee,ISO3,,NLD,added: the ISO 3166-1 alpha-3 code of the country
+227,Salvador,ISO3,,BRA,added: the ISO 3166-1 alpha-3 code of the country
+228,Santos,ISO3,,BRA,added: the ISO 3166-1 alpha-3 code of the country
+229,Valparaíso,ISO3,,CHL,added: the ISO 3166-1 alpha-3 code of the country
+230,Puerto San Jose,Name,Puerto San Jose,Puerto San José,"local spelling, with its accents"
+230,Puerto San Jose,ISO3,,GTM,added: the ISO 3166-1 alpha-3 code of the country
+231,Nakhodka,ISO3,,RUS,added: the ISO 3166-1 alpha-3 code of the country
+232,Naoetsu,ISO3,,JPN,added: the ISO 3166-1 alpha-3 code of the country
+233,Oostende,ISO3,,BEL,added: the ISO 3166-1 alpha-3 code of the country
+234,Goonhilly,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+235,Penmarch,Name,Penmarch,Penmarc'h,"local spelling, with its accents"
+235,Penmarch,ISO3,,FRA,added: the ISO 3166-1 alpha-3 code of the country
+236,Tetuan,Name,Tetuan,Tétouan,"local spelling, with its accents"
+236,Tetuan,ISO3,,MAR,added: the ISO 3166-1 alpha-3 code of the country
+237,Marmaris,Country,Turkey,Türkiye,renamed at the UN in 2022
+237,Marmaris,ISO3,,TUR,added: the ISO 3166-1 alpha-3 code of the country
+238,Suez,ISO3,,EGY,added: the ISO 3166-1 alpha-3 code of the country
+239,Muscat,ISO3,,OMN,added: the ISO 3166-1 alpha-3 code of the country
+240,Karachi,ISO3,,PAK,added: the ISO 3166-1 alpha-3 code of the country
+241,Mount Lavinia,ISO3,,LKA,added: the ISO 3166-1 alpha-3 code of the country
+242,Pyapon,ISO3,,MMR,added: the ISO 3166-1 alpha-3 code of the country
+243,Satun,ISO3,,THA,added: the ISO 3166-1 alpha-3 code of the country
+244,Medan,ISO3,,IDN,added: the ISO 3166-1 alpha-3 code of the country
+245,Jakarta,ISO3,,IDN,added: the ISO 3166-1 alpha-3 code of the country
+246,Perth,ISO3,,AUS,added: the ISO 3166-1 alpha-3 code of the country
+247,Tungku,ISO3,,BRN,added: the ISO 3166-1 alpha-3 code of the country
+248,Da Nang,Name,Da Nang,Đà Nẵng,"local spelling, with its accents"
+248,Da Nang,ISO3,,VNM,added: the ISO 3166-1 alpha-3 code of the country
+249,Taipa,ISO3,,MAC,added: the ISO 3166-1 alpha-3 code of the country
+250,Deep Water Bay,ISO3,,HKG,added: the ISO 3166-1 alpha-3 code of the country
+251,Keoje,Name,Keoje,Geoje,Revised Romanization of Korean (2000)
+251,Keoje,ISO3,,KOR,added: the ISO 3166-1 alpha-3 code of the country
+252,Santana,ISO3,,STP,added: the ISO 3166-1 alpha-3 code of the country
+253,Brazzaville,Name,Brazzaville,Pointe-Noire,"named for a place it is not at: Brazzaville is inland; the point is on the coast north of Pointe-Noire, where WACS lands"
+253,Brazzaville,Country,DRC,Republic of the Congo,"the point is near Pointe-Noire, in the Republic of the Congo"
+253,Brazzaville,ISO3,,COG,added: the ISO 3166-1 alpha-3 code of the country
+254,Toyohashi,ISO3,,JPN,added: the ISO 3166-1 alpha-3 code of the country
+255,Moroni,Country,Comores,Comoros,one spelling per country
+255,Moroni,ISO3,,COM,added: the ISO 3166-1 alpha-3 code of the country
+256,Johannesburg,ISO3,,ZAF,added: the ISO 3166-1 alpha-3 code of the country
+257,Kampala,ISO3,,UGA,added: the ISO 3166-1 alpha-3 code of the country
+258,Kigali,ISO3,,RWA,added: the ISO 3166-1 alpha-3 code of the country
+259,Nairobi,ISO3,,KEN,added: the ISO 3166-1 alpha-3 code of the country
+260,Annaba,ISO3,,DZA,added: the ISO 3166-1 alpha-3 code of the country
+261,Bizerte,ISO3,,TUN,added: the ISO 3166-1 alpha-3 code of the country
+262,Cairo,ISO3,,EGY,added: the ISO 3166-1 alpha-3 code of the country
+263,Cox's Bazaar,Name,Cox's Bazaar,Cox's Bazar,misspelt
+263,Cox's Bazaar,ISO3,,BGD,added: the ISO 3166-1 alpha-3 code of the country
+264,Bata,ISO3,,GNQ,added: the ISO 3166-1 alpha-3 code of the country
+265,Terre Rouge,ISO3,,MUS,added: the ISO 3166-1 alpha-3 code of the country
+266,Sainte Marie,Name,Sainte Marie,Sainte-Marie,"local spelling, with its accents"
+266,Sainte Marie,Country,Reunion,Réunion,official spelling
+266,Sainte Marie,ISO3,,REU,added: the ISO 3166-1 alpha-3 code of the country
+267,Toamasina,ISO3,,MDG,added: the ISO 3166-1 alpha-3 code of the country
+268,Portimao,Name,Portimao,Portimão,"local spelling, with its accents"
+268,Portimao,ISO3,,PRT,added: the ISO 3166-1 alpha-3 code of the country
+269,Gibraltar,ISO3,,GIB,added: the ISO 3166-1 alpha-3 code of the country
+270,Monaco,ISO3,,MCO,added: the ISO 3166-1 alpha-3 code of the country
+271,Tripoli,ISO3,,LBY,added: the ISO 3166-1 alpha-3 code of the country
+272,Tripoli,ISO3,,LBN,added: the ISO 3166-1 alpha-3 code of the country
+273,Takapuna,ISO3,,NZL,added: the ISO 3166-1 alpha-3 code of the country
+274,Whenuapai,ISO3,,NZL,added: the ISO 3166-1 alpha-3 code of the country
+275,Suva,ISO3,,FJI,added: the ISO 3166-1 alpha-3 code of the country
+276,Kahe Point,Country,Hawaii,United States,"a country, not a state"
+276,Kahe Point,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+277,Samuel L Spencer Beach,Country,Hawaii,United States,"a country, not a state"
+277,Samuel L Spencer Beach,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+278,San Jose,Country,USA,United States,"current common English name, no abbreviation"
+278,San Jose,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+279,Morro Bay (Verizon),Country,USA,United States,"current common English name, no abbreviation"
+279,Morro Bay (Verizon),ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+280,Coleraine,Country,Ireland,United Kingdom,"in Northern Ireland, which is in the United Kingdom"
+280,Coleraine,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+281,Green Hill,Country,USA,United States,"current common English name, no abbreviation"
+281,Green Hill,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+282,New Jersey,Country,USA,United States,"current common English name, no abbreviation"
+282,New Jersey,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+283,Yzerfontein,ISO3,,ZAF,added: the ISO 3166-1 alpha-3 code of the country
+284,Narrow Cape,Country,USA,United States,"current common English name, no abbreviation"
+284,Narrow Cape,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+285,Anchorage,Country,USA,United States,"current common English name, no abbreviation"
+285,Anchorage,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+286,Nikiski,Country,USA,United States,"current common English name, no abbreviation"
+286,Nikiski,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+287,Kenai,Country,USA,United States,"current common English name, no abbreviation"
+287,Kenai,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+288,Homer,Country,USA,United States,"current common English name, no abbreviation"
+288,Homer,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+289,Kodiak,Country,USA,United States,"current common English name, no abbreviation"
+289,Kodiak,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+290,Florence,Country,USA,United States,"current common English name, no abbreviation"
+290,Florence,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+291,Whittier,Country,USA,United States,"current common English name, no abbreviation"
+291,Whittier,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+292,Valdez,Country,USA,United States,"current common English name, no abbreviation"
+292,Valdez,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+293,Sitka,Country,USA,United States,"current common English name, no abbreviation"
+293,Sitka,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+294,Angoon,feature,present,removed,"repeats Angoon (FID 300) with the longitude sign flipped, which puts it in Russia"
+295,Juneau - AU East,Country,USA,United States,"current common English name, no abbreviation"
+295,Juneau - AU East,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+296,Petersburg,Country,USA,United States,"current common English name, no abbreviation"
+296,Petersburg,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+297,Wrangell,Country,USA,United States,"current common English name, no abbreviation"
+297,Wrangell,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+298,Ketchikan,Country,USA,United States,"current common English name, no abbreviation"
+298,Ketchikan,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+299,Warrenton,Country,USA,United States,"current common English name, no abbreviation"
+299,Warrenton,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+300,Angoon,Country,USA,United States,"current common English name, no abbreviation"
+300,Angoon,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+301,Hawk Inlet,Country,USA,United States,"current common English name, no abbreviation"
+301,Hawk Inlet,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+302,Nedonna Beach,Country,USA,United States,"current common English name, no abbreviation"
+302,Nedonna Beach,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+303,Emi,ISO3,,JPN,added: the ISO 3166-1 alpha-3 code of the country
+304,Piti,ISO3,,GUM,added: the ISO 3166-1 alpha-3 code of the country
+305,Tanshui,Name,Tanshui,Tamsui,one spelling for one place (also FID 138)
+305,Tanshui,ISO3,,TWN,added: the ISO 3166-1 alpha-3 code of the country
+306,Oranjestad,ISO3,,ABW,added: the ISO 3166-1 alpha-3 code of the country
+307,Apia,ISO3,,WSM,added: the ISO 3166-1 alpha-3 code of the country
+308,Pago Pago,Country,Samoa,American Samoa,Pago Pago is in American Samoa
+308,Pago Pago,ISO3,,ASM,added: the ISO 3166-1 alpha-3 code of the country
+309,Keawaula,Name,Keawaula,Keawaʻula,"local spelling, with its accents (Hawaiian)"
+309,Keawaula,Country,Hawaii,United States,"a country, not a state"
+309,Keawaula,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+310,Vero Beach,Country,USA,United States,"current common English name, no abbreviation"
+310,Vero Beach,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+311,Macqueripe,Country,US Virgin Islands,Trinidad and Tobago,Macqueripe Bay is in Trinidad
+311,Macqueripe,ISO3,,TTO,added: the ISO 3166-1 alpha-3 code of the country
+312,Camuri,Name,Camuri,Camurí,"local spelling, with its accents"
+312,Camuri,ISO3,,VEN,added: the ISO 3166-1 alpha-3 code of the country
+313,Le Lamentin,ISO3,,MTQ,added: the ISO 3166-1 alpha-3 code of the country
+314,Chaguaramas,Country,Trinidad,Trinidad and Tobago,"the country, not the island"
+314,Chaguaramas,ISO3,,TTO,added: the ISO 3166-1 alpha-3 code of the country
+315,Cayenne,ISO3,,GUF,added: the ISO 3166-1 alpha-3 code of the country
+316,Maldonado,ISO3,,URY,added: the ISO 3166-1 alpha-3 code of the country
+317,Sri Racha,Name,Sri Racha,Si Racha,Royal Thai romanisation
+317,Sri Racha,ISO3,,THA,added: the ISO 3166-1 alpha-3 code of the country
+318,La Union,ISO3,,PHL,added: the ISO 3166-1 alpha-3 code of the country
+319,Asilah,ISO3,,MAR,added: the ISO 3166-1 alpha-3 code of the country
+320,Eight Mile Rock,ISO3,,BHS,added: the ISO 3166-1 alpha-3 code of the country
+321,Freeport,ISO3,,BHS,added: the ISO 3166-1 alpha-3 code of the country
+322,Riding Point,ISO3,,BHS,added: the ISO 3166-1 alpha-3 code of the country
+323,Crown Haven,ISO3,,BHS,added: the ISO 3166-1 alpha-3 code of the country
+324,Marsh Harbour,ISO3,,BHS,added: the ISO 3166-1 alpha-3 code of the country
+325,Sandy Point,ISO3,,BHS,added: the ISO 3166-1 alpha-3 code of the country
+326,Upper Bogue,ISO3,,BHS,added: the ISO 3166-1 alpha-3 code of the country
+327,Rock Sound,ISO3,,BHS,added: the ISO 3166-1 alpha-3 code of the country
+328,Kolobrzeg,Name,Kolobrzeg,Kołobrzeg,"local spelling, with its accents"
+328,Kolobrzeg,ISO3,,POL,added: the ISO 3166-1 alpha-3 code of the country
+329,Gedser,ISO3,,DNK,added: the ISO 3166-1 alpha-3 code of the country
+330,Dueodde,Country,Bornholm,Denmark,"a country, not an island"
+330,Dueodde,ISO3,,DNK,added: the ISO 3166-1 alpha-3 code of the country
+331,Ystad,ISO3,,SWE,added: the ISO 3166-1 alpha-3 code of the country
+332,Barcelona,ISO3,,ESP,added: the ISO 3166-1 alpha-3 code of the country
+333,Savona,ISO3,,ITA,added: the ISO 3166-1 alpha-3 code of the country
+334,Sventoji,Name,Sventoji,Šventoji,"local spelling, with its accents"
+334,Sventoji,ISO3,,LTU,added: the ISO 3166-1 alpha-3 code of the country
+335,Liepaja,Name,Liepaja,Liepāja,"local spelling, with its accents"
+335,Liepaja,ISO3,,LVA,added: the ISO 3166-1 alpha-3 code of the country
+336,Katthammarsvik,ISO3,,SWE,added: the ISO 3166-1 alpha-3 code of the country
+337,Stavsnas,Name,Stavsnas,Stavsnäs,"local spelling, with its accents"
+337,Stavsnas,ISO3,,SWE,added: the ISO 3166-1 alpha-3 code of the country
+338,Mariehamn,Country,Finland,Åland Islands,"Mariehamn is in Åland, a Finnish region with its own ISO 3166 code"
+338,Mariehamn,ISO3,,ALA,added: the ISO 3166-1 alpha-3 code of the country
+339,Haraldsholm,ISO3,,FIN,added: the ISO 3166-1 alpha-3 code of the country
+340,Hango,Name,Hango,Hanko,the town is Hanko (Hangö in Swedish)
+340,Hango,ISO3,,FIN,added: the ISO 3166-1 alpha-3 code of the country
+341,Kotka,ISO3,,FIN,added: the ISO 3166-1 alpha-3 code of the country
+342,Thoothukudi,ISO3,,IND,added: the ISO 3166-1 alpha-3 code of the country
+343,Umea,Name,Umea,Umeå,"local spelling, with its accents"
+343,Umea,ISO3,,SWE,added: the ISO 3166-1 alpha-3 code of the country
+344,Vaasa,ISO3,,FIN,added: the ISO 3166-1 alpha-3 code of the country
+345,Poti,ISO3,,GEO,added: the ISO 3166-1 alpha-3 code of the country
+346,Sochi,ISO3,,RUS,added: the ISO 3166-1 alpha-3 code of the country
+347,Kingston,ISO3,,JAM,added: the ISO 3166-1 alpha-3 code of the country
+348,Holyhead,Country,UK,United Kingdom,one spelling per country
+348,Holyhead,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+349,Pevensey Bay,Country,UK,United Kingdom,one spelling per country
+349,Pevensey Bay,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+350,Cayeux-sur-Mer,ISO3,,FRA,added: the ISO 3166-1 alpha-3 code of the country
+351,Morant Point,ISO3,,JAM,added: the ISO 3166-1 alpha-3 code of the country
+352,Corfu,ISO3,,GRC,added: the ISO 3166-1 alpha-3 code of the country
+353,Bar,ISO3,,MNE,added: the ISO 3166-1 alpha-3 code of the country
+354,Ajaccio,ISO3,,FRA,added: the ISO 3166-1 alpha-3 code of the country
+355,Aranci,Name,Aranci,Golfo Aranci,the town is Golfo Aranci
+355,Aranci,ISO3,,ITA,added: the ISO 3166-1 alpha-3 code of the country
+356,Bonaire,Country,Netherlands Antilles,Caribbean Netherlands,Netherlands Antilles was dissolved in 2010
+356,Bonaire,ISO3,,BES,added: the ISO 3166-1 alpha-3 code of the country
+357,Barseback,Name,Barseback,Barsebäck,"local spelling, with its accents"
+357,Barseback,ISO3,,SWE,added: the ISO 3166-1 alpha-3 code of the country
+358,Tuborg,ISO3,,DNK,added: the ISO 3166-1 alpha-3 code of the country
+359,Bjarred,Name,Bjarred,Bjärred,"local spelling, with its accents"
+359,Bjarred,ISO3,,SWE,added: the ISO 3166-1 alpha-3 code of the country
+360,Copenhagen,ISO3,,DNK,added: the ISO 3166-1 alpha-3 code of the country
+361,Arendal,ISO3,,NOR,added: the ISO 3166-1 alpha-3 code of the country
+362,Hjørring,ISO3,,DNK,added: the ISO 3166-1 alpha-3 code of the country
+363,Kristiansand,ISO3,,NOR,added: the ISO 3166-1 alpha-3 code of the country
+364,Thisted,ISO3,,DNK,added: the ISO 3166-1 alpha-3 code of the country
+365,Gedebak Odde,ISO3,,DNK,added: the ISO 3166-1 alpha-3 code of the country
+366,Gedebak Odde,Name,Gedebak Odde,Pedersker,"named for a place it is not at; named from its coordinates with OpenStreetMap (Nominatim reverse geocoding, Overpass for the nearest settlement): Pedersker, Bornholm; Gedebak Odde is on Zealand (FID 365)"
+366,Gedebak Odde,ISO3,,DNK,added: the ISO 3166-1 alpha-3 code of the country
+367,Mielno,ISO3,,POL,added: the ISO 3166-1 alpha-3 code of the country
+368,Helsingborg,ISO3,,SWE,added: the ISO 3166-1 alpha-3 code of the country
+369,Hillerod,Name,Hillerod,Hillerød,"local spelling, with its accents"
+369,Hillerod,ISO3,,DNK,added: the ISO 3166-1 alpha-3 code of the country
+370,Male,Name,Male,Malé,"local spelling, with its accents"
+370,Male,ISO3,,MDV,added: the ISO 3166-1 alpha-3 code of the country
+371,Colombo,ISO3,,LKA,added: the ISO 3166-1 alpha-3 code of the country
+372,Kilmore Quay,ISO3,,IRL,added: the ISO 3166-1 alpha-3 code of the country
+373,Sennen Cove,Country,UK,United Kingdom,one spelling per country
+373,Sennen Cove,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+374,Estepona,ISO3,,ESP,added: the ISO 3166-1 alpha-3 code of the country
+375,Rödbyhavn,Name,Rödbyhavn,Rødbyhavn,"local spelling, with its accents (Danish)"
+375,Rödbyhavn,ISO3,,DNK,added: the ISO 3166-1 alpha-3 code of the country
+376,Puttgarden,ISO3,,DEU,added: the ISO 3166-1 alpha-3 code of the country
+377,Kuwait City,ISO3,,KWT,added: the ISO 3166-1 alpha-3 code of the country
+378,Manama,ISO3,,BHR,added: the ISO 3166-1 alpha-3 code of the country
+379,Doha,ISO3,,QAT,added: the ISO 3166-1 alpha-3 code of the country
+380,Dubai,Country,UAE,United Arab Emirates,"current common English name, no abbreviation"
+380,Dubai,ISO3,,ARE,added: the ISO 3166-1 alpha-3 code of the country
+381,Montego Bay,ISO3,,JAM,added: the ISO 3166-1 alpha-3 code of the country
+382,Ocho Rios,ISO3,,JAM,added: the ISO 3166-1 alpha-3 code of the country
+383,Helsinki,ISO3,,FIN,added: the ISO 3166-1 alpha-3 code of the country
+384,Tallinn,ISO3,,EST,added: the ISO 3166-1 alpha-3 code of the country
+385,Meremoisa,Name,Meremoisa,Meremõisa,"local spelling, with its accents"
+385,Meremoisa,ISO3,,EST,added: the ISO 3166-1 alpha-3 code of the country
+386,Northport,Country,USA,United States,"current common English name, no abbreviation"
+386,Northport,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+387,Island Park,Country,USA,United States,"current common English name, no abbreviation"
+387,Island Park,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+388,Plerin,Name,Plerin,Plérin,"local spelling, with its accents"
+388,Plerin,ISO3,,FRA,added: the ISO 3166-1 alpha-3 code of the country
+389,Aqaba,ISO3,,JOR,added: the ISO 3166-1 alpha-3 code of the country
+390,Songkhla,ISO3,,THA,added: the ISO 3166-1 alpha-3 code of the country
+391,Ninomiya,ISO3,,JPN,added: the ISO 3166-1 alpha-3 code of the country
+392,Al Hudaydah,ISO3,,YEM,added: the ISO 3166-1 alpha-3 code of the country
+393,Al Ghaydah,ISO3,,YEM,added: the ISO 3166-1 alpha-3 code of the country
+394,Khasab,ISO3,,OMN,added: the ISO 3166-1 alpha-3 code of the country
+395,Al Seeb,ISO3,,OMN,added: the ISO 3166-1 alpha-3 code of the country
+396,Sumaisma,Name,Sumaisma,Simaisma,misspelt
+396,Sumaisma,ISO3,,QAT,added: the ISO 3166-1 alpha-3 code of the country
+397,Al-Khobar,ISO3,,SAU,added: the ISO 3166-1 alpha-3 code of the country
+398,Thiruvananthapuram,ISO3,,IND,added: the ISO 3166-1 alpha-3 code of the country
+399,Tong Fuk,ISO3,,HKG,added: the ISO 3166-1 alpha-3 code of the country
+400,Wada,ISO3,,JPN,added: the ISO 3166-1 alpha-3 code of the country
+401,Ribnitz-Damgarten,ISO3,,DEU,added: the ISO 3166-1 alpha-3 code of the country
+402,Baie-Mahault,ISO3,,GLP,added: the ISO 3166-1 alpha-3 code of the country
+403,Gustavia,Country,St. Barthélemy,Saint Barthélemy,one spelling per country
+403,Gustavia,ISO3,,BLM,added: the ISO 3166-1 alpha-3 code of the country
+404,Galisbay,Country,Saint-Martin,Saint Martin,one spelling per country
+404,Galisbay,ISO3,,MAF,added: the ISO 3166-1 alpha-3 code of the country
+405,Miramar,ISO3,,PRI,added: the ISO 3166-1 alpha-3 code of the country
+406,Maiquetia,Name,Maiquetia,Maiquetía,"local spelling, with its accents"
+406,Maiquetia,ISO3,,VEN,added: the ISO 3166-1 alpha-3 code of the country
+407,New York,Name,New York,Wall Township,"named for a place it is not at: the point is on the New Jersey shore, where Seabras-1 lands"
+407,New York,Country,USA,United States,"current common English name, no abbreviation"
+407,New York,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+408,Poindimie,Name,Poindimie,Poindimié,"local spelling, with its accents"
+408,Poindimie,ISO3,,NCL,added: the ISO 3166-1 alpha-3 code of the country
+409,Mouli Island,ISO3,,NCL,added: the ISO 3166-1 alpha-3 code of the country
+410,Lifou,ISO3,,NCL,added: the ISO 3166-1 alpha-3 code of the country
+411,Kelibia,Name,Kelibia,Kélibia,"local spelling, with its accents"
+411,Kelibia,ISO3,,TUN,added: the ISO 3166-1 alpha-3 code of the country
+412,Pohnpei,ISO3,,FSM,added: the ISO 3166-1 alpha-3 code of the country
+413,Reagan Test Site,Country,Kwajalein,Marshall Islands,"a country, not an atoll"
+413,Reagan Test Site,ISO3,,MHL,added: the ISO 3166-1 alpha-3 code of the country
+414,Ebeye,ISO3,,MHL,added: the ISO 3166-1 alpha-3 code of the country
+415,Majuro,ISO3,,MHL,added: the ISO 3166-1 alpha-3 code of the country
+416,Ishikari,ISO3,,JPN,added: the ISO 3166-1 alpha-3 code of the country
+417,Nevelsk,ISO3,,RUS,added: the ISO 3166-1 alpha-3 code of the country
+418,Durres,Name,Durres,Durrës,"local spelling, with its accents"
+418,Durres,ISO3,,ALB,added: the ISO 3166-1 alpha-3 code of the country
+419,Bari,ISO3,,ITA,added: the ISO 3166-1 alpha-3 code of the country
+420,Otranto,ISO3,,ITA,added: the ISO 3166-1 alpha-3 code of the country
+421,Pontianak,Country, ,Indonesia,blank in the layer
+421,Pontianak,ISO3,,IDN,added: the ISO 3166-1 alpha-3 code of the country
+422,Batam,ISO3,,IDN,added: the ISO 3166-1 alpha-3 code of the country
+423,Port Hedland,ISO3,,AUS,added: the ISO 3166-1 alpha-3 code of the country
+424,Gothenburg,ISO3,,SWE,added: the ISO 3166-1 alpha-3 code of the country
+425,Jutland,ISO3,,DNK,added: the ISO 3166-1 alpha-3 code of the country
+426,Fukuoka,ISO3,,JPN,added: the ISO 3166-1 alpha-3 code of the country
+427,Kita-Kyushu,Name,Kita-Kyushu,Kitakyushu,the city writes it as one word
+427,Kita-Kyushu,ISO3,,JPN,added: the ISO 3166-1 alpha-3 code of the country
+428,Ganeveh,Name,Ganeveh,Genaveh,misspelt
+428,Ganeveh,ISO3,,IRN,added: the ISO 3166-1 alpha-3 code of the country
+429,Algiers,ISO3,,DZA,added: the ISO 3166-1 alpha-3 code of the country
+430,Oran,ISO3,,DZA,added: the ISO 3166-1 alpha-3 code of the country
+431,Pozallo,Name,Pozallo,Pozzallo,misspelt
+431,Pozallo,ISO3,,ITA,added: the ISO 3166-1 alpha-3 code of the country
+432,St Croix,Country,US Virgin Islands,United States Virgin Islands,"current common English name, no abbreviation"
+432,St Croix,ISO3,,VIR,added: the ISO 3166-1 alpha-3 code of the country
+433,Brookhaven,Country,USA,United States,"current common English name, no abbreviation"
+433,Brookhaven,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+434,Fort Amador,ISO3,,PAN,added: the ISO 3166-1 alpha-3 code of the country
+435,Mazatlán,ISO3,,MEX,added: the ISO 3166-1 alpha-3 code of the country
+436,Tijuana,ISO3,,MEX,added: the ISO 3166-1 alpha-3 code of the country
+437,Puerto Viejo,ISO3,,VEN,added: the ISO 3166-1 alpha-3 code of the country
+438,Fanø,ISO3,,DNK,added: the ISO 3166-1 alpha-3 code of the country
+439,Måde,ISO3,,DNK,added: the ISO 3166-1 alpha-3 code of the country
+440,Das,Country,UAE,United Arab Emirates,"current common English name, no abbreviation"
+440,Das,ISO3,,ARE,added: the ISO 3166-1 alpha-3 code of the country
+441,Halul,ISO3,,QAT,added: the ISO 3166-1 alpha-3 code of the country
+442,Helsingør,ISO3,,DNK,added: the ISO 3166-1 alpha-3 code of the country
+443,Dragør,ISO3,,DNK,added: the ISO 3166-1 alpha-3 code of the country
+444,Bunkeflostrand,ISO3,,SWE,added: the ISO 3166-1 alpha-3 code of the country
+445,Maywick,Country,UK,United Kingdom,one spelling per country
+445,Maywick,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+446,Banff,Country,UK,United Kingdom,one spelling per country
+446,Banff,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+447,Ayre of Cara,Country,UK,United Kingdom,one spelling per country
+447,Ayre of Cara,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+448,Sandwick,Country,UK,United Kingdom,one spelling per country
+448,Sandwick,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+449,Oxwich Bay,Country,UK,United Kingdom,one spelling per country
+449,Oxwich Bay,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+450,Georgetown,ISO3,,GUY,added: the ISO 3166-1 alpha-3 code of the country
+451,Totness,ISO3,,SUR,added: the ISO 3166-1 alpha-3 code of the country
+452,Andøy,ISO3,,NOR,added: the ISO 3166-1 alpha-3 code of the country
+453,Harstad,ISO3,,NOR,added: the ISO 3166-1 alpha-3 code of the country
+454,Hotellneset,ISO3,,NOR,added: the ISO 3166-1 alpha-3 code of the country
+455,Kärdla,ISO3,,EST,added: the ISO 3166-1 alpha-3 code of the country
+456,Norrtälje,ISO3,,SWE,added: the ISO 3166-1 alpha-3 code of the country
+457,Turku,ISO3,,FIN,added: the ISO 3166-1 alpha-3 code of the country
+458,Vaddo,Name,Vaddo,Väddö,"local spelling, with its accents"
+458,Vaddo,ISO3,,SWE,added: the ISO 3166-1 alpha-3 code of the country
+459,Auckland,ISO3,,NZL,added: the ISO 3166-1 alpha-3 code of the country
+460,Ballesteros,Country,Phillipines,Philippines,one spelling per country
+460,Ballesteros,ISO3,,PHL,added: the ISO 3166-1 alpha-3 code of the country
+461,Bilbao,ISO3,,ESP,added: the ISO 3166-1 alpha-3 code of the country
+462,Seixal,ISO3,,PRT,added: the ISO 3166-1 alpha-3 code of the country
+463,Hunmanby,Country,UK,United Kingdom,one spelling per country
+463,Hunmanby,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+464,Eemshaven,ISO3,,NLD,added: the ISO 3166-1 alpha-3 code of the country
+465,Trapani,ISO3,,ITA,added: the ISO 3166-1 alpha-3 code of the country
+466,Scarborough,Country,UK,United Kingdom,one spelling per country
+466,Scarborough,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+467,St Margaret's Bay,Country,UK,United Kingdom,one spelling per country
+467,St Margaret's Bay,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+468,Calais,ISO3,,FRA,added: the ISO 3166-1 alpha-3 code of the country
+469,IJmuiden,ISO3,,NLD,added: the ISO 3166-1 alpha-3 code of the country
+470,FlorianópolisBr,Name,FlorianópolisBr,Florianópolis,misspelt
+470,FlorianópolisBr,ISO3,,BRA,added: the ISO 3166-1 alpha-3 code of the country
+471,Stockholm,ISO3,,SWE,added: the ISO 3166-1 alpha-3 code of the country
+472,Fårösund,ISO3,,SWE,added: the ISO 3166-1 alpha-3 code of the country
+473,Ventspils,ISO3,,LVA,added: the ISO 3166-1 alpha-3 code of the country
+474,Balluta Bay,ISO3,,MLT,added: the ISO 3166-1 alpha-3 code of the country
+475,Hulhumale,Name,Hulhumale,Hulhumalé,"local spelling, with its accents"
+475,Hulhumale,ISO3,,MDV,added: the ISO 3166-1 alpha-3 code of the country
+476,McGaurans Beach,ISO3,,AUS,added: the ISO 3166-1 alpha-3 code of the country
+477,Four Mile Beach,ISO3,,AUS,added: the ISO 3166-1 alpha-3 code of the country
+478,Stanley,ISO3,,AUS,added: the ISO 3166-1 alpha-3 code of the country
+479,Inverloch,ISO3,,AUS,added: the ISO 3166-1 alpha-3 code of the country
+480,Sandy Point,ISO3,,AUS,added: the ISO 3166-1 alpha-3 code of the country
+481,Boat Harbour,ISO3,,AUS,added: the ISO 3166-1 alpha-3 code of the country
+482,Al Faw,ISO3,,IRQ,added: the ISO 3166-1 alpha-3 code of the country
+483,Bandar-Abbas,Name,Bandar-Abbas,Bandar Abbas,misspelt
+483,Bandar-Abbas,ISO3,,IRN,added: the ISO 3166-1 alpha-3 code of the country
+484,Chabahar,ISO3,,IRN,added: the ISO 3166-1 alpha-3 code of the country
+485,Lytham St Annes,Country,UK,United Kingdom,one spelling per country
+485,Lytham St Annes,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+486,Carrickfergus,Country,Ireland,United Kingdom,"in Northern Ireland, which is in the United Kingdom"
+486,Carrickfergus,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+487,Saltcoats,Country,UK,United Kingdom,one spelling per country
+487,Saltcoats,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+488,Berbera,Country,Somalialand,Somalia,Somaliland is not recognised as a country; ISO 3166 places Berbera in Somalia
+488,Berbera,ISO3,,SOM,added: the ISO 3166-1 alpha-3 code of the country
+489,Sosnovy,Name,Sosnovy,Sosnovy Bor,the town is Sosnovy Bor
+489,Sosnovy,ISO3,,RUS,added: the ISO 3166-1 alpha-3 code of the country
+490,Nauvo,ISO3,,FIN,added: the ISO 3166-1 alpha-3 code of the country
+491,Saunton Sands,Country,UK,United Kingdom,one spelling per country
+491,Saunton Sands,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+492,Twin Rocks,Country,Oregon,United States,"a country, not a state"
+492,Twin Rocks,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+493,Whitesand Bay,Country,UK,United Kingdom,one spelling per country
+493,Whitesand Bay,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+494,Barka,ISO3,,OMN,added: the ISO 3166-1 alpha-3 code of the country
+495,Cannes,ISO3,,FRA,added: the ISO 3166-1 alpha-3 code of the country
+496,Ile Rousse,Name,Ile Rousse,L'Île-Rousse,"local spelling, with its accents"
+496,Ile Rousse,ISO3,,FRA,added: the ISO 3166-1 alpha-3 code of the country
+497,Toulon,ISO3,,FRA,added: the ISO 3166-1 alpha-3 code of the country
+498,Mancora,Name,Mancora,Máncora,"local spelling, with its accents"
+498,Mancora,ISO3,,PER,added: the ISO 3166-1 alpha-3 code of the country
+499,Salinas,ISO3,,ECU,added: the ISO 3166-1 alpha-3 code of the country
+500,Nyali,ISO3,,KEN,added: the ISO 3166-1 alpha-3 code of the country
+501,Bissau,Country,Guinea Bissau,Guinea-Bissau,one spelling per country
+501,Bissau,ISO3,,GNB,added: the ISO 3166-1 alpha-3 code of the country
+502,Boma,Country,Democratic Republic of Congo,Democratic Republic of the Congo,one spelling per country
+502,Boma,ISO3,,COD,added: the ISO 3166-1 alpha-3 code of the country
+503,Kochi,Country, India,India,one spelling per country
+503,Kochi,ISO3,,IND,added: the ISO 3166-1 alpha-3 code of the country
+504,Saint Martin,ISO3,,GGY,added: the ISO 3166-1 alpha-3 code of the country
+505,Vale,ISO3,,GGY,added: the ISO 3166-1 alpha-3 code of the country
+506,Nouméa,ISO3,,NCL,added: the ISO 3166-1 alpha-3 code of the country
+507,Tirana,ISO3,,ALB,added: the ISO 3166-1 alpha-3 code of the country
+508,Victoria,ISO3,,SYC,added: the ISO 3166-1 alpha-3 code of the country
+509,Dublin,ISO3,,IRL,added: the ISO 3166-1 alpha-3 code of the country
+510,Southport,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+511,Dublin,ISO3,,IRL,added: the ISO 3166-1 alpha-3 code of the country
+512,Dumpton,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+513,Zandvoort,ISO3,,NLD,added: the ISO 3166-1 alpha-3 code of the country
+514,Zandvoort,ISO3,,NLD,added: the ISO 3166-1 alpha-3 code of the country
+515,Zandvoort,ISO3,,NLD,added: the ISO 3166-1 alpha-3 code of the country
+516,Bruges,ISO3,,BEL,added: the ISO 3166-1 alpha-3 code of the country
+517,Sizewell,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+518,Cape D'Aguilar,ISO3,,HKG,added: the ISO 3166-1 alpha-3 code of the country
+519,Kilmore Quay,ISO3,,IRL,added: the ISO 3166-1 alpha-3 code of the country
+520,Lancresse Bay,Name,Lancresse Bay,L'Ancresse Bay,misspelt
+520,Lancresse Bay,ISO3,,GGY,added: the ISO 3166-1 alpha-3 code of the country
+521,Dartmouth,Country,UK,United Kingdom,one spelling per country
+521,Dartmouth,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+522,Peel,ISO3,,IMN,added: the ISO 3166-1 alpha-3 code of the country
+523,Ballyhornan,Country,Ireland,United Kingdom,"in Northern Ireland, which is in the United Kingdom"
+523,Ballyhornan,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+524,Southport,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+525,Dublin,ISO3,,IRL,added: the ISO 3166-1 alpha-3 code of the country
+526,Saint-Paul,Country,Reunion,Réunion,official spelling
+526,Saint-Paul,ISO3,,REU,added: the ISO 3166-1 alpha-3 code of the country
+527,Baie du Jacotet,ISO3,,MUS,added: the ISO 3166-1 alpha-3 code of the country
+528,Kochi,Country, India,India,one spelling per country
+528,Kochi,ISO3,,IND,added: the ISO 3166-1 alpha-3 code of the country
+529,Bajos de Haina,ISO3,,DOM,added: the ISO 3166-1 alpha-3 code of the country
+530,Harbour View,ISO3,,JAM,added: the ISO 3166-1 alpha-3 code of the country
+531,Nanny Cay,ISO3,,VGB,added: the ISO 3166-1 alpha-3 code of the country
+532,Sandhamn,ISO3,,SWE,added: the ISO 3166-1 alpha-3 code of the country
+533,Tahkuna,ISO3,,EST,added: the ISO 3166-1 alpha-3 code of the country
+534,Paljassaare,ISO3,,EST,added: the ISO 3166-1 alpha-3 code of the country
+535,Kribi,ISO3,,CMR,added: the ISO 3166-1 alpha-3 code of the country
+536,Lagos,ISO3,,NGA,added: the ISO 3166-1 alpha-3 code of the country
+537,Vaitape,ISO3,,PYF,added: the ISO 3166-1 alpha-3 code of the country
+538,Papenoo,ISO3,,PYF,added: the ISO 3166-1 alpha-3 code of the country
+539,Moorea,ISO3,,PYF,added: the ISO 3166-1 alpha-3 code of the country
+540,Uturoa,ISO3,,PYF,added: the ISO 3166-1 alpha-3 code of the country
+541,LION2 Landing Site,ISO3,,MYT,added: the ISO 3166-1 alpha-3 code of the country
+542,Siboney,ISO3,,CUB,added: the ISO 3166-1 alpha-3 code of the country
+543,La Guaira,ISO3,,VEN,added: the ISO 3166-1 alpha-3 code of the country
+544,,feature,present,removed,"unnamed repeat of Ocho Rios (FID 382), 40 m away with the same cables"
+545,Dubrovnik,ISO3,,HRV,added: the ISO 3166-1 alpha-3 code of the country
+546,Skewjack,Country,UK,United Kingdom,one spelling per country
+546,Skewjack,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+547,Abu Talat,ISO3,,EGY,added: the ISO 3166-1 alpha-3 code of the country
+548,Zafarana,ISO3,,EGY,added: the ISO 3166-1 alpha-3 code of the country
+549,Juneau - SEAK,Country,USA,United States,"current common English name, no abbreviation"
+549,Juneau - SEAK,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+550,Mitkof,Country,USA,United States,"current common English name, no abbreviation"
+550,Mitkof,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+551,Izmir,Country,Turkey,Türkiye,renamed at the UN in 2022
+551,Izmir,ISO3,,TUR,added: the ISO 3166-1 alpha-3 code of the country
+552,Isla Verde,ISO3,,PRI,added: the ISO 3166-1 alpha-3 code of the country
+553,Cacique,ISO3,,DOM,added: the ISO 3166-1 alpha-3 code of the country
+554,Samadag,Name,Samadag,Samandağ,"local spelling, with its accents"
+554,Samadag,Country,Turkey,Türkiye,renamed at the UN in 2022
+554,Samadag,ISO3,,TUR,added: the ISO 3166-1 alpha-3 code of the country
+555,Iskele,Name,Iskele,İskele,"local spelling, with its accents"
+555,Iskele,ISO3,,CYP,added: the ISO 3166-1 alpha-3 code of the country
+556,Girne,ISO3,,CYP,added: the ISO 3166-1 alpha-3 code of the country
+557,Boyazi,Country,Turkey,Türkiye,renamed at the UN in 2022
+557,Boyazi,ISO3,,TUR,added: the ISO 3166-1 alpha-3 code of the country
+558,Colon,Name,Colon,Colón,"local spelling, with its accents"
+558,Colon,ISO3,,PAN,added: the ISO 3166-1 alpha-3 code of the country
+559,Esterillos,ISO3,,CRI,added: the ISO 3166-1 alpha-3 code of the country
+560,Varna,ISO3,,BGR,added: the ISO 3166-1 alpha-3 code of the country
+561,Igneada,Name,Igneada,İğneada,"local spelling, with its accents"
+561,Igneada,Country,Turkey,Türkiye,renamed at the UN in 2022
+561,Igneada,ISO3,,TUR,added: the ISO 3166-1 alpha-3 code of the country
+562,Rumeli,Country,Turkey,Türkiye,renamed at the UN in 2022
+562,Rumeli,ISO3,,TUR,added: the ISO 3166-1 alpha-3 code of the country
+563,Kucukkuyu,Name,Kucukkuyu,Küçükkuyu,"local spelling, with its accents"
+563,Kucukkuyu,Country,Turkey,Türkiye,renamed at the UN in 2022
+563,Kucukkuyu,ISO3,,TUR,added: the ISO 3166-1 alpha-3 code of the country
+564,Ciftlikkoy,Name,Ciftlikkoy,Çiftlikköy,"local spelling, with its accents"
+564,Ciftlikkoy,Country,Turkey,Türkiye,renamed at the UN in 2022
+564,Ciftlikkoy,ISO3,,TUR,added: the ISO 3166-1 alpha-3 code of the country
+565,Nergis,Country,Turkey,Türkiye,renamed at the UN in 2022
+565,Nergis,ISO3,,TUR,added: the ISO 3166-1 alpha-3 code of the country
+566,Turgutreis,Country,Turkey,Türkiye,renamed at the UN in 2022
+566,Turgutreis,ISO3,,TUR,added: the ISO 3166-1 alpha-3 code of the country
+567,Turunc,Name,Turunc,Turunç,"local spelling, with its accents"
+567,Turunc,Country,Turkey,Türkiye,renamed at the UN in 2022
+567,Turunc,ISO3,,TUR,added: the ISO 3166-1 alpha-3 code of the country
+568,Recreio Beach,ISO3,,BRA,added: the ISO 3166-1 alpha-3 code of the country
+569,Virginia Beach,Country,USA,United States,"current common English name, no abbreviation"
+569,Virginia Beach,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+570,Tonga-Fiji Landing Station,ISO3,,TON,added: the ISO 3166-1 alpha-3 code of the country
+571,Devonshire,ISO3,,BMU,added: the ISO 3166-1 alpha-3 code of the country
+572,LANIS-1 Landing,ISO3,,IMN,added: the ISO 3166-1 alpha-3 code of the country
+573,Manchester,Name,Manchester,Lytham St Annes,"named for a place it is not at; named from its coordinates with OpenStreetMap (Nominatim reverse geocoding, Overpass for the nearest settlement): St Anne's on the Sea, Lytham St Annes, Lancashire; Manchester is 70 km inland"
+573,Manchester,Country,UK,United Kingdom,one spelling per country
+573,Manchester,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+574,Ballywalter,Country,Ireland,United Kingdom,"in Northern Ireland, which is in the United Kingdom"
+574,Ballywalter,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+575,Grindavík,ISO3,,ISL,added: the ISO 3166-1 alpha-3 code of the country
+576,Belmullet,ISO3,,IRL,added: the ISO 3166-1 alpha-3 code of the country
+577,Al-Hidd,ISO3,,BHR,added: the ISO 3166-1 alpha-3 code of the country
+578,Bushehr,ISO3,,IRN,added: the ISO 3166-1 alpha-3 code of the country
+579,Paphos,ISO3,,CYP,added: the ISO 3166-1 alpha-3 code of the country
+580,Frankfurt,ISO3,,DEU,added: the ISO 3166-1 alpha-3 code of the country
+581,Amsterdam,ISO3,,NLD,added: the ISO 3166-1 alpha-3 code of the country
+582,Paris,Name,Paris,Longchamps,"named for a place it is not at; named from its coordinates with OpenStreetMap (Nominatim reverse geocoding, Overpass for the nearest settlement): Longchamps, Les Andelys, Normandy; Paris is 80 km away"
+582,Paris,ISO3,,FRA,added: the ISO 3166-1 alpha-3 code of the country
+583,"Oxford Falls, Sydney",ISO3,,AUS,added: the ISO 3166-1 alpha-3 code of the country
+584,"Paddington, Sydney",ISO3,,AUS,added: the ISO 3166-1 alpha-3 code of the country
+585,"Brookvale, Sydney",ISO3,,AUS,added: the ISO 3166-1 alpha-3 code of the country
+586,"Alexandria, Sydney",ISO3,,AUS,added: the ISO 3166-1 alpha-3 code of the country
+587,Madison Park Beach,Name,Madison Park Beach,Limbe,"named for a place it is not at: the point is near Limbe, where WACS lands in Cameroon"
+587,Madison Park Beach,ISO3,,CMR,added: the ISO 3166-1 alpha-3 code of the country
+588,Lekki,ISO3,,NGA,added: the ISO 3166-1 alpha-3 code of the country
+589,South La,ISO3,,GHA,added: the ISO 3166-1 alpha-3 code of the country
+590,Abdijan,Name,Abdijan,Abidjan,misspelt
+590,Abdijan,Country,Cote d'Ivoire,Côte d'Ivoire,official spelling
+590,Abdijan,ISO3,,CIV,added: the ISO 3166-1 alpha-3 code of the country
+591,Playa La Salineta,Country,Spain (Canary Islands),Spain,one spelling per country
+591,Playa La Salineta,ISO3,,ESP,added: the ISO 3166-1 alpha-3 code of the country
+592,Fonte da Telha beach (BMH2),ISO3,,PRT,added: the ISO 3166-1 alpha-3 code of the country
+593,Sangano Village (Landing),ISO3,,AGO,added: the ISO 3166-1 alpha-3 code of the country
+594,Sangano Village (Cable Station),ISO3,,AGO,added: the ISO 3166-1 alpha-3 code of the country
+595,Vladivostok,ISO3,,RUS,added: the ISO 3166-1 alpha-3 code of the country
+596,Miami,Name,Miami,Jacksonville,"named for a place it is not at: the point is at Jacksonville, where America Movil-1 lands"
+596,Miami,Country,USA,United States,"current common English name, no abbreviation"
+596,Miami,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+597,Milton CLS,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+598,Milton CLS,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+599,Iqaluit BMH,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+600,Cape Dorset BMH,Name,Cape Dorset BMH,Kinngait BMH,renamed: Cape Dorset became Kinngait in 2020
+600,Cape Dorset BMH,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+601,Hall Beach BMH,Name,Hall Beach BMH,Sanirajak BMH,renamed: Hall Beach became Sanirajak in 2020
+601,Hall Beach BMH,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+602,Igloolik BMH,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+603,Igloolik BMH,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+604,Taloyoak,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+605,Igloolik BMH,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+606,Taloyoak,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+607,Goja Haven BMH,Name,Goja Haven BMH,Gjoa Haven BMH,misspelt
+607,Goja Haven BMH,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+608,Igloolik BMH,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+609,Taloyoak,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+610,Goja Haven BMH,Name,Goja Haven BMH,Gjoa Haven BMH,misspelt
+610,Goja Haven BMH,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+611,Cambridge Bay CLS,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+612,Igloolik BMH,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+613,Taloyoak,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+614,Goja Haven BMH,Name,Goja Haven BMH,Gjoa Haven BMH,misspelt
+614,Goja Haven BMH,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+615,Cambridge Bay CLS,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+616,Tuktoyaktuk BMH,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+617,Igloolik BMH,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+618,Taloyoak,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+619,Goja Haven BMH,Name,Goja Haven BMH,Gjoa Haven BMH,misspelt
+619,Goja Haven BMH,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+620,Cambridge Bay CLS,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+621,Tuktoyaktuk BMH,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+622,Prudhoe Bay,Country,USA,United States,"current common English name, no abbreviation"
+622,Prudhoe Bay,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+623,Igloolik BMH,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+624,Taloyoak,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+625,Goja Haven BMH,Name,Goja Haven BMH,Gjoa Haven BMH,misspelt
+625,Goja Haven BMH,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+626,Cambridge Bay CLS,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+627,Tuktoyaktuk BMH,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+628,Prudhoe Bay,Country,USA,United States,"current common English name, no abbreviation"
+628,Prudhoe Bay,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+629,Barrow BMH,Name,Barrow BMH,Utqiaġvik BMH,renamed: Barrow became Utqiaġvik in 2016
+629,Barrow BMH,Country,USA,United States,"current common English name, no abbreviation"
+629,Barrow BMH,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+630,Igloolik BMH,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+631,Taloyoak,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+632,Goja Haven BMH,Name,Goja Haven BMH,Gjoa Haven BMH,misspelt
+632,Goja Haven BMH,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+633,Cambridge Bay CLS,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+634,Tuktoyaktuk BMH,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+635,Prudhoe Bay,Country,USA,United States,"current common English name, no abbreviation"
+635,Prudhoe Bay,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+636,Barrow BMH,Name,Barrow BMH,Utqiaġvik BMH,renamed: Barrow became Utqiaġvik in 2016
+636,Barrow BMH,Country,USA,United States,"current common English name, no abbreviation"
+636,Barrow BMH,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+637,Wainwright BMH,Country,USA,United States,"current common English name, no abbreviation"
+637,Wainwright BMH,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+638,Kotzebue BMH,Country,USA,United States,"current common English name, no abbreviation"
+638,Kotzebue BMH,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+639,Nome BMH,Country,USA,United States,"current common English name, no abbreviation"
+639,Nome BMH,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+640,Nome BMH,Country,USA,United States,"current common English name, no abbreviation"
+640,Nome BMH,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+641,Gambell BMH,Country,USA,United States,"current common English name, no abbreviation"
+641,Gambell BMH,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+642,Murmansk,ISO3,,RUS,added: the ISO 3166-1 alpha-3 code of the country
+643,Murmansk,ISO3,,RUS,added: the ISO 3166-1 alpha-3 code of the country
+644,Anaduir,Name,Anaduir,Anadyr,misspelt
+644,Anaduir,ISO3,,RUS,added: the ISO 3166-1 alpha-3 code of the country
+645,Petropavlovsk-Kamchatskiy,Name,Petropavlovsk-Kamchatskiy,Petropavlovsk-Kamchatsky,misspelt
+645,Petropavlovsk-Kamchatskiy,ISO3,,RUS,added: the ISO 3166-1 alpha-3 code of the country
+646,Petropavlovsk-Kamchatskiy,Name,Petropavlovsk-Kamchatskiy,Petropavlovsk-Kamchatsky,misspelt
+646,Petropavlovsk-Kamchatskiy,ISO3,,RUS,added: the ISO 3166-1 alpha-3 code of the country
+647,Magadan,ISO3,,RUS,added: the ISO 3166-1 alpha-3 code of the country
+648,Petropavlovsk-Kamchatskiy,Name,Petropavlovsk-Kamchatskiy,Petropavlovsk-Kamchatsky,misspelt
+648,Petropavlovsk-Kamchatskiy,ISO3,,RUS,added: the ISO 3166-1 alpha-3 code of the country
+649,Magadan,ISO3,,RUS,added: the ISO 3166-1 alpha-3 code of the country
+650,Ujno-Sahalinsk,Name,Ujno-Sahalinsk,Yuzhno-Sakhalinsk,misspelt
+650,Ujno-Sahalinsk,ISO3,,RUS,added: the ISO 3166-1 alpha-3 code of the country
+651,Shanghai,ISO3,,CHN,added: the ISO 3166-1 alpha-3 code of the country
+652,Tokyo,ISO3,,JPN,added: the ISO 3166-1 alpha-3 code of the country
+653,Rota,ISO3,,ESP,added: the ISO 3166-1 alpha-3 code of the country
+654,Bonny Island,ISO3,,NGA,added: the ISO 3166-1 alpha-3 code of the country
+655,Valencia,ISO3,,ESP,added: the ISO 3166-1 alpha-3 code of the country
+656,Palma,ISO3,,ESP,added: the ISO 3166-1 alpha-3 code of the country
+657,SAex Landing,Country,St Helena,Saint Helena,one spelling per country
+657,SAex Landing,ISO3,,SHN,added: the ISO 3166-1 alpha-3 code of the country
+658,Sao Paulo,Name,Sao Paulo,São Paulo,"local spelling, with its accents"
+658,Sao Paulo,ISO3,,BRA,added: the ISO 3166-1 alpha-3 code of the country
+659,Tenerife,Country,Spain (Canary Islands),Spain,one spelling per country
+659,Tenerife,ISO3,,ESP,added: the ISO 3166-1 alpha-3 code of the country
+660,La Palma Landing,Country,Spain (Canary Islands),Spain,one spelling per country
+660,La Palma Landing,ISO3,,ESP,added: the ISO 3166-1 alpha-3 code of the country
+661,Balchik,ISO3,,BGR,added: the ISO 3166-1 alpha-3 code of the country
+662,Daet,ISO3,,PHL,added: the ISO 3166-1 alpha-3 code of the country
+663,Filey,Country,UK,United Kingdom,one spelling per country
+663,Filey,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+664,Arkhangelsk,ISO3,,RUS,added: the ISO 3166-1 alpha-3 code of the country
+665,Shemya,Name, ,Shemya,blank in the layer; named from its coordinates
+665,Shemya,Country, ,United States,blank in the layer
+665,Shemya,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+666,Coral Harbour BMH,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+667,Chesterfield Inlet,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+668,Rankin Inlet,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+669,Arviat,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+670,Salluit,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+671,Ivujivik,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+672,Quagtaq,Name,Quagtaq,Quaqtaq,misspelt
+672,Quagtaq,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+673,Kangiqsujaq,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+674,Kangirsuk,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+675,Kuujjuaq,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+676,Nain,ISO3,,CAN,added: the ISO 3166-1 alpha-3 code of the country
+677,San Sebastian,Name,San Sebastian,San Sebastián,"local spelling, with its accents"
+677,San Sebastian,ISO3,,ESP,added: the ISO 3166-1 alpha-3 code of the country
+678,Caracas,ISO3,,VEN,added: the ISO 3166-1 alpha-3 code of the country
+679,Manta,ISO3,,ECU,added: the ISO 3166-1 alpha-3 code of the country
+680,Balboa,ISO3,,PAN,added: the ISO 3166-1 alpha-3 code of the country
+681,Derna,ISO3,,LBY,added: the ISO 3166-1 alpha-3 code of the country
+682,Tuas,ISO3,,SGP,added: the ISO 3166-1 alpha-3 code of the country
+683,Telisai,ISO3,,BRN,added: the ISO 3166-1 alpha-3 code of the country
+684,Shantou,ISO3,,CHN,added: the ISO 3166-1 alpha-3 code of the country
+685,Anatoliko,ISO3,,CYP,added: the ISO 3166-1 alpha-3 code of the country
+686,Oahu,Country,Hawaii,United States,"a country, not a state"
+686,Oahu,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+687,Hermosa Beach,Name, ,Hermosa Beach,blank in the layer; named from its coordinates
+687,Hermosa Beach,Country, ,United States,blank in the layer
+687,Hermosa Beach,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+688,South Arne (Oil Platform),ISO3,,DNK,added: the ISO 3166-1 alpha-3 code of the country
+689,Valdemar (Oil Platform),ISO3,,DNK,added: the ISO 3166-1 alpha-3 code of the country
+690,Tyra (Oil Platform),ISO3,,DNK,added: the ISO 3166-1 alpha-3 code of the country
+691,Abu Dhabi,Country,UAE,United Arab Emirates,"current common English name, no abbreviation"
+691,Abu Dhabi,ISO3,,ARE,added: the ISO 3166-1 alpha-3 code of the country
+692,Point Hope,Country,USA,United States,"current common English name, no abbreviation"
+692,Point Hope,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+693,Seattle,Country,USA,United States,"current common English name, no abbreviation"
+693,Seattle,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+694,Tomakomai,ISO3,,JPN,added: the ISO 3166-1 alpha-3 code of the country
+695,Cork,ISO3,,IRL,added: the ISO 3166-1 alpha-3 code of the country
+696,Jacksonville,Country,USA,United States,"current common English name, no abbreviation"
+696,Jacksonville,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+697,Madang,ISO3,,PNG,added: the ISO 3166-1 alpha-3 code of the country
+698,Onslow,ISO3,,AUS,added: the ISO 3166-1 alpha-3 code of the country
+699,Karratha,ISO3,,AUS,added: the ISO 3166-1 alpha-3 code of the country
+700,Silecroft Beach,Country,UK,United Kingdom,one spelling per country
+700,Silecroft Beach,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+701,Groudle Bay,ISO3,,IMN,added: the ISO 3166-1 alpha-3 code of the country
+702,le Palus,Name,le Palus,Le Palus,capital letter
+702,le Palus,ISO3,,FRA,added: the ISO 3166-1 alpha-3 code of the country
+703,Ayre of Cara,Country,UK,United Kingdom,one spelling per country
+703,Ayre of Cara,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country
+704,Yanbu,ISO3,,SAU,added: the ISO 3166-1 alpha-3 code of the country
+705,Matara,ISO3,,LKA,added: the ISO 3166-1 alpha-3 code of the country
+706,Kuatka,Name,Kuatka,Kuakata,misspelt
+706,Kuatka,ISO3,,BGD,added: the ISO 3166-1 alpha-3 code of the country
+707,Ngwesaung,ISO3,,MMR,added: the ISO 3166-1 alpha-3 code of the country
+708,Landnig Station,Name,Landnig Station,Landing Station,misspelt; the point is on the coast east of Banda Aceh
+708,Landnig Station,ISO3,,IDN,added: the ISO 3166-1 alpha-3 code of the country
+709,Whangarei,ISO3,,NZL,added: the ISO 3166-1 alpha-3 code of the country
+710,Hawaiki Landing,Country,Norfolk,Norfolk Island,an Australian territory with its own ISO 3166 code
+710,Hawaiki Landing,ISO3,,NFK,added: the ISO 3166-1 alpha-3 code of the country
+711,Hawaiki Landing,ISO3,,WLF,added: the ISO 3166-1 alpha-3 code of the country
+712,Pacific City,Country,USA,United States,"current common English name, no abbreviation"
+712,Pacific City,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+713,Clonshaugh,ISO3,,IRL,added: the ISO 3166-1 alpha-3 code of the country
+714,Tuckerton,Country,USA,United States,"current common English name, no abbreviation"
+714,Tuckerton,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+715,Manasquan,Country,USA,United States,"current common English name, no abbreviation"
+715,Manasquan,ISO3,,USA,added: the ISO 3166-1 alpha-3 code of the country
+716,Abo Talat,Name,Abo Talat,Abu Talat,one spelling for one place (also FID 547)
+716,Abo Talat,ISO3,,EGY,added: the ISO 3166-1 alpha-3 code of the country
+717,Mazara,Name,Mazara,Mazara del Vallo,one spelling for one place (also FID 154)
+717,Mazara,ISO3,,ITA,added: the ISO 3166-1 alpha-3 code of the country
+718,Ola (Magadan),ISO3,,RUS,added: the ISO 3166-1 alpha-3 code of the country
+719,Okha (Sakhalin),Country, ,Russia,blank in the layer
+719,Okha (Sakhalin),ISO3,,RUS,added: the ISO 3166-1 alpha-3 code of the country
+720,Ust-Bolsheretsk (Kamchatka),ISO3,,RUS,added: the ISO 3166-1 alpha-3 code of the country
+721,Walvis Bay,ISO3,,NAM,added: the ISO 3166-1 alpha-3 code of the country
+722,Parit Buntar,ISO3,,MYS,added: the ISO 3166-1 alpha-3 code of the country
+723,Sihanoukville,ISO3,,KHM,added: the ISO 3166-1 alpha-3 code of the country
+724,Changle,ISO3,,CHN,added: the ISO 3166-1 alpha-3 code of the country
+725,Marmaris,Country,Turkey,Türkiye,renamed at the UN in 2022
+725,Marmaris,ISO3,,TUR,added: the ISO 3166-1 alpha-3 code of the country
+726,Cherating,ISO3,,MYS,added: the ISO 3166-1 alpha-3 code of the country
+727,Rayong,ISO3,,THA,added: the ISO 3166-1 alpha-3 code of the country
+728,Tanah Merah,ISO3,,SGP,added: the ISO 3166-1 alpha-3 code of the country
+729,Niue,ISO3,,NIU,added: the ISO 3166-1 alpha-3 code of the country
+730,Avarua,ISO3,,COK,added: the ISO 3166-1 alpha-3 code of the country
+731,Fakafo,Name,Fakafo,Fakaofo,misspelt
+731,Fakafo,ISO3,,TKL,added: the ISO 3166-1 alpha-3 code of the country
+732,Corvo,ISO3,,PRT,added: the ISO 3166-1 alpha-3 code of the country
+733,Faial,ISO3,,PRT,added: the ISO 3166-1 alpha-3 code of the country
+734,Graciosa,ISO3,,PRT,added: the ISO 3166-1 alpha-3 code of the country
+735,Flores,ISO3,,PRT,added: the ISO 3166-1 alpha-3 code of the country
+736,Rostock,ISO3,,DEU,added: the ISO 3166-1 alpha-3 code of the country
+737,Merseyside,Country,UK,United Kingdom,one spelling per country
+737,Merseyside,ISO3,,GBR,added: the ISO 3166-1 alpha-3 code of the country

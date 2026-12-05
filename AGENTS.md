@@ -38,9 +38,13 @@ with no imports from this repo:
 - `from brewlytics import *` supplies `inputs` and `outputs`.
 - **In:**
   - `inputs.table` / `inputs.tables[i]`: pandas DataFrames;
-  - `inputs.resources[i]`: resources;
+  - `inputs.resources[i]`: resources, each handed over as a file path
+    (confirmed in brew, 2026-12-05);
   - `inputs.list`: one JSON string per model parameter.
-- **Out:** `outputs.string`, `outputs.table`, `outputs.resource`.
+- **Out:** `outputs.string`, `outputs.table`, `outputs.resource`, and
+  `outputs.tables` (a list; each becomes an output table, in order).
+- brew adds a `_the_sort` column to every output table and stores tables as
+  parquet, so each column needs one type.
 - Each workflow's `run_local.py` supplies a stand-in `brewlytics` module, so
   the script runs unchanged locally and in CI.
 
@@ -166,6 +170,10 @@ Nothing is done until CI passes on the PR. The workflows in
 - **d3js Timeline (reference / floor):** Python 3.14 with pandas 3.1.1, and
   Python 3.11 with pandas 2.1.4. Both run every test; the timeline has no
   version-dependent numbers.
+- **d3js Line Globe (reference / floor):** Python 3.14 with pandas 3.1.1
+  and shapely 2.2.0, and Python 3.11 with pandas 2.1.4 and shapely 2.0.6.
+  Both run every test except the parquet checks, which need pyarrow and
+  skip where it is missing.
 - **Cross-workflow data:** the Timeline's `solar_system_discoveries` builder
   reads the network graph's `examples/solar_system/` CSVs. After changing
   those, rerun `Timeline/examples/solar_system_discoveries/source/build_data.py`

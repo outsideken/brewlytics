@@ -1,0 +1,26 @@
+{
+  "Map Title": "Submarine Internet Cables, 2018: {n} cable systems\nWidth shows design capacity; colour, the corridor each serves",
+  "Page Title": "Submarine Cables 2018",
+  "Map Filename": "Submarine_Cables_2018.html",
+  "ICOD": "2018-04-28",
+  "Note": "A 2018 snapshot of Greg's Cable Map. Cables built or planned since are not shown, and \"not yet live\" means not live in 2018. Landing stations corrected: 261 of the 737 published were fixed or removed, and 34 repeats dropped.",
+  "Data Sources": {
+    "Greg's Cable Map (GPL), via ArcGIS Online, Apr 2018; stations corrected": "https://hub.arcgis.com/datasets/00ae4550cd9b41dd93d33972bb8520bb"
+  },
+  "Table Roles": ["lines", "points"],
+  "Schema": {"tooltip": {"lines": ["countries"]}},
+  "Width Label": "Capacity",
+  "Width Unit": "Gbps",
+  "Width Scale": "log",
+  "Kind Label": "Corridor",
+  "Kind Colours": {"Transatlantic": "#d95f02", "Transpacific": "#7570b3", "Europe\u2013Asia": "#e7298a",
+                   "Europe": "#1b9e77", "Asia\u2013Pacific": "#66a61e", "Americas": "#e6ab02",
+                   "Africa": "#a6761d"},
+  "Time Label": "In service",
+  "Dashed Label": "Not yet live in 2018",
+  "Lines Label": "Cables",
+  "Points Label": "Landing stations",
+  "Line Noun": "cable",
+  "Center Longitude": 40,
+  "Center Latitude": 20
+}
