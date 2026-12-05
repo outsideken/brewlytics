@@ -1,0 +1,53 @@
+{
+  "_about": "Defaults for prep_lines.py. A dataset's config overrides any key here; a key it gives replaces the default whole.",
+
+  "Lines File": "",
+  "Points File": "",
+  "Line Fields": {"label": "label", "wkt": "wkt", "size": "size", "length": "", "time": "time", "dashed": "dashed",
+                  "notes": "", "source": ["source"]},
+  "Line Flags": {},
+  "Point Fields": {"label": "label", "longitude": "longitude", "latitude": "latitude", "country_code": "country_code",
+                   "country": "country", "exact": ""},
+  "Line Noun": ["line", "lines"],
+  "Length Unit": "km",
+  "Dashed Detail": "planned",
+  "Inexact Detail": "location approximate",
+  "Coordinate Decimals": 5,
+
+  "Near Km": 1.0,
+  "Fallback Km": 5.0,
+
+  "Regions": {
+    "Americas": ["ABW", "AIA", "ARG", "ATG", "BES", "BHS", "BLM", "BLZ", "BMU", "BOL", "BRA", "BRB", "CAN", "CHL",
+                 "COL", "CRI", "CUB", "CUW", "CYM", "DMA", "DOM", "ECU", "GLP", "GRD", "GRL", "GTM", "GUF", "GUY",
+                 "HND", "HTI", "JAM", "KNA", "LCA", "MAF", "MEX", "MSR", "MTQ", "NIC", "PAN", "PER", "PRI", "PRY",
+                 "SLV", "SUR", "SXM", "TCA", "TTO", "URY", "USA", "VCT", "VEN", "VGB", "VIR"],
+    "Europe": ["ALA", "ALB", "BEL", "BGR", "CYP", "DEU", "DNK", "ESP", "EST", "FIN", "FRA", "FRO", "GBR", "GEO", "GGY",
+               "GIB", "GRC", "HRV", "IMN", "IRL", "ISL", "ITA", "JEY", "LTU", "LVA", "MCO", "MLT", "MNE", "NLD",
+               "NOR", "POL", "PRT", "ROU", "RUS", "SVN", "SWE", "TUR", "UKR"],
+    "Africa": ["AGO", "BEN", "CIV", "CMR", "COD", "COG", "COM", "CPV", "DJI", "DZA", "EGY", "ERI", "GAB", "GHA",
+               "GIN", "GMB", "GNB", "GNQ", "KEN", "LBR", "LBY", "MAR", "MDG", "MOZ", "MRT", "MUS", "MYT", "NAM",
+               "NGA", "REU", "RWA", "SDN", "SEN", "SHN", "SLE", "SOM", "STP", "SYC", "TGO", "TUN", "TZA", "UGA",
+               "ZAF"],
+    "Middle East": ["ARE", "BHR", "IRN", "IRQ", "ISR", "JOR", "KWT", "LBN", "OMN", "QAT", "SAU", "SYR", "YEM"],
+    "Asia": ["BGD", "BRN", "CHN", "HKG", "IDN", "IND", "JPN", "KHM", "KOR", "LKA", "MAC", "MDV", "MMR", "MYS", "PAK",
+             "PHL", "SGP", "THA", "TLS", "TWN", "VNM"],
+    "Oceania": ["ASM", "AUS", "COK", "FJI", "FSM", "GUM", "KIR", "MHL", "MNP", "NCL", "NFK", "NIU", "NRU", "NZL", "PLW",
+                "PNG", "PYF", "SLB", "TKL", "TON", "TUV", "VUT", "WLF", "WSM"]
+  },
+  "Region Rules": [
+    {"country_code": "RUS", "east_of": 60, "region": "Asia", "why": "Russia east of the Urals is in Asia"},
+    {"country_code": "USA", "west_of": -140, "south_of": 30, "region": "Oceania", "why": "Hawaii"}
+  ],
+
+  "Corridors": [
+    {"name": "Transatlantic", "all": ["Americas", "Europe"], "none": ["Asia", "Middle East", "Oceania"]},
+    {"name": "Europe–Asia", "all": ["Europe"], "any": ["Asia", "Middle East", "Oceania"]},
+    {"name": "Africa", "any": ["Africa"]},
+    {"name": "Transpacific", "all": ["Americas"], "any": ["Asia", "Middle East", "Oceania"]},
+    {"name": "Asia–Pacific", "only": ["Asia", "Middle East", "Oceania"]},
+    {"name": "Americas", "only": ["Americas"]},
+    {"name": "Europe", "only": ["Europe"]}
+  ],
+  "No Corridor": "Unknown"
+}

@@ -1,0 +1,2 @@
+# prep zips are built from their prep folders: python prep_lines.py --pack <folder>
+*_prep.zip

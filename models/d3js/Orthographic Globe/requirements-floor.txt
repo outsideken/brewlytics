@@ -1,0 +1,3 @@
+# Oldest supported versions (CI "floor" job).
+pandas==2.1.4
+shapely==2.0.6

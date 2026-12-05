@@ -1,0 +1,13 @@
+{
+  "_about": "How prep_lines.py reads the 2018 snapshot of Greg's Cable Map. Everything not here comes from prep_defaults.json.",
+
+  "Lines File": "greg_cables_2018.geojson",
+  "Points File": "greg_landing_stations_2018.geojson",
+  "Line Fields": {"label": "Name", "wkt": "wkt", "size": "Capacity_G", "length": "Distance_K", "time": "InService",
+                  "dashed": "NotLive", "notes": "Notes", "source": ["URL2", "URL1"]},
+  "Line Flags": {"OverLand": "includes an overland route"},
+  "Point Fields": {"label": "Name", "longitude": "longitude", "latitude": "latitude", "country_code": "ISO3",
+                   "country": "Country", "exact": "ExactLocat"},
+  "Line Noun": ["cable", "cables"],
+  "Dashed Detail": "not yet live in 2018"
+}

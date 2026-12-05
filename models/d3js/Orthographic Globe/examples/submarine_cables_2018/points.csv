@@ -1,0 +1,702 @@
+label,country_code,country,region,longitude,latitude,size,detail,lines
+Fortaleza,BRA,Brazil,Americas,-38.47613,-3.75014,13,Brazil · 13 cables · location approximate,ATLANTIS-2; America Movil-1; Americas II; Americas-1 South; BRICS Cable; GlobeNet; MONET; SACS; SAex; SAm-1; Seabras-1; South American Crossing (SAC; WASACE
+Al Fujairah,ARE,United Arab Emirates,Middle East,56.359,25.12469,12,United Arab Emirates · 12 cables · location approximate,AAE-1 (Asia Africa Europe); BBG (Bay of Bengal Gateway); EIG; FLAG Europe Asia (FEA); Gulf Bridge International; I-ME-WE; SEA-ME-WE 3; SEA-ME-WE-4; SEA-ME-WE-5; TEAMs; TGN-Gulf; Transworld (TWA-1)
+Mumbai,IND,India,Asia,72.82437,19.08061,12,India · 12 cables · location approximate,AAE-1 (Asia Africa Europe); BBG (Bay of Bengal Gateway); EIG; FLAG Alcatel-Lucent Optical Network (FALCON); FLAG Europe Asia (FEA); Gulf Bridge International; I-ME-WE; MENA; SEA-ME-WE 3; SEA-ME-WE-4; SEA-ME-WE-5; SEACOM
+Changi,SGP,Singapore,Asia,103.97,1.34636,11,Singapore · 11 cables,AAG (Asia-American Gateway); APCN; Asia-Submarine Express (ASE); Australia-Singapore Cable; EAC; JAKABARE; Matrix cable system; Moratelindo International Cable (MIC-1); Tata Indicom (TIISCS); Tata TGN Intra-Asia (TGN-IA); Thailand-Indonesia-Singapore (TIS)
+Marseille,FRA,France,Europe,5.37469,43.28536,11,France · 11 cables · location approximate,AAE-1 (Asia Africa Europe); Alexandros; Ariane 2; Atlas Offshore; EIG; I-ME-WE; Med Cable; SEA-ME-WE-4; SEACOM; TE North; Tamares Telecom
+Jeddah,SAU,Saudi Arabia,Middle East,39.14108,21.5315,10,Saudi Arabia · 10 cables · location approximate,AAE-1 (Asia Africa Europe); EIG; FLAG Alcatel-Lucent Optical Network (FALCON); FLAG Europe Asia (FEA); I-ME-WE; MENA; SAS-1; SEA-ME-WE 3; SEA-ME-WE-4; SEACOM
+Busan,KOR,South Korea,Asia,129.19553,35.17823,9,South Korea · 9 cables,APCN; APCN2; APG (Asia-Pacific Gateway); CUCN; FLAG Europe Asia (FEA); FLAG North Asia Loop (FNAL); Korea-Japan Cable Network (KJCN); RJK; RNAL
+Alexandria,EGY,Egypt,Africa,29.91684,31.21897,7,Egypt · 7 cables · location approximate,ALETAR; FLAG Europe Asia (FEA); HAWK; I-ME-WE; SEA-ME-WE 3; SEA-ME-WE-4; TE North
+Batam,IDN,Indonesia,Asia,104.13633,1.16404,7,Indonesia · 7 cables · location approximate,BRICS Cable; JAKABARE; Matrix cable system; Moratelindo Batam Dumai Cable (MBDC); Moratelindo International Cable (MIC-1); SEA-ME-WE-5; Thailand-Indonesia-Singapore (TIS)
+Catania,ITA,Italy,Europe,15.09859,37.49872,7,Italy · 7 cables · location approximate,GO-1; I-ME-WE; LEV; MINERVA; MedNautilus; SEA-ME-WE-5; VMSCS
+Jakarta,IDN,Indonesia,Asia,106.84631,-6.09815,7,Indonesia · 7 cables · location approximate,APCN; APX West; Australia-Singapore Cable; JAKABARE; Matrix cable system; SEA-ME-WE 3; Trident
+Lantau,HKG,Hong Kong,Asia,113.92937,22.22528,7,Hong Kong · 7 cables,AAE-1 (Asia Africa Europe); AAG (Asia-American Gateway); APCN; APCN2; FLAG Europe Asia (FEA); FLAG North Asia Loop (FNAL); RNAL
+Sydney,AUS,Australia,Oceania,151.28014,-33.96773,7,Australia · 7 cables · location approximate,APNG-2; APX East; Gondwana-1; PPC-1; Tasman Global Access; Tasman-2; Telstra Endeavour
+Tong Fuk,HKG,Hong Kong,Asia,113.92827,22.22451,7,Hong Kong · 7 cables,AAE-1 (Asia Africa Europe); AAG (Asia-American Gateway); APCN; APCN2; FLAG Europe Asia (FEA); FLAG North Asia Loop (FNAL); RNAL
+Tuas,SGP,Singapore,Asia,103.64121,1.31939,7,Singapore · 7 cables · location approximate,AAE-1 (Asia Africa Europe); APX West; SEA-ME-WE 3; SEA-ME-WE-4; SEA-ME-WE-5; SJC; i2i
+Tuas,SGP,Singapore,Asia,103.64508,1.3165,7,Singapore · 7 cables · location approximate,AAE-1 (Asia Africa Europe); APX West; SEA-ME-WE 3; SEA-ME-WE-4; SEA-ME-WE-5; SJC; i2i
+Chania,GRC,Greece,Europe,24.00614,35.52132,6,Greece · 6 cables · location approximate,AAE-1 (Asia Africa Europe); APHRODITE-2; Ariane 2; MedNautilus; SEA-ME-WE 3; Silphium
+Djibouti,DJI,Djibouti,Africa,43.16205,11.57325,6,Djibouti · 6 cables · location approximate,AAE-1 (Asia Africa Europe); EASSY; EIG; SEA-ME-WE 3; SEA-ME-WE-5; SEACOM
+Helsinki,FIN,Finland,Europe,24.9375,60.17083,6,Finland · 6 cables · location approximate,BCS North I; BCS North II; C-Lion; EESF-2 (Finland-Estonia 2); EESF-3 (Finland--Estonia 3); Pangea Baltic Loop
+Hollywood,USA,United States,Americas,-80.11976,26.02104,6,United States · 6 cables · location approximate,Americas II; BDNSi; COLUMBUS III; GlobeNet; MAYA-1; Mid-Atlantic Crossing (MAC)
+Karachi,PAK,Pakistan,Asia,67.01284,24.81917,6,Pakistan · 6 cables · location approximate,AAE-1 (Asia Africa Europe); I-ME-WE; SEA-ME-WE 3; SEA-ME-WE-4; SEA-ME-WE-5; Transworld (TWA-1)
+Mazara del Vallo,ITA,Italy,Europe,12.54571,37.63595,6,Italy · 6 cables · location approximate,COLUMBUS III; HANNIBAL; Italy-Libya; LEV; MINERVA; SEA-ME-WE 3
+Pentaskhinos,CYP,Cyprus,Europe,33.59943,34.82367,6,Cyprus · 6 cables · location approximate,Alexandros; CADMOS; KINYRAS; MINERVA; MedNautilus; UGARIT
+San Juan,PRI,Puerto Rico,Americas,-66.00989,18.4543,6,Puerto Rico · 6 cables · location approximate,ARCOS-1; America Movil-1; Americas II; PCCS; SAm-1; SMPR-1
+Accra,GHA,Ghana,Africa,-0.20442,5.54172,5,Ghana · 5 cables,ACE; GLO1; MainOne; SAT-3; WACS
+Al Seeb,OMN,Oman,Middle East,58.1825,23.68028,5,Oman · 5 cables · location approximate,AAE-1 (Asia Africa Europe); FLAG Alcatel-Lucent Optical Network (FALCON); Gulf Bridge International; MENA; Transworld (TWA-1)
+Cartagena,COL,Colombia,Americas,-75.49068,10.40693,5,Colombia · 5 cables · location approximate,ARCOS-1; America Movil-1; CFX-1; PCCS; WASACE
+Chennai,IND,India,Asia,80.28714,13.06048,5,India · 5 cables · location approximate,BBG (Bay of Bengal Gateway); BRICS Cable; SEA-ME-WE-4; Tata Indicom (TIISCS); i2i
+Colombo,LKA,Sri Lanka,Asia,79.84278,6.93444,5,Sri Lanka · 5 cables · location approximate,BBG (Bay of Bengal Gateway); FLAG Alcatel-Lucent Optical Network (FALCON); SEA-ME-WE-4; SLT-Dhiraagu; WARF
+Dakar,SEN,Senegal,Africa,-17.44854,14.67261,5,Senegal · 5 cables,ACE; ATLANTIS-2; GLO1; MainOne; SAT-3
+Las Toninas,ARG,Argentina,Americas,-56.68876,-36.44822,5,Argentina · 5 cables · location approximate,ATLANTIS-2; Bicentenario; SAm-1; South American Crossing (SAC; UNISUR
+Maruyama,JPN,Japan,Asia,139.97475,35.00596,5,Japan · 5 cables,APG (Asia-Pacific Gateway); Asia-Submarine Express (ASE); Australia-Japan Cable; Japan-US; Trans-Pacific Express
+Melkbosstrand,ZAF,South Africa,Africa,18.44314,-33.70816,5,South Africa · 5 cables,BRICS Cable; SAFE; SAT-2; SAT-3; WASACE
+Rio de Janeiro,BRA,Brazil,Americas,-43.27556,-23.00068,5,Brazil · 5 cables · location approximate,America Movil-1; GlobeNet; SAm-1; South American Crossing (SAC; WASACE
+Satun,THA,Thailand,Asia,100.00428,6.57074,5,Thailand · 5 cables · location approximate,AAE-1 (Asia Africa Europe); FLAG Europe Asia (FEA); SEA-ME-WE 3; SEA-ME-WE-4; SEA-ME-WE-5
+Shantou,CHN,China,Asia,116.74721,23.34547,5,China · 5 cables · location approximate,APCN2; BRICS Cable; CUCN; SEA-ME-WE 3; SJC
+Shantou,CHN,China,Asia,116.74442,23.34449,5,China · 5 cables · location approximate,APCN2; BRICS Cable; CUCN; SEA-ME-WE 3; SJC
+Shima,JPN,Japan,Asia,136.87935,34.32263,5,Japan · 5 cables,APG (Asia-Pacific Gateway); Australia-Japan Cable; EAC; Japan-US; PC-1
+Suez,EGY,Egypt,Africa,32.54401,29.98589,5,Egypt · 5 cables · location approximate,FLAG Alcatel-Lucent Optical Network (FALCON); FLAG Europe Asia (FEA); I-ME-WE; SEA-ME-WE 3; SEA-ME-WE-4
+Toucheng,TWN,Taiwan,Asia,121.82576,24.85992,5,Taiwan · 5 cables · location approximate,APCN; APG (Asia-Pacific Gateway); FLAG North Asia Loop (FNAL); RNAL; SEA-ME-WE 3
+Willemstad,CUW,Curaçao,Americas,-68.93589,12.09782,5,Curaçao · 5 cables · location approximate,ARCOS-1; Alonso de Ojeda; Americas II; Amerigo Vespucci; Trinidad-Curaco
+Zafarana,EGY,Egypt,Africa,32.65797,29.11623,5,Egypt · 5 cables · location approximate,AAE-1 (Asia Africa Europe); EIG; MENA; SEA-ME-WE-5; SEACOM
+Abidjan,CIV,Côte d'Ivoire,Africa,-3.93511,5.2446,4,Côte d'Ivoire · 4 cables,ACE; GLO1; MainOne; SAT-3
+Abu Talat,EGY,Egypt,Africa,29.68812,31.06751,4,Egypt · 4 cables · location approximate,Alexandros; EIG; SEA-ME-WE-5; SEACOM
+Asilah,MAR,Morocco,Africa,-6.03333,35.46667,4,Morocco · 4 cables · location approximate,ACE; Atlas Offshore; CanaLink; Loukkos
+Bari,ITA,Italy,Europe,16.86667,41.12528,4,Italy · 4 cables · location approximate,AAE-1 (Asia Africa Europe); Balkans-Italy Network; Italy-Albania; JONAH
+Barka,OMN,Oman,Middle East,57.74694,23.73356,4,Oman · 4 cables · location approximate,BBG (Bay of Bengal Gateway); EIG; Pishgaman Oman Iran (POI); SEA-ME-WE-5
+Batangas,PHL,Philippines,Asia,121.04736,13.74894,4,Philippines · 4 cables · location approximate,APCN; APCN2; G-P; SEA-ME-WE 3
+Boca Raton,USA,United States,Americas,-80.0669,26.37428,4,United States · 4 cables · location approximate,BDNSi; CFX-1; GlobeNet; SAm-1
+Cancún,MEX,Mexico,Americas,-86.81361,21.04219,4,Mexico · 4 cables · location approximate,ARCOS-1; America Movil-1; COLUMBUS II; MAYA-1
+Chikura,JPN,Japan,Asia,139.96019,34.97047,4,Japan · 4 cables,APCN2; CUCN; SJC; Unity
+Conil,ESP,Spain,Europe,-6.12941,36.28361,4,Spain · 4 cables · location approximate,ATLANTIS-2; COLUMBUS III; CanaLink; Pencan-6
+Doha,QAT,Qatar,Middle East,51.53333,25.28667,4,Qatar · 4 cables · location approximate,AAE-1 (Asia Africa Europe); FOG (Fibre Optic Gulf); Qatar-UAE Submarine Cable System; TGN-Gulf
+Highbridge,GBR,United Kingdom,Europe,-3.01512,51.28145,4,United Kingdom · 4 cables · location approximate,Arctic Fibre; TGN Atlantic; TGN Western Europe; WACS
+Kuwait City,KWT,Kuwait,Middle East,47.97833,29.36972,4,Kuwait · 4 cables · location approximate,FLAG Alcatel-Lucent Optical Network (FALCON); FOG (Fibre Optic Gulf); Gulf Bridge International; Kuwait-Iran
+Lisbon,PRT,Portugal,Europe,-9.4787,38.71147,4,Portugal · 4 cables · location approximate,ACE; ATLANTIS-2; COLUMBUS III; GLO1
+Lowestoft,GBR,United Kingdom,Europe,1.73465,52.45167,4,United Kingdom · 4 cables,CIRCE North; NorSea Com 1; Pangea South; ULYSSES 2
+Mersing,MYS,Malaysia,Asia,103.85957,2.43554,4,Malaysia · 4 cables · location approximate,AAG (Asia-American Gateway); APCN; Asia-Submarine Express (ASE); SEA-ME-WE 3
+Miami,USA,United States,Americas,-80.15792,25.8226,4,United States · 4 cables · location approximate,ARCOS-1; America Movil-1; MONET; WASACE
+Mtunzini,ZAF,South Africa,Africa,31.76832,-28.96247,4,South Africa · 4 cables,EASSY; SAFE; SAex; SEACOM
+Nedonna Beach,USA,United States,Americas,-123.9294,45.61324,4,United States · 4 cables · location approximate,NorthStar; Southern Cross; TGN Transpacific; Trans-Pacific Express
+Palermo,ITA,Italy,Europe,13.09314,38.17941,4,Italy · 4 cables · location approximate,COLUMBUS II; FLAG Europe Asia (FEA); ITUR; SEA-ME-WE-4
+Penang,MYS,Malaysia,Asia,100.35813,5.56165,4,Malaysia · 4 cables,BBG (Bay of Bengal Gateway); FLAG Europe Asia (FEA); SAFE; SEA-ME-WE 3
+Perth,AUS,Australia,Oceania,115.73149,-32.04602,4,Australia · 4 cables · location approximate,APX West; Australia-Singapore Cable; SEA-ME-WE 3; Trident
+Piti,GUM,Guam,Oceania,144.69083,13.46083,4,Guam · 4 cables · location approximate,HANTRU-1; PPC-1; TGN Transpacific; Tata TGN Intra-Asia (TGN-IA)
+Sennen Cove,GBR,United Kingdom,Europe,-5.6943,50.0801,4,United Kingdom · 4 cables · location approximate,AC-1; ESAT 1; FLAG ATLANTIC NORTH; FLAG Atlantic (FA-1)
+Sesimbra,PRT,Portugal,Europe,-9.11283,38.43565,4,Portugal · 4 cables · location approximate,EIG; SAT-3; SEA-ME-WE 3; TAGIDE-2
+Songkhla,THA,Thailand,Asia,100.59667,7.20611,4,Thailand · 4 cables · location approximate,AAE-1 (Asia Africa Europe); APG (Asia-Pacific Gateway); FLAG Europe Asia (FEA); Thailand-Indonesia-Singapore (TIS)
+Suva,FJI,Fiji,Oceania,178.442,-18.1416,4,Fiji · 4 cables · location approximate,Hawaiki; Southern Cross; Tonga-Fiji; Vanuatu-Fiji Interchange Cable Network
+Tanguisson,GUM,Guam,Oceania,144.81249,13.55334,4,Guam · 4 cables · location approximate,AAG (Asia-American Gateway); Australia-Japan Cable; CUCN; TPC-5CN
+Whitesand Bay,GBR,United Kingdom,Europe,-5.699,50.082,4,United Kingdom · 4 cables · location approximate,AC-1; ESAT 1; FLAG ATLANTIC NORTH; FLAG Atlantic (FA-1)
+Widemouth Bay,GBR,United Kingdom,Europe,-4.5565,50.7933,4,United Kingdom · 4 cables,AC-2; EIG; GLO1; TAT-14
+Ajigaura,JPN,Japan,Asia,140.61615,36.3803,3,Japan · 3 cables · location approximate,Arctic Fibre; EAC; PC-1
+Al Faw,IRQ,Iraq,Middle East,48.467,29.98,3,Iraq · 3 cables · location approximate,FLAG Alcatel-Lucent Optical Network (FALCON); Gulf Bridge International; TGN-Gulf
+Al-Khobar,SAU,Saudi Arabia,Middle East,50.2,26.28333,3,Saudi Arabia · 3 cables · location approximate,FLAG Alcatel-Lucent Optical Network (FALCON); Gulf Bridge International; TGN-Gulf
+Apia,WSM,Samoa,Oceania,-171.76667,-13.83333,3,Samoa · 3 cables · location approximate,Hawaiki; Moana; SAS (Samoa - American Samoa)
+Barranquilla,COL,Colombia,Americas,-74.86866,11.12021,3,Colombia · 3 cables · location approximate,America Movil-1; PAN AM; SAm-1
+Blåbjerg,DNK,Denmark,Europe,8.18182,55.76807,3,Denmark · 3 cables,CANTAT-3; Danice submarine cable; TAT-14
+Bridgetown,BRB,Barbados,Americas,-59.61443,13.08657,3,Barbados · 3 cables · location approximate,Antilles Crossing; ECFS; Global Carribean Network (GCN)
+Chongming,CHN,China,Asia,121.86684,31.53178,3,China · 3 cables · location approximate,APG (Asia-Pacific Gateway); CUCN; Trans-Pacific Express
+Corfu,GRC,Greece,Europe,19.75,39.66667,3,Greece · 3 cables · location approximate,ADRIA-1; Corfu-Bar; Italy-Greece
+Cotonou,BEN,Benin,Africa,2.38853,6.34855,3,Benin · 3 cables,ACE; GLO1; SAT-3
+Dar es Salaam,TZA,Tanzania,Africa,39.29672,-6.80162,3,Tanzania · 3 cables · location approximate,EASSY; SEACOM; SEAS
+Deep Water Bay,HKG,Hong Kong,Asia,114.18414,22.24489,3,Hong Kong · 3 cables · location approximate,SEA-ME-WE 3; Tata TGN Intra-Asia (TGN-IA); Thailand-Vietnam-Hong Kong (T-V-H)
+Dubai,ARE,United Arab Emirates,Middle East,55.31167,25.26444,3,United Arab Emirates · 3 cables · location approximate,FLAG Alcatel-Lucent Optical Network (FALCON); FOG (Fibre Optic Gulf); TGN-Gulf
+Durrës,ALB,Albania,Europe,19.45,41.31667,3,Albania · 3 cables · location approximate,ADRIA-1; Balkans-Italy Network; Italy-Albania
+El Médano,ESP,Spain,Europe,-16.53277,28.01925,3,Spain · 3 cables · location approximate,ACE; Pencan-6; SAT-2
+Geroskipou,CYP,Cyprus,Europe,32.4661,34.71884,3,Cyprus · 3 cables · location approximate,LEV; MINERVA; SEA-ME-WE 3
+Helsingborg,SWE,Sweden,Europe,12.71667,56.05,3,Sweden · 3 cables · location approximate,Denmark-Sweden 15; Denmark-Sweden 16; Scandinavian Ring North
+Helsingør,DNK,Denmark,Europe,12.61667,56.03333,3,Denmark · 3 cables · location approximate,Denmark-Sweden 15; Denmark-Sweden 16; Scandinavian Ring North
+Hillerød,DNK,Denmark,Europe,12.61884,56.04147,3,Denmark · 3 cables · location approximate,Denmark-Sweden 15; Denmark-Sweden 16; Scandinavian Ring North
+Keawaʻula,USA,United States,Oceania,-158.23893,21.65094,3,United States · 3 cables · location approximate,AAG (Asia-American Gateway); ASH (American Samoa - Hawaii); Telstra Endeavour
+Lagos,NGA,Nigeria,Africa,3.42833,6.42237,3,Nigeria · 3 cables,GLO1; MainOne; SAT-3
+Las Palmas de Gran Canaria,ESP,Spain,Europe,-15.44537,28.1309,3,Spain · 3 cables,COLUMBUS II; CanaLink; SAT-3
+Lurín,PER,Peru,Americas,-76.90875,-12.28116,3,Peru · 3 cables · location approximate,PAN AM; SAm-1; South American Crossing (SAC
+Magens Bay,VIR,United States Virgin Islands,Americas,-64.96367,18.37947,3,United States Virgin Islands · 3 cables · location approximate,Americas-1 North; Americas-1 South; COLUMBUS II
+Malacca Town,MYS,Malaysia,Asia,102.24138,2.1891,3,Malaysia · 3 cables · location approximate,Dumai-Melaka; SEA-ME-WE-4; SEA-ME-WE-5
+Malé,MDV,Maldives,Asia,73.50889,4.175,3,Maldives · 3 cables · location approximate,FLAG Alcatel-Lucent Optical Network (FALCON); SLT-Dhiraagu; WARF
+Manama,BHR,Bahrain,Middle East,50.58333,26.21667,3,Bahrain · 3 cables · location approximate,FLAG Alcatel-Lucent Optical Network (FALCON); FOG (Fibre Optic Gulf); TGN-Gulf
+Mariehamn,ALA,Åland Islands,Europe,19.93333,60.1,3,Åland Islands · 3 cables · location approximate,BCS North I; Finland-Sweden 4 (SFS-4); Sweden-Finland Link (SFL)
+María Chiquita,PAN,Panama,Americas,-79.73182,9.45363,3,Panama · 3 cables · location approximate,ARCOS-1; MAYA-1; PCCS
+Mombasa,KEN,Kenya,Africa,39.68928,-4.05971,3,Kenya · 3 cables · location approximate,EASSY; SEACOM; TEAMs
+Nassau,BHS,Bahamas,Americas,-77.34161,25.07172,3,Bahamas · 3 cables · location approximate,ARCOS-1; BAHAMAS-2; BDNSi
+Norden,DEU,Germany,Europe,7.28247,53.66817,3,Germany · 3 cables,SEA-ME-WE 3; TAT-14; UK-Germany 6
+Novorossiysk,RUS,Russia,Europe,37.7861,44.63248,3,Russia · 3 cables · location approximate,BSFOCS; Georgia-Russia; ITUR
+Pago Pago,ASM,American Samoa,Oceania,-170.70056,-14.27944,3,American Samoa · 3 cables · location approximate,ASH (American Samoa - Hawaii); Moana; SAS (Samoa - American Samoa)
+Penmarc'h,FRA,France,Europe,-4.34437,47.8395,3,France · 3 cables,ACE; SEA-ME-WE 3; TAGIDE-2
+Port Sudan,SDN,Sudan,Africa,37.24435,19.57242,3,Sudan · 3 cables · location approximate,EASSY; FLAG Alcatel-Lucent Optical Network (FALCON); SAS-1
+Praia,CPV,Cabo Verde,Africa,-23.51767,14.904,3,Cabo Verde · 3 cables,ATLANTIS-2; GLO1; WACS
+Puerto Barrios,GTM,Guatemala,Americas,-88.58984,15.72313,3,Guatemala · 3 cables · location approximate,ARCOS-1; America Movil-1; SAm-1
+Puerto Plata,DOM,Dominican Republic,Americas,-70.69288,19.79727,3,Dominican Republic · 3 cables · location approximate,ARCOS-1; America Movil-1; Fibralink
+Redondo Beach,USA,United States,Americas,-118.39004,33.85687,3,United States · 3 cables · location approximate,APX East; TGN Transpacific; Unity
+Samuel L Spencer Beach,USA,United States,Oceania,-155.81058,20.02342,3,United States · 3 cables · location approximate,HONOTUA International; Moana; Southern Cross
+San Luis Obispo (AT&T),USA,United States,Americas,-120.84922,35.22818,3,United States · 3 cables · location approximate,AAG (Asia-American Gateway); CUCN; TPC-5CN
+Santos,BRA,Brazil,Americas,-46.35414,-23.98033,3,Brazil · 3 cables · location approximate,SAm-1; South American Crossing (SAC; WASACE
+Seward,USA,United States,Americas,-149.43457,60.1084,3,United States · 3 cables,Alaska United - West; Arctic Fibre; Kodiak Kenai
+Shanghai,CHN,China,Asia,121.727,31.16859,3,China · 3 cables · location approximate,APCN2; ROTACS; SEA-ME-WE 3
+Shirley,USA,United States,Americas,-72.69482,40.786,3,United States · 3 cables · location approximate,AC-1; AEConnect; Apollo
+Takapuna,NZL,New Zealand,Oceania,174.77231,-36.78919,3,New Zealand · 3 cables · location approximate,Southern Cross; Tasman Global Access; Tasman-2
+Tartus,SYR,Syria,Middle East,35.87311,34.89151,3,Syria · 3 cables · location approximate,ALETAR; BERYTAR; UGARIT
+Tel Aviv,ISR,Israel,Middle East,34.74094,32.05607,3,Israel · 3 cables · location approximate,JONAH; LEV; MedNautilus
+Tortola,VGB,British Virgin Islands,Americas,-64.57561,18.45836,3,British Virgin Islands · 3 cables · location approximate,CBUS; ECFS; PCCS
+Trinidad,TTO,Trinidad and Tobago,Americas,-61.38857,10.7819,3,Trinidad and Tobago · 3 cables · location approximate,ECFS; Suriname-Guyana (SG-SCS); Trinidad-Curaco
+Tseung Kwan O,HKG,Hong Kong,Asia,114.26999,22.29163,3,Hong Kong · 3 cables · location approximate,APG (Asia-Pacific Gateway); Asia-Submarine Express (ASE); EAC
+Vũng Tàu,VNM,Vietnam,Asia,106.76248,10.13973,3,Vietnam · 3 cables · location approximate,AAG (Asia-American Gateway); Tata TGN Intra-Asia (TGN-IA); Thailand-Vietnam-Hong Kong (T-V-H)
+Yzerfontein,ZAF,South Africa,Africa,18.161,-33.33996,3,South Africa · 3 cables,ACE; SAex; WACS
+Đà Nẵng,VNM,Vietnam,Asia,108.26181,16.01445,3,Vietnam · 3 cables · location approximate,AAE-1 (Asia Africa Europe); APG (Asia-Pacific Gateway); SEA-ME-WE 3
+Abu Talat,EGY,Egypt,Africa,29.73409,31.07203,2,Egypt · 2 cables · location approximate,AAE-1 (Asia Africa Europe); MENA
+Ajaccio,FRA,France,Europe,8.73333,41.915,2,France · 2 cables,CC5; CORSAR (Corsica- Sardinia)
+Al Hudaydah,YEM,Yemen,Middle East,42.95111,14.80222,2,Yemen · 2 cables · location approximate,FLAG Alcatel-Lucent Optical Network (FALCON); SEA-ME-WE-5
+"Alexandria, Sydney",AUS,Australia,Oceania,151.20007,-33.902,2,Australia · 2 cables · location approximate,Hawaiki; Southern Cross
+Anchorage,USA,United States,Americas,-150.02607,61.19566,2,United States · 2 cables,AKORN Alaska-Oregon; Kodiak Kenai
+Annaba,DZA,Algeria,Africa,7.76667,36.9,2,Algeria · 2 cables · location approximate,Med Cable; SEA-ME-WE-4
+Aqaba,JOR,Jordan,Middle East,35.0,29.51667,2,Jordan · 2 cables · location approximate,FLAG Alcatel-Lucent Optical Network (FALCON); FLAG Europe Asia (FEA)
+Arica,CHL,Chile,Americas,-70.31607,-18.48895,2,Chile · 2 cables · location approximate,PAN AM; SAm-1
+Baby Beach,ABW,Aruba,Americas,-69.88,12.4138,2,Aruba · 2 cables · location approximate,Alonso de Ojeda; PAN AM
+Baie du Jacotet,MUS,Mauritius,Africa,57.44757,-20.50117,2,Mauritius · 2 cables,BRICS Cable; SAFE
+Baie du Jacotet,MUS,Mauritius,Africa,57.44608,-20.50105,2,Mauritius · 2 cables,BRICS Cable; SAFE
+Baillif,GLP,Guadeloupe,Americas,-61.75,16.01667,2,Guadeloupe · 2 cables · location approximate,ECFS; Global Carribean Network (GCN)
+Bandon,USA,United States,Americas,-124.3845,43.25117,2,United States · 2 cables,CUCN; TPC-5CN
+Banjul,GMB,Gambia,Africa,-16.55499,13.55146,2,Gambia · 2 cables · location approximate,ACE; GLO1
+Basseterre,KNA,Saint Kitts and Nevis,Americas,-62.73333,17.3,2,Saint Kitts and Nevis · 2 cables · location approximate,ECFS; Global Carribean Network (GCN)
+Beirut,LBN,Lebanon,Middle East,35.55173,33.90474,2,Lebanon · 2 cables · location approximate,BERYTAR; CADMOS
+Bellport,USA,United States,Americas,-72.7752,40.78035,2,United States · 2 cables · location approximate,AC-2; Mid-Atlantic Crossing (MAC)
+Beverwijk,NLD,Netherlands,Europe,4.58623,52.48761,2,Netherlands · 2 cables · location approximate,AC-1; Pangea South
+Bonaire,BES,Caribbean Netherlands,Americas,-68.20559,12.15943,2,Caribbean Netherlands · 2 cables · location approximate,Amerigo Vespucci; Trinidad-Curaco
+Butler's Bay,VIR,United States Virgin Islands,Americas,-64.88189,17.73175,2,United States Virgin Islands · 2 cables · location approximate,Americas II; PAN AM
+Cacuaco,AGO,Angola,Africa,13.36843,-8.77595,2,Angola · 2 cables,ACE; SAT-3
+Camurí,VEN,Venezuela,Americas,-66.63161,10.63762,2,Venezuela · 2 cables · location approximate,Americas II; Americas-1 South
+Canefield,DMA,Dominica,Americas,-61.39028,15.3375,2,Dominica · 2 cables · location approximate,ECFS; Global Carribean Network (GCN)
+Casablanca,MAR,Morocco,Africa,-7.61998,33.62036,2,Morocco · 2 cables · location approximate,GLO1; MainOne
+Chabahar,IRN,Iran,Middle East,60.61667,25.28333,2,Iran · 2 cables · location approximate,FLAG Alcatel-Lucent Optical Network (FALCON); Pishgaman Oman Iran (POI)
+Colón,PAN,Panama,Americas,-79.8994,9.35595,2,Panama · 2 cables · location approximate,South American Crossing (SAC; WASACE
+Conakry,GIN,Guinea,Africa,-13.65179,9.55008,2,Guinea · 2 cables · location approximate,ACE; GLO1
+Cork,IRL,Ireland,Europe,-8.28348,51.87984,2,Ireland · 2 cables · location approximate,Arctic Fibre; Hibernia Express
+Crown Haven,BHS,Bahamas,Americas,-77.88659,26.90153,2,Bahamas · 2 cables · location approximate,BDNSi; BICS
+Devonshire,BMU,Bermuda,Americas,-64.74635,32.31158,2,Bermuda · 2 cables · location approximate,CBUS; Gemini
+Dickenson Bay,ATG,Antigua and Barbuda,Americas,-61.87742,17.12589,2,Antigua and Barbuda · 2 cables · location approximate,ECFS; Global Carribean Network (GCN)
+Dublin,IRL,Ireland,Europe,-6.12517,53.39633,2,Ireland · 2 cables,CeltixConnect; Hibernia Atlantic
+Dumai,IDN,Indonesia,Asia,101.4558,1.68602,2,Indonesia · 2 cables · location approximate,Dumai-Melaka; Moratelindo Batam Dumai Cable (MBDC)
+Estepona,ESP,Spain,Europe,-5.13333,36.43333,2,Spain · 2 cables · location approximate,Estepona-Tetuan; FLAG Europe Asia (FEA)
+Fangshan,TWN,Taiwan,Asia,120.64682,22.2569,2,Taiwan · 2 cables · location approximate,CUCN; SEA-ME-WE 3
+Filey,GBR,United Kingdom,Europe,-0.2893,54.21,2,United Kingdom · 2 cables · location approximate,ROTACS; UK-Germany 6
+Funchal,PRT,Portugal,Europe,-16.9114,32.63654,2,Portugal · 2 cables · location approximate,COLUMBUS II; SAT-2
+Gedser,DNK,Denmark,Europe,11.93333,54.58333,2,Denmark · 2 cables · location approximate,BALTICA; Denmark-Germany 2
+Geoje,KOR,South Korea,Asia,128.64054,34.778,2,South Korea · 2 cables,SEA-ME-WE 3; Trans-Pacific Express
+Geroskipou,CYP,Cyprus,Europe,32.34921,34.85164,2,Cyprus · 2 cables · location approximate,APHRODITE-2; KINYRAS
+Grover Beach,USA,United States,Americas,-120.6072,35.11765,2,United States · 2 cables · location approximate,PC-1; Pan-American Crossing (PAC)
+Haifa,ISR,Israel,Middle East,34.9634,32.83102,2,Israel · 2 cables · location approximate,MedNautilus; Tamares Telecom
+Half-Moon Bay,CYM,Cayman Islands,Americas,-81.15431,19.28665,2,Cayman Islands · 2 cables · location approximate,Cayman-Jamaica; MAYA-1
+Hams Bluff,VIR,United States Virgin Islands,Americas,-64.88217,17.76513,2,United States Virgin Islands · 2 cables · location approximate,Antilles Crossing; Global Carribean Network (GCN)
+Harbor Pointe,USA,United States,Americas,-122.33217,47.865,2,United States · 2 cables,Alaska United - East; PC-1
+Herring Cove,CAN,Canada,Americas,-63.56137,44.56169,2,Canada · 2 cables,Hibernia Atlantic; Hibernia Express
+Holyhead,GBR,United Kingdom,Europe,-4.6328,53.3088,2,United Kingdom · 2 cables · location approximate,CeltixConnect; Emerald Bridge Fibres
+Homer,USA,United States,Americas,-151.54067,59.63813,2,United States · 2 cables,AKORN Alaska-Oregon; Kodiak Kenai
+Istanbul,TUR,Türkiye,Europe,29.03855,41.05433,2,Türkiye · 2 cables · location approximate,ITUR; MedNautilus
+Juneau - AU East,USA,United States,Americas,-134.77017,58.3945,2,United States · 2 cables · location approximate,Alaska United - East; NorthStar
+Kilmore Quay,IRL,Ireland,Europe,-6.59338,52.1747,2,Ireland · 2 cables · location approximate,ESAT 1; SOLAS
+Kilmore Quay,IRL,Ireland,Europe,-6.5929,52.1763,2,Ireland · 2 cables · location approximate,ESAT 1; SOLAS
+Kingstown,VCT,Saint Vincent and the Grenadines,Americas,-61.23333,13.16667,2,Saint Vincent and the Grenadines · 2 cables · location approximate,ECFS; Global Carribean Network (GCN)
+Kitaibaraki,JPN,Japan,Asia,140.7418,36.79253,2,Japan · 2 cables,APCN2; Japan-US
+Kochi,IND,India,Asia,76.2379,9.9638,2,India · 2 cables,SEA-ME-WE 3; WARF
+Kuantan,MYS,Malaysia,Asia,103.34258,3.76746,2,Malaysia · 2 cables · location approximate,APCN2; APG (Asia-Pacific Gateway)
+Kélibia,TUN,Tunisia,Africa,11.1,36.85,2,Tunisia · 2 cables · location approximate,HANNIBAL; Trapani-Kelibia (KELTRA-2)
+L'Ancresse Bay,GGY,Guernsey,Europe,-2.5334,49.50338,2,Guernsey · 2 cables,HUGO; UK-Channel Isles 7
+Lagos,NGA,Nigeria,Africa,3.58409,6.41711,2,Nigeria · 2 cables,ACE; WASACE
+Landeyjarsandur,ISL,Iceland,Europe,-20.3458,63.61053,2,Iceland · 2 cables,Danice submarine cable; Greenland Connect
+Lannion,FRA,France,Europe,-3.54723,48.7463,2,France · 2 cables,Apollo; HUGO
+Le Lamentin,MTQ,Martinique,Americas,-61.09718,14.55751,2,Martinique · 2 cables · location approximate,Americas II; Global Carribean Network (GCN)
+Libreville,GAB,Gabon,Africa,9.42075,0.42692,2,Gabon · 2 cables,ACE; SAT-3
+Lomé,TGO,Togo,Africa,1.39131,6.181,2,Togo · 2 cables,GLO1; WACS
+London,GBR,United Kingdom,Europe,-0.17558,51.48703,2,United Kingdom · 2 cables · location approximate,EIG; Tamares Telecom
+Maldonado,URY,Uruguay,Americas,-54.95,-34.9,2,Uruguay · 2 cables · location approximate,Bicentenario; UNISUR
+Maputo,MOZ,Mozambique,Africa,32.59493,-25.97462,2,Mozambique · 2 cables · location approximate,EASSY; SEACOM
+Milton CLS,CAN,Canada,Americas,-53.95935,48.20678,2,Canada · 2 cables,Arctic Fibre; Greenland Connect
+Miramar,PRI,Puerto Rico,Americas,-66.0825,18.45389,2,Puerto Rico · 2 cables · location approximate,ANTILLAS I; Global Carribean Network (GCN)
+Miyazaki,JPN,Japan,Asia,131.56209,32.21843,2,Japan · 2 cables,APCN; TPC-5CN
+Montego Bay,JAM,Jamaica,Americas,-77.91667,18.46667,2,Jamaica · 2 cables · location approximate,Cayman-Jamaica; Fibralink
+Morro Bay (Verizon),USA,United States,Americas,-120.85333,35.37917,2,United States · 2 cables · location approximate,Japan-US; Southern Cross
+Mount Lavinia,LKA,Sri Lanka,Asia,79.85155,6.8432,2,Sri Lanka · 2 cables · location approximate,Bharat Lanka Cable System; SEA-ME-WE 3
+Muscat,OMN,Oman,Middle East,58.62933,23.62782,2,Oman · 2 cables · location approximate,SEA-ME-WE 3; TGN-Gulf
+Mākaha,USA,United States,Oceania,-158.23341,21.47605,2,United States · 2 cables · location approximate,Japan-US; TPC-5CN
+Nakhodka,RUS,Russia,Asia,132.84721,42.74823,2,Russia · 2 cables · location approximate,RJK; Russia-Japan Cable Network (RJCN)
+Nanhui District,CHN,China,Asia,121.88817,30.91875,2,China · 2 cables · location approximate,APG (Asia-Pacific Gateway); FLAG Europe Asia (FEA)
+Naoetsu,JPN,Japan,Asia,138.2247,37.17025,2,Japan · 2 cables,RJK; Russia-Japan Cable Network (RJCN)
+New Jersey,USA,United States,Americas,-74.13828,39.80651,2,United States · 2 cables · location approximate,Gemini; GlobeNet
+Ninomiya,JPN,Japan,Asia,139.25469,35.29533,2,Japan · 2 cables,FLAG Europe Asia (FEA); TPC-5CN
+Northport,USA,United States,Americas,-73.34417,40.90278,2,United States · 2 cables · location approximate,FLAG Atlantic (FA-1); FLAG Europe Asia (FEA)
+Nouakchott,MRT,Mauritania,Africa,-16.03602,18.07062,2,Mauritania · 2 cables · location approximate,ACE; GLO1
+Nouméa,NCL,New Caledonia,Oceania,166.458,-22.276,2,New Caledonia · 2 cables · location approximate,Gondwana-1; Hawaiki
+Oahu,USA,United States,Oceania,-157.98333,21.467,2,United States · 2 cables · location approximate,APX East; Hawaiki
+Ocho Rios,JAM,Jamaica,Americas,-77.11667,18.41667,2,Jamaica · 2 cables · location approximate,ALBA-1; Fibralink
+Odesa,UKR,Ukraine,Europe,30.76492,46.39534,2,Ukraine · 2 cables · location approximate,BSFOCS; ITUR
+Okinawa,JPN,Japan,Asia,127.67505,26.21241,2,Japan · 2 cables,CUCN; SEA-ME-WE 3
+Oostende,BEL,Belgium,Europe,2.88473,51.21913,2,Belgium · 2 cables,SEA-ME-WE 3; Tangerine
+Papenoo,PYF,French Polynesia,Oceania,-149.43359,-17.509,2,French Polynesia · 2 cables · location approximate,HONOTUA Domestic; HONOTUA International
+Peel,IMN,Isle of Man,Europe,-4.6925,54.2241,2,Isle of Man · 2 cables,BT-Manx NI; LANIS 2
+Point Salines,GRD,Grenada,Americas,-61.74974,12.14121,2,Grenada · 2 cables · location approximate,ECFS; Global Carribean Network (GCN)
+Port Castries,LCA,Saint Lucia,Americas,-60.99551,14.02735,2,Saint Lucia · 2 cables · location approximate,Antilles Crossing; Global Carribean Network (GCN)
+Porthcurno,GBR,United Kingdom,Europe,-5.65162,50.04365,2,United Kingdom · 2 cables,FLAG Europe Asia (FEA); HUGO
+Poti,GEO,Georgia,Europe,41.67639,42.14194,2,Georgia · 2 cables · location approximate,Caucasus Cable System; Georgia-Russia
+Puerto Cortés,HND,Honduras,Americas,-87.94619,15.84143,2,Honduras · 2 cables · location approximate,ARCOS-1; MAYA-1
+Puerto Limón,CRI,Costa Rica,Americas,-83.03357,9.96507,2,Costa Rica · 2 cables · location approximate,ARCOS-1; MAYA-1
+Punta Cana,DOM,Dominican Republic,Americas,-68.33399,18.56215,2,Dominican Republic · 2 cables · location approximate,ANTILLAS I; ARCOS-1
+Punto Fijo,VEN,Venezuela,Americas,-70.22667,11.70815,2,Venezuela · 2 cables · location approximate,ARCOS-1; PAN AM
+Qingdao,CHN,China,Asia,120.34884,36.03925,2,China · 2 cables · location approximate,EAC; Trans-Pacific Express
+Sandy Point,BHS,Bahamas,Americas,-77.4,26.01667,2,Bahamas · 2 cables · location approximate,BDNSi; BICS
+Sangano Village (Cable Station),AGO,Angola,Africa,13.205,-9.55911,2,Angola · 2 cables,SACS; WACS
+Sangano Village (Landing),AGO,Angola,Africa,13.1975,-9.564,2,Angola · 2 cables,SACS; WACS
+Saunton Sands,GBR,United Kingdom,Europe,-4.22063,51.11718,2,United Kingdom · 2 cables · location approximate,TGN Atlantic; TGN Western Europe
+Scarborough,GBR,United Kingdom,Europe,-0.28475,54.20872,2,United Kingdom · 2 cables,ROTACS; UK-Germany 6
+Seixal,PRT,Portugal,Europe,-9.21148,38.60635,2,Portugal · 2 cables · location approximate,MainOne; TGN Western Europe
+Si Racha,THA,Thailand,Asia,100.93,13.174,2,Thailand · 2 cables · location approximate,AAG (Asia-American Gateway); Thailand-Vietnam-Hong Kong (T-V-H)
+Sihanoukville,KHM,Cambodia,Asia,103.5,10.63333,2,Cambodia · 2 cables · location approximate,AAE-1 (Asia Africa Europe); MCT Cable System
+Simaisma,QAT,Qatar,Middle East,51.48639,25.57472,2,Qatar · 2 cables · location approximate,FLAG Alcatel-Lucent Optical Network (FALCON); Gulf Bridge International
+Southport,GBR,United Kingdom,Europe,-3.06477,53.60588,2,United Kingdom · 2 cables,ESAT 2; Hibernia Atlantic
+Southport,GBR,United Kingdom,Europe,-3.06233,53.60783,2,United Kingdom · 2 cables,ESAT 2; Hibernia Atlantic
+St Croix,VIR,United States Virgin Islands,Americas,-64.75,17.75,2,United States Virgin Islands · 2 cables · location approximate,Mid-Atlantic Crossing (MAC); South American Crossing (SAC
+St David's,BMU,Bermuda,Americas,-64.65451,32.36173,2,Bermuda · 2 cables · location approximate,Challenger; GlobeNet
+St Martin,SXM,Sint Maarten,Americas,-62.98647,18.095,2,Sint Maarten · 2 cables · location approximate,ECFS; SMPR-1
+Stavsnäs,SWE,Sweden,Europe,18.68333,59.28333,2,Sweden · 2 cables · location approximate,BCS North I; Estonia-Sweden 1
+Swakopmund,NAM,Namibia,Africa,14.52367,-22.674,2,Namibia · 2 cables,ACE; WACS
+São Paulo,BRA,Brazil,Americas,-46.19551,-23.90216,2,Brazil · 2 cables · location approximate,MONET; Seabras-1
+Tallinn,EST,Estonia,Europe,24.74528,59.43722,2,Estonia · 2 cables · location approximate,EESF-2 (Finland-Estonia 2); Estonia-Sweden 1
+Tamsui,TWN,Taiwan,Asia,121.39588,25.18464,2,Taiwan · 2 cables · location approximate,TSE-1; Trans-Pacific Express
+Toulon,FRA,France,Europe,5.895,43.075,2,France · 2 cables,CC5; SEA-ME-WE-5
+Toyohashi,JPN,Japan,Asia,137.46809,34.67885,2,Japan · 2 cables,TGN Transpacific; Tata TGN Intra-Asia (TGN-IA)
+Tripoli,LBY,Libya,Africa,13.46823,32.84785,2,Libya · 2 cables · location approximate,EIG; Italy-Libya
+Tumon,GUM,Guam,Oceania,144.80068,13.52972,2,Guam · 2 cables · location approximate,Australia-Japan Cable; G-P
+Tungku,BRN,Brunei,Asia,114.57659,4.74399,2,Brunei · 2 cables · location approximate,AAG (Asia-American Gateway); SEA-ME-WE 3
+Turunç,TUR,Türkiye,Europe,28.25435,36.77164,2,Türkiye · 2 cables,SEA-ME-WE 3; TURMEOS-1
+Tétouan,MAR,Morocco,Africa,-5.27243,35.62101,2,Morocco · 2 cables · location approximate,Estepona-Tetuan; SEA-ME-WE 3
+Upper Bogue,BHS,Bahamas,Americas,-76.6667,25.45,2,Bahamas · 2 cables · location approximate,BDNSi; BICS
+Valdez,USA,United States,Americas,-146.3425,61.12483,2,United States · 2 cables,Alaska United - East; NorthStar
+Valparaíso,CHL,Chile,Americas,-71.57,-33.01246,2,Chile · 2 cables · location approximate,SAm-1; South American Crossing (SAC
+Vero Beach,USA,United States,Americas,-80.39111,27.64194,2,United States · 2 cables · location approximate,Americas-1 North; BAHAMAS-2
+Vladivostok,RUS,Russia,Asia,131.9,43.13333,2,Russia · 2 cables · location approximate,BRICS Cable; ROTACS
+Wada,JPN,Japan,Asia,139.994,35.02651,2,Japan · 2 cables,FLAG North Asia Loop (FNAL); RNAL
+Wall Township,USA,United States,Americas,-73.99295,40.14422,2,United States · 2 cables · location approximate,CANUS-1; TGN Atlantic
+Westerland,DEU,Germany,Europe,8.3075,54.91,2,Germany · 2 cables · location approximate,AC-1; CANTAT-3
+Whangarei,NZL,New Zealand,Oceania,174.32361,-35.725,2,New Zealand · 2 cables · location approximate,Hawaiki; Moana
+Whittier,USA,United States,Americas,-148.70733,60.777,2,United States · 2 cables,Alaska United - East; NorthStar
+Zandvoort,NLD,Netherlands,Europe,4.52737,52.37777,2,Netherlands · 2 cables,CIRCE North; Concerto 1
+Zandvoort,NLD,Netherlands,Europe,4.53382,52.38547,2,Netherlands · 2 cables,CIRCE North; Concerto 1
+Šventoji,LTU,Lithuania,Europe,21.08167,56.02528,2,Lithuania · 2 cables · location approximate,BCS East; BCS East-West Interlink
+Abidjan,CIV,Côte d'Ivoire,Africa,-3.95228,5.248,1,Côte d'Ivoire · 1 cable,WACS
+Abu Dhabi,ARE,United Arab Emirates,Middle East,54.36667,24.467,1,United Arab Emirates · 1 cable · location approximate,Qatar-UAE Submarine Cable System
+Al Ghaydah,YEM,Yemen,Middle East,52.17111,16.21056,1,Yemen · 1 cable · location approximate,FLAG Alcatel-Lucent Optical Network (FALCON)
+Al-Hidd,BHR,Bahrain,Middle East,50.65,26.25,1,Bahrain · 1 cable · location approximate,Gulf Bridge International
+Aldeburgh,GBR,United Kingdom,Europe,1.60155,52.14855,1,United Kingdom · 1 cable,FARLAND
+Algiers,DZA,Algeria,Africa,3.21667,36.7,1,Algeria · 1 cable · location approximate,Med Cable
+Amsterdam,NLD,Netherlands,Europe,4.89222,52.373,1,Netherlands · 1 cable · location approximate,Tamares Telecom
+Anadyr,RUS,Russia,Asia,177.50788,64.73339,1,Russia · 1 cable · location approximate,ROTACS
+Anatoliko,CYP,Cyprus,Europe,32.49,34.74861,1,Cyprus · 1 cable · location approximate,HAWK
+Andøy,NOR,Norway,Europe,15.76444,69.09444,1,Norway · 1 cable · location approximate,Svalbard Undersea Cable System
+Angoon,USA,United States,Americas,-134.58517,57.50133,1,United States · 1 cable,SEAK
+Anguilla,AIA,Anguilla,Americas,-63.15939,18.17161,1,Anguilla · 1 cable · location approximate,ECFS
+Arendal,NOR,Norway,Europe,8.77517,58.42683,1,Norway · 1 cable · location approximate,Denmark-Norway 5
+Arkhangelsk,RUS,Russia,Europe,40.53333,64.533,1,Russia · 1 cable · location approximate,ROTACS
+Arviat,CAN,Canada,Americas,-94.05694,61.108,1,Canada · 1 cable · location approximate,Arctic Fibre
+Auckland,NZL,New Zealand,Oceania,174.73987,-36.84042,1,New Zealand · 1 cable · location approximate,APX East
+Avarua,COK,Cook Islands,Oceania,-159.76667,-21.2,1,Cook Islands · 1 cable · location approximate,Moana
+Ayia Napa,CYP,Cyprus,Europe,34.02159,34.97887,1,Cyprus · 1 cable · location approximate,CIOS
+Ayre of Cara,GBR,United Kingdom,Europe,-2.90605,58.83702,1,United Kingdom · 1 cable,SHEFA-2
+Ayre of Cara,GBR,United Kingdom,Europe,-2.91152,58.80858,1,United Kingdom · 1 cable,SHEFA-2
+Baie-Mahault,GLP,Guadeloupe,Americas,-61.58,16.27,1,Guadeloupe · 1 cable · location approximate,Global Carribean Network (GCN)
+Bajos de Haina,DOM,Dominican Republic,Americas,-70.03,18.42,1,Dominican Republic · 1 cable · location approximate,LIME
+Balboa,PAN,Panama,Americas,-79.56666,8.95,1,Panama · 1 cable · location approximate,PCCS
+Balchik,BGR,Bulgaria,Europe,28.167,43.41667,1,Bulgaria · 1 cable · location approximate,Caucasus Cable System
+Bali,TWN,Taiwan,Asia,121.57471,25.27993,1,Taiwan · 1 cable · location approximate,EAC
+Ballesteros,PHL,Philippines,Asia,121.51667,18.4,1,Philippines · 1 cable · location approximate,Tata TGN Intra-Asia (TGN-IA)
+Balluta Bay,MLT,Malta,Europe,14.49417,35.91528,1,Malta · 1 cable · location approximate,VMSCS
+Ballyhornan,GBR,United Kingdom,Europe,-5.55427,54.30228,1,United Kingdom · 1 cable,BT-Manx NI
+Ballywalter,GBR,United Kingdom,Europe,-5.48377,54.53992,1,United Kingdom · 1 cable,LANIS 2
+Bandar Abbas,IRN,Iran,Middle East,56.26667,27.18333,1,Iran · 1 cable · location approximate,FLAG Alcatel-Lucent Optical Network (FALCON)
+Banff,GBR,United Kingdom,Europe,-2.55263,57.6704,1,United Kingdom · 1 cable · location approximate,SHEFA-2
+Bar,MNE,Montenegro,Europe,19.1,42.1,1,Montenegro · 1 cable · location approximate,Corfu-Bar
+Barcelona,ESP,Spain,Europe,2.18333,41.38333,1,Spain · 1 cable · location approximate,BARSAV
+Barsebäck,SWE,Sweden,Europe,12.95,55.76667,1,Sweden · 1 cable · location approximate,Danica North
+Bata,GNQ,Equatorial Guinea,Africa,9.80864,1.80097,1,Equatorial Guinea · 1 cable · location approximate,ACE
+Battery Pratt,PAN,Panama,Americas,-79.87337,9.38035,1,Panama · 1 cable · location approximate,PAN AM
+Belmullet,IRL,Ireland,Europe,-9.991,54.225,1,Ireland · 1 cable · location approximate,AEConnect
+Bilbao,ESP,Spain,Europe,-2.99737,43.3868,1,Spain · 1 cable · location approximate,TGN Western Europe
+Bissau,GNB,Guinea-Bissau,Africa,-15.56667,11.85,1,Guinea-Bissau · 1 cable · location approximate,GLO1
+Bizerte,TUN,Tunisia,Africa,9.86667,37.26667,1,Tunisia · 1 cable · location approximate,SEA-ME-WE-4
+Bjärred,SWE,Sweden,Europe,13.01667,55.71667,1,Sweden · 1 cable · location approximate,Danica South
+Bluefields,NIC,Nicaragua,Americas,-83.75376,12.00736,1,Nicaragua · 1 cable · location approximate,ARCOS-1
+Boat Harbour,AUS,Australia,Oceania,145.63716,-40.94605,1,Australia · 1 cable · location approximate,Telstra Bass Strait 1
+Bonny Island,NGA,Nigeria,Africa,7.24,4.44917,1,Nigeria · 1 cable · location approximate,WASACE
+Boyazi,TUR,Türkiye,Europe,32.96667,36.1,1,Türkiye · 1 cable · location approximate,TURCYOS-1
+Brookhaven,USA,United States,Americas,-72.91528,40.77917,1,United States · 1 cable · location approximate,Mid-Atlantic Crossing (MAC)
+"Brookvale, Sydney",AUS,Australia,Oceania,151.27041,-33.765,1,Australia · 1 cable · location approximate,Southern Cross
+Bruges,BEL,Belgium,Europe,3.2247,51.34905,1,Belgium · 1 cable,Concerto 1
+Bruges,BEL,Belgium,Europe,3.1764,51.32798,1,Belgium · 1 cable,Concerto 1
+Buenavista,ESP,Spain,Europe,-16.85835,28.37902,1,Spain · 1 cable · location approximate,MainOne
+Bunkeflostrand,SWE,Sweden,Europe,12.91667,55.55,1,Sweden · 1 cable · location approximate,Scandinavian Ring South
+Bushehr,IRN,Iran,Middle East,50.83333,28.967,1,Iran · 1 cable · location approximate,Gulf Bridge International
+Cacique,DOM,Dominican Republic,Americas,-69.96212,18.43398,1,Dominican Republic · 1 cable · location approximate,ANTILLAS I
+Calais,FRA,France,Europe,1.896,50.97417,1,France · 1 cable,ULYSSES
+Cambridge Bay CLS,CAN,Canada,Americas,-105.06152,69.11514,1,Canada · 1 cable,Arctic Fibre
+Cannes,FRA,France,Europe,7.05,43.54333,1,France · 1 cable,CC4
+Capepisa,PHL,Philippines,Asia,120.80969,14.36831,1,Philippines · 1 cable · location approximate,EAC
+Caracas,VEN,Venezuela,Americas,-66.83805,10.55175,1,Venezuela · 1 cable · location approximate,South American Crossing (SAC
+Carrickfergus,GBR,United Kingdom,Europe,-5.8828,54.68207,1,United Kingdom · 1 cable · location approximate,Sirius North
+Cat Island,BHS,Bahamas,Americas,-75.49068,24.40371,1,Bahamas · 1 cable · location approximate,ARCOS-1
+Cayenne,GUF,French Guiana,Americas,-52.3269,4.9227,1,French Guiana · 1 cable · location approximate,Americas II
+Cayeux-sur-Mer,FRA,France,Europe,1.48442,50.17223,1,France · 1 cable · location approximate,CIRCE South
+Chaguaramas,TTO,Trinidad and Tobago,Americas,-61.63333,10.68333,1,Trinidad and Tobago · 1 cable · location approximate,Americas II
+Changle,CHN,China,Asia,119.55,25.91667,1,China · 1 cable · location approximate,TSE-1
+Cherating,MYS,Malaysia,Asia,103.3929,4.127,1,Malaysia · 1 cable · location approximate,MCT Cable System
+Chesterfield Inlet,CAN,Canada,Americas,-90.70611,63.341,1,Canada · 1 cable · location approximate,Arctic Fibre
+Chipiona,ESP,Spain,Europe,-6.4105,36.67327,1,Spain · 1 cable,SAT-3
+Chung Hom Kok,HKG,Hong Kong,Asia,114.20948,22.21596,1,Hong Kong · 1 cable · location approximate,SJC
+Clonshaugh,IRL,Ireland,Europe,-6.2,53.38333,1,Ireland · 1 cable · location approximate,Emerald Bridge Fibres
+Coleraine,GBR,United Kingdom,Europe,-6.66068,55.19858,1,United Kingdom · 1 cable,Hibernia Atlantic
+Copenhagen,DNK,Denmark,Europe,12.56833,55.67611,1,Denmark · 1 cable · location approximate,Danica South
+Coral Harbour BMH,CAN,Canada,Americas,-83.16417,64.137,1,Canada · 1 cable · location approximate,Arctic Fibre
+Corvo,PRT,Portugal,Europe,-31.10167,39.702,1,Portugal · 1 cable · location approximate,Flores-Covo Cable System
+Cox's Bazar,BGD,Bangladesh,Asia,92.00167,21.583,1,Bangladesh · 1 cable · location approximate,SEA-ME-WE-4
+Crooked Island,BHS,Bahamas,Americas,-74.26949,22.18051,1,Bahamas · 1 cable · location approximate,ARCOS-1
+Daet,PHL,Philippines,Asia,122.95,14.117,1,Philippines · 1 cable · location approximate,Asia-Submarine Express (ASE)
+Dartmouth,GBR,United Kingdom,Europe,-3.61062,50.31972,1,United Kingdom · 1 cable,UK-Channel Isles 7
+Das,ARE,United Arab Emirates,Middle East,52.875,25.15222,1,United Arab Emirates · 1 cable · location approximate,Qatar-UAE Submarine Cable System
+Derna,LBY,Libya,Africa,22.63333,32.767,1,Libya · 1 cable · location approximate,Silphium
+Domburg,NLD,Netherlands,Europe,3.4925,51.564,1,Netherlands · 1 cable · location approximate,FARLAND
+Douala,CMR,Cameroon,Africa,9.68412,4.0645,1,Cameroon · 1 cable,SAT-3
+Dragør,DNK,Denmark,Europe,12.66667,55.58333,1,Denmark · 1 cable · location approximate,Scandinavian Ring South
+Dublin,IRL,Ireland,Europe,-6.12443,53.43257,1,Ireland · 1 cable,Sirius South
+Dublin,IRL,Ireland,Europe,-6.20643,53.32382,1,Ireland · 1 cable · location approximate,ESAT 2
+Dublin,IRL,Ireland,Europe,-6.10117,53.3852,1,Ireland · 1 cable,Hibernia Atlantic
+Dubrovnik,HRV,Croatia,Europe,18.10833,42.64,1,Croatia · 1 cable · location approximate,ADRIA-1
+Dueodde,DNK,Denmark,Europe,15.07424,54.99171,1,Denmark · 1 cable · location approximate,BALTICA
+Dumpton,GBR,United Kingdom,Europe,1.43817,51.34887,1,United Kingdom · 1 cable,Tangerine
+Dunnet Bay,GBR,United Kingdom,Europe,-3.37317,58.59413,1,United Kingdom · 1 cable,FARICE-1
+Ebeye,MHL,Marshall Islands,Oceania,167.73722,8.78028,1,Marshall Islands · 1 cable · location approximate,HANTRU-1
+Edinburgh,GBR,United Kingdom,Europe,-3.31648,55.96093,1,United Kingdom · 1 cable · location approximate,FARICE-1
+Eemshaven,NLD,Netherlands,Europe,6.81382,53.4623,1,Netherlands · 1 cable,TGN Northern Europe
+Egmond aan Zee,NLD,Netherlands,Europe,4.6265,52.61891,1,Netherlands · 1 cable · location approximate,RIOJA-3
+Eight Mile Rock,BHS,Bahamas,Americas,-78.88243,26.59771,1,Bahamas · 1 cable · location approximate,BAHAMAS-2
+El Djemila,DZA,Algeria,Africa,2.90759,36.80175,1,Algeria · 1 cable · location approximate,ALPAL-2
+Emi,JPN,Japan,Asia,140.05034,35.05943,1,Japan · 1 cable,TGN Transpacific
+Esterillos,CRI,Costa Rica,Americas,-84.45381,9.52559,1,Costa Rica · 1 cable · location approximate,Pan-American Crossing (PAC)
+Faial,PRT,Portugal,Europe,-28.7125,38.576,1,Portugal · 1 cable · location approximate,Flores-Covo Cable System
+Fakaofo,TKL,Tokelau,Oceania,-171.215,-9.365,1,Tokelau · 1 cable · location approximate,Moana
+Fanø,DNK,Denmark,Europe,8.15095,56.011,1,Denmark · 1 cable · location approximate,Pangea North
+Florence,USA,United States,Americas,-124.10296,43.9843,1,United States · 1 cable · location approximate,AKORN Alaska-Oregon
+Flores,PRT,Portugal,Europe,-31.22722,39.467,1,Portugal · 1 cable · location approximate,Flores-Covo Cable System
+Florianópolis,BRA,Brazil,Americas,-48.6256,-27.5717,1,Brazil · 1 cable · location approximate,UNISUR
+Fonte da Telha beach (BMH2),PRT,Portugal,Europe,-9.19525,38.572,1,Portugal · 1 cable,WACS
+Fort Amador,PAN,Panama,Americas,-79.55,8.93333,1,Panama · 1 cable · location approximate,South American Crossing (SAC
+Four Mile Beach,AUS,Australia,Oceania,146.85493,-41.03256,1,Australia · 1 cable · location approximate,Basslink Telecom
+Frankfurt,DEU,Germany,Europe,8.68583,50.112,1,Germany · 1 cable · location approximate,Tamares Telecom
+Freeport,USA,United States,Americas,-95.34207,28.91323,1,United States · 1 cable,BP Fiber Backbone
+Freeport,BHS,Bahamas,Americas,-78.69658,26.52847,1,Bahamas · 1 cable · location approximate,BDNSi
+Freetown,SLE,Sierra Leone,Africa,-13.282,8.49021,1,Sierra Leone · 1 cable · location approximate,ACE
+Fukuoka,JPN,Japan,Asia,130.37029,33.60052,1,Japan · 1 cable · location approximate,Korea-Japan Cable Network (KJCN)
+Funningsfjørður,FRO,Faroe Islands,Europe,-6.93303,62.23538,1,Faroe Islands · 1 cable,FARICE-1
+Fårösund,SWE,Sweden,Europe,19.05,57.86667,1,Sweden · 1 cable · location approximate,Ventspils-Farosund-Stockholm
+Galisbay,MAF,Saint Martin,Americas,-63.075,18.07038,1,Saint Martin · 1 cable · location approximate,Global Carribean Network (GCN)
+Genaveh,IRN,Iran,Middle East,50.5,29.567,1,Iran · 1 cable · location approximate,Kuwait-Iran
+Georgetown,GUY,Guyana,Americas,-58.16667,6.8,1,Guyana · 1 cable · location approximate,Suriname-Guyana (SG-SCS)
+Gibraltar,GIB,Gibraltar,Europe,-5.31892,36.17363,1,Gibraltar · 1 cable · location approximate,EIG
+Girne,CYP,Cyprus,Europe,33.31917,35.34,1,Cyprus · 1 cable · location approximate,TURCYOS-1
+Gjoa Haven BMH,CAN,Canada,Americas,-95.87849,68.62391,1,Canada · 1 cable,Arctic Fibre
+Golfo Aranci,ITA,Italy,Europe,9.56136,41.13072,1,Italy · 1 cable · location approximate,CORSAR (Corsica- Sardinia)
+Goonhilly,GBR,United Kingdom,Europe,-5.16345,50.00573,1,United Kingdom · 1 cable,SEA-ME-WE 3
+Gothenburg,SWE,Sweden,Europe,11.96667,57.7,1,Sweden · 1 cable · location approximate,Kategat-1
+Graciosa,PRT,Portugal,Europe,-28.01417,39.051,1,Portugal · 1 cable · location approximate,Flores-Covo Cable System
+Green Hill,USA,United States,Americas,-71.6565,41.36883,1,United States · 1 cable · location approximate,Challenger
+Grindavík,ISL,Iceland,Europe,-22.43333,63.833,1,Iceland · 1 cable · location approximate,AEConnect
+Groudle Bay,IMN,Isle of Man,Europe,-4.42157,54.17528,1,Isle of Man · 1 cable,BT-MT1
+Gustavia,BLM,Saint Barthélemy,Americas,-62.85056,17.89791,1,Saint Barthélemy · 1 cable · location approximate,Global Carribean Network (GCN)
+Halul,QAT,Qatar,Middle East,52.41667,25.667,1,Qatar · 1 cable · location approximate,Qatar-UAE Submarine Cable System
+Hanko,FIN,Finland,Europe,22.9685,59.82444,1,Finland · 1 cable · location approximate,BCS North I
+Haraldsholm,FIN,Finland,Europe,22.2,60.2,1,Finland · 1 cable · location approximate,BCS North I
+Harbour View,JAM,Jamaica,Americas,-76.71667,17.95,1,Jamaica · 1 cable · location approximate,LIME
+Harstad,NOR,Norway,Europe,16.54583,68.8,1,Norway · 1 cable · location approximate,Svalbard Undersea Cable System
+Hawaiki Landing,NFK,Norfolk Island,Oceania,167.91535,-29.00506,1,Norfolk Island · 1 cable · location approximate,Hawaiki
+Hawaiki Landing,WLF,Wallis and Futuna,Oceania,-178.04251,-14.31945,1,Wallis and Futuna · 1 cable · location approximate,Hawaiki
+Hawk Inlet,USA,United States,Americas,-134.75375,58.12402,1,United States · 1 cable,SEAK
+Hillsboro,USA,United States,Americas,-122.98833,45.52306,1,United States · 1 cable · location approximate,Southern Cross
+Hjørring,DNK,Denmark,Europe,10.029,57.60517,1,Denmark · 1 cable · location approximate,Denmark-Norway 5
+Hotellneset,NOR,Norway,Europe,15.49167,78.25,1,Norway · 1 cable · location approximate,Svalbard Undersea Cable System
+Hulhumalé,MDV,Maldives,Asia,73.53333,4.21667,1,Maldives · 1 cable · location approximate,WARF
+Hunmanby,GBR,United Kingdom,Europe,-0.27022,54.17995,1,United Kingdom · 1 cable,TGN Northern Europe
+IJmuiden,NLD,Netherlands,Europe,4.56528,52.44617,1,Netherlands · 1 cable · location approximate,ULYSSES 2
+Igloolik BMH,CAN,Canada,Americas,-81.79812,69.37697,1,Canada · 1 cable,Arctic Fibre
+Inverloch,AUS,Australia,Oceania,145.71667,-38.63333,1,Australia · 1 cable · location approximate,Telstra Bass Strait 2
+Iqaluit BMH,CAN,Canada,Americas,-68.51833,63.74557,1,Canada · 1 cable,Arctic Fibre
+Ishikari,JPN,Japan,Asia,141.31667,43.16667,1,Japan · 1 cable · location approximate,Hokkaido-Sakhalin Cable System (HSCS)
+Isla Verde,PRI,Puerto Rico,Americas,-66.01,18.43944,1,Puerto Rico · 1 cable · location approximate,ANTILLAS I
+Island Park,USA,United States,Americas,-73.65694,40.60306,1,United States · 1 cable · location approximate,FLAG Europe Asia (FEA)
+Ivujivik,CAN,Canada,Americas,-77.90833,62.417,1,Canada · 1 cable · location approximate,Arctic Fibre
+Jacksonville,USA,United States,Americas,-81.41184,30.32436,1,United States · 1 cable · location approximate,America Movil-1
+Jacksonville,USA,United States,Americas,-81.39113,30.29404,1,United States · 1 cable · location approximate,PCCS
+Johannesburg,ZAF,South Africa,Africa,28.04556,-26.20444,1,South Africa · 1 cable · location approximate,SEACOM
+Juneau - SEAK,USA,United States,Americas,-134.3875,58.285,1,United States · 1 cable,SEAK
+Jutland,DNK,Denmark,Europe,10.59837,57.74015,1,Denmark · 1 cable · location approximate,Kategat-1
+Kahe Point,USA,United States,Oceania,-158.12566,21.36419,1,United States · 1 cable · location approximate,Southern Cross
+Kampala,UGA,Uganda,Africa,32.567,0.3,1,Uganda · 1 cable · location approximate,SEACOM
+Kangiqsujaq,CAN,Canada,Americas,-71.96667,61.6,1,Canada · 1 cable · location approximate,Arctic Fibre
+Kangirsuk,CAN,Canada,Americas,-70.02778,60.018,1,Canada · 1 cable · location approximate,Arctic Fibre
+Karratha,AUS,Australia,Oceania,116.713,-20.669,1,Australia · 1 cable · location approximate,Trident
+Katong,SGP,Singapore,Asia,103.93064,1.30547,1,Singapore · 1 cable · location approximate,APCN2
+Katthammarsvik,SWE,Sweden,Europe,18.84803,57.434,1,Sweden · 1 cable · location approximate,BCS East-West Interlink
+Katwijk,NLD,Netherlands,Europe,4.46262,52.28218,1,Netherlands · 1 cable · location approximate,TAT-14
+Kenai,USA,United States,Americas,-151.27407,60.55183,1,United States · 1 cable,Kodiak Kenai
+Ketchikan,USA,United States,Americas,-131.72935,55.3774,1,United States · 1 cable,SEAK
+Khasab,OMN,Oman,Middle East,56.25,26.18333,1,Oman · 1 cable · location approximate,FLAG Alcatel-Lucent Optical Network (FALCON)
+Kigali,RWA,Rwanda,Africa,30.05,-1.93333,1,Rwanda · 1 cable · location approximate,SEACOM
+Kingston,JAM,Jamaica,Americas,-76.8,17.98333,1,Jamaica · 1 cable · location approximate,Fibralink
+Kinngait BMH,CAN,Canada,Americas,-76.54412,64.23213,1,Canada · 1 cable,Arctic Fibre
+Kitakyushu,JPN,Japan,Asia,130.711,33.937,1,Japan · 1 cable · location approximate,Korea-Japan Cable Network (KJCN)
+Kochi,IND,India,Asia,76.17867,10.1405,1,India · 1 cable,SAFE
+Kodiak,USA,United States,Americas,-152.35359,57.82028,1,United States · 1 cable,Kodiak Kenai
+Koksijde,BEL,Belgium,Europe,2.64354,51.12753,1,Belgium · 1 cable · location approximate,RIOJA-3
+Koropi,GRC,Greece,Europe,23.83222,37.81501,1,Greece · 1 cable · location approximate,MedNautilus
+Kotka,FIN,Finland,Europe,26.94167,60.46667,1,Finland · 1 cable · location approximate,BCS North II
+Kotzebue BMH,USA,United States,Americas,-162.586,66.89722,1,United States · 1 cable,Arctic Fibre
+Kołobrzeg,POL,Poland,Europe,15.58333,54.18333,1,Poland · 1 cable · location approximate,BALTICA
+Kribi,CMR,Cameroon,Africa,9.92801,2.98185,1,Cameroon · 1 cable,ACE
+Kristiansand,NOR,Norway,Europe,8.01117,58.13483,1,Norway · 1 cable · location approximate,Denmark-Norway 6
+Kuakata,BGD,Bangladesh,Asia,90.11667,21.817,1,Bangladesh · 1 cable · location approximate,SEA-ME-WE-5
+Kuujjuaq,CAN,Canada,Americas,-68.39861,58.107,1,Canada · 1 cable · location approximate,Arctic Fibre
+Kärdla,EST,Estonia,Europe,22.75,59.0,1,Estonia · 1 cable · location approximate,Estonia-Sweden 1
+Küçükkuyu,TUR,Türkiye,Europe,26.60134,39.54623,1,Türkiye · 1 cable,TURMEOS-1
+L'Île-Rousse,FRA,France,Europe,8.92833,42.63833,1,France · 1 cable,CC4
+LANIS-1 Landing,IMN,Isle of Man,Europe,-4.57783,54.10263,1,Isle of Man · 1 cable,LANIS 1
+LION2 Landing Site,MYT,Mayotte,Africa,45.16688,-12.74262,1,Mayotte · 1 cable · location approximate,LION2
+La Guaira,VEN,Venezuela,Americas,-66.93306,10.6,1,Venezuela · 1 cable · location approximate,ALBA-1
+La Palma Landing,ESP,Spain,Europe,-17.74002,28.65686,1,Spain · 1 cable · location approximate,CanaLink
+La Union,PHL,Philippines,Asia,120.41667,16.5,1,Philippines · 1 cable · location approximate,AAG (Asia-American Gateway)
+Ladyville,BLZ,Belize,Americas,-88.28019,17.57754,1,Belize · 1 cable · location approximate,ARCOS-1
+Landing Station,IDN,Indonesia,Asia,95.56938,5.62413,1,Indonesia · 1 cable · location approximate,SEA-ME-WE-5
+Le Palus,FRA,France,Europe,-2.88342,48.67563,1,France · 1 cable · location approximate,FLAG Europe Asia (FEA)
+Lekki,NGA,Nigeria,Africa,3.64022,6.426,1,Nigeria · 1 cable,WACS
+Liepāja,LVA,Latvia,Europe,21.01389,56.51167,1,Latvia · 1 cable · location approximate,BCS East
+Lifou,NCL,New Caledonia,Oceania,167.13267,-20.76421,1,New Caledonia · 1 cable · location approximate,Gondwana-1
+Limbe,CMR,Cameroon,Africa,9.094,4.03,1,Cameroon · 1 cable,WACS
+Longchamps,FRA,France,Europe,1.63523,49.36097,1,France · 1 cable · location approximate,Tamares Telecom
+Luanda,AGO,Angola,Africa,13.24261,-8.81656,1,Angola · 1 cable · location approximate,WASACE
+Lynn,USA,United States,Americas,-70.95846,42.44586,1,United States · 1 cable · location approximate,Hibernia Atlantic
+Lytham St Annes,GBR,United Kingdom,Europe,-3.02485,53.74412,1,United Kingdom · 1 cable,Sirius South
+Lytham St Annes,GBR,United Kingdom,Europe,-3.06707,53.7744,1,United Kingdom · 1 cable,LANIS 1
+Macqueripe,TTO,Trinidad and Tobago,Americas,-61.48593,10.74053,1,Trinidad and Tobago · 1 cable · location approximate,Global Carribean Network (GCN)
+Madang,PNG,Papua New Guinea,Oceania,145.787,-5.21,1,Papua New Guinea · 1 cable · location approximate,PPC-1
+Magadan,RUS,Russia,Asia,150.7875,59.55129,1,Russia · 1 cable · location approximate,ROTACS
+Maiquetía,VEN,Venezuela,Americas,-66.95,10.6,1,Venezuela · 1 cable · location approximate,GlobeNet
+Majuro,MHL,Marshall Islands,Oceania,171.26667,7.06667,1,Marshall Islands · 1 cable · location approximate,HANTRU-1
+Manasquan,USA,United States,Americas,-74.00513,40.09118,1,United States · 1 cable · location approximate,Apollo
+Manasquan,USA,United States,Americas,-74.04309,40.13,1,United States · 1 cable,TAT-14
+Mangalia,ROU,Romania,Europe,28.58703,43.81234,1,Romania · 1 cable · location approximate,KAFOS
+Manta,ECU,Ecuador,Americas,-80.7162,-0.95002,1,Ecuador · 1 cable · location approximate,PCCS
+Marmaris,TUR,Türkiye,Europe,28.26667,36.85,1,Türkiye · 1 cable · location approximate,SEA-ME-WE-5
+Marsh Harbour,BHS,Bahamas,Americas,-77.22,26.52847,1,Bahamas · 1 cable · location approximate,BICS
+Martinique,MTQ,Martinique,Americas,-61.23097,14.81603,1,Martinique · 1 cable · location approximate,ECFS
+Matara,LKA,Sri Lanka,Asia,80.53333,5.95,1,Sri Lanka · 1 cable · location approximate,SEA-ME-WE-5
+Maywick,GBR,United Kingdom,Europe,-1.3247,60.0056,1,United Kingdom · 1 cable,SHEFA-2
+Mazara del Vallo,ITA,Italy,Europe,12.54164,37.66772,1,Italy · 1 cable,MENA
+Mazatlán,MEX,Mexico,Americas,-106.42,23.22,1,Mexico · 1 cable · location approximate,Pan-American Crossing (PAC)
+McGaurans Beach,AUS,Australia,Oceania,147.09406,-38.45426,1,Australia · 1 cable · location approximate,Basslink Telecom
+Medan,IDN,Indonesia,Asia,98.79902,3.73424,1,Indonesia · 1 cable · location approximate,SEA-ME-WE 3
+Meremõisa,EST,Estonia,Europe,25.24667,59.383,1,Estonia · 1 cable · location approximate,EESF-3 (Finland--Estonia 3)
+Merseyside,GBR,United Kingdom,Europe,-2.98464,53.627,1,United Kingdom · 1 cable,Hibernia Express
+Mielno,POL,Poland,Europe,16.06083,54.26,1,Poland · 1 cable · location approximate,Denmark-Poland 2
+Mitkof,USA,United States,Americas,-132.696,56.5305,1,United States · 1 cable,SEAK
+Miura,JPN,Japan,Asia,139.63832,35.13075,1,Japan · 1 cable · location approximate,FLAG Europe Asia (FEA)
+Mogadishu,SOM,Somalia,Africa,45.3592,2.03333,1,Somalia · 1 cable · location approximate,EASSY
+Monaco,MCO,Monaco,Europe,7.4197,43.7327,1,Monaco · 1 cable · location approximate,EIG
+Monrovia,LBR,Liberia,Africa,-10.80545,6.30219,1,Liberia · 1 cable · location approximate,ACE
+Montserrat,MSR,Montserrat,Americas,-62.22911,16.716,1,Montserrat · 1 cable · location approximate,ECFS
+Moorea,PYF,French Polynesia,Oceania,-149.84178,-17.48655,1,French Polynesia · 1 cable · location approximate,HONOTUA Domestic
+Morant Point,JAM,Jamaica,Americas,-76.18817,17.91492,1,Jamaica · 1 cable · location approximate,CFX-1
+Moroni,COM,Comoros,Africa,43.2,-11.75,1,Comoros · 1 cable · location approximate,EASSY
+Mouli Island,NCL,New Caledonia,Oceania,166.43056,-20.72361,1,New Caledonia · 1 cable · location approximate,Gondwana-1
+Muanda,COD,Democratic Republic of the Congo,Africa,12.353,-5.94906,1,Democratic Republic of the Congo · 1 cable,WACS
+Murmansk,RUS,Russia,Europe,33.10993,68.99547,1,Russia · 1 cable · location approximate,ROTACS
+Máncora,PER,Peru,Americas,-81.05,-4.1,1,Peru · 1 cable · location approximate,SAm-1
+Måde,DNK,Denmark,Europe,8.16879,56.60841,1,Denmark · 1 cable · location approximate,Pangea North
+Nahariya,ISR,Israel,Middle East,35.09262,33.03766,1,Israel · 1 cable · location approximate,CIOS
+Nain,CAN,Canada,Americas,-61.69278,56.542,1,Canada · 1 cable · location approximate,Arctic Fibre
+Nairobi,KEN,Kenya,Africa,36.81,-1.28,1,Kenya · 1 cable · location approximate,SEACOM
+Nanny Cay,VGB,British Virgin Islands,Americas,-64.63333,18.4,1,British Virgin Islands · 1 cable · location approximate,LIME
+Narrow Cape,USA,United States,Americas,-152.33478,57.45749,1,United States · 1 cable,Kodiak Kenai
+Nasugbu,PHL,Philippines,Asia,120.61229,14.07156,1,Philippines · 1 cable · location approximate,SJC
+Nauvo,FIN,Finland,Europe,21.90694,60.19306,1,Finland · 1 cable · location approximate,BCS North II
+Nergis,TUR,Türkiye,Europe,26.51931,38.16424,1,Türkiye · 1 cable,TURMEOS-1
+Nevelsk,RUS,Russia,Asia,141.86667,46.65,1,Russia · 1 cable · location approximate,Hokkaido-Sakhalin Cable System (HSCS)
+Ngwesaung,MMR,Myanmar,Asia,94.39167,16.858,1,Myanmar · 1 cable · location approximate,SEA-ME-WE-5
+Nikiski,USA,United States,Americas,-151.26278,60.70778,1,United States · 1 cable · location approximate,AKORN Alaska-Oregon
+Niue,NIU,Niue,Oceania,-169.91667,-19.05,1,Niue · 1 cable · location approximate,Moana
+Nome BMH,USA,United States,Americas,-165.404,64.49687,1,United States · 1 cable,Arctic Fibre
+Norrtälje,SWE,Sweden,Europe,18.7,59.76667,1,Sweden · 1 cable · location approximate,Finland-Sweden 4 (SFS-4)
+Nuuk,GRL,Greenland,Americas,-51.74211,64.17527,1,Greenland · 1 cable · location approximate,Greenland Connect
+Nyali,KEN,Kenya,Africa,39.7113,-4.02621,1,Kenya · 1 cable · location approximate,LION2
+Okha (Sakhalin),RUS,Russia,Asia,143.02785,53.6046,1,Russia · 1 cable · location approximate,Far East Submarine Cable System
+Ola (Magadan),RUS,Russia,Asia,151.26954,59.56248,1,Russia · 1 cable · location approximate,Far East Submarine Cable System
+Onslow,AUS,Australia,Oceania,115.112,-21.643,1,Australia · 1 cable · location approximate,Trident
+Oran,DZA,Algeria,Africa,-0.63306,35.69694,1,Algeria · 1 cable · location approximate,Med Cable
+Oranjestad,ABW,Aruba,Americas,-70.037,12.519,1,Aruba · 1 cable · location approximate,PCCS
+Otranto,ITA,Italy,Europe,18.48333,40.15,1,Italy · 1 cable · location approximate,Italy-Greece
+"Oxford Falls, Sydney",AUS,Australia,Oceania,151.29861,-33.77742,1,Australia · 1 cable · location approximate,Australia-Japan Cable
+Oxwich Bay,GBR,United Kingdom,Europe,-4.21023,51.54423,1,United Kingdom · 1 cable · location approximate,SOLAS
+Pacific City,USA,United States,Americas,-123.96667,45.2,1,United States · 1 cable · location approximate,Hawaiki
+"Paddington, Sydney",AUS,Australia,Oceania,151.22621,-33.885,1,Australia · 1 cable · location approximate,Australia-Japan Cable
+Paljassaare,EST,Estonia,Europe,24.70259,59.464,1,Estonia · 1 cable · location approximate,Pangea Baltic Loop
+Palma,ESP,Spain,Europe,2.65,39.56667,1,Spain · 1 cable · location approximate,Islalink
+Paphos,CYP,Cyprus,Europe,32.41667,34.767,1,Cyprus · 1 cable · location approximate,Tamares Telecom
+Parit Buntar,MYS,Malaysia,Asia,100.49056,5.121,1,Malaysia · 1 cable · location approximate,AAE-1 (Asia Africa Europe)
+Pascagoula,USA,United States,Americas,-88.49407,30.33285,1,United States · 1 cable,BP Fiber Backbone
+Pedersker,DNK,Denmark,Europe,15.01016,54.99965,1,Denmark · 1 cable · location approximate,Denmark-Poland 2
+Pennant Point,CAN,Canada,Americas,-63.62676,44.43083,1,Canada · 1 cable · location approximate,CANUS-1
+Petersburg,USA,United States,Americas,-132.92903,56.81848,1,United States · 1 cable,SEAK
+Petropavlovsk-Kamchatsky,RUS,Russia,Asia,158.63227,53.05502,1,Russia · 1 cable · location approximate,ROTACS
+Pevensey Bay,GBR,United Kingdom,Europe,0.35262,50.81157,1,United Kingdom · 1 cable · location approximate,CIRCE South
+Phetchaburi,THA,Thailand,Asia,100.10416,13.04155,1,Thailand · 1 cable · location approximate,APCN
+Playa La Salineta,ESP,Spain,Europe,-15.37884,27.983,1,Spain · 1 cable,WACS
+Plérin,FRA,France,Europe,-2.75718,48.56408,1,France · 1 cable · location approximate,FLAG Europe Asia (FEA)
+Pohnpei,FSM,Micronesia,Oceania,158.21667,6.85,1,Micronesia · 1 cable · location approximate,HANTRU-1
+Poindimié,NCL,New Caledonia,Oceania,165.3293,-20.94961,1,New Caledonia · 1 cable · location approximate,Gondwana-1
+Point Arena,USA,United States,Americas,-123.68886,38.91122,1,United States · 1 cable · location approximate,Japan-US
+Point Hope,USA,United States,Americas,-166.797,68.349,1,United States · 1 cable · location approximate,Arctic Fibre
+Pointe-Noire,COG,Republic of the Congo,Africa,11.82535,-4.63,1,Republic of the Congo · 1 cable,WACS
+Ponta Delgada,PRT,Portugal,Europe,-25.66686,37.74625,1,Portugal · 1 cable · location approximate,COLUMBUS III
+Pontianak,IDN,Indonesia,Asia,109.33333,0.0,1,Indonesia · 1 cable · location approximate,JAKABARE
+Port Moresby,PNG,Papua New Guinea,Oceania,147.19512,-9.47815,1,Papua New Guinea · 1 cable · location approximate,APNG-2
+Pozzallo,ITA,Italy,Europe,14.85,36.73333,1,Italy · 1 cable · location approximate,Melita-1
+Providenciales,TCA,Turks and Caicos Islands,Americas,-72.24808,21.77345,1,Turks and Caicos Islands · 1 cable · location approximate,ARCOS-1
+Prudhoe Bay,USA,United States,Americas,-148.4578,70.20331,1,United States · 1 cable,Arctic Fibre
+Puerto Cabezas,NIC,Nicaragua,Americas,-83.37801,14.03225,1,Nicaragua · 1 cable · location approximate,ARCOS-1
+Puerto Lempira,HND,Honduras,Americas,-83.77116,15.2778,1,Honduras · 1 cable · location approximate,ARCOS-1
+Puerto San José,GTM,Guatemala,Americas,-90.81766,13.92537,1,Guatemala · 1 cable · location approximate,SAm-1
+Punta Carnero,ECU,Ecuador,Americas,-80.98867,-2.20136,1,Ecuador · 1 cable · location approximate,PAN AM
+Puttgarden,DEU,Germany,Europe,11.21667,54.5,1,Germany · 1 cable · location approximate,Fehmarn Belt
+Pyapon,MMR,Myanmar,Asia,95.79205,16.16977,1,Myanmar · 1 cable · location approximate,SEA-ME-WE 3
+Qaqortoq,GRL,Greenland,Americas,-46.17613,60.72573,1,Greenland · 1 cable · location approximate,Greenland Connect
+Quaqtaq,CAN,Canada,Americas,-69.61694,61.047,1,Canada · 1 cable · location approximate,Arctic Fibre
+Rankin Inlet,CAN,Canada,Americas,-92.099,62.80972,1,Canada · 1 cable · location approximate,Arctic Fibre
+Rayong,THA,Thailand,Asia,101.278,12.68165,1,Thailand · 1 cable · location approximate,MCT Cable System
+Reagan Test Site,MHL,Marshall Islands,Oceania,167.73333,8.717,1,Marshall Islands · 1 cable · location approximate,HANTRU-1
+Recreio Beach,BRA,Brazil,Americas,-43.467,-23.01667,1,Brazil · 1 cable · location approximate,ATLANTIS-2
+Redcar,GBR,United Kingdom,Europe,-1.07967,54.62462,1,United Kingdom · 1 cable · location approximate,Pangea North
+Ribnitz-Damgarten,DEU,Germany,Europe,12.46667,54.25,1,Germany · 1 cable · location approximate,Denmark-Germany 2
+Riding Point,BHS,Bahamas,Americas,-77.94567,26.74962,1,Bahamas · 1 cable · location approximate,BDNSi
+Riohacha,COL,Colombia,Americas,-72.92304,11.57942,1,Colombia · 1 cable · location approximate,ARCOS-1
+Rock Sound,BHS,Bahamas,Americas,-76.33333,24.83333,1,Bahamas · 1 cable · location approximate,BICS
+Rostock,DEU,Germany,Europe,11.7475,54.15639,1,Germany · 1 cable · location approximate,C-Lion
+Rota,ESP,Spain,Europe,-6.35,36.617,1,Spain · 1 cable · location approximate,Loukkos
+Rumeli,TUR,Türkiye,Europe,29.07586,41.18505,1,Türkiye · 1 cable · location approximate,KAFOS
+Rødbyhavn,DNK,Denmark,Europe,11.35,54.65,1,Denmark · 1 cable · location approximate,Fehmarn Belt
+SAex Landing,SHN,Saint Helena,Africa,-5.70417,-15.90306,1,Saint Helena · 1 cable · location approximate,SAex
+Saint Martin,GGY,Guernsey,Europe,-2.55802,49.42357,1,Guernsey · 1 cable,HUGO
+Saint-Paul,REU,Réunion,Africa,55.2796,-20.99563,1,Réunion · 1 cable,SAFE
+Saint-Paul,REU,Réunion,Africa,55.27825,-20.99868,1,Réunion · 1 cable,SAFE
+Saint-Valery-en-Caux,FRA,France,Europe,0.87431,49.89799,1,France · 1 cable · location approximate,TAT-14
+Sainte-Marie,REU,Réunion,Africa,55.53333,-20.9,1,Réunion · 1 cable · location approximate,LION
+Salinas,ECU,Ecuador,Americas,-80.95007,-2.2167,1,Ecuador · 1 cable · location approximate,SAm-1
+Salluit,CAN,Canada,Americas,-75.65,62.2,1,Canada · 1 cable · location approximate,Arctic Fibre
+Saltcoats,GBR,United Kingdom,Europe,-4.80232,55.6401,1,United Kingdom · 1 cable,Sirius North
+Salvador,BRA,Brazil,Americas,-38.4796,-13.01777,1,Brazil · 1 cable · location approximate,SAm-1
+Samandağ,TUR,Türkiye,Europe,35.94568,36.08015,1,Türkiye · 1 cable,TURCYOS-2
+San Jose,USA,United States,Americas,-121.89194,37.33528,1,United States · 1 cable · location approximate,Southern Cross
+San Sebastián,ESP,Spain,Europe,-1.98556,43.321,1,Spain · 1 cable · location approximate,WASACE
+Sandhamn,SWE,Sweden,Europe,18.915,59.28904,1,Sweden · 1 cable · location approximate,Pangea Baltic Loop
+Sandwick,GBR,United Kingdom,Europe,-1.22555,59.99583,1,United Kingdom · 1 cable,SHEFA-2
+Sandy Point,AUS,Australia,Oceania,146.1,-38.81667,1,Australia · 1 cable · location approximate,Telstra Bass Strait 1
+Sanirajak BMH,CAN,Canada,Americas,-81.23704,68.79126,1,Canada · 1 cable,Arctic Fibre
+Santana,STP,São Tomé and Príncipe,Africa,6.76339,0.29238,1,São Tomé and Príncipe · 1 cable · location approximate,ACE
+Savona,ITA,Italy,Europe,8.48333,44.3,1,Italy · 1 cable · location approximate,BARSAV
+Seattle,USA,United States,Americas,-122.4052,47.7227,1,United States · 1 cable · location approximate,Arctic Fibre
+Ses Covetes,ESP,Spain,Europe,3.115,39.29162,1,Spain · 1 cable · location approximate,ALPAL-2
+Seyðisfjörður,ISL,Iceland,Europe,-13.97732,65.2832,1,Iceland · 1 cable,FARICE-1
+Shemya,USA,United States,Americas,174.11889,52.72417,1,United States · 1 cable · location approximate,Arctic Fibre
+Siboney,CUB,Cuba,Americas,-75.7089,19.96,1,Cuba · 1 cable · location approximate,ALBA-1
+Silecroft Beach,GBR,United Kingdom,Europe,-3.34982,54.21737,1,United Kingdom · 1 cable,BT-MT1
+Sitka,USA,United States,Americas,-135.3895,57.09067,1,United States · 1 cable,SEAK
+Sizewell,GBR,United Kingdom,Europe,1.6218,52.20323,1,United Kingdom · 1 cable,Concerto 1
+Sochi,RUS,Russia,Europe,39.72028,43.58528,1,Russia · 1 cable · location approximate,Georgia-Russia
+Sosnovy Bor,RUS,Russia,Europe,29.08556,59.88972,1,Russia · 1 cable · location approximate,BCS North II
+South Arne (Oil Platform),DNK,Denmark,Europe,4.22841,56.078,1,Denmark · 1 cable · location approximate,CANTAT-3
+Southport,GBR,United Kingdom,Europe,-3.02933,53.63965,1,United Kingdom · 1 cable,Hibernia Atlantic
+St George's Bay,MLT,Malta,Europe,14.46657,35.94762,1,Malta · 1 cable · location approximate,GO-1
+St Margaret's Bay,GBR,United Kingdom,Europe,1.38583,51.151,1,United Kingdom · 1 cable,ULYSSES
+St Paul's Bay,MLT,Malta,Europe,14.39017,35.98698,1,Malta · 1 cable · location approximate,Melita-1
+St. Lucia,LCA,Saint Lucia,Americas,-61.07994,13.89232,1,Saint Lucia · 1 cable · location approximate,ECFS
+Stanley,AUS,Australia,Oceania,145.2954,-40.762,1,Australia · 1 cable · location approximate,Telstra Bass Strait 2
+Stockholm,SWE,Sweden,Europe,18.06667,59.35,1,Sweden · 1 cable · location approximate,Ventspils-Farosund-Stockholm
+Taean,KOR,South Korea,Asia,126.18952,36.83113,1,South Korea · 1 cable,EAC
+Tahkuna,EST,Estonia,Europe,22.6,59.08333,1,Estonia · 1 cable · location approximate,Pangea Baltic Loop
+Taipa,MAC,Macau,Asia,113.55186,22.187,1,Macau · 1 cable · location approximate,SEA-ME-WE 3
+Taloyoak,CAN,Canada,Americas,-93.52709,69.53623,1,Canada · 1 cable,Arctic Fibre
+Tamsui,TWN,Taiwan,Asia,121.43333,25.16667,1,Taiwan · 1 cable · location approximate,APCN2
+Tanah Merah,SGP,Singapore,Asia,103.95998,1.32083,1,Singapore · 1 cable · location approximate,APG (Asia-Pacific Gateway)
+Telisai,BRN,Brunei,Asia,114.64518,4.79745,1,Brunei · 1 cable · location approximate,SJC
+Tenerife,ESP,Spain,Europe,-16.4442,28.18295,1,Spain · 1 cable · location approximate,CanaLink
+Terre Rouge,MUS,Mauritius,Africa,57.51116,-20.04123,1,Mauritius · 1 cable · location approximate,LION
+Thiruvananthapuram,IND,India,Asia,76.92361,8.44028,1,India · 1 cable · location approximate,FLAG Alcatel-Lucent Optical Network (FALCON)
+Thisted,DNK,Denmark,Europe,8.62017,57.12483,1,Denmark · 1 cable · location approximate,Denmark-Norway 6
+Thoothukudi,IND,India,Asia,78.14,8.81,1,India · 1 cable · location approximate,Bharat Lanka Cable System
+Thorpeness,GBR,United Kingdom,Europe,1.62162,52.18758,1,United Kingdom · 1 cable,Concerto 1
+Tijuana,MEX,Mexico,Americas,-117.03333,32.525,1,Mexico · 1 cable · location approximate,Pan-American Crossing (PAC)
+Tirana,ALB,Albania,Europe,19.816,41.326,1,Albania · 1 cable · location approximate,Balkans-Italy Network
+Tjørnuvík,FRO,Faroe Islands,Europe,-7.19471,62.30617,1,Faroe Islands · 1 cable · location approximate,CANTAT-3
+Toamasina,MDG,Madagascar,Africa,49.41667,-18.015,1,Madagascar · 1 cable · location approximate,LION
+Tokyo,JPN,Japan,Asia,139.69768,35.68325,1,Japan · 1 cable · location approximate,ROTACS
+Toliara,MDG,Madagascar,Africa,43.69802,-23.40926,1,Madagascar · 1 cable · location approximate,EASSY
+Tolú,COL,Colombia,Americas,-75.59424,9.52803,1,Colombia · 1 cable · location approximate,MAYA-1
+Tomakomai,JPN,Japan,Asia,141.595,42.633,1,Japan · 1 cable · location approximate,Arctic Fibre
+Tonga-Fiji Landing Station,TON,Tonga,Oceania,-175.2,-21.133,1,Tonga · 1 cable · location approximate,Tonga-Fiji
+Totness,SUR,Suriname,Americas,-56.31667,5.88333,1,Suriname · 1 cable · location approximate,Suriname-Guyana (SG-SCS)
+Trapani,ITA,Italy,Europe,12.51667,38.01667,1,Italy · 1 cable · location approximate,Trapani-Kelibia (KELTRA-2)
+Tripoli,LBN,Lebanon,Middle East,35.85,34.43333,1,Lebanon · 1 cable · location approximate,I-ME-WE
+Trujillo,HND,Honduras,Americas,-85.95609,15.91449,1,Honduras · 1 cable · location approximate,ARCOS-1
+Tuborg,DNK,Denmark,Europe,12.58333,55.73333,1,Denmark · 1 cable · location approximate,Danica North
+Tuckerton,USA,United States,Americas,-74.32366,39.56047,1,United States · 1 cable · location approximate,GlobeNet
+Tuckerton,USA,United States,Americas,-74.32804,39.614,1,United States · 1 cable,TAT-14
+Tuktoyaktuk BMH,CAN,Canada,Americas,-133.03489,69.44346,1,Canada · 1 cable,Arctic Fibre
+Tulum,MEX,Mexico,Americas,-87.42367,20.2182,1,Mexico · 1 cable · location approximate,ARCOS-1
+Turgutreis,TUR,Türkiye,Europe,27.26341,36.96597,1,Türkiye · 1 cable,TURMEOS-1
+Turku,FIN,Finland,Europe,22.26667,60.45,1,Finland · 1 cable · location approximate,Finland-Sweden 4 (SFS-4)
+Twin Rocks,USA,United States,Americas,-123.94472,45.59778,1,United States · 1 cable · location approximate,TGN Transpacific
+Tyra (Oil Platform),DNK,Denmark,Europe,4.88262,55.64,1,Denmark · 1 cable · location approximate,CANTAT-3
+Tysvær,NOR,Norway,Europe,5.50297,59.27421,1,Norway · 1 cable · location approximate,NorSea Com 1
+Tórshavn,FRO,Faroe Islands,Europe,-6.7716,62.04687,1,Faroe Islands · 1 cable,SHEFA-2
+Umeå,SWE,Sweden,Europe,20.25,63.83333,1,Sweden · 1 cable · location approximate,Botnia
+Ust-Bolsheretsk (Kamchatka),RUS,Russia,Asia,156.27127,52.82957,1,Russia · 1 cable · location approximate,Far East Submarine Cable System
+Ustupo,PAN,Panama,Americas,-77.91916,9.13355,1,Panama · 1 cable · location approximate,ARCOS-1
+Utqiaġvik BMH,USA,United States,Americas,-156.79275,71.29129,1,United States · 1 cable,Arctic Fibre
+Uturoa,PYF,French Polynesia,Oceania,-151.46411,-16.70989,1,French Polynesia · 1 cable · location approximate,HONOTUA Domestic
+Vaasa,FIN,Finland,Europe,22.0,63.16667,1,Finland · 1 cable · location approximate,Botnia
+Vaitape,PYF,French Polynesia,Oceania,-151.75,-16.517,1,French Polynesia · 1 cable · location approximate,HONOTUA Domestic
+Valdemar (Oil Platform),DNK,Denmark,Europe,4.56425,55.804,1,Denmark · 1 cable · location approximate,CANTAT-3
+Valencia,ESP,Spain,Europe,-0.38333,39.467,1,Spain · 1 cable · location approximate,Islalink
+Varna,BGR,Bulgaria,Europe,27.97814,43.19495,1,Bulgaria · 1 cable · location approximate,BSFOCS
+Varna,BGR,Bulgaria,Europe,28.01537,43.23373,1,Bulgaria · 1 cable,KAFOS
+Ventspils,LVA,Latvia,Europe,21.55,57.38333,1,Latvia · 1 cable · location approximate,Ventspils-Farosund-Stockholm
+Vestmannaeyjar,ISL,Iceland,Europe,-20.22574,63.41262,1,Iceland · 1 cable · location approximate,CANTAT-3
+Victoria,SYC,Seychelles,Africa,55.45,-4.6167,1,Seychelles · 1 cable · location approximate,SEAS
+Vigo,ESP,Spain,Europe,-8.85638,42.26837,1,Spain · 1 cable · location approximate,GLO1
+Virginia Beach,USA,United States,Americas,-75.9779,36.851,1,United States · 1 cable · location approximate,WASACE
+Väddö,SWE,Sweden,Europe,18.83333,60.0,1,Sweden · 1 cable · location approximate,Sweden-Finland Link (SFL)
+Wainwright BMH,USA,United States,Americas,-160.03088,70.63984,1,United States · 1 cable,Arctic Fibre
+Wall Township,USA,United States,Americas,-73.96127,40.26339,1,United States · 1 cable · location approximate,Seabras-1
+Walvis Bay,NAM,Namibia,Africa,14.42009,-23.04253,1,Namibia · 1 cable,SAex
+Warrenton,USA,United States,Americas,-123.92417,46.165,1,United States · 1 cable · location approximate,Alaska United - West
+West Palm Beach,USA,United States,Americas,-80.02849,26.75065,1,United States · 1 cable · location approximate,COLUMBUS II
+Whenuapai,NZL,New Zealand,Oceania,174.46558,-36.95988,1,New Zealand · 1 cable · location approximate,Southern Cross
+Wrangell,USA,United States,Americas,-132.38875,56.45462,1,United States · 1 cable,SEAK
+Yanbu,SAU,Saudi Arabia,Middle East,38.50031,23.76891,1,Saudi Arabia · 1 cable · location approximate,SEA-ME-WE-5
+Ystad,SWE,Sweden,Europe,13.83333,55.41667,1,Sweden · 1 cable · location approximate,BALTICA
+Yuzhno-Sakhalinsk,RUS,Russia,Asia,142.73778,46.95746,1,Russia · 1 cable · location approximate,ROTACS
+Zandvoort,NLD,Netherlands,Europe,4.52148,52.36758,1,Netherlands · 1 cable,Concerto 1
+Çiftlikköy,TUR,Türkiye,Europe,26.27428,38.29125,1,Türkiye · 1 cable,TURMEOS-1
+İskele,CYP,Cyprus,Europe,33.92231,35.27783,1,Cyprus · 1 cable,TURCYOS-2
+İğneada,TUR,Türkiye,Europe,27.9892,41.8802,1,Türkiye · 1 cable,KAFOS
+Berbera,SOM,Somalia,Africa,45.01667,10.43333,0,Somalia · location approximate,
+Boma,COD,Democratic Republic of the Congo,Africa,13.05,-5.85,0,Democratic Republic of the Congo · location approximate,
+Broadstairs,GBR,United Kingdom,Europe,1.41262,51.36243,0,United Kingdom · location approximate,
+Cairo,EGY,Egypt,Africa,31.22889,30.05806,0,Egypt · location approximate,
+Cape D'Aguilar,HKG,Hong Kong,Asia,114.2541,22.20846,0,Hong Kong · location approximate,
+Carpenterville,USA,United States,Americas,-124.37389,42.22659,0,United States · location approximate,
+Castricum,NLD,Netherlands,Europe,4.60402,52.54931,0,Netherlands · location approximate,
+Gambell BMH,USA,United States,Americas,-171.72718,63.77802,0,United States,
+Gedebak Odde,DNK,Denmark,Europe,12.39583,55.2655,0,Denmark · location approximate,
+Hawaii,USA,United States,Oceania,-155.78187,20.22089,0,United States · location approximate,
+Hermosa Beach,USA,United States,Americas,-118.39972,33.866,0,United States · location approximate,
+Izmir,TUR,Türkiye,Europe,27.15,38.43333,0,Türkiye · location approximate,
+Los Angeles,USA,United States,Americas,-118.24091,34.02263,0,United States · location approximate,
+Marmaris,TUR,Türkiye,Europe,28.27766,36.8412,0,Türkiye · location approximate,
+Massawa,ERI,Eritrea,Africa,39.44659,15.60917,0,Eritrea · location approximate,
+Port Hedland,AUS,Australia,Oceania,118.601,-20.31,0,Australia · location approximate,
+Portimão,PRT,Portugal,Europe,-8.43412,37.1002,0,Portugal · location approximate,
+Puerto Viejo,VEN,Venezuela,Americas,-62.47389,10.72278,0,Venezuela · location approximate,
+Punta Gorda,VEN,Venezuela,Americas,-66.78938,10.6257,0,Venezuela · location approximate,
+Ras Sudr,EGY,Egypt,Africa,32.6918,29.60345,0,Egypt · location approximate,
+Reykjavík,ISL,Iceland,Europe,-21.94406,64.06834,0,Iceland · location approximate,
+Seaford,GBR,United Kingdom,Europe,0.1043,50.76656,0,United Kingdom · location approximate,
+Skewjack,GBR,United Kingdom,Europe,-5.69301,50.0537,0,United Kingdom · location approximate,
+South La,GHA,Ghana,Africa,-0.16908,5.552,0,Ghana,
+Vale,GGY,Guernsey,Europe,-2.50846,49.50017,0,Guernsey · location approximate,
+Veules-les-Roses,FRA,France,Europe,0.7788,49.88276,0,France · location approximate,
