@@ -8,7 +8,7 @@ anyone can download and open in a browser.
 |---|---|---|
 | [Force-Directed Network Graph](Force-Directed%20Network%20Graph/) | Entities and their relationships, laid out by d3-force, sized by PageRank, coloured by Louvain community | The Simpsons, Les Misérables, Florentine families, Henry VIII, Star Trek, the Solar System |
 | [Timeline](Timeline/) | Dated events, one row per group, coloured and shaped by kind, zoomable in time | When the Solar System's planets and moons were discovered |
-| [Point Map](Point%20Map/) | Located points on a world map, sized by value, coloured by kind, flagged points ringed, with optional reference points, areas of interest and reference lines | 30 days of USGS M 4.5+ earthquakes tracing the Ring of Fire, with volcanoes and plate boundaries |
+| [Bubble Map](Bubble%20Map/) | Located points on a world map, sized by value, coloured by kind, flagged points ringed, with optional reference points, areas of interest and reference lines | 30 days of USGS M 4.5+ earthquakes tracing the Ring of Fire, with volcanoes and plate boundaries |
 | [Orthographic Globe](Orthographic%20Globe/) | Lines on a globe the reader can turn: width shows a value, colour its kind or when it started, dashed lines not yet in use, with optional linked points and a year slider | The world's submarine internet cables and landing stations, as of 2018 |
 
 Each workflow folder has the same shape:

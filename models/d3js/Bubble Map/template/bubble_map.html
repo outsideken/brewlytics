@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A d3.js Point Map</title>
+<title>A d3.js Bubble Map</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2214%22%20fill%3D%22none%22%20stroke%3D%22%23e31a1c%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%228.5%22%20fill%3D%22%23e31a1c%22/%3E%3C/svg%3E">
 <style>
 :root {
@@ -110,7 +110,7 @@ td a { color: inherit; }
 </head>
 <body>
 <header>
-  <h1>A d3.js Point Map</h1>
+  <h1>A d3.js Bubble Map</h1>
   <p class="sub" id="stats"></p>
   <p class="note" id="note" hidden></p>
 </header>
@@ -148,7 +148,7 @@ td a { color: inherit; }
     <tbody></tbody>
   </table></div>
 </details>
-<script id="map-data" type="application/json">{"overall": {"# of Rows": 10, "# Mapped": 8, "# Not Mapped": 2, "Not Mapped by Reason": {"Blank coordinate": 1, "Out of range": 1}, "Minimum Size": null, "# Below Minimum Size": 0, "# South of Map": 0, "# North of Map": 0, "# Emphasised": 2, "# Without Size": 1, "Points by Kind": {"Sensor": 3, "Survey": 3, "Report": 2}, "First": "2024-05-01 08:00:00", "Last": "2024-05-04", "Size Range": [5.0, 60.0], "Largest": {"label": "Report 1", "size": 60.0, "longitude": 77.21, "latitude": 28.61, "time": "2024-05-04"}, "# of Context Points": 3, "Points by Area": {"Area 1": 2}}, "options": {"sizeLabel": "Reading", "sizeScale": "area", "sizeBase": 2.0, "highlightLargest": true, "pointColour": "#e31a1c", "kindColours": {}, "contextLabel": "Depots", "linesLabel": "Lines", "icod": null, "basemapUrl": "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json", "projection": "geoEquirectangular", "latitudeRange": [-60.0, 90.0], "centerLongitude": 0.0, "pointNoun": ["point", "points"], "flagLabel": "", "shade": null, "minimumSizeNote": "", "minimumSizeReason": "", "glossary": {}, "titleHasCount": false, "fileStem": "point_map"}, "sources": [{"label": "Example source", "url": "https://example.org/"}], "kinds": ["Sensor", "Survey", "Report"], "points": [{"label": "Report 1", "lon": 77.21, "lat": 28.61, "size": 60.0, "time": "2024-05-04", "precision": "day", "kind": "Report", "emphasis": true, "detail": "Above threshold", "source": "", "extra": [], "short": "Report 1", "shade": null}, {"label": "Station B", "lon": -0.13, "lat": 51.51, "size": 45.0, "time": "2024-05-01T09:30:00", "precision": "datetime", "kind": "Sensor", "emphasis": true, "detail": "Above threshold", "source": "https://example.org/b", "extra": [], "short": "Station B", "shade": null}, {"label": "Station C", "lon": 139.69, "lat": 35.69, "size": 30.0, "time": "2024-05-02T02:15:00", "precision": "datetime", "kind": "Sensor", "emphasis": false, "detail": "", "source": "", "extra": [], "short": "Station C", "shade": null}, {"label": "Survey 2", "lon": -58.38, "lat": -34.6, "size": 20.0, "time": "2024-05-03T16:45:00", "precision": "datetime", "kind": "Survey", "emphasis": false, "detail": "", "source": "", "extra": [], "short": "Survey 2", "shade": null}, {"label": "Station A", "lon": -122.42, "lat": 37.77, "size": 12.0, "time": "2024-05-01T08:00:00", "precision": "datetime", "kind": "Sensor", "emphasis": false, "detail": "Coastal site", "source": "https://example.org/a", "extra": [], "short": "Station A", "shade": null}, {"label": "Survey 1", "lon": 151.21, "lat": -33.87, "size": 8.0, "time": "2024-05-02T11:00:00", "precision": "datetime", "kind": "Survey", "emphasis": false, "detail": "", "source": "", "extra": [], "short": "Survey 1", "shade": null}, {"label": "Report 2", "lon": 37.62, "lat": 55.76, "size": 5.0, "time": "2024-05-04", "precision": "day", "kind": "Report", "emphasis": false, "detail": "", "source": "", "extra": [], "short": "Report 2", "shade": null}, {"label": "Survey 3", "lon": 18.42, "lat": -33.92, "size": null, "time": "2024-05-03T18:00:00", "precision": "datetime", "kind": "Survey", "emphasis": false, "detail": "No reading", "source": "", "extra": [], "short": "Survey 3", "shade": null}], "context": [{"label": "Depot North", "lon": 10.75, "lat": 59.91, "detail": "Supply depot", "source": ""}, {"label": "Depot South", "lon": -70.65, "lat": -33.45, "detail": "Supply depot", "source": ""}, {"label": "Depot East", "lon": 103.85, "lat": 1.29, "detail": "Supply depot", "source": ""}], "areas": [{"type": "Feature", "properties": {"label": "Area 1", "count": 2}, "geometry": {"type": "Polygon", "coordinates": [[[-10.0, 35.0], [-10.0, 60.0], [40.0, 60.0], [40.0, 35.0], [-10.0, 35.0]]]}}], "lines": []}</script>
+<script id="map-data" type="application/json">{"overall": {"# of Rows": 10, "# Mapped": 8, "# Not Mapped": 2, "Not Mapped by Reason": {"Blank coordinate": 1, "Out of range": 1}, "Minimum Size": null, "# Below Minimum Size": 0, "# South of Map": 0, "# North of Map": 0, "# Emphasised": 2, "# Without Size": 1, "Points by Kind": {"Sensor": 3, "Survey": 3, "Report": 2}, "First": "2024-05-01 08:00:00", "Last": "2024-05-04", "Size Range": [5.0, 60.0], "Largest": {"label": "Report 1", "size": 60.0, "longitude": 77.21, "latitude": 28.61, "time": "2024-05-04"}, "# of Context Points": 3, "Points by Area": {"Area 1": 2}}, "options": {"sizeLabel": "Reading", "sizeScale": "area", "sizeBase": 2.0, "highlightLargest": true, "pointColour": "#e31a1c", "kindColours": {}, "contextLabel": "Depots", "linesLabel": "Lines", "icod": null, "basemaps": [{"url": "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json", "zoom": 1}, {"url": "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-50m.json", "zoom": 1.5}, {"url": "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-10m.json", "zoom": 3}], "projection": "geoEquirectangular", "latitudeRange": [-60.0, 90.0], "centerLongitude": 0.0, "pointNoun": ["point", "points"], "flagLabel": "", "shade": null, "minimumSizeNote": "", "minimumSizeReason": "", "glossary": {}, "titleHasCount": false, "fileStem": "bubble_map"}, "sources": [{"label": "Example source", "url": "https://example.org/"}], "kinds": ["Sensor", "Survey", "Report"], "points": [{"label": "Report 1", "lon": 77.21, "lat": 28.61, "size": 60.0, "time": "2024-05-04", "precision": "day", "kind": "Report", "emphasis": true, "detail": "Above threshold", "source": "", "extra": [], "short": "Report 1", "shade": null}, {"label": "Station B", "lon": -0.13, "lat": 51.51, "size": 45.0, "time": "2024-05-01T09:30:00", "precision": "datetime", "kind": "Sensor", "emphasis": true, "detail": "Above threshold", "source": "https://example.org/b", "extra": [], "short": "Station B", "shade": null}, {"label": "Station C", "lon": 139.69, "lat": 35.69, "size": 30.0, "time": "2024-05-02T02:15:00", "precision": "datetime", "kind": "Sensor", "emphasis": false, "detail": "", "source": "", "extra": [], "short": "Station C", "shade": null}, {"label": "Survey 2", "lon": -58.38, "lat": -34.6, "size": 20.0, "time": "2024-05-03T16:45:00", "precision": "datetime", "kind": "Survey", "emphasis": false, "detail": "", "source": "", "extra": [], "short": "Survey 2", "shade": null}, {"label": "Station A", "lon": -122.42, "lat": 37.77, "size": 12.0, "time": "2024-05-01T08:00:00", "precision": "datetime", "kind": "Sensor", "emphasis": false, "detail": "Coastal site", "source": "https://example.org/a", "extra": [], "short": "Station A", "shade": null}, {"label": "Survey 1", "lon": 151.21, "lat": -33.87, "size": 8.0, "time": "2024-05-02T11:00:00", "precision": "datetime", "kind": "Survey", "emphasis": false, "detail": "", "source": "", "extra": [], "short": "Survey 1", "shade": null}, {"label": "Report 2", "lon": 37.62, "lat": 55.76, "size": 5.0, "time": "2024-05-04", "precision": "day", "kind": "Report", "emphasis": false, "detail": "", "source": "", "extra": [], "short": "Report 2", "shade": null}, {"label": "Survey 3", "lon": 18.42, "lat": -33.92, "size": null, "time": "2024-05-03T18:00:00", "precision": "datetime", "kind": "Survey", "emphasis": false, "detail": "No reading", "source": "", "extra": [], "short": "Survey 3", "shade": null}], "context": [{"label": "Depot North", "lon": 10.75, "lat": 59.91, "detail": "Supply depot", "source": ""}, {"label": "Depot South", "lon": -70.65, "lat": -33.45, "detail": "Supply depot", "source": ""}, {"label": "Depot East", "lon": 103.85, "lat": 1.29, "detail": "Supply depot", "source": ""}], "areas": [{"type": "Feature", "properties": {"label": "Area 1", "count": 2}, "geometry": {"type": "Polygon", "coordinates": [[[-10.0, 35.0], [-10.0, 60.0], [40.0, 60.0], [40.0, 35.0], [-10.0, 35.0]]]}}], "lines": []}</script>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script>
@@ -337,7 +337,7 @@ const gAreas = gMap.append("g");
 const gCtx = svg.append("g");
 const gPts = svg.append("g");
 const gLabels = svg.append("g");
-let land = null, width = 0, height = 0, t = d3.zoomIdentity, pinned = null;
+let width = 0, height = 0, t = d3.zoomIdentity, pinned = null;
 
 // Glossary: terms found in a popup's detail text and extra-column names become links; a
 // click opens a second, small popup with the explanation, so the first stays short.
@@ -412,7 +412,7 @@ function draw() {
   gMap.attr("transform", t);
   gSphere.attr("d", path(band));
   gGrat.attr("d", path(graticule));
-  gLand.attr("d", land ? path(land) : null);
+  drawLand();
   gMap.selectAll(".sphere, .graticule, .land").attr("vector-effect", "non-scaling-stroke");
 
   gLines.selectAll("path").data(show.lines ? data.lines : []).join("path").attr("class", "line")
@@ -477,6 +477,61 @@ function sizeKey() {
     .attr("dy", "0.35em").text((v) => fmt(v));
 }
 
+// basemap: sharper as the reader zooms in. Each scale loads the first time it's needed; while the map moves,
+// 1:10m gives way to 1:50m so zooming and spinning stay smooth. Land is split into polygons so, once the map
+// settles, those out of view are skipped; it is redrawn only when the view changes, not on hover
+const loaded = opt.basemaps.map(() => null), asked = new Set();
+let moving = false, settle = null, landKey = null;
+function drawLand() {
+  const land = basemap();
+  const view = land && !moving ? inViewOnMap() : null;
+  const key = land && [loaded.indexOf(land), projection.rotate()[0], width, view && [t.x, t.y, t.k]].join();
+  if (key === landKey) return;
+  landKey = key;
+  if (!land) { gLand.attr("d", null); return; }
+  const shown = view ? land.filter((q) => d3.geoDistance(q.centre, view.centre) - q.radius < view.reach) : land;
+  gLand.attr("d", shown.map((q) => path(q.shape)).join(""));
+}
+// the part of the earth in view, as a centre and the distance to the farthest corner or edge; none when
+// the whole map is in view or an edge is off the map, so nothing is skipped
+function inViewOnMap() {
+  if (t.k <= 1) return null;
+  const ll = ([x, y]) => projection.invert(t.invert([x, y]));
+  const centre = ll([width / 2, height / 2]);
+  const edge = [[0, 0], [width / 2, 0], [width, 0], [width, height / 2], [width, height], [width / 2, height], [0, height], [0, height / 2]].map(ll);
+  if (!centre || !centre.every(isFinite) || edge.some((c) => !c || !c.every(isFinite))) return null;
+  return { centre, reach: d3.max(edge, (c) => d3.geoDistance(c, centre)) * 1.1 };
+}
+// polygons, each wound so it covers its land, not the rest of the sphere, with a centre and radius for culling
+function polygons(topo) {
+  const f = topojson.feature(topo, topo.objects.land || topo.objects.countries);
+  const geoms = (f.features || [f]).map((x) => x.geometry);
+  return geoms.flatMap((g) => (g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : []))
+    .map((rings) => {
+      let shape = { type: "Polygon", coordinates: rings };
+      if (d3.geoArea(shape) > 2 * Math.PI) shape = { type: "Polygon", coordinates: rings.map((r) => r.slice().reverse()) };
+      const centre = d3.geoCentroid(shape);
+      return { shape, centre, radius: d3.max(rings[0], (c) => d3.geoDistance(c, centre)) || 0 };
+    });
+}
+function basemap() {
+  if (!opt.basemaps.length) return null;
+  const want = d3.max(opt.basemaps.map((b, i) => (t.k >= b.zoom ? i : 0)));
+  load(want);
+  for (let i = moving ? Math.min(want, 1) : want; i >= 0; i--) if (loaded[i]) return loaded[i];
+  return null;
+}
+function load(i) {
+  if (asked.has(i)) return;
+  asked.add(i);
+  d3.json(opt.basemaps[i].url).then((topo) => {
+    loaded[i] = polygons(topo);
+    landKey = null;
+    drawLand();
+  }).catch(() => { if (i === 0) d3.select("#hint").append("span").text(" (The basemap could not be loaded; points are still placed correctly.)"); });
+}
+function still() { moving = false; drawLand(); }
+
 // Zoom and pan, where sideways movement spins the globe instead of sliding the frame, so
 // there is no edge at the 180th meridian. d3 reports each gesture's horizontal shift from
 // where the gesture started (measured against the frame held centred), so the rotation is
@@ -490,7 +545,9 @@ const zoom = d3.zoom().scaleExtent([1, 40])
     projection.rotate([spinAtStart + (nt.x - centred) / nt.k / pxPerDegree, projection.rotate()[1]]);
     t = d3.zoomIdentity.translate(centred, nt.y).scale(nt.k);
     svg.property("__zoom", t);                                      // the held, centred frame
+    moving = true;
     draw();
+    clearTimeout(settle); settle = setTimeout(still, 200);          // wheel zooms have no end event
   });
 svg.call(zoom);
 svg.on("click", () => { if (pinned) { pinned = null; hideTip(); draw(); } });
@@ -741,13 +798,6 @@ layout();
 draw();
 timebar();
 table();
-if (opt.basemapUrl) {
-  d3.json(opt.basemapUrl).then((topo) => {
-    const name = topo.objects.land ? "land" : "countries";
-    land = topojson.feature(topo, topo.objects[name]);
-    draw();
-  }).catch(() => d3.select("#hint").append("span").text(" (Basemap could not be loaded; points are still placed correctly.)"));
-}
 </script>
 </body>
 </html>

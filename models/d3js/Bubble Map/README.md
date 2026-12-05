@@ -1,8 +1,12 @@
-# Point Map
+# Bubble Map
 
 A brewlytics workflow that turns a table of located points into an
 interactive [d3.js](https://d3js.org/) map: one self-contained `.html` page
 that anyone can download and open in a browser.
+
+It is named for its method: d3's
+[bubble map](https://observablehq.com/@d3/bubble-map), points on a map sized
+by value, drawn with `d3.geoPath`. It was first published here as *Point Map*.
 
 Each point is a circle on a world basemap. Its **area** shows a value, its
 **colour** shows a kind, and a **ring and label** show that an earlier step
@@ -35,13 +39,13 @@ The instructions sit behind *How to use* under the map.
 
 ```
 points table  ──┐
-context table ──┼─► Python Script (d3_point_map.py) ──► Map (HTML page)
+context table ──┼─► Python Script (d3_bubble_map.py) ──► Map (HTML page)
 areas table   ──┤                                   ├─► Map Stats (JSON)
 lines table   ──┤                                   │
 parameters    ──┘                                   └─► Map Table
 ```
 
-Paste [`d3_point_map.py`](d3_point_map.py) into a **Python Script**
+Paste [`d3_bubble_map.py`](d3_bubble_map.py) into a **Python Script**
 functional. It needs `pandas` and `shapely`; it has not yet been run in brew,
 so check that brew has `shapely` before you rely on it. The page
 loads d3, topojson-client and the basemap from a CDN.
@@ -84,7 +88,7 @@ as thin lines under the points (boundaries, routes, faults).
 | `Point Colour` | `#e31a1c` | colour of points without a kind |
 | `Kind Colours` | none | `{"kind": "#rrggbb"}`; other kinds take ColorBrewer Dark2 |
 | `Context Label` | `Context` | legend name of the context layer |
-| `Basemap` | `land-110m` | `land-110m`, `land-50m`, `countries-110m`, `countries-50m` or `none` |
+| `Basemap` | `land-10m` | `land` or `countries` (with borders) and the finest scale to sharpen to as the reader zooms in: `land-10m`, `land-50m`, `land-110m`, `countries-10m`, `countries-50m`, `countries-110m`; or `none`. The page opens on 1:110m and loads 1:50m and 1:10m only when zoomed in that far |
 | `Projection` | `Equirectangular` | or `Equal Earth`, `Natural Earth` |
 | `Latitude Range` | `[-60, 90]` | `[south, north]`: the band of latitudes shown; the default leaves out Antarctica, `[-90, 90]` shows the whole globe. Points outside are counted, and the header says "*n* in polar regions not shown" |
 | `Minimum Size` | none | points with a smaller `size` are left off and counted; points without a size are kept |
@@ -141,7 +145,7 @@ area that crosses the 180th meridian as two polygons.
 
 ```bash
 pip install -r requirements.txt
-python run_local.py                          # template/ -> template/point_map.html
+python run_local.py                          # template/ -> template/bubble_map.html
 python run_local.py examples/usgs_earthquakes
 python run_local.py my_folder --out web      # your own points.csv (+ context.csv, areas.csv) and params.json
 python -m pytest tests

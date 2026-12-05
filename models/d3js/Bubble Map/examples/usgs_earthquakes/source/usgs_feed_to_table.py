@@ -3,16 +3,16 @@ Read a USGS earthquake GeoJSON summary feed into a table (Brewlytics Python
 Script functional).
 
 The script downloads one of the USGS real-time feeds and returns one row per
-event, with the columns a Point Map, or any analytic before it, needs:
+event, with the columns a Bubble Map, or any analytic before it, needs:
 location, magnitude, depth, time in UTC, type, alert level and links. It
 replaces the data half of the 2020 USGS class script, whose plot half is now
-the d3 Point Map.
+the d3 Bubble Map.
 
 Inputs
 ------
 inputs.list : list of str
     JSON objects, merged in order: the configuration. It can be the whole
-    model's configuration, shared with the Point Map: this script reads
+    model's configuration, shared with the Bubble Map: this script reads
     only the two keys below and passes the rest on.
 
     Feed : str, optional
@@ -76,6 +76,7 @@ from brewlytics import *
 ##              mixed with blanks (magnitude)
 ## 2026-12-03 - outputs.string passes the configuration on, with ICOD from the
 ##              feed and the Feed Stats, for the Point Map's List input
+## 2026-12-05 - docs: the Point Map is now the Bubble Map, its d3 name
 ##
 ################################################################################
 ################################################################################

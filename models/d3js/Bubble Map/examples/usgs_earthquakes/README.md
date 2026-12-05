@@ -11,7 +11,7 @@ USGS feed as a static matplotlib image. Its two halves are now separate
 steps:
 
 ```
-USGS Feed to Table ──► analytics (filters, thresholds, areas) ──► Point Map
+USGS Feed to Table ──► analytics (filters, thresholds, areas) ──► Bubble Map
        volcanoes ──────────────────────────────────────────────────┘
 ```
 
@@ -23,7 +23,7 @@ USGS Feed to Table ──► analytics (filters, thresholds, areas) ──► Po
 2. **Analytics** in brew decide what matters. Here a stand-in keeps only
    earthquakes that have a magnitude, and flags every one of magnitude 6.0
    or more (`emphasis = Y`, 13 events).
-3. **[`d3_point_map.py`](../../d3_point_map.py)** draws the map, leaving out
+3. **[`d3_bubble_map.py`](../../d3_bubble_map.py)** draws the map, leaving out
    earthquakes below magnitude 4.5.
 
 ## What is filtered out, and why
@@ -145,17 +145,17 @@ and the tests check that it reproduces them exactly.
 ## In brew
 
 ```
-configuration JSON ──► USGS Feed to Table ──table──► (analytics) ──► Point Map  (1st table)
-                                          └─string───────────────► Point Map  (List input)
-volcanoes ──► CSV to Table ───────────────────────────────────────► Point Map  (2nd table)
-plate boundaries ──► CSV to Table ────────────────────────────────► Point Map  (3rd table)
+configuration JSON ──► USGS Feed to Table ──table──► (analytics) ──► Bubble Map  (1st table)
+                                          └─string───────────────► Bubble Map  (List input)
+volcanoes ──► CSV to Table ───────────────────────────────────────► Bubble Map  (2nd table)
+plate boundaries ──► CSV to Table ────────────────────────────────► Bubble Map  (3rd table)
 ```
 
 * Give the feed script the whole of `params.json` as its configuration.
   It reads only `Feed` and `Feed URL`. Its string output is that same
   configuration with `ICOD` set to the time the USGS generated the feed,
   plus a `Feed Stats` entry (counts, events by type, magnitude range).
-  Wire that string into the Point Map's List input, so the page's ICOD is
+  Wire that string into the Bubble Map's List input, so the page's ICOD is
   always the time of the data it shows. The map ignores `Feed`, `Feed URL`
   and `Feed Stats`; its Map Stats echoes them, which records the feed the
   page came from.
