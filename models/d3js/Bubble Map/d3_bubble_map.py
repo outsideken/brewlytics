@@ -198,6 +198,8 @@ from brewlytics import *
 ## 2026-12-05 - Renamed from Point Map to Bubble Map, after its d3 name; the
 ##              basemap sharpens from 1:110m to 1:50m and 1:10m (new default)
 ##              as the reader zooms in
+## 2026-12-05 - 1:110m land is never culled: just past 1x, small islands
+##              inside the frame were skipped
 ##
 ################################################################################
 ################################################################################
@@ -1797,13 +1799,15 @@ function sizeKey() {
 
 // basemap: sharper as the reader zooms in. Each scale loads the first time it's needed; while the map moves,
 // 1:10m gives way to 1:50m so zooming and spinning stay smooth. Land is split into polygons so, once the map
-// settles, those out of view are skipped; it is redrawn only when the view changes, not on hover
+// settles, those out of view are skipped (not at 1:110m: it is small, and the view's edge is only sampled, so
+// near 1x a small island inside the frame could be missed); it is redrawn only when the view changes, not on hover
 const loaded = opt.basemaps.map(() => null), asked = new Set();
 let moving = false, settle = null, landKey = null;
 function drawLand() {
   const land = basemap();
-  const view = land && !moving ? inViewOnMap() : null;
-  const key = land && [loaded.indexOf(land), projection.rotate()[0], width, view && [t.x, t.y, t.k]].join();
+  const level = loaded.indexOf(land);
+  const view = land && !moving && level > 0 ? inViewOnMap() : null;
+  const key = land && [level, projection.rotate()[0], width, view && [t.x, t.y, t.k]].join();
   if (key === landKey) return;
   landKey = key;
   if (!land) { gLand.attr("d", null); return; }
