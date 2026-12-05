@@ -166,7 +166,8 @@ Norfolk Island (Australia) and the Åland Islands (Finland). The changes
   (Sakhalin), and named two blank stations from their coordinates: Shemya,
   Alaska (Arctic Fibre) and Hermosa Beach, California (no cable).
 
-**Station names** (105 rows of the log) are spelt as the place spells
+**Station names** (105 rows of the log; the other 2 `Name` rows fill in
+the blank names under *Stations*) are spelt as the place spells
 itself, with its accents (Umeå, Kołobrzeg, Çiftlikköy, Đà Nẵng, Mākaha),
 except where English has its own name (Lisbon, Copenhagen, Istanbul,
 Corfu). The changes:

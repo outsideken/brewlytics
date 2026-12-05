@@ -136,7 +136,8 @@ outputs.resource : str
 outputs.string : str
     Map Stats (JSON): rows read and drawn, lines, dashed lines, the lines
     of each kind, the first and last time, the size range, the largest
-    line, points, and the parameters.
+    line, points mapped and not mapped, the point-line links and any whose
+    line label was not found, and the parameters.
 outputs.table : pandas.DataFrame
     One row per line: label, parts, size, time, kind, dashed.
 
