@@ -1,8 +1,12 @@
-# Line Globe
+# Orthographic Globe
 
 A brewlytics workflow that turns a table of lines into an interactive
 [d3.js](https://d3js.org/) globe: one self-contained `.html` page that
 anyone can download and open in a browser.
+
+It is named for its method: d3's orthographic projection
+([`d3.geoOrthographic`](https://d3js.org/d3-geo/azimuthal#geoOrthographic)),
+drawn with `d3.geoPath` and turned with `d3.drag`.
 
 Each line is drawn on a globe the reader can turn:
 
@@ -40,12 +44,12 @@ The instructions sit behind *How to use* under the globe.
 
 ```
 lines table           ──┐
-points table          ──┼─► Python Script (d3_line_globe.py) ──► Globe (HTML page)
+points table          ──┼─► Python Script (d3_orthographic_globe.py) ──► Globe (HTML page)
 parameters (resource) ──┘                                    ├─► Map Stats (JSON)
                                                              └─► Map Table
 ```
 
-Paste [`d3_line_globe.py`](d3_line_globe.py) into a **Python Script**
+Paste [`d3_orthographic_globe.py`](d3_orthographic_globe.py) into a **Python Script**
 functional. It needs `pandas` and `shapely`. The page loads d3,
 topojson-client and the basemap from a CDN.
 
@@ -153,7 +157,7 @@ Zips are built, not committed.
 **In brew**, the prep is its own Python Script, ahead of the globe:
 
 ```
-prep set zip (resource) ──► Python Script (prep_lines.py) ──► lines, points tables ──► Python Script (d3_line_globe.py) ◄── params.json (resource)
+prep set zip (resource) ──► Python Script (prep_lines.py) ──► lines, points tables ──► Python Script (d3_orthographic_globe.py) ◄── params.json (resource)
                                                          └──► Prep Stats (JSON)
 ```
 
@@ -168,7 +172,7 @@ command line.
 
 ```bash
 pip install -r requirements.txt
-python run_local.py                                  # template/ -> template/line_globe.html
+python run_local.py                                  # template/ -> template/orthographic_globe.html
 python run_local.py examples/submarine_cables_2018
 python -m pytest tests
 ```

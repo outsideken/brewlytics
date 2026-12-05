@@ -104,7 +104,7 @@ def test_config_overrides_defaults():
 
 
 def test_outputs_use_the_globe_field_names():
-    source = (HERE / 'd3_line_globe.py').read_text(encoding='utf-8')
+    source = (HERE / 'd3_orthographic_globe.py').read_text(encoding='utf-8')
     fields = eval(source[source.index('FIELDS = '):source.index('REQUIRED = ')].split('=', 1)[1])
     assert set(prep_lines.LINE_COLUMNS) - {'countries'} <= set(fields['lines'])          # extras go in tooltips
     assert set(prep_lines.POINT_COLUMNS) - {'country_code', 'country', 'region'} <= set(fields['points'])

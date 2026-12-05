@@ -1,5 +1,5 @@
 """
-Prepare a lines table and a points table for the Line Globe, from a JSON
+Prepare a lines table and a points table for the Orthographic Globe, from a JSON
 configuration, so newer data needs a new config, not new code.
 
 What it does:
@@ -17,7 +17,7 @@ What it does:
   that of the nearest point that has one;
 * **gives each line a kind** (``Corridors``): the first rule that fits the
   set of regions its points are in;
-* **writes** ``lines.csv`` and ``points.csv`` in the Line Globe's own
+* **writes** ``lines.csv`` and ``points.csv`` in the Orthographic Globe's own
   column names, so the globe needs no Schema for them.
 
 Configuration
@@ -87,7 +87,7 @@ Brew
 Paste this file into a Python Script functional. Wire the prep set's zip as
 its resource. The functional's outputs:
 
-* ``outputs.tables``: ``[lines, points]``, the Line Globe's two tables;
+* ``outputs.tables``: ``[lines, points]``, the Orthographic Globe's two tables;
 * ``outputs.string``: Prep Stats (JSON): counts, lines of each kind,
   countries with no region, and the config used.
 """
@@ -378,7 +378,7 @@ def point_detail(country, n, exact, config):
 
 def prep(lines_table, points_table, config):
     """
-    The Line Globe's lines and points tables.
+    The Orthographic Globe's lines and points tables.
 
     Returns
     -------

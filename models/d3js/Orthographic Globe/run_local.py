@@ -1,4 +1,4 @@
-"""Run d3_line_globe.py locally, unchanged, with a stand-in `brewlytics` module.
+"""Run d3_orthographic_globe.py locally, unchanged, with a stand-in `brewlytics` module.
 
 The stand-in plays the brew model around the Python Script functional:
 
@@ -26,7 +26,7 @@ from pathlib import Path
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-SCRIPT = HERE / 'd3_line_globe.py'
+SCRIPT = HERE / 'd3_orthographic_globe.py'
 ROLES = ['lines', 'points']   # one CSV per role: lines.csv, points.csv
 
 

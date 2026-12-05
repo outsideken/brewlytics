@@ -1,6 +1,6 @@
 {
   "Map Title": "Template: {n} routes\nThe largest: {largest}",
-  "Map Filename": "line_globe.html",
+  "Map Filename": "orthographic_globe.html",
   "Width Label": "Flow",
   "Width Unit": "units",
   "Dashed Label": "Planned",

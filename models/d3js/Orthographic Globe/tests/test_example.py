@@ -133,7 +133,7 @@ def test_cable_corridors():
 EXAMPLE_WORDS = re.compile(r'cable|submarine|greg|landing|gbps|telegeography|arcgis', re.IGNORECASE)
 
 
-@pytest.mark.parametrize('name', ['d3_line_globe.py', 'run_local.py', 'prep_lines.py', 'prep_defaults.json',
+@pytest.mark.parametrize('name', ['d3_orthographic_globe.py', 'run_local.py', 'prep_lines.py', 'prep_defaults.json',
                                   'template/lines.csv', 'template/points.csv', 'template/params.json'])
 def test_reusable_files_are_dataset_agnostic(name):
     hits = sorted({m.group(0).lower() for m in EXAMPLE_WORDS.finditer((HERE / name).read_text())})

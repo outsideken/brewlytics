@@ -112,8 +112,8 @@ jobs:
       - name: Test
         run: python -m pytest -v tests
 
-  d3js-line-globe:
-    name: d3js Line Globe (${{ matrix.name }})
+  d3js-orthographic-globe:
+    name: d3js Orthographic Globe (${{ matrix.name }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -129,7 +129,7 @@ jobs:
             requirements: requirements-floor.txt
     defaults:
       run:
-        working-directory: models/d3js/Line Globe
+        working-directory: models/d3js/Orthographic Globe
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

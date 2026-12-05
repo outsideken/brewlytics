@@ -421,7 +421,7 @@ def test_page_prints_times_at_their_precision(template_lines, run):
 
 
 def test_docstring_names_every_parameter_the_script_reads():
-    text = (HERE / 'd3_line_globe.py').read_text(encoding='utf-8')
+    text = (HERE / 'd3_orthographic_globe.py').read_text(encoding='utf-8')
     doc = text.split('"""')[1]
     read = set(re.findall(r"md(?:\.get\(|\[)'([^']+)'", text))
     assert read and all(('    %s :' % name) in doc or (', %s :' % name) in doc or ('%s, ' % name) in doc for name in read), \
