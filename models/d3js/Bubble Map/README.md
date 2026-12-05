@@ -17,17 +17,18 @@ the points inside) and **reference lines** (thin lines under the points). The la
 On the page you can:
 
 * zoom and pan the map, with circles that keep their size, and drag
-  sideways to spin the world round, past the 180th meridian;
+  sideways to spin the world round, past the 180th meridian; coastlines
+  sharpen as you zoom in;
 * hover a point for its details, or click it to pin them; its time lights
   up on the time bar;
 * click a chip to hide or show a kind or a layer;
 * hover the time bar, when points have times, for the count in each block
   of time, and drag across it to show one window; the points outside
   the block you're on fade, to show where that burst happened;
-* open the table view, which lists what's on the map.
+* open the table view, which lists what's on the map;
 * switch between light and dark; the page starts in the computer's own
   setting. The tab shows a small icon in the `Point Colour`, built into the
-  page.
+  page;
 * **Download data** (arrow icon, top right): the points shown (after any chip, time-bar or filter
   choice) as CSV, headed by the title, ICOD and stats;
 * **Snapshot** (camera icon, top right): a PNG of the page as it looks now: title, stats, note, key,
@@ -46,8 +47,7 @@ parameters    ──┘                                   └─► Map Table
 ```
 
 Paste [`d3_bubble_map.py`](d3_bubble_map.py) into a **Python Script**
-functional. It needs `pandas` and `shapely`; it has not yet been run in brew,
-so check that brew has `shapely` before you rely on it. The page
+functional. It needs `pandas` and `shapely`, which brew has. The page
 loads d3, topojson-client and the basemap from a CDN.
 
 **Points table:** one row per point. Other columns pass through to the
@@ -78,7 +78,7 @@ as thin lines under the points (boundaries, routes, faults).
 | `Map Title` | required | page title; it can state the finding: `{n}` becomes the number of points on the map and `{largest}` the largest point's label (the stats line then leaves the count out) |
 | `Page Title` | Map Title's first line | the name in the browser tab and bookmarks; keep it short, as tabs cut long names off. `{n}` and `{largest}` work as in Map Title |
 | `Map Filename` | required | output file; spaces become `_`, extension forced to `.html` |
-| `Data Sources` | none | `{"label": "url"}` links under the title |
+| `Data Sources` | none | `{"label": "url"}` links under the map |
 | `Table Roles` | `["points", "context", "areas", "lines"]` | what each wired table is, in wiring order |
 | `Schema` | default names | which of your columns fills each field, per table, plus `tooltip` columns |
 | `Size Label` | `Size` | what `size` measures |

@@ -109,8 +109,9 @@ number is a constant for every row. Brew's type suffixes are ignored, so
 * **Globe** (`outputs.resource`): the page.
 * **Map Stats** (`outputs.string`): rows, lines and parts, dashed lines,
   lines without a time or size, the lines of each kind, the first and last
-  year, the size range, the widest line, points mapped and not mapped, and
-  the parameters.
+  year, the size range, the widest line, points mapped and not mapped, the
+  point–line links and any whose line label was not found, and the
+  parameters.
 * **Map Table** (`outputs.table`): one row per line: parts, size, time,
   kind, dashed.
 

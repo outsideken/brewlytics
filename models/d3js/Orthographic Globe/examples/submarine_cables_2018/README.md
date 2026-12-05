@@ -96,7 +96,7 @@ defaults in [`prep_defaults.json`](../../prep_defaults.json);
   New York. The planned BRICS Cable (Brazil, South Africa, India, China)
   counts as Africa. `countries` lists the countries each cable lands in;
 * **writes the popup's `detail`:** length, "not yet live in 2018", "includes
-  an overland route", and the snapshot's notes;
+  an overland route", and the snapshot's notes.
 
 Capacities are design capacities as the snapshot recorded them, not what
 was lit in 2018.
