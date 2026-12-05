@@ -141,12 +141,24 @@ def test_display_options_are_embedded(template_points, run):
     opt = page_data(page)['options']
     assert (opt['sizeScale'], opt['sizeBase'], opt['projection'], opt['highlightLargest']) == \
         ('exponential', 2.83, 'geoEqualEarth', False)
-    assert opt['basemapUrl'].endswith('/countries-50m.json') and opt['kindColours'] == {'Sensor': '#000000'}
+    assert [b['url'].rsplit('/', 1)[1] for b in opt['basemaps']] == ['countries-110m.json', 'countries-50m.json']
+    assert opt['kindColours'] == {'Sensor': '#000000'}
+
+
+def test_basemap_sharpens_to_10m_by_default(template_points, run):
+    _, _, page = run(template_points, PARAMS)
+    assert [(b['url'].rsplit('/', 1)[1], b['zoom']) for b in page_data(page)['options']['basemaps']] == \
+        [('land-110m.json', 1), ('land-50m.json', 1.5), ('land-10m.json', 3)]
 
 
 def test_no_basemap(template_points, run):
     _, _, page = run(template_points, {**PARAMS, 'Basemap': 'none'})
-    assert page_data(page)['options']['basemapUrl'] == ''
+    assert page_data(page)['options']['basemaps'] == []
+
+
+def test_coarsest_basemap_only(template_points, run):
+    _, _, page = run(template_points, {**PARAMS, 'Basemap': 'land-110m'})
+    assert [b['url'].rsplit('/', 1)[1] for b in page_data(page)['options']['basemaps']] == ['land-110m.json']
 
 
 ## --- Schema -------------------------------------------------------------
@@ -414,7 +426,7 @@ def test_size_base_zero_is_refused_not_replaced(template_points, run):
 
 def test_docstring_names_every_default_role():
     from pathlib import Path
-    text = (Path(__file__).resolve().parents[1] / 'd3_point_map.py').read_text(encoding='utf-8')
+    text = (Path(__file__).resolve().parents[1] / 'd3_bubble_map.py').read_text(encoding='utf-8')
     doc = text.split('"""')[1]
     roles = re.search(r"^DEFAULT_ROLES = (\[.*\])$", text, re.M).group(1)
     assert doc.count(json.dumps(eval(roles))) == 2                    # under inputs.tables and Table Roles

@@ -111,8 +111,11 @@ inputs.list : list of str
     Context Label : str, optional
         Legend name of the context layer. Default ``Context``.
     Basemap : str, optional
-        ``land-110m`` (default), ``land-50m``, ``countries-110m``,
-        ``countries-50m`` or ``none``.
+        ``land`` or ``countries`` (with borders) and the finest scale to
+        sharpen to as the reader zooms in: ``land-10m`` (default),
+        ``land-50m``, ``land-110m``, ``countries-10m``, ``countries-50m``,
+        ``countries-110m``; or ``none``. The page opens on 1:110m and loads
+        1:50m and 1:10m only when zoomed in that far.
     Projection : str, optional
         ``Equirectangular`` (default), ``Equal Earth`` or ``Natural Earth``.
     Latitude Range : str or list, optional
@@ -185,13 +188,16 @@ from brewlytics import *
 
 ################################################################################
 ##
-## D3.JS POINT MAP
+## D3.JS BUBBLE MAP
 ##
 ################################################################################
 ## CHANGE LOG
 ##==============================================================================
 ## 2026-12-02 - Initial code: points table (+ optional context points and
 ##              areas) -> self-contained d3 map page
+## 2026-12-05 - Renamed from Point Map to Bubble Map, after its d3 name; the
+##              basemap sharpens from 1:110m to 1:50m and 1:10m (new default)
+##              as the reader zooms in
 ##
 ################################################################################
 ################################################################################
@@ -221,7 +227,9 @@ D3_URL = 'https://cdn.jsdelivr.net/npm/d3@%s/dist/d3.min.js' % D3_VERSION
 TOPOJSON_URL = 'https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js'
 WORLD_ATLAS_URL = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/%s.json'
 
-BASEMAPS = ['land-110m', 'land-50m', 'countries-110m', 'countries-50m', 'none']
+BASEMAPS = ['land-10m', 'land-50m', 'land-110m', 'countries-10m', 'countries-50m', 'countries-110m', 'none']
+## Natural Earth scales, coarse to fine, and the zoom at which each takes over (1 = the whole map)
+BASEMAP_SCALES = [('110m', 1), ('50m', 1.5), ('10m', 3)]
 PROJECTIONS = {'Equirectangular': 'geoEquirectangular', 'Equal Earth': 'geoEqualEarth',
                'Natural Earth': 'geoNaturalEarth1'}
 SIZE_SCALES = ['area', 'exponential']
@@ -346,6 +354,24 @@ def choice(value, options, name, default):
     if text not in options:
         raise ValueError('%s must be one of %s, not %r' % (name, options, value))
     return text
+
+
+def basemap_levels(basemap):
+    """
+    The basemaps the page loads as the reader zooms in, coarse to fine.
+
+    Returns
+    -------
+    list of dict
+        ``{"url": ..., "zoom": ...}`` from 1:110m up to the scale ``basemap``
+        names; empty for ``none``.
+    """
+    if basemap == 'none':
+        return []
+    layer, finest = basemap.rsplit('-', 1)
+    scales = [s for s, _ in BASEMAP_SCALES]
+    return [{'url': WORLD_ATLAS_URL % ('%s-%s' % (layer, scale)), 'zoom': zoom}
+            for scale, zoom in BASEMAP_SCALES[:scales.index(finest) + 1]]
 
 
 def html_filename(name):
@@ -1175,7 +1201,7 @@ def map_payload(points, context, areas, stats, options, sources, extras, lines=(
         From ``overall_stats``.
     options : dict
         Display settings: size label, scale and base, highlight, colours,
-        context label, basemap URL, projection.
+        context label, basemaps, projection.
     sources : dict
         ``{label: url}`` from Data Sources.
     extras : list of list
@@ -1629,7 +1655,7 @@ const gAreas = gMap.append("g");
 const gCtx = svg.append("g");
 const gPts = svg.append("g");
 const gLabels = svg.append("g");
-let land = null, width = 0, height = 0, t = d3.zoomIdentity, pinned = null;
+let width = 0, height = 0, t = d3.zoomIdentity, pinned = null;
 
 // Glossary: terms found in a popup's detail text and extra-column names become links; a
 // click opens a second, small popup with the explanation, so the first stays short.
@@ -1704,7 +1730,7 @@ function draw() {
   gMap.attr("transform", t);
   gSphere.attr("d", path(band));
   gGrat.attr("d", path(graticule));
-  gLand.attr("d", land ? path(land) : null);
+  drawLand();
   gMap.selectAll(".sphere, .graticule, .land").attr("vector-effect", "non-scaling-stroke");
 
   gLines.selectAll("path").data(show.lines ? data.lines : []).join("path").attr("class", "line")
@@ -1769,6 +1795,61 @@ function sizeKey() {
     .attr("dy", "0.35em").text((v) => fmt(v));
 }
 
+// basemap: sharper as the reader zooms in. Each scale loads the first time it's needed; while the map moves,
+// 1:10m gives way to 1:50m so zooming and spinning stay smooth. Land is split into polygons so, once the map
+// settles, those out of view are skipped; it is redrawn only when the view changes, not on hover
+const loaded = opt.basemaps.map(() => null), asked = new Set();
+let moving = false, settle = null, landKey = null;
+function drawLand() {
+  const land = basemap();
+  const view = land && !moving ? inViewOnMap() : null;
+  const key = land && [loaded.indexOf(land), projection.rotate()[0], width, view && [t.x, t.y, t.k]].join();
+  if (key === landKey) return;
+  landKey = key;
+  if (!land) { gLand.attr("d", null); return; }
+  const shown = view ? land.filter((q) => d3.geoDistance(q.centre, view.centre) - q.radius < view.reach) : land;
+  gLand.attr("d", shown.map((q) => path(q.shape)).join(""));
+}
+// the part of the earth in view, as a centre and the distance to the farthest corner or edge; none when
+// the whole map is in view or an edge is off the map, so nothing is skipped
+function inViewOnMap() {
+  if (t.k <= 1) return null;
+  const ll = ([x, y]) => projection.invert(t.invert([x, y]));
+  const centre = ll([width / 2, height / 2]);
+  const edge = [[0, 0], [width / 2, 0], [width, 0], [width, height / 2], [width, height], [width / 2, height], [0, height], [0, height / 2]].map(ll);
+  if (!centre || !centre.every(isFinite) || edge.some((c) => !c || !c.every(isFinite))) return null;
+  return { centre, reach: d3.max(edge, (c) => d3.geoDistance(c, centre)) * 1.1 };
+}
+// polygons, each wound so it covers its land, not the rest of the sphere, with a centre and radius for culling
+function polygons(topo) {
+  const f = topojson.feature(topo, topo.objects.land || topo.objects.countries);
+  const geoms = (f.features || [f]).map((x) => x.geometry);
+  return geoms.flatMap((g) => (g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : []))
+    .map((rings) => {
+      let shape = { type: "Polygon", coordinates: rings };
+      if (d3.geoArea(shape) > 2 * Math.PI) shape = { type: "Polygon", coordinates: rings.map((r) => r.slice().reverse()) };
+      const centre = d3.geoCentroid(shape);
+      return { shape, centre, radius: d3.max(rings[0], (c) => d3.geoDistance(c, centre)) || 0 };
+    });
+}
+function basemap() {
+  if (!opt.basemaps.length) return null;
+  const want = d3.max(opt.basemaps.map((b, i) => (t.k >= b.zoom ? i : 0)));
+  load(want);
+  for (let i = moving ? Math.min(want, 1) : want; i >= 0; i--) if (loaded[i]) return loaded[i];
+  return null;
+}
+function load(i) {
+  if (asked.has(i)) return;
+  asked.add(i);
+  d3.json(opt.basemaps[i].url).then((topo) => {
+    loaded[i] = polygons(topo);
+    landKey = null;
+    drawLand();
+  }).catch(() => { if (i === 0) d3.select("#hint").append("span").text(" (The basemap could not be loaded; points are still placed correctly.)"); });
+}
+function still() { moving = false; drawLand(); }
+
 // Zoom and pan, where sideways movement spins the globe instead of sliding the frame, so
 // there is no edge at the 180th meridian. d3 reports each gesture's horizontal shift from
 // where the gesture started (measured against the frame held centred), so the rotation is
@@ -1782,7 +1863,9 @@ const zoom = d3.zoom().scaleExtent([1, 40])
     projection.rotate([spinAtStart + (nt.x - centred) / nt.k / pxPerDegree, projection.rotate()[1]]);
     t = d3.zoomIdentity.translate(centred, nt.y).scale(nt.k);
     svg.property("__zoom", t);                                      // the held, centred frame
+    moving = true;
     draw();
+    clearTimeout(settle); settle = setTimeout(still, 200);          // wheel zooms have no end event
   });
 svg.call(zoom);
 svg.on("click", () => { if (pinned) { pinned = null; hideTip(); draw(); } });
@@ -2033,13 +2116,6 @@ layout();
 draw();
 timebar();
 table();
-if (opt.basemapUrl) {
-  d3.json(opt.basemapUrl).then((topo) => {
-    const name = topo.objects.land ? "land" : "countries";
-    land = topojson.feature(topo, topo.objects[name]);
-    draw();
-  }).catch(() => d3.select("#hint").append("span").text(" (Basemap could not be loaded; points are still placed correctly.)"));
-}
 '''
 
 ################################################################################
@@ -2052,7 +2128,7 @@ map_title = md['Map Title']
 map_filename = html_filename(md['Map Filename'])
 data_sources = as_json(md.get('Data Sources'), {})       # {"Source name": "https://...", ...}
 schema = read_schema(md.get('Schema'))                    # your column names; none = the default names
-basemap = choice(md.get('Basemap'), BASEMAPS, 'Basemap', 'land-110m')
+basemap = choice(md.get('Basemap'), BASEMAPS, 'Basemap', 'land-10m')
 size_base = float(2 if md.get('Size Base') in (None, '') else md.get('Size Base'))   # 0 stays 0, and fails the check below
 options = {
     'sizeLabel': str(md.get('Size Label') or 'Size'),
@@ -2064,7 +2140,7 @@ options = {
     'contextLabel': str(md.get('Context Label') or 'Context'),
     'linesLabel': str(md.get('Lines Label') or 'Lines'),
     'icod': read_icod(md.get('ICOD')),                                # information cut-off date, shown in the header
-    'basemapUrl': '' if basemap == 'none' else WORLD_ATLAS_URL % basemap,
+    'basemaps': basemap_levels(basemap),                              # coarse to fine, loaded as the reader zooms in
     'projection': PROJECTIONS[choice(md.get('Projection'), list(PROJECTIONS), 'Projection', 'Equirectangular')],
     'latitudeRange': read_latitude_range(md.get('Latitude Range')),   # the band shown; default leaves out Antarctica
     'centerLongitude': read_center_longitude(md.get('Center Longitude')),  # middle of the map when the page opens

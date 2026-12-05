@@ -1,4 +1,4 @@
-"""Run d3_point_map.py locally, unchanged, with a stand-in `brewlytics` module.
+"""Run d3_bubble_map.py locally, unchanged, with a stand-in `brewlytics` module.
 
 The stand-in plays the brew model around the Python Script functional:
 
@@ -26,7 +26,7 @@ from pathlib import Path
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-SCRIPT = HERE / 'd3_point_map.py'
+SCRIPT = HERE / 'd3_bubble_map.py'
 ROLES = ['points', 'context', 'areas', 'lines']   # one CSV per role: points.csv, context.csv, areas.csv, lines.csv
 
 
