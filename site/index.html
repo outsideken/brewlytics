@@ -30,12 +30,13 @@ main { max-width: 760px; margin: 0 auto; padding: 56px 16px 40px; }
 h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.01em; }
 .lede { color: var(--ink-2); margin: 0 0 40px; max-width: 62ch; }
 h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); margin: 0 0 12px; }
+.library > h3 { font-size: 1rem; font-weight: 600; margin: 0 0 12px; }
 .card {
   display: grid; grid-template-columns: 132px 1fr; gap: 20px; align-items: start;
   background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 20px;
 }
 .card svg { width: 132px; height: 100px; display: block; }
-.card h3 { font-size: 1.15rem; margin: 0 0 2px; }
+.card h4 { font-size: 1.15rem; font-weight: 700; margin: 0 0 2px; }
 .card .meta { color: var(--ink-3); font-size: 0.9rem; margin: 0 0 8px; }
 .card p { margin: 0 0 14px; color: var(--ink-2); }
 .card + .card { margin-top: 16px; }
@@ -68,61 +69,64 @@ footer a { color: var(--ink-2); }
     the data and the script that made it.
   </p>
 
-  <h2>Examples</h2>
-  <article class="card">
-    <svg viewBox="0 0 132 100" role="img" aria-label="A small network of connected nodes">
-      <g stroke="var(--edge)" stroke-width="1.5">
-        <line x1="30" y1="30" x2="62" y2="52"/><line x1="62" y1="52" x2="100" y2="28"/>
-        <line x1="62" y1="52" x2="88" y2="80"/><line x1="30" y1="30" x2="22" y2="72"/>
-        <line x1="22" y1="72" x2="62" y2="52"/><line x1="100" y1="28" x2="116" y2="60"/>
-        <line x1="88" y1="80" x2="116" y2="60"/>
-      </g>
-      <circle cx="62" cy="52" r="11" fill="var(--g-0)"/><circle cx="30" cy="30" r="7" fill="var(--g-0)"/>
-      <circle cx="22" cy="72" r="6" fill="var(--g-0)"/><circle cx="100" cy="28" r="8" fill="var(--g-1)"/>
-      <circle cx="116" cy="60" r="6" fill="var(--g-1)"/><circle cx="88" cy="80" r="7" fill="var(--g-2)"/>
-    </svg>
-    <div>
-      <h3>d3.js Force-Directed Network Graph</h3>
-      <p class="meta">Example: The Simpsons · 336 characters, places and organisations · 536 relationships</p>
-      <p>
-        Nodes and edges tables become a d3 force-directed graph, sized by PageRank and coloured by Louvain
-        community. Drag, zoom, search, filter by relationship type, and pin anyone to see their connections.
-      </p>
-      <div class="links">
-        <a class="button" href="network-graph/the-simpsons.html">Open the graph</a>
-        <a href="https://github.com/outsideken/brewlytics/tree/main/models/d3js/Force-Directed%20Network%20Graph">Read the lesson</a>
-        <a href="https://github.com/outsideken/brewlytics/tree/main/models/d3js/Force-Directed%20Network%20Graph/examples">All five datasets</a>
+  <h2>Visualizations</h2>
+  <section class="library">
+    <h3>d3js</h3>
+    <article class="card">
+      <svg viewBox="0 0 132 100" role="img" aria-label="A small network of connected nodes">
+        <g stroke="var(--edge)" stroke-width="1.5">
+          <line x1="30" y1="30" x2="62" y2="52"/><line x1="62" y1="52" x2="100" y2="28"/>
+          <line x1="62" y1="52" x2="88" y2="80"/><line x1="30" y1="30" x2="22" y2="72"/>
+          <line x1="22" y1="72" x2="62" y2="52"/><line x1="100" y1="28" x2="116" y2="60"/>
+          <line x1="88" y1="80" x2="116" y2="60"/>
+        </g>
+        <circle cx="62" cy="52" r="11" fill="var(--g-0)"/><circle cx="30" cy="30" r="7" fill="var(--g-0)"/>
+        <circle cx="22" cy="72" r="6" fill="var(--g-0)"/><circle cx="100" cy="28" r="8" fill="var(--g-1)"/>
+        <circle cx="116" cy="60" r="6" fill="var(--g-1)"/><circle cx="88" cy="80" r="7" fill="var(--g-2)"/>
+      </svg>
+      <div>
+        <h4>d3.js Force-Directed Network Graph</h4>
+        <p class="meta">Example: The Simpsons · 336 characters, places and organisations · 536 relationships</p>
+        <p>
+          Nodes and edges tables become a d3 force-directed graph, sized by PageRank and coloured by Louvain
+          community. Drag, zoom, search, filter by relationship type, and pin anyone to see their connections.
+        </p>
+        <div class="links">
+          <a class="button" href="network-graph/the-simpsons.html">Open the graph</a>
+          <a href="https://github.com/outsideken/brewlytics/tree/main/models/d3js/Force-Directed%20Network%20Graph">Read the lesson</a>
+          <a href="https://github.com/outsideken/brewlytics/tree/main/models/d3js/Force-Directed%20Network%20Graph/examples">All five datasets</a>
+        </div>
       </div>
-    </div>
-  </article>
-  <article class="card">
-    <svg viewBox="0 0 132 100" role="img" aria-label="Earthquakes as circles sized by magnitude along a plate boundary">
-      <path d="M8 22 C 40 30, 52 58, 70 66 S 108 70, 124 88" fill="none" stroke="var(--edge)" stroke-width="1.5"/>
-      <circle cx="30" cy="30" r="5" fill="var(--q-0)" fill-opacity="0.85"/>
-      <circle cx="47" cy="45" r="8" fill="var(--q-0)" fill-opacity="0.85"/>
-      <circle cx="62" cy="60" r="4" fill="var(--q-1)" fill-opacity="0.85"/>
-      <circle cx="82" cy="66" r="13" fill="var(--q-0)" fill-opacity="0.85"/>
-      <circle cx="82" cy="66" r="16" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
-      <circle cx="104" cy="74" r="5" fill="var(--q-2)" fill-opacity="0.9"/>
-      <circle cx="117" cy="84" r="4" fill="var(--q-1)" fill-opacity="0.85"/>
-      <circle cx="18" cy="24" r="3" fill="var(--q-1)" fill-opacity="0.85"/>
-    </svg>
-    <div>
-      <h3>d3.js Bubble Map</h3>
-      <p class="meta">Example: USGS earthquakes · 480 of magnitude 4.5+ in the 30 days to 2 Dec 2026 · 1,609 volcanoes · plate boundaries</p>
-      <p>
-        A table of located points becomes a d3 bubble map: circle area shows magnitude, colour shows depth, and
-        the 13 of magnitude 6.0+ are ringed. Zoom in and the coastline sharpens; spin the map round, drag across
-        the time bar to show one window of time, and click a quake for its details. A dated snapshot: the feed was
-        read on 2 December 2026.
-      </p>
-      <div class="links">
-        <a class="button" href="bubble-map/usgs-earthquakes.html">Open the map</a>
-        <a href="https://github.com/outsideken/brewlytics/tree/main/models/d3js/Bubble%20Map">Read the lesson</a>
-        <a href="https://github.com/outsideken/brewlytics/tree/main/models/d3js/Bubble%20Map/examples/usgs_earthquakes">How the example was built</a>
+    </article>
+    <article class="card">
+      <svg viewBox="0 0 132 100" role="img" aria-label="Earthquakes as circles sized by magnitude along a plate boundary">
+        <path d="M8 22 C 40 30, 52 58, 70 66 S 108 70, 124 88" fill="none" stroke="var(--edge)" stroke-width="1.5"/>
+        <circle cx="30" cy="30" r="5" fill="var(--q-0)" fill-opacity="0.85"/>
+        <circle cx="47" cy="45" r="8" fill="var(--q-0)" fill-opacity="0.85"/>
+        <circle cx="62" cy="60" r="4" fill="var(--q-1)" fill-opacity="0.85"/>
+        <circle cx="82" cy="66" r="13" fill="var(--q-0)" fill-opacity="0.85"/>
+        <circle cx="82" cy="66" r="16" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+        <circle cx="104" cy="74" r="5" fill="var(--q-2)" fill-opacity="0.9"/>
+        <circle cx="117" cy="84" r="4" fill="var(--q-1)" fill-opacity="0.85"/>
+        <circle cx="18" cy="24" r="3" fill="var(--q-1)" fill-opacity="0.85"/>
+      </svg>
+      <div>
+        <h4>d3.js Bubble Map</h4>
+        <p class="meta">Example: USGS earthquakes · 480 of magnitude 4.5+ in the 30 days to 2 Dec 2026 · 1,609 volcanoes · plate boundaries</p>
+        <p>
+          A table of located points becomes a d3 bubble map: circle area shows magnitude, colour shows depth, and
+          the 13 of magnitude 6.0+ are ringed. Zoom in and the coastline sharpens; spin the map round, drag across
+          the time bar to show one window of time, and click a quake for its details. A dated snapshot: the feed was
+          read on 2 December 2026.
+        </p>
+        <div class="links">
+          <a class="button" href="bubble-map/usgs-earthquakes.html">Open the map</a>
+          <a href="https://github.com/outsideken/brewlytics/tree/main/models/d3js/Bubble%20Map">Read the lesson</a>
+          <a href="https://github.com/outsideken/brewlytics/tree/main/models/d3js/Bubble%20Map/examples/usgs_earthquakes">How the example was built</a>
+        </div>
       </div>
-    </div>
-  </article>
+    </article>
+  </section>
   <p class="more">More examples are on the way.</p>
 
   <footer>
