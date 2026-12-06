@@ -164,6 +164,10 @@ from brewlytics import *
 ##              d3 globe page
 ## 2026-12-05 - Renamed from Line Globe to Orthographic Globe, after its
 ##              d3 method
+## 2026-12-06 - The year slider stays hidden when no line has a time: its
+##              display rule had overridden the hidden attribute
+## 2026-12-06 - The width key's values stay within the sizes: rounding had
+##              shown 200 kt for a largest line of 165
 ##
 ################################################################################
 ################################################################################
@@ -866,6 +870,7 @@ PAGE_CSS = '''
   --rule: #33332f; --land: #34342f; --sea: #121414; --grat: #222525; --pt: #d8d8d2; --tip-bg: #262624; color-scheme: dark;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }      /* hidden wins over any display rule, e.g. #years */
 body {
   margin: 0 auto; padding: 24px 16px; max-width: 1100px; background: var(--bg); color: var(--ink);
   font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -976,6 +981,12 @@ const [sMin, sMax] = sizes.length ? d3.extent(sizes) : [1, 1];
 const widthScale = opt.widthScale === "log"
   ? d3.scaleLog().domain([sMin, sMax === sMin ? sMin * 10 : sMax]).range([W_MIN, W_MAX]).clamp(true)
   : d3.scaleLinear().domain([0, sMax || 1]).range([W_MIN, W_MAX]).clamp(true);
+// the width key's values, rounded to one significant figure but never past the data:
+// a linear key starts at 0 like its scale, so only the top is held to the largest size
+function widthTicks(lo, hi, log) {
+  const vs = log ? [lo, Math.sqrt(lo * hi), hi] : [hi / 4, hi / 2, hi];
+  return [...new Set(vs.map((v) => Math.min(hi, Math.max(log ? lo : 0, +v.toPrecision(1)))))];
+}
 // a line with no size, when others have one, is drawn at mid width and faint: unknown, not small
 const W_NOSIZE = (W_MIN + W_MAX) / 2;
 const noSize = (l) => l.size === null && sizes.length > 0;
@@ -1027,9 +1038,7 @@ function drawKeys() {
   if (sizes.length) {
     const k = keys.append("div").attr("class", "key");
     k.append("span").text(opt.widthLabel + ":");
-    const ticks = opt.widthScale === "log"
-      ? [sMin, Math.sqrt(sMin * sMax), sMax].map((v) => +d3.format(".1~r")(v))
-      : [sMax / 4, sMax / 2, sMax].map((v) => +d3.format(".1~r")(v));
+    const ticks = widthTicks(sMin, sMax, opt.widthScale === "log");
     ticks.forEach((v) => {
       const s = k.append("span"), svg = s.append("svg").attr("width", 26).attr("height", 10);
       svg.append("line").attr("x1", 1).attr("x2", 25).attr("y1", 5).attr("y2", 5)
@@ -1326,9 +1335,7 @@ function keyEntries(ctx, css, inView) {
   }
   if (sizes.length) {
     entries.push([text(opt.widthLabel + ":")]);
-    const ticks = opt.widthScale === "log"
-      ? [sMin, Math.sqrt(sMin * sMax), sMax].map((v) => +d3.format(".1~r")(v))
-      : [sMax / 4, sMax / 2, sMax].map((v) => +d3.format(".1~r")(v));
+    const ticks = widthTicks(sMin, sMax, opt.widthScale === "log");
     ticks.forEach((v) => entries.push([stroke(ink2, widthScale(v)), text(withUnit(v))]));
     if (o["# Without Size"]) {
       const [w, draw] = stroke(ink2, W_NOSIZE);

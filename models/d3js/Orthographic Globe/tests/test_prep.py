@@ -168,10 +168,21 @@ def run_in_brew(resource):
     return mod.outputs
 
 
-@pytest.fixture(scope='module')
-def packed(tmp_path_factory):
-    folder = next(p for p in (HERE / 'examples').glob('*/*_prep') if p.is_dir())
+PREP_SETS = sorted(p for p in (HERE / 'examples').glob('*/*_prep') if p.is_dir())
+
+
+@pytest.fixture(scope='module', params=PREP_SETS, ids=lambda p: p.name)
+def packed(request, tmp_path_factory):
+    folder = request.param
     return folder, prep_lines.pack(folder, tmp_path_factory.mktemp('brew') / 'resource')
+
+
+def expected_near_km(folder):
+    """Near Km as the prep set gives it: its config, else its own defaults, else the shared ones."""
+    own = folder / 'prep_defaults.json'
+    defaults = json.loads((own if own.exists() else DEFAULTS).read_text(encoding='utf-8'))
+    config = json.loads((folder / (folder.name + '.json')).read_text(encoding='utf-8'))
+    return float(config.get('Near Km', defaults['Near Km']))
 
 
 def test_brew_outputs_both_tables(packed):
@@ -182,7 +193,7 @@ def test_brew_outputs_both_tables(packed):
     assert points.to_csv(index=False) == (folder.parent / 'points.csv').read_text(encoding='utf-8')
     stats = json.loads(out.string)
     assert (stats['# of Lines'], stats['# of Points'], stats['Countries With No Region']) == (len(lines), len(points), [])
-    assert stats['Config']['Near Km'] == 1.0
+    assert stats['Config']['Near Km'] == expected_near_km(folder)
 
 
 def test_brew_tables_can_be_written_as_parquet(packed):

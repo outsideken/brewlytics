@@ -1,0 +1,42 @@
+{
+  "Map Title": "Tropical Cyclones, 2025 Season: {n} storms\nWidth shows peak wind; colour, the region each passed within 100 km of",
+  "Page Title": "Tropical Cyclones 2025",
+  "Map Filename": "Tropical_Cyclones_2025.html",
+  "ICOD": "2026-12-03",
+  "Note": "The 2025 season worldwide, September 2024 to December 2025 (southern seasons are named for the year they end), from IBTrACS as updated 3 Dec 2026; most tracks are still provisional. Peak wind is the 1-minute sustained wind; 13 storms have none. Places are Natural Earth towns within 100 km of a track.",
+  "Data Sources": {
+    "IBTrACS v04r01, NOAA NCEI (last 3 years, season 2025)": "https://www.ncei.noaa.gov/products/international-best-track-archive",
+    "Natural Earth 1:10m populated places (public domain)": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+  },
+  "Table Roles": [
+    "lines",
+    "points"
+  ],
+  "Schema": {
+    "tooltip": {
+      "lines": [
+        "countries"
+      ]
+    }
+  },
+  "Width Label": "Peak wind",
+  "Width Unit": "kt",
+  "Width Scale": "linear",
+  "Kind Label": "Passed near",
+  "Kind Colours": {
+    "Americas": "#d95f02",
+    "Southeast Asia": "#e7298a",
+    "East Asia": "#7570b3",
+    "South Asia & Arabia": "#e6ab02",
+    "Africa & Indian Ocean": "#a6761d",
+    "Australia & Pacific": "#1b9e77",
+    "Europe": "#66a61e",
+    "At sea": "#666666"
+  },
+  "Dashed Label": "Never reached 64 kt",
+  "Lines Label": "Storms",
+  "Points Label": "Places within 100 km",
+  "Line Noun": "storm",
+  "Center Longitude": 130,
+  "Center Latitude": 15
+}

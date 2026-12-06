@@ -1,0 +1,353 @@
+{
+  "_about": "prep_lines.py's defaults for the 2025 cyclone season: the same keys as the workflow's prep_defaults.json, with regions and kinds for where storms pass instead of where cables land.",
+  "Lines File": "",
+  "Points File": "",
+  "Line Fields": {
+    "label": "label",
+    "wkt": "wkt",
+    "size": "size",
+    "length": "",
+    "time": "time",
+    "dashed": "dashed",
+    "notes": "",
+    "source": [
+      "source"
+    ]
+  },
+  "Line Flags": {},
+  "Point Fields": {
+    "label": "label",
+    "longitude": "longitude",
+    "latitude": "latitude",
+    "country_code": "country_code",
+    "country": "country",
+    "exact": ""
+  },
+  "Line Noun": [
+    "line",
+    "lines"
+  ],
+  "Length Unit": "km",
+  "Dashed Detail": "planned",
+  "Inexact Detail": "location approximate",
+  "Coordinate Decimals": 5,
+  "Near Km": 100.0,
+  "Fallback Km": 100.0,
+  "Regions": {
+    "Americas": [
+      "ABW",
+      "ARG",
+      "ATG",
+      "BHS",
+      "BLZ",
+      "BMU",
+      "BOL",
+      "BRA",
+      "BRB",
+      "CAN",
+      "CHL",
+      "COL",
+      "CRI",
+      "CUB",
+      "CUW",
+      "CYM",
+      "DMA",
+      "DOM",
+      "ECU",
+      "FLK",
+      "GRD",
+      "GRL",
+      "GTM",
+      "GUY",
+      "HND",
+      "HTI",
+      "JAM",
+      "KNA",
+      "LCA",
+      "MEX",
+      "NIC",
+      "PAN",
+      "PER",
+      "PRI",
+      "PRY",
+      "SLV",
+      "SUR",
+      "TCA",
+      "TTO",
+      "URY",
+      "USA",
+      "VCT",
+      "VEN"
+    ],
+    "East Asia": [
+      "CHN",
+      "HKG",
+      "JPN",
+      "KOR",
+      "MAC",
+      "MNG",
+      "PRK",
+      "TWN"
+    ],
+    "Southeast Asia": [
+      "BRN",
+      "IDN",
+      "KHM",
+      "LAO",
+      "MMR",
+      "MYS",
+      "PHL",
+      "SGP",
+      "THA",
+      "TLS",
+      "VNM"
+    ],
+    "South Asia & Arabia": [
+      "AFG",
+      "ARE",
+      "BGD",
+      "BHR",
+      "BTN",
+      "IND",
+      "IRN",
+      "IRQ",
+      "JOR",
+      "KWT",
+      "LKA",
+      "MDV",
+      "NPL",
+      "OMN",
+      "PAK",
+      "QAT",
+      "SAU",
+      "YEM"
+    ],
+    "Africa & Indian Ocean": [
+      "AGO",
+      "BDI",
+      "BEN",
+      "BFA",
+      "BWA",
+      "CAF",
+      "CIV",
+      "CMR",
+      "COD",
+      "COG",
+      "COM",
+      "CPV",
+      "DJI",
+      "DZA",
+      "EGY",
+      "ERI",
+      "ESH",
+      "ETH",
+      "GAB",
+      "GHA",
+      "GIN",
+      "GMB",
+      "GNB",
+      "GNQ",
+      "KEN",
+      "LBR",
+      "LBY",
+      "LSO",
+      "MAR",
+      "MDG",
+      "MLI",
+      "MOZ",
+      "MRT",
+      "MUS",
+      "MWI",
+      "NAM",
+      "NER",
+      "NGA",
+      "RWA",
+      "SDN",
+      "SEN",
+      "SLE",
+      "SOM",
+      "SSD",
+      "STP",
+      "SWZ",
+      "SYC",
+      "TCD",
+      "TGO",
+      "TUN",
+      "TZA",
+      "UGA",
+      "ZAF",
+      "ZMB",
+      "ZWE"
+    ],
+    "Australia & Pacific": [
+      "ASM",
+      "AUS",
+      "COK",
+      "FJI",
+      "FSM",
+      "GUM",
+      "KIR",
+      "MHL",
+      "MNP",
+      "NCL",
+      "NFK",
+      "NIU",
+      "NRU",
+      "NZL",
+      "PLW",
+      "PNG",
+      "PYF",
+      "SLB",
+      "TKL",
+      "TON",
+      "TUV",
+      "VUT",
+      "WLF",
+      "WSM"
+    ],
+    "Europe": [
+      "ALA",
+      "ALB",
+      "AND",
+      "AUT",
+      "BEL",
+      "BGR",
+      "BIH",
+      "BLR",
+      "CHE",
+      "CYP",
+      "CZE",
+      "DEU",
+      "DNK",
+      "ESP",
+      "EST",
+      "FIN",
+      "FRA",
+      "GBR",
+      "GEO",
+      "GIB",
+      "GRC",
+      "HRV",
+      "HUN",
+      "IMN",
+      "IRL",
+      "ISL",
+      "ITA",
+      "LIE",
+      "LTU",
+      "LUX",
+      "LVA",
+      "MCO",
+      "MDA",
+      "MKD",
+      "MLT",
+      "MNE",
+      "NLD",
+      "NOR",
+      "POL",
+      "PRT",
+      "ROU",
+      "RUS",
+      "SJM",
+      "SMR",
+      "SRB",
+      "SVK",
+      "SVN",
+      "SWE",
+      "UKR",
+      "VAT",
+      "XKX",
+      "ARM",
+      "AZE",
+      "TUR"
+    ],
+    "Middle East & Central Asia": [
+      "ISR",
+      "LBN",
+      "PSE",
+      "SYR",
+      "KAZ",
+      "KGZ",
+      "TJK",
+      "TKM",
+      "UZB"
+    ],
+    "Antarctica": [
+      "ATA"
+    ]
+  },
+  "Region Rules": [
+    {
+      "country_code": "RUS",
+      "east_of": 60,
+      "region": "East Asia",
+      "why": "the Russian Far East"
+    },
+    {
+      "country_code": "USA",
+      "west_of": -140,
+      "south_of": 30,
+      "region": "Australia & Pacific",
+      "why": "Hawaii"
+    },
+    {
+      "country_code": "FRA",
+      "east_of": 30,
+      "south_of": 0,
+      "region": "Africa & Indian Ocean",
+      "why": "Réunion and Mayotte"
+    },
+    {
+      "country_code": "FRA",
+      "west_of": -30,
+      "south_of": 30,
+      "region": "Americas",
+      "why": "Guadeloupe, Martinique and French Guiana"
+    }
+  ],
+  "Corridors": [
+    {
+      "name": "Americas",
+      "any": [
+        "Americas"
+      ]
+    },
+    {
+      "name": "Southeast Asia",
+      "any": [
+        "Southeast Asia"
+      ]
+    },
+    {
+      "name": "East Asia",
+      "any": [
+        "East Asia"
+      ]
+    },
+    {
+      "name": "South Asia & Arabia",
+      "any": [
+        "South Asia & Arabia"
+      ]
+    },
+    {
+      "name": "Africa & Indian Ocean",
+      "any": [
+        "Africa & Indian Ocean"
+      ]
+    },
+    {
+      "name": "Australia & Pacific",
+      "any": [
+        "Australia & Pacific"
+      ]
+    },
+    {
+      "name": "Europe",
+      "any": [
+        "Europe"
+      ]
+    }
+  ],
+  "No Corridor": "At sea"
+}

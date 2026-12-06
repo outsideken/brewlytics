@@ -1,0 +1,440 @@
+label,country_code,country,region,longitude,latitude,size,detail,lines
+Beihai,CHN,China,East Asia,109.10005,21.48041,5,China · 5 storms,"Matmo; Ragasa; Unnamed, Western Pacific, 24 Jun 2025; Wipha; Wutip"
+Vigan,PHL,Philippines,Southeast Asia,120.3869,17.57473,5,Philippines · 5 storms,Co-May; Kajiki; Matmo; Mitag; Tapah
+Zhanjiang,CHN,China,East Asia,110.37808,21.20193,5,China · 5 storms,"Matmo; Ragasa; Unnamed, Western Pacific, 24 Jun 2025; Wipha; Wutip"
+Baguio,PHL,Philippines,Southeast Asia,120.56994,16.42999,4,Philippines · 4 storms,Co-May; Fung-Wong; Kajiki; Matmo
+Cẩm Phả,VNM,Vietnam,Southeast Asia,107.32,21.04043,4,Vietnam · 4 storms,"Matmo; Ragasa; Unnamed, Western Pacific, 16 Aug 2025; Wipha"
+Naha,JPN,Japan,East Asia,127.67297,26.20717,4,Japan · 4 storms,Co-May; Francisco; Fung-Wong; Lingling
+Qinzhou,CHN,China,East Asia,108.61997,21.95043,4,China · 4 storms,"Matmo; Ragasa; Unnamed, Western Pacific, 24 Jun 2025; Wipha"
+Sanya,CHN,China,East Asia,109.50403,18.2591,4,China · 4 storms,"Kajiki; Nongfa; Unnamed, Western Pacific, 16 Aug 2025; Wutip"
+Bhatpara,IND,India,South Asia & Arabia,88.41363,22.85282,3,India · 3 storms,"Unnamed, North Indian, 14 Jul 2025; Unnamed, North Indian, 25 Jul 2025; Unnamed, North Indian, 29 May 2025"
+Brahmapur,IND,India,South Asia & Arabia,84.79998,19.31999,3,India · 3 storms,"Unnamed, North Indian, 1 Oct 2025; Unnamed, North Indian, 18 Aug 2025; Unnamed, North Indian, 26 Sep 2025"
+Cadiz,PHL,Philippines,Southeast Asia,123.30859,10.95875,3,Philippines · 3 storms,"Kalmaegi; Koto; Unnamed, Western Pacific, 4 Dec 2025"
+Fuan,CHN,China,East Asia,119.62003,27.07043,3,China · 3 storms,Danas; Francisco; Wutip
+Haora,IND,India,South Asia & Arabia,88.31852,22.5847,3,India · 3 storms,"Unnamed, North Indian, 14 Jul 2025; Unnamed, North Indian, 25 Jul 2025; Unnamed, North Indian, 29 May 2025"
+Heyuan,CHN,China,East Asia,114.68002,23.73042,3,China · 3 storms,Danas; Mitag; Podul
+Hà Tĩnh,VNM,Vietnam,Southeast Asia,105.90004,18.33378,3,Vietnam · 3 storms,Bualoi; Kajiki; Nongfa
+Jiangmen,CHN,China,East Asia,113.08001,22.58039,3,China · 3 storms,Danas; Tapah; Wipha
+Kaohsiung,TWN,Taiwan,East Asia,120.2666,22.63331,3,Taiwan · 3 storms,Danas; Fung-Wong; Podul
+Kolkata,IND,India,South Asia & Arabia,88.36913,22.56958,3,India · 3 storms,"Unnamed, North Indian, 14 Jul 2025; Unnamed, North Indian, 25 Jul 2025; Unnamed, North Indian, 29 May 2025"
+Laoag,PHL,Philippines,Southeast Asia,120.59361,18.19885,3,Philippines · 3 storms,Co-May; Mitag; Tapah
+Lạng Sơn,VNM,Vietnam,Southeast Asia,106.757,21.846,3,Vietnam · 3 storms,"Matmo; Ragasa; Unnamed, Western Pacific, 16 Aug 2025"
+Macau,MAC,Macau,East Asia,113.54438,22.18914,3,Macau · 3 storms,Danas; Ragasa; Wipha
+Maoming,CHN,China,East Asia,110.87002,21.9204,3,China · 3 storms,Ragasa; Wipha; Wutip
+Phonsavan,LAO,Laos,Southeast Asia,103.196,19.4519,3,Laos · 3 storms,Bualoi; Kajiki; Wipha
+Pingtung,TWN,Taiwan,East Asia,120.48168,22.6817,3,Taiwan · 3 storms,Danas; Fung-Wong; Podul
+Pingxiang,CHN,China,East Asia,106.75668,22.09737,3,China · 3 storms,"Matmo; Ragasa; Unnamed, Western Pacific, 16 Aug 2025"
+Shenzhen,CHN,China,East Asia,114.06115,22.5481,3,China · 3 storms,Danas; Mitag; Wipha
+Tacloban,PHL,Philippines,Southeast Asia,125.00001,11.25044,3,Philippines · 3 storms,"Bualoi; Kalmaegi; Unnamed, Western Pacific, 4 Dec 2025"
+Vinh,VNM,Vietnam,Southeast Asia,105.68,18.69998,3,Vietnam · 3 storms,Bualoi; Kajiki; Nongfa
+Wuzhou,CHN,China,East Asia,111.32002,23.48002,3,China · 3 storms,Mitag; Tapah; Wutip
+Yangjiang,CHN,China,East Asia,111.97,21.85041,3,China · 3 storms,Ragasa; Tapah; Wipha
+Acapulco,MEX,Mexico,Americas,-99.91598,16.84999,2,Mexico · 2 storms,Erick; Mario
+Agana,GUM,Guam,Australia & Pacific,144.75002,13.47002,2,Guam · 2 storms,Krosa; Nakri
+Ambanja,MDG,Madagascar,Africa & Indian Ocean,48.45,-13.6829,2,Madagascar · 2 storms,Dikeledi; Jude
+Andoany,MDG,Madagascar,Africa & Indian Ocean,48.2666,-13.40002,2,Madagascar · 2 storms,Dikeledi; Jude
+Androka,MDG,Madagascar,Africa & Indian Ocean,44.07495,-25.02195,2,Madagascar · 2 storms,Elvis; Jude
+Antsiranana,MDG,Madagascar,Africa & Indian Ocean,49.31153,-12.2765,2,Madagascar · 2 storms,Chido; Dikeledi
+Asansol,IND,India,South Asia & Arabia,86.98139,23.68528,2,India · 2 storms,"Unnamed, North Indian, 14 Jul 2025; Unnamed, North Indian, 25 Jul 2025"
+Atoyac,MEX,Mexico,Americas,-100.43003,17.2,2,Mexico · 2 storms,Erick; Mario
+Bacolod,PHL,Philippines,Southeast Asia,122.98168,10.63169,2,Philippines · 2 storms,Kalmaegi; Koto
+Ban Houayxay,LAO,Laos,Southeast Asia,100.41278,20.2775,2,Laos · 2 storms,Bualoi; Kajiki
+Banes,CUB,Cuba,Americas,-75.71859,20.96292,2,Cuba · 2 storms,Imelda; Melissa
+Barddhaman,IND,India,South Asia & Arabia,87.86496,23.25038,2,India · 2 storms,"Unnamed, North Indian, 14 Jul 2025; Unnamed, North Indian, 25 Jul 2025"
+Blantyre,MWI,Malawi,Africa & Indian Ocean,34.98995,-15.79001,2,Malawi · 2 storms,Chido; Jude
+Bắc Kạn,VNM,Vietnam,Southeast Asia,105.83333,22.13333,2,Vietnam · 2 storms,Matmo; Ragasa
+Cabanatuan,PHL,Philippines,Southeast Asia,120.9617,15.50209,2,Philippines · 2 storms,Fengshen; Fung-Wong
+Cabo San Lucas,MEX,Mexico,Americas,-109.90452,22.89276,2,Mexico · 2 storms,Alvin; Raymond
+Calbayog,PHL,Philippines,Southeast Asia,124.60417,12.06718,2,Philippines · 2 storms,"Bualoi; Unnamed, Western Pacific, 4 Dec 2025"
+Cao Bằng,VNM,Vietnam,Southeast Asia,106.268,22.664,2,Vietnam · 2 storms,"Matmo; Unnamed, Western Pacific, 16 Aug 2025"
+Cebu,PHL,Philippines,Southeast Asia,123.89813,10.32192,2,Philippines · 2 storms,Kalmaegi; Koto
+Changting,CHN,China,East Asia,116.31666,25.86699,2,China · 2 storms,Danas; Wutip
+Chiayi,TWN,Taiwan,East Asia,120.43507,23.47545,2,Taiwan · 2 storms,Danas; Podul
+Chiradzulu,MWI,Malawi,Africa & Indian Ocean,35.18333,-15.7,2,Malawi · 2 storms,Chido; Jude
+Cuamba,MOZ,Mozambique,Africa & Indian Ocean,36.53998,-14.7896,2,Mozambique · 2 storms,Chido; Jude
+Da Nang,VNM,Vietnam,Southeast Asia,108.24997,16.06004,2,Vietnam · 2 storms,Bualoi; Fengshen
+Dagupan,PHL,Philippines,Southeast Asia,120.34081,16.0479,2,Philippines · 2 storms,Co-May; Fung-Wong
+Dhanbad,IND,India,South Asia & Arabia,86.41804,23.80234,2,India · 2 storms,"Unnamed, North Indian, 14 Jul 2025; Unnamed, North Indian, 25 Jul 2025"
+Dongguan,CHN,China,East Asia,113.75047,23.02154,2,China · 2 storms,Danas; Mitag
+Douliou,TWN,Taiwan,East Asia,120.54389,23.7075,2,Taiwan · 2 storms,Danas; Podul
+Foshan,CHN,China,East Asia,113.11358,23.01048,2,China · 2 storms,Danas; Mitag
+Fuzhou,CHN,China,East Asia,119.2981,26.08194,2,China · 2 storms,Danas; Francisco
+Guangzhou,CHN,China,East Asia,113.26178,23.12472,2,China · 2 storms,Danas; Mitag
+Guantánamo,CUB,Cuba,Americas,-75.20614,20.14529,2,Cuba · 2 storms,Imelda; Melissa
+Guilin,CHN,China,East Asia,110.27808,25.28194,2,China · 2 storms,Podul; Tapah
+Hai Duong,VNM,Vietnam,Southeast Asia,106.331,20.942,2,Vietnam · 2 storms,Ragasa; Wipha
+Haikou,CHN,China,East Asia,110.32003,20.05,2,China · 2 storms,"Matmo; Unnamed, Western Pacific, 24 Jun 2025"
+Haiphong,VNM,Vietnam,Southeast Asia,106.67815,20.83195,2,Vietnam · 2 storms,"Unnamed, Western Pacific, 16 Aug 2025; Wipha"
+Haldia,IND,India,South Asia & Arabia,88.05834,22.02567,2,India · 2 storms,"Unnamed, North Indian, 25 Jul 2025; Unnamed, North Indian, 29 May 2025"
+Holguín,CUB,Cuba,Americas,-76.26306,20.88724,2,Cuba · 2 storms,Imelda; Melissa
+Hong Gai,VNM,Vietnam,Southeast Asia,107.10002,20.96041,2,Vietnam · 2 storms,"Unnamed, Western Pacific, 16 Aug 2025; Wipha"
+Hong Kong,HKG,Hong Kong,East Asia,114.18306,22.30693,2,Hong Kong · 2 storms,Danas; Wipha
+Hualien,TWN,Taiwan,East Asia,121.60001,23.98374,2,Taiwan · 2 storms,Danas; Fung-Wong
+Huangyan,CHN,China,East Asia,121.25,28.65002,2,China · 2 storms,Danas; Wutip
+Huizhou,CHN,China,East Asia,114.39998,23.07997,2,China · 2 storms,Danas; Mitag
+Iloilo,PHL,Philippines,Southeast Asia,122.54502,10.70504,2,Philippines · 2 storms,Kalmaegi; Koto
+Jaipur,IND,India,South Asia & Arabia,75.80804,26.92308,2,India · 2 storms,"Unnamed, North Indian, 15 Jul 2025; Unnamed, North Indian, 17 Jul 2025"
+Jashore,BGD,Bangladesh,South Asia & Arabia,89.19997,23.17043,2,Bangladesh · 2 storms,"Unnamed, North Indian, 14 Jul 2025; Unnamed, North Indian, 29 May 2025"
+Jiaojing,CHN,China,East Asia,121.44999,28.68041,2,China · 2 storms,Danas; Wutip
+Kagoshima,JPN,Japan,East Asia,130.56106,31.58596,2,Japan · 2 storms,"Lingling; Unnamed, Western Pacific, 11 Jul 2025"
+Kanoya,JPN,Japan,East Asia,130.85004,31.38332,2,Japan · 2 storms,Lingling; Peipah
+Khulna,BGD,Bangladesh,South Asia & Arabia,89.55806,22.84193,2,Bangladesh · 2 storms,"Unnamed, North Indian, 14 Jul 2025; Unnamed, North Indian, 29 May 2025"
+Krishnanagar,IND,India,South Asia & Arabia,88.53004,23.38034,2,India · 2 storms,"Unnamed, North Indian, 14 Jul 2025; Unnamed, North Indian, 29 May 2025"
+Lianxian,CHN,China,East Asia,112.38254,24.78152,2,China · 2 storms,Podul; Wutip
+Louangphrabang,LAO,Laos,Southeast Asia,102.14161,19.88453,2,Laos · 2 storms,Bualoi; Kajiki
+Magong,TWN,Taiwan,East Asia,119.58333,23.56667,2,Taiwan · 2 storms,Danas; Podul
+Matsuyama,JPN,Japan,East Asia,132.76584,33.84554,2,Japan · 2 storms,"Peipah; Unnamed, Western Pacific, 11 Jul 2025"
+Meizhou,CHN,China,East Asia,116.11998,24.30049,2,China · 2 storms,Danas; Podul
+Miyazaki,JPN,Japan,East Asia,131.41838,31.91824,2,Japan · 2 storms,Lingling; Peipah
+Mocambique,MOZ,Mozambique,Africa & Indian Ocean,40.68218,-15.0399,2,Mozambique · 2 storms,Dikeledi; Jude
+Nacala,MOZ,Mozambique,Africa & Indian Ocean,40.71502,-14.51861,2,Mozambique · 2 storms,Dikeledi; Jude
+Nanping,CHN,China,East Asia,118.16999,26.63038,2,China · 2 storms,Danas; Wutip
+Ninde,CHN,China,East Asia,119.53006,26.68037,2,China · 2 storms,Danas; Francisco
+Puzi,TWN,Taiwan,East Asia,120.24194,23.46111,2,Taiwan · 2 storms,Danas; Podul
+Roxas,PHL,Philippines,Southeast Asia,122.7511,11.58527,2,Philippines · 2 storms,"Bualoi; Unnamed, Western Pacific, 4 Dec 2025"
+San Carlos,PHL,Philippines,Southeast Asia,123.38,10.55038,2,Philippines · 2 storms,Kalmaegi; Koto
+Sanming,CHN,China,East Asia,117.58005,26.22999,2,China · 2 storms,Danas; Wutip
+Shaoguan,CHN,China,East Asia,113.57998,24.79997,2,China · 2 storms,Podul; Wutip
+Sikar,IND,India,South Asia & Arabia,75.14,27.61039,2,India · 2 storms,"Unnamed, North Indian, 15 Jul 2025; Unnamed, North Indian, 17 Jul 2025"
+Taibao,TWN,Taiwan,East Asia,120.33333,23.45,2,Taiwan · 2 storms,Danas; Podul
+Tainan,TWN,Taiwan,East Asia,120.20004,23.0,2,Taiwan · 2 storms,Danas; Podul
+Taitung,TWN,Taiwan,East Asia,121.14004,22.75539,2,Taiwan · 2 storms,Fung-Wong; Podul
+Tecpan,MEX,Mexico,Americas,-100.67999,17.24999,2,Mexico · 2 storms,Erick; Mario
+Tuguegarao,PHL,Philippines,Southeast Asia,121.72688,17.6131,2,Philippines · 2 storms,Co-May; Mitag
+Tuy Hòa,VNM,Vietnam,Southeast Asia,109.316,13.082,2,Vietnam · 2 storms,Kalmaegi; Koto
+Wenzhou,CHN,China,East Asia,120.64815,28.02193,2,China · 2 storms,Danas; Wutip
+Xam Nua,LAO,Laos,Southeast Asia,104.0333,20.4167,2,Laos · 2 storms,Bualoi; Wipha
+Zhaoqing,CHN,China,East Asia,112.45002,23.05041,2,China · 2 storms,Mitag; Tapah
+Zhuhai,CHN,China,East Asia,113.56583,22.27889,2,China · 2 storms,Danas; Wipha
+Zomba,MWI,Malawi,Africa & Indian Ocean,35.31003,-15.39003,2,Malawi · 2 storms,Chido; Jude
+Đồng Hới,VNM,Vietnam,Southeast Asia,106.60005,17.48334,2,Vietnam · 2 storms,Bualoi; Nongfa
+Ōita,JPN,Japan,East Asia,131.5979,33.24323,2,Japan · 2 storms,"Peipah; Unnamed, Western Pacific, 11 Jul 2025"
+Agra,IND,India,South Asia & Arabia,78.01308,27.17237,1,India · 1 storm,"Unnamed, North Indian, 17 Jul 2025"
+Akola,IND,India,South Asia & Arabia,77.01002,20.70999,1,India · 1 storm,"Unnamed, North Indian, 26 Sep 2025"
+Aldama,MEX,Mexico,Americas,-98.06997,22.92042,1,Mexico · 1 storm,Barry
+Allahabad,IND,India,South Asia & Arabia,81.83806,25.45694,1,India · 1 storm,"Unnamed, North Indian, 17 Jul 2025"
+Alofi,NIU,Niue,Australia & Pacific,-169.91362,-19.06599,1,Niue · 1 storm,Pita
+Alwar,IND,India,South Asia & Arabia,76.60493,27.54536,1,India · 1 storm,"Unnamed, North Indian, 17 Jul 2025"
+Amaravati,IND,India,South Asia & Arabia,80.52432,16.53366,1,India · 1 storm,Montha
+Amravati,IND,India,South Asia & Arabia,77.78181,20.92562,1,India · 1 storm,"Unnamed, North Indian, 26 Sep 2025"
+Angeles,PHL,Philippines,Southeast Asia,120.54509,15.14506,1,Philippines · 1 storm,Fengshen
+Angoche,MOZ,Mozambique,Africa & Indian Ocean,39.91001,-16.23003,1,Mozambique · 1 storm,Dikeledi
+Angra do Heroísmo,PRT,Portugal,Europe,-27.21667,38.65039,1,Portugal · 1 storm,Gabrielle
+Anuradhapura,LKA,Sri Lanka,South Asia & Arabia,80.3833,8.34999,1,Sri Lanka · 1 storm,Ditwah
+Attapu,LAO,Laos,Southeast Asia,106.839,14.808,1,Laos · 1 storm,Kalmaegi
+Avarua,COK,Cook Islands,Australia & Pacific,-159.78544,-21.19623,1,Cook Islands · 1 storm,Pita
+Aveiro,PRT,Portugal,Europe,-8.651,40.641,1,Portugal · 1 storm,Gabrielle
+Ayutla,MEX,Mexico,Americas,-99.09467,16.96436,1,Mexico · 1 storm,Erick
+Badajoz,ESP,Spain,Europe,-6.96997,38.88043,1,Spain · 1 storm,Gabrielle
+Bade,TWN,Taiwan,East Asia,121.29889,24.9575,1,Taiwan · 1 storm,Danas
+Badulla,LKA,Sri Lanka,South Asia & Arabia,81.04993,6.98369,1,Sri Lanka · 1 storm,Ditwah
+Batangas,PHL,Philippines,Southeast Asia,121.0217,13.78168,1,Philippines · 1 storm,Fengshen
+Batticaloa,LKA,Sri Lanka,South Asia & Arabia,81.70001,7.71701,1,Sri Lanka · 1 storm,Ditwah
+Bayamo,CUB,Cuba,Americas,-76.64329,20.37954,1,Cuba · 1 storm,Melissa
+Bekiy,MDG,Madagascar,Africa & Indian Ocean,45.3166,-24.21616,1,Madagascar · 1 storm,Jude
+Bengbu,CHN,China,East Asia,117.32809,32.95194,1,China · 1 storm,Co-May
+Bharatpur,IND,India,South Asia & Arabia,77.50741,27.20937,1,India · 1 storm,"Unnamed, North Indian, 17 Jul 2025"
+Bikaner,IND,India,South Asia & Arabia,73.33224,28.01508,1,India · 1 storm,"Unnamed, North Indian, 17 Jul 2025"
+Binjai,IDN,Indonesia,Southeast Asia,98.50008,3.62036,1,Indonesia · 1 storm,Senyar
+Black River,JAM,Jamaica,Americas,-77.852,18.031,1,Jamaica · 1 storm,Melissa
+Bongaree,AUS,Australia,Australia & Pacific,153.1509,-27.07872,1,Australia · 1 storm,Alfred
+Bose,CHN,China,East Asia,106.61333,23.89972,1,China · 1 storm,"Unnamed, Western Pacific, 16 Aug 2025"
+Braga,PRT,Portugal,Europe,-8.42133,41.55499,1,Portugal · 1 storm,Gabrielle
+Brisbane,AUS,Australia,Australia & Pacific,153.03315,-27.45308,1,Australia · 1 storm,Alfred
+Broome,AUS,Australia,Australia & Pacific,122.23077,-17.96177,1,Australia · 1 storm,Sean
+Buon Me Thuot,VNM,Vietnam,Southeast Asia,108.04998,12.66704,1,Vietnam · 1 storm,Koto
+Butuan,PHL,Philippines,Southeast Asia,125.54359,8.94954,1,Philippines · 1 storm,Koto
+Bắc Giang,VNM,Vietnam,Southeast Asia,106.20002,21.26701,1,Vietnam · 1 storm,Ragasa
+Caboolture,AUS,Australia,Australia & Pacific,152.94998,-27.08296,1,Australia · 1 storm,Alfred
+Caloundra,AUS,Australia,Australia & Pacific,153.13333,-26.80003,1,Australia · 1 storm,Alfred
+Cam Ranh,VNM,Vietnam,Southeast Asia,109.22066,11.90202,1,Vietnam · 1 storm,Koto
+Castelo Branco,PRT,Portugal,Europe,-7.488,39.811,1,Portugal · 1 storm,Gabrielle
+Champasak,LAO,Laos,Southeast Asia,105.8667,14.8833,1,Laos · 1 storm,Kalmaegi
+Chandrapur,IND,India,South Asia & Arabia,79.30001,19.96998,1,India · 1 storm,"Unnamed, North Indian, 26 Sep 2025"
+Changhua,TWN,Taiwan,East Asia,120.51341,24.0734,1,Taiwan · 1 storm,Danas
+Changzhou,CHN,China,East Asia,119.96803,31.78193,1,China · 1 storm,Co-May
+Chaozhou,CHN,China,East Asia,116.63003,23.68004,1,China · 1 storm,Podul
+Chennai,IND,India,South Asia & Arabia,80.27805,13.09193,1,India · 1 storm,Ditwah
+Chenzhou,CHN,China,East Asia,113.03009,25.80043,1,China · 1 storm,Podul
+Chiang Rai,THA,Thailand,Southeast Asia,99.82645,19.91187,1,Thailand · 1 storm,Kajiki
+Chilpancingo,MEX,Mexico,Americas,-99.50001,17.54997,1,Mexico · 1 storm,Erick
+Chinhoyi,ZWE,Zimbabwe,Africa & Indian Ocean,30.18001,-17.35963,1,Zimbabwe · 1 storm,Chido
+Chiramba,MOZ,Mozambique,Africa & Indian Ocean,34.65586,-16.89211,1,Mozambique · 1 storm,Jude
+Chiromo,MWI,Malawi,Africa & Indian Ocean,35.13324,-16.55001,1,Malawi · 1 storm,Jude
+Chukai,MYS,Malaysia,Southeast Asia,103.44789,4.23324,1,Malaysia · 1 storm,Senyar
+Ciudad Altamirano,MEX,Mexico,Americas,-100.65002,18.32039,1,Mexico · 1 storm,Erick
+Ciudad Madero,MEX,Mexico,Americas,-97.83611,22.31891,1,Mexico · 1 storm,Barry
+Ciudad Mante,MEX,Mexico,Americas,-98.95002,22.73335,1,Mexico · 1 storm,Barry
+Ciudad Valles,MEX,Mexico,Americas,-99.02001,21.97999,1,Mexico · 1 storm,Barry
+Coimbra,PRT,Portugal,Europe,-8.41668,40.20037,1,Portugal · 1 storm,Gabrielle
+Covilhã,PRT,Portugal,Europe,-7.49999,40.28334,1,Portugal · 1 storm,Gabrielle
+Cuddalore,IND,India,South Asia & Arabia,79.77,11.72041,1,India · 1 storm,Ditwah
+Curepipe,MUS,Mauritius,Africa & Indian Ocean,57.51663,-20.31619,1,Mauritius · 1 storm,Bheki
+Da Lat,VNM,Vietnam,Southeast Asia,108.41999,11.93042,1,Vietnam · 1 storm,Koto
+Dalby,AUS,Australia,Australia & Pacific,151.26574,-27.19386,1,Australia · 1 storm,Alfred
+Danville,USA,United States,Americas,-79.39532,36.58625,1,United States · 1 storm,Chantal
+Derby,AUS,Australia,Australia & Pacific,123.64215,-17.31182,1,Australia · 1 storm,Dianne
+Durham,USA,United States,Americas,-78.92,35.99996,1,United States · 1 storm,Chantal
+Dzaoudzi,FRA,France,Africa & Indian Ocean,45.275,-12.78709,1,France · 1 storm,Chido
+Etawah,IND,India,South Asia & Arabia,79.01496,26.78546,1,India · 1 storm,"Unnamed, North Indian, 17 Jul 2025"
+Falmouth,JAM,Jamaica,Americas,-77.65605,18.47958,1,Jamaica · 1 storm,Melissa
+Farafangana,MDG,Madagascar,Africa & Indian Ocean,47.83324,-22.81661,1,Madagascar · 1 storm,Faida
+Fatehpur,IND,India,South Asia & Arabia,80.80002,25.88037,1,India · 1 storm,"Unnamed, North Indian, 17 Jul 2025"
+Fayetteville,USA,United States,Americas,-78.887,35.05111,1,United States · 1 storm,Chantal
+Firozabad,IND,India,South Asia & Arabia,78.39495,27.14998,1,India · 1 storm,"Unnamed, North Indian, 17 Jul 2025"
+Florence,USA,United States,Americas,-79.76279,34.19568,1,United States · 1 storm,Chantal
+Fukuoka,JPN,Japan,East Asia,130.40807,33.59696,1,Japan · 1 storm,"Unnamed, Western Pacific, 11 Jul 2025"
+Fukushima,JPN,Japan,East Asia,140.47002,37.74001,1,Japan · 1 storm,"Unnamed, Western Pacific, 15 Jul 2025"
+Ganzhou,CHN,China,East Asia,114.95003,25.91998,1,China · 1 storm,Wutip
+Gingoog,PHL,Philippines,Southeast Asia,125.12997,8.83038,1,Philippines · 1 storm,Koto
+Gold Coast,AUS,Australia,Australia & Pacific,153.44825,-28.0815,1,Australia · 1 storm,Alfred
+Goldsboro,USA,United States,Americas,-77.99305,35.38514,1,United States · 1 storm,Chantal
+Guarda,PRT,Portugal,Europe,-7.262,40.541,1,Portugal · 1 storm,Gabrielle
+Gwalior,IND,India,South Asia & Arabia,78.1692,26.20004,1,India · 1 storm,"Unnamed, North Indian, 17 Jul 2025"
+Gympie,AUS,Australia,Australia & Pacific,152.67093,-26.1886,1,Australia · 1 storm,Alfred
+Hachiōji,JPN,Japan,East Asia,139.32606,35.65771,1,Japan · 1 storm,Peipah
+Half Way Tree,JAM,Jamaica,Americas,-76.8,18.0333,1,Jamaica · 1 storm,Melissa
+Hamamatsu,JPN,Japan,East Asia,137.73272,34.71807,1,Japan · 1 storm,Peipah
+Hamilton,BMU,Bermuda,Americas,-64.78394,32.29419,1,Bermuda · 1 storm,Imelda
+Hampton,USA,United States,Americas,-76.34995,37.03002,1,United States · 1 storm,Chantal
+Hanoi,VNM,Vietnam,Southeast Asia,105.84807,21.03527,1,Vietnam · 1 storm,Wipha
+Hefei,CHN,China,East Asia,117.27807,31.85198,1,China · 1 storm,Co-May
+Hiroshima,JPN,Japan,East Asia,132.44097,34.38978,1,Japan · 1 storm,"Unnamed, Western Pacific, 11 Jul 2025"
+Hoa Binh,VNM,Vietnam,Southeast Asia,105.33831,20.8137,1,Vietnam · 1 storm,Wipha
+Horta,PRT,Portugal,Europe,-28.64476,38.53466,1,Portugal · 1 storm,Gabrielle
+Hsinchu,TWN,Taiwan,East Asia,120.97674,24.81679,1,Taiwan · 1 storm,Danas
+Huainan,CHN,China,East Asia,116.97804,32.63193,1,China · 1 storm,Co-May
+Huaiyin,CHN,China,East Asia,119.06597,33.58517,1,China · 1 storm,Co-May
+Hue,VNM,Vietnam,Southeast Asia,107.58004,16.46999,1,Vietnam · 1 storm,Bualoi
+Huzhou,CHN,China,East Asia,120.09805,30.87232,1,China · 1 storm,Co-May
+Hyderabad,PAK,Pakistan,South Asia & Arabia,68.37304,25.38193,1,Pakistan · 1 storm,"Unnamed, North Indian, 6 Sep 2025"
+Iwaki,JPN,Japan,East Asia,140.89005,37.05535,1,Japan · 1 storm,"Unnamed, Western Pacific, 15 Jul 2025"
+Jaffna,LKA,Sri Lanka,South Asia & Arabia,80.00503,9.675,1,Sri Lanka · 1 storm,Ditwah
+Jamalpur,BGD,Bangladesh,South Asia & Arabia,89.95,24.90043,1,Bangladesh · 1 storm,"Unnamed, North Indian, 29 May 2025"
+Jamshedpur,IND,India,South Asia & Arabia,86.19557,22.78948,1,India · 1 storm,"Unnamed, North Indian, 25 Jul 2025"
+Jiaxing,CHN,China,East Asia,120.74804,30.77235,1,China · 1 storm,Co-May
+Kakinada,IND,India,South Asia & Arabia,82.2375,16.96748,1,India · 1 storm,Montha
+Kalasin,THA,Thailand,Southeast Asia,103.509,16.428,1,Thailand · 1 storm,Kalmaegi
+Kanchipuram,IND,India,South Asia & Arabia,79.71667,12.83372,1,India · 1 storm,Ditwah
+Kandy,LKA,Sri Lanka,South Asia & Arabia,80.67,7.27998,1,Sri Lanka · 1 storm,Ditwah
+Kanpur,IND,India,South Asia & Arabia,80.31805,26.46194,1,India · 1 storm,"Unnamed, North Indian, 17 Jul 2025"
+Karachi,PAK,Pakistan,South Asia & Arabia,66.98806,24.87194,1,Pakistan · 1 storm,"Unnamed, North Indian, 6 Sep 2025"
+Karoi,ZWE,Zimbabwe,Africa & Indian Ocean,29.67999,-16.81956,1,Zimbabwe · 1 storm,Chido
+Kawasaki,JPN,Japan,East Asia,139.705,35.52999,1,Japan · 1 storm,Peipah
+Keelung,TWN,Taiwan,East Asia,121.73328,25.13326,1,Taiwan · 1 storm,Danas
+Kelang,MYS,Malaysia,Southeast Asia,101.44706,3.04328,1,Malaysia · 1 storm,Senyar
+Khon Kaen,THA,Thailand,Southeast Asia,102.83004,16.42004,1,Thailand · 1 storm,Kalmaegi
+Kilinochchi,LKA,Sri Lanka,South Asia & Arabia,80.39994,9.40042,1,Sri Lanka · 1 storm,Ditwah
+Kingaroy,AUS,Australia,Australia & Pacific,151.84059,-26.53896,1,Australia · 1 storm,Alfred
+Kingston,JAM,Jamaica,Americas,-76.76743,17.97708,1,Jamaica · 1 storm,Melissa
+Kitami,JPN,Japan,East Asia,143.89999,43.85036,1,Japan · 1 storm,Nari
+Kolhapur,IND,India,South Asia & Arabia,74.22001,16.7,1,India · 1 storm,"Unnamed, North Indian, 24 May 2025"
+Kon Tum,VNM,Vietnam,Southeast Asia,107.98332,14.38376,1,Vietnam · 1 storm,Kalmaegi
+Kuala Lipis,MYS,Malaysia,Southeast Asia,102.042,4.184,1,Malaysia · 1 storm,Senyar
+Kuala Lumpur,MYS,Malaysia,Southeast Asia,101.6887,3.1398,1,Malaysia · 1 storm,Senyar
+Kuantan,MYS,Malaysia,Southeast Asia,103.32004,3.82996,1,Malaysia · 1 storm,Senyar
+Kumamoto,JPN,Japan,East Asia,130.70064,32.80093,1,Japan · 1 storm,"Unnamed, Western Pacific, 11 Jul 2025"
+Kure,JPN,Japan,East Asia,132.56559,34.25097,1,Japan · 1 storm,"Unnamed, Western Pacific, 11 Jul 2025"
+Kushiro,JPN,Japan,East Asia,144.37469,42.97496,1,Japan · 1 storm,Nari
+Kōbe,JPN,Japan,East Asia,135.16998,34.67999,1,Japan · 1 storm,Peipah
+Kōchi,JPN,Japan,East Asia,133.53752,33.56243,1,Japan · 1 storm,Peipah
+Kōriyama,JPN,Japan,East Asia,140.38,37.40998,1,Japan · 1 storm,"Unnamed, Western Pacific, 15 Jul 2025"
+La Paz,MEX,Mexico,Americas,-110.32,24.13996,1,Mexico · 1 storm,Raymond
+Langsa,IDN,Indonesia,Southeast Asia,97.96636,4.67358,1,Indonesia · 1 storm,Senyar
+Lautoka,FJI,Fiji,Australia & Pacific,177.46662,-17.6161,1,Fiji · 1 storm,"Unnamed, South Pacific, 29 Dec 2024"
+Legazpi,PHL,Philippines,Southeast Asia,123.75001,13.16998,1,Philippines · 1 storm,Fengshen
+Leiria,PRT,Portugal,Europe,-8.805,39.739,1,Portugal · 1 storm,Gabrielle
+Ligonha,MOZ,Mozambique,Africa & Indian Ocean,37.74001,-15.17568,1,Mozambique · 1 storm,Jude
+Linhai,CHN,China,East Asia,121.11999,28.85001,1,China · 1 storm,Wutip
+Lishui,CHN,China,East Asia,119.90001,28.45042,1,China · 1 storm,Wutip
+Liuzhou,CHN,China,East Asia,109.41353,24.32078,1,China · 1 storm,Tapah
+Loei,THA,Thailand,Southeast Asia,101.73151,17.49189,1,Thailand · 1 storm,Nongfa
+Longyan,CHN,China,East Asia,116.99505,25.07352,1,China · 1 storm,Danas
+Louang Namtha,LAO,Laos,Southeast Asia,101.4167,20.95,1,Laos · 1 storm,Bualoi
+Luan,CHN,China,East Asia,116.47806,31.75229,1,China · 1 storm,Co-May
+Luangwa,MOZ,Mozambique,Africa & Indian Ocean,30.41002,-15.61958,1,Mozambique · 1 storm,Chido
+Lucea,JAM,Jamaica,Americas,-78.179,18.443,1,Jamaica · 1 storm,Melissa
+Lumberton,USA,United States,Americas,-79.01191,34.6272,1,United States · 1 storm,Chantal
+Lumphat,KHM,Cambodia,Southeast Asia,106.981,13.507,1,Cambodia · 1 storm,Kalmaegi
+Lázaro Cárdenas,MEX,Mexico,Americas,-102.19997,17.95871,1,Mexico · 1 storm,Mario
+Maanshan,CHN,China,East Asia,118.48515,31.67256,1,China · 1 storm,Co-May
+Machilipatnam,IND,India,South Asia & Arabia,81.18,16.20042,1,India · 1 storm,Montha
+Machinga,MWI,Malawi,Africa & Indian Ocean,35.30166,-15.17619,1,Malawi · 1 storm,Chido
+Maha Sarakham,THA,Thailand,Southeast Asia,103.298,16.184,1,Thailand · 1 storm,Kalmaegi
+Maizuru,JPN,Japan,East Asia,135.33333,35.45041,1,Japan · 1 storm,"Unnamed, Western Pacific, 11 Jul 2025"
+Mananjary,MDG,Madagascar,Africa & Indian Ocean,48.33332,-21.21665,1,Madagascar · 1 storm,Faida
+Mandeville,JAM,Jamaica,Americas,-77.5,18.033,1,Jamaica · 1 storm,Melissa
+Mangochi,MWI,Malawi,Africa & Indian Ocean,35.26998,-14.4596,1,Malawi · 1 storm,Chido
+Manila,PHL,Philippines,Southeast Asia,120.98027,14.6061,1,Philippines · 1 storm,Fengshen
+Marrupa,MOZ,Mozambique,Africa & Indian Ocean,37.49946,-13.19838,1,Mozambique · 1 storm,Chido
+Mathura,IND,India,South Asia & Arabia,77.67003,27.49999,1,India · 1 storm,"Unnamed, North Indian, 17 Jul 2025"
+Matsue,JPN,Japan,East Asia,133.06665,35.46699,1,Japan · 1 storm,"Unnamed, Western Pacific, 11 Jul 2025"
+May Pen,JAM,Jamaica,Americas,-77.23328,17.96662,1,Jamaica · 1 storm,Melissa
+Medan,IDN,Indonesia,Southeast Asia,98.64809,3.58192,1,Indonesia · 1 storm,Senyar
+Medinipur,IND,India,South Asia & Arabia,87.33387,22.39972,1,India · 1 storm,"Unnamed, North Indian, 25 Jul 2025"
+Miaoli,TWN,Taiwan,East Asia,120.82,24.57,1,Taiwan · 1 storm,Danas
+Mindelo,CPV,Cabo Verde,Africa & Indian Ocean,-25.00001,16.88376,1,Cabo Verde · 1 storm,Erin
+Mirpur Khas,PAK,Pakistan,South Asia & Arabia,69.0118,25.53179,1,Pakistan · 1 storm,"Unnamed, North Indian, 6 Sep 2025"
+Mirzapur,IND,India,South Asia & Arabia,82.56999,25.14538,1,India · 1 storm,"Unnamed, North Indian, 17 Jul 2025"
+Mito,JPN,Japan,East Asia,140.48004,36.37043,1,Japan · 1 storm,"Unnamed, Western Pacific, 15 Jul 2025"
+Moatize,MOZ,Mozambique,Africa & Indian Ocean,33.95001,-16.09955,1,Mozambique · 1 storm,Chido
+Montego Bay,JAM,Jamaica,Americas,-77.91668,18.46669,1,Jamaica · 1 storm,Melissa
+Montepuez,MOZ,Mozambique,Africa & Indian Ocean,39.00004,-13.11958,1,Mozambique · 1 storm,Chido
+Morioka,JPN,Japan,East Asia,141.13003,39.72002,1,Japan · 1 storm,"Unnamed, Western Pacific, 15 Jul 2025"
+Mulanje,MWI,Malawi,Africa & Indian Ocean,35.5,-16.03333,1,Malawi · 1 storm,Jude
+Mwanza,MWI,Malawi,Africa & Indian Ocean,34.51667,-15.61667,1,Malawi · 1 storm,Chido
+Mymensingh,BGD,Bangladesh,South Asia & Arabia,90.38,24.75041,1,Bangladesh · 1 storm,"Unnamed, North Indian, 29 May 2025"
+Myrtle Beach,USA,United States,Americas,-78.88698,33.68891,1,United States · 1 storm,Chantal
+Mérida,ESP,Spain,Europe,-6.338,38.912,1,Spain · 1 storm,Gabrielle
+Naga,PHL,Philippines,Southeast Asia,123.18136,13.61916,1,Philippines · 1 storm,Fengshen
+Nagasaki,JPN,Japan,East Asia,129.88503,32.76499,1,Japan · 1 storm,"Unnamed, Western Pacific, 11 Jul 2025"
+Nagoya,JPN,Japan,East Asia,136.91305,35.15694,1,Japan · 1 storm,Peipah
+Nakhon Phanom,THA,Thailand,Southeast Asia,104.76946,17.39448,1,Thailand · 1 storm,Nongfa
+Nam Định,VNM,Vietnam,Southeast Asia,106.20002,20.42003,1,Vietnam · 1 storm,Wipha
+Nampula,MOZ,Mozambique,Africa & Indian Ocean,39.29304,-15.13604,1,Mozambique · 1 storm,Jude
+Namtu,MMR,Myanmar,Southeast Asia,97.39999,23.08374,1,Myanmar · 1 storm,Bualoi
+Nandi,FJI,Fiji,Australia & Pacific,177.4166,-17.7996,1,Fiji · 1 storm,"Unnamed, South Pacific, 29 Dec 2024"
+Nanjing,CHN,China,East Asia,118.77803,32.05197,1,China · 1 storm,Co-May
+Nanning,CHN,China,East Asia,108.3181,22.82193,1,China · 1 storm,"Unnamed, Western Pacific, 24 Jun 2025"
+Nantou,TWN,Taiwan,East Asia,120.68333,23.91667,1,Taiwan · 1 storm,Danas
+Nassau,BHS,Bahamas,Americas,-77.35004,25.08339,1,Bahamas · 1 storm,Imelda
+Nautla,MEX,Mexico,Americas,-96.78335,20.21658,1,Mexico · 1 storm,Barry
+Nawabshah,PAK,Pakistan,South Asia & Arabia,68.4,26.24544,1,Pakistan · 1 storm,"Unnamed, North Indian, 6 Sep 2025"
+New Taipei,TWN,Taiwan,East Asia,121.465,25.01278,1,Taiwan · 1 storm,Danas
+Nha Trang,VNM,Vietnam,Southeast Asia,109.17002,12.25004,1,Vietnam · 1 storm,Koto
+Ningbo,CHN,China,East Asia,121.54809,29.88192,1,China · 1 storm,Co-May
+Ninh Bình,VNM,Vietnam,Southeast Asia,105.97502,20.2543,1,Vietnam · 1 storm,Wipha
+Nong Khai,THA,Thailand,Southeast Asia,102.74788,17.87326,1,Thailand · 1 storm,Nongfa
+Norfolk,USA,United States,Americas,-76.28001,36.84996,1,United States · 1 storm,Chantal
+Nsanje,MWI,Malawi,Africa & Indian Ocean,35.26667,-16.91667,1,Malawi · 1 storm,Jude
+Ntcheu,MWI,Malawi,Africa & Indian Ocean,34.63333,-14.81667,1,Malawi · 1 storm,Chido
+Obihiro,JPN,Japan,East Asia,143.17001,42.93041,1,Japan · 1 storm,Nari
+Okayama,JPN,Japan,East Asia,133.91709,34.67203,1,Japan · 1 storm,"Unnamed, Western Pacific, 11 Jul 2025"
+Olongapo,PHL,Philippines,Southeast Asia,120.28278,14.82957,1,Philippines · 1 storm,Fengshen
+Ometepec,MEX,Mexico,Americas,-98.42002,16.68005,1,Mexico · 1 storm,Erick
+Ormac,PHL,Philippines,Southeast Asia,124.60753,11.0643,1,Philippines · 1 storm,Kalmaegi
+Pabna,BGD,Bangladesh,South Asia & Arabia,89.24999,24.00038,1,Bangladesh · 1 storm,"Unnamed, North Indian, 29 May 2025"
+Pakxe,LAO,Laos,Southeast Asia,105.81834,15.12206,1,Laos · 1 storm,Kalmaegi
+Palma Soriano,CUB,Cuba,Americas,-75.99881,20.21723,1,Cuba · 1 storm,Melissa
+Pasay City,PHL,Philippines,Southeast Asia,120.99999,14.55044,1,Philippines · 1 storm,Fengshen
+Pematangsiantar,IDN,Indonesia,Southeast Asia,99.06149,2.96143,1,Indonesia · 1 storm,Senyar
+Pemba,MOZ,Mozambique,Africa & Indian Ocean,40.53235,-12.98305,1,Mozambique · 1 storm,Chido
+Petatlán,MEX,Mexico,Americas,-101.27003,17.52042,1,Mexico · 1 storm,Mario
+Petersburg,USA,United States,Americas,-77.40224,37.22776,1,United States · 1 storm,Chantal
+Phayao,THA,Thailand,Southeast Asia,99.90831,19.1707,1,Thailand · 1 storm,Kajiki
+Phetchabun,THA,Thailand,Southeast Asia,101.159,16.419,1,Thailand · 1 storm,Nongfa
+Phitsanulok,THA,Thailand,Southeast Asia,100.27289,16.82831,1,Thailand · 1 storm,Nongfa
+Phrae,THA,Thailand,Southeast Asia,100.16292,18.1533,1,Thailand · 1 storm,Nongfa
+Pingzhen,TWN,Taiwan,East Asia,121.21611,24.94389,1,Taiwan · 1 storm,Danas
+Play Ku,VNM,Vietnam,Southeast Asia,108.00001,13.98329,1,Vietnam · 1 storm,Kalmaegi
+Pochutla,MEX,Mexico,Americas,-96.46999,15.7304,1,Mexico · 1 storm,Erick
+Port Hedland,AUS,Australia,Australia & Pacific,118.60603,-20.3104,1,Australia · 1 storm,Zelia
+Port Louis,MUS,Mauritius,Africa & Indian Ocean,57.49999,-20.16664,1,Mauritius · 1 storm,Bheki
+Port Maria,JAM,Jamaica,Americas,-76.9,18.377,1,Jamaica · 1 storm,Melissa
+Port Vila,VUT,Vanuatu,Australia & Pacific,168.31664,-17.73335,1,Vanuatu · 1 storm,Tam
+Portalegre,PRT,Portugal,Europe,-7.423,39.29,1,Portugal · 1 storm,Gabrielle
+Porto,PRT,Portugal,Europe,-8.62195,41.15195,1,Portugal · 1 storm,Gabrielle
+Poza Rica de Hidalgo,MEX,Mexico,Americas,-97.44395,20.52572,1,Mexico · 1 storm,Barry
+Puducherry,IND,India,South Asia & Arabia,79.83,11.93499,1,India · 1 storm,Ditwah
+Puerto Escondido,MEX,Mexico,Americas,-97.06589,15.85918,1,Mexico · 1 storm,Erick
+Puri,IND,India,South Asia & Arabia,85.90002,19.82043,1,India · 1 storm,"Unnamed, North Indian, 26 Sep 2025"
+Putrajaya,MYS,Malaysia,Southeast Asia,101.69504,2.93252,1,Malaysia · 1 storm,Senyar
+Pánuco,MEX,Mexico,Americas,-98.18999,22.06045,1,Mexico · 1 storm,Barry
+Qingyuan,CHN,China,East Asia,113.03009,23.7004,1,China · 1 storm,Mitag
+Quezon City,PHL,Philippines,Southeast Asia,121.02997,14.65044,1,Philippines · 1 storm,Fengshen
+Qui Nhon,VNM,Vietnam,Southeast Asia,109.18004,13.77997,1,Vietnam · 1 storm,Kalmaegi
+Quảng Ngãi,VNM,Vietnam,Southeast Asia,108.82999,15.15043,1,Vietnam · 1 storm,Fengshen
+Quảng Trị,VNM,Vietnam,Southeast Asia,107.20001,16.75036,1,Vietnam · 1 storm,Bualoi
+Rajahmundry,IND,India,South Asia & Arabia,81.78998,17.03034,1,India · 1 storm,Montha
+Rajshahi,BGD,Bangladesh,South Asia & Arabia,88.60307,24.37693,1,Bangladesh · 1 storm,"Unnamed, North Indian, 29 May 2025"
+Raleigh,USA,United States,Americas,-78.64704,35.7727,1,United States · 1 storm,Chantal
+Ranchi,IND,India,South Asia & Arabia,85.32808,23.37195,1,India · 1 storm,"Unnamed, North Indian, 25 Jul 2025"
+Raub,MYS,Malaysia,Southeast Asia,101.8423,3.7927,1,Malaysia · 1 storm,Senyar
+Richmond,USA,United States,Americas,-77.45193,37.55197,1,United States · 1 storm,Chantal
+Rocky Mount,USA,United States,Americas,-77.79077,35.938,1,United States · 1 storm,Chantal
+Roi Et,THA,Thailand,Southeast Asia,103.655,16.051,1,Thailand · 1 storm,Kalmaegi
+Saint Ann's Bay,JAM,Jamaica,Americas,-77.19952,18.43264,1,Jamaica · 1 storm,Melissa
+Saint John's,ATG,Antigua and Barbuda,Americas,-61.85003,17.11804,1,Antigua and Barbuda · 1 storm,Jerry
+Sambalpur,IND,India,South Asia & Arabia,83.97006,21.47041,1,India · 1 storm,"Unnamed, North Indian, 1 Oct 2025"
+Sambava,MDG,Madagascar,Africa & Indian Ocean,50.16659,-14.26617,1,Madagascar · 1 storm,Jude
+San Pablo,PHL,Philippines,Southeast Asia,121.32261,14.06957,1,Philippines · 1 storm,Fengshen
+Sangli,IND,India,South Asia & Arabia,74.57502,16.8604,1,India · 1 storm,"Unnamed, North Indian, 24 May 2025"
+Santiago de Cuba,CUB,Cuba,Americas,-75.82133,20.02502,1,Cuba · 1 storm,Melissa
+Savanna-la-Mar,JAM,Jamaica,Americas,-77.948,18.164,1,Jamaica · 1 storm,Melissa
+Sendai,JPN,Japan,East Asia,140.86967,38.26844,1,Japan · 1 storm,"Unnamed, Western Pacific, 15 Jul 2025"
+Seremban,MYS,Malaysia,Southeast Asia,101.94002,2.71049,1,Malaysia · 1 storm,Senyar
+Shah Alam,MYS,Malaysia,Southeast Asia,101.55,3.0667,1,Malaysia · 1 storm,Senyar
+Shanghai,CHN,China,East Asia,121.43456,31.2184,1,China · 1 storm,Co-May
+Shantou,CHN,China,East Asia,116.66808,23.37195,1,China · 1 storm,Podul
+Shaowu,CHN,China,East Asia,117.5,27.30039,1,China · 1 storm,Wutip
+Shimonoseki,JPN,Japan,East Asia,130.94543,33.96543,1,Japan · 1 storm,"Unnamed, Western Pacific, 11 Jul 2025"
+Shizuoka,JPN,Japan,East Asia,138.38539,34.98584,1,Japan · 1 storm,Peipah
+Sholapur,IND,India,South Asia & Arabia,75.89806,17.67235,1,India · 1 storm,"Unnamed, North Indian, 24 May 2025"
+Sisaket,THA,Thailand,Southeast Asia,104.32985,15.12025,1,Thailand · 1 storm,Kalmaegi
+Spanish Town,JAM,Jamaica,Americas,-76.94999,17.98333,1,Jamaica · 1 storm,Melissa
+St.-Benoit,FRA,France,Africa & Indian Ocean,55.71282,-21.03351,1,France · 1 storm,Garance
+St.-Denis,FRA,France,Africa & Indian Ocean,55.44808,-20.8789,1,France · 1 storm,Garance
+Sukhothai,THA,Thailand,Southeast Asia,99.75152,17.01187,1,Thailand · 1 storm,Nongfa
+Sunshine Coast,AUS,Australia,Australia & Pacific,153.05003,-26.67999,1,Australia · 1 storm,Alfred
+Surigao,PHL,Philippines,Southeast Asia,125.48882,9.7843,1,Philippines · 1 storm,Koto
+Suva,FJI,Fiji,Australia & Pacific,178.44171,-18.13302,1,Fiji · 1 storm,"Unnamed, South Pacific, 29 Dec 2024"
+Suzhou,CHN,China,East Asia,120.61807,31.30242,1,China · 1 storm,Co-May
+Taichung,TWN,Taiwan,East Asia,120.68167,24.15208,1,Taiwan · 1 storm,Danas
+Taipei,TWN,Taiwan,East Asia,121.56833,25.03583,1,Taiwan · 1 storm,Danas
+Taizhou,CHN,China,East Asia,119.90001,32.49041,1,China · 1 storm,Co-May
+Takamatsu,JPN,Japan,East Asia,134.04478,34.34474,1,Japan · 1 storm,Peipah
+Tampico,MEX,Mexico,Americas,-97.87001,22.30002,1,Mexico · 1 storm,Barry
+Tamuín,MEX,Mexico,Americas,-98.75,21.98038,1,Mexico · 1 storm,Barry
+Tangail,BGD,Bangladesh,South Asia & Arabia,89.92003,24.24998,1,Bangladesh · 1 storm,"Unnamed, North Indian, 29 May 2025"
+Taoyuan,TWN,Taiwan,East Asia,121.31111,24.98889,1,Taiwan · 1 storm,Danas
+Tarlac,PHL,Philippines,Southeast Asia,120.58338,15.4838,1,Philippines · 1 storm,Fengshen
+Tebingtinggi,IDN,Indonesia,Southeast Asia,99.13001,3.33038,1,Indonesia · 1 storm,Senyar
+Teluk Intan,MYS,Malaysia,Southeast Asia,101.03144,4.01186,1,Malaysia · 1 storm,Senyar
+Tete,MOZ,Mozambique,Africa & Indian Ocean,33.58001,-16.17003,1,Mozambique · 1 storm,Chido
+Thakhek,LAO,Laos,Southeast Asia,104.83612,17.4112,1,Laos · 1 storm,Nongfa
+Thanh Hóa,VNM,Vietnam,Southeast Asia,105.79999,19.82002,1,Vietnam · 1 storm,Wipha
+Thái Bình,VNM,Vietnam,Southeast Asia,106.33303,20.4503,1,Vietnam · 1 storm,Wipha
+Thái Nguyên,VNM,Vietnam,Southeast Asia,105.83002,21.59996,1,Vietnam · 1 storm,Ragasa
+Toamasina,MDG,Madagascar,Africa & Indian Ocean,49.40498,-18.1818,1,Madagascar · 1 storm,Faida
+Tokushima,JPN,Japan,East Asia,134.5525,34.06739,1,Japan · 1 storm,Peipah
+Tokyo,JPN,Japan,East Asia,139.74946,35.68696,1,Japan · 1 storm,Peipah
+Tongling,CHN,China,East Asia,117.78004,30.95045,1,China · 1 storm,Co-May
+Toowoomba,AUS,Australia,Australia & Pacific,151.95552,-27.56453,1,Australia · 1 storm,Alfred
+Tottori,JPN,Japan,East Asia,134.2333,35.50038,1,Japan · 1 storm,"Unnamed, Western Pacific, 11 Jul 2025"
+Trincomalee,LKA,Sri Lanka,South Asia & Arabia,81.233,8.569,1,Sri Lanka · 1 storm,Ditwah
+Tsu,JPN,Japan,East Asia,136.51667,34.71707,1,Japan · 1 storm,Peipah
+Tuxpam,MEX,Mexico,Americas,-97.40998,20.96041,1,Mexico · 1 storm,Barry
+Tweed Heads,AUS,Australia,Australia & Pacific,153.54664,-28.18258,1,Australia · 1 storm,Alfred
+Tôlanaro,MDG,Madagascar,Africa & Indian Ocean,46.99004,-25.02681,1,Madagascar · 1 storm,Jude
+Ubon Ratchathani,THA,Thailand,Southeast Asia,104.83002,15.24996,1,Thailand · 1 storm,Kalmaegi
+Udon Thani,THA,Thailand,Southeast Asia,102.78932,17.40476,1,Thailand · 1 storm,Nongfa
+Uttaradit,THA,Thailand,Southeast Asia,100.09719,17.63162,1,Thailand · 1 storm,Nongfa
+Veracruz,MEX,Mexico,Americas,-96.15998,19.17734,1,Mexico · 1 storm,Barry
+Viana Do Castelo,PRT,Portugal,Europe,-8.84414,41.69624,1,Portugal · 1 storm,Gabrielle
+Vientiane,LAO,Laos,Southeast Asia,102.59998,17.96669,1,Laos · 1 storm,Nongfa
+Vijayapura,IND,India,South Asia & Arabia,75.70999,16.83542,1,India · 1 storm,"Unnamed, North Indian, 24 May 2025"
+Vijayawada,IND,India,South Asia & Arabia,80.62806,16.5219,1,India · 1 storm,Montha
+Virginia Beach,USA,United States,Americas,-75.98026,36.85516,1,United States · 1 storm,Chantal
+Viseu,PRT,Portugal,Europe,-7.91,40.657,1,Portugal · 1 storm,Gabrielle
+Wakayama,JPN,Japan,East Asia,135.16771,34.22312,1,Japan · 1 storm,Peipah
+Weipa,AUS,Australia,Australia & Pacific,141.86663,-12.66663,1,Australia · 1 storm,"Unnamed, South Pacific, 16 Apr 2025"
+Wuhu,CHN,China,East Asia,118.36803,31.35237,1,China · 1 storm,Co-May
+Wuxi,CHN,China,East Asia,120.29804,31.58194,1,China · 1 storm,Co-May
+Xaignabouri,LAO,Laos,Southeast Asia,101.75006,19.25046,1,Laos · 1 storm,Kajiki
+Xiamen,CHN,China,East Asia,118.07807,24.45194,1,China · 1 storm,Podul
+Xuanzhou,CHN,China,East Asia,118.75333,30.95445,1,China · 1 storm,Co-May
+Yamagata,JPN,Japan,East Asia,140.32,38.27049,1,Japan · 1 storm,"Unnamed, Western Pacific, 15 Jul 2025"
+Yancheng,CHN,China,East Asia,120.16752,33.33788,1,China · 1 storm,Co-May
+Yangmei,TWN,Taiwan,East Asia,121.15,24.91667,1,Taiwan · 1 storm,Danas
+Yangzhou,CHN,China,East Asia,119.43001,32.4,1,China · 1 storm,Co-May
+Yasothon,THA,Thailand,Southeast Asia,104.151,15.788,1,Thailand · 1 storm,Kalmaegi
+Yilan,TWN,Taiwan,East Asia,121.75,24.75,1,Taiwan · 1 storm,Danas
+Yokohama,JPN,Japan,East Asia,139.60202,35.43066,1,Japan · 1 storm,Peipah
+Yulin,CHN,China,East Asia,110.14806,22.63192,1,China · 1 storm,Wutip
+Zhangzhou,CHN,China,East Asia,117.67002,24.52038,1,China · 1 storm,Podul
+Zhenjiang,CHN,China,East Asia,119.43048,32.17573,1,China · 1 storm,Co-May
+Zhongli,TWN,Taiwan,East Asia,121.21678,24.96502,1,Taiwan · 1 storm,Danas
+Zhubei,TWN,Taiwan,East Asia,121.01194,24.83333,1,Taiwan · 1 storm,Danas
+Évora,PRT,Portugal,Europe,-7.906,38.56,1,Portugal · 1 storm,Gabrielle
+Đông Hà,VNM,Vietnam,Southeast Asia,107.1333,16.85,1,Vietnam · 1 storm,Bualoi
+Ōsaka,JPN,Japan,East Asia,135.50375,34.69109,1,Japan · 1 storm,Peipah
