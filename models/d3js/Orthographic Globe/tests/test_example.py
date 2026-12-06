@@ -15,7 +15,11 @@ EXAMPLES = HERE / 'examples'
 
 EXPECTED = {
     'submarine_cables_2018': dict(rows=265, lines=265, parts=1148, dashed=28, first='1989', last='2018',
-                                  size_range=[0.56, 80000.0], largest='PCCS', points=701),
+                                  size_range=[0.56, 80000.0], largest='PCCS', points=701,
+                                  icod='2018-04-28', note_has='2018'),
+    'tropical_cyclones_2025': dict(rows=114, lines=114, parts=114, dashed=50, first='', last='',
+                                   size_range=[25.0, 165.0], largest='Melissa', points=439,
+                                   icod='2026-12-03', note_has='2025'),
 }
 
 
@@ -51,11 +55,11 @@ def test_committed_sample_page_is_current(example):
     assert committed == fresh, 'rerun: python run_local.py examples/%s' % name
 
 
-def test_cables_example_is_dated(example):
+def test_example_is_dated(example):
     name, out, out_dir = example
-    o = page_data((out_dir / out.resource).read_text(encoding='utf-8'))['options']
-    assert o['icod'] == {'time': '2018-04-28', 'precision': 'day'}
-    assert '2018' in o['note']
+    o, want = page_data((out_dir / out.resource).read_text(encoding='utf-8'))['options'], EXPECTED[name]
+    assert o['icod'] == {'time': want['icod'], 'precision': 'day'}
+    assert want['note_has'] in o['note']
 
 
 PREP_SETS = sorted(p for p in EXAMPLES.glob('*/*_prep') if p.is_dir())
@@ -130,7 +134,39 @@ def test_cable_corridors():
     assert corridor['Vanuatu-Fiji Interchange Cable Network'] == 'Asia\u2013Pacific'   # within 5 km of Suva
 
 
-EXAMPLE_WORDS = re.compile(r'cable|submarine|greg|landing|gbps|telegeography|arcgis', re.IGNORECASE)
+def storms_script():
+    spec = importlib.util.spec_from_file_location(
+        'build_data', EXAMPLES / 'tropical_cyclones_2025' / 'source' / 'build_data.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_storm_layers_rebuild_from_the_snapshots(tmp_path, monkeypatch):
+    build = storms_script()
+    monkeypatch.setattr(build, 'PREP_SET', tmp_path)
+    build.main()
+    for name in ['ibtracs_tracks_2025.geojson', 'ne_places.geojson']:
+        assert (tmp_path / name).read_text(encoding='utf-8') == \
+            (EXAMPLES / 'tropical_cyclones_2025' / 'ibtracs_2025_prep' / name).read_text(encoding='utf-8'), \
+            'rerun: python source/build_data.py'
+
+
+def test_storms():
+    table = pd.read_csv(EXAMPLES / 'tropical_cyclones_2025' / 'lines.csv', dtype=str, keep_default_na=False)
+    assert table['label'].is_unique
+    assert table['kind'].value_counts().to_dict() == {
+        'At sea': 48, 'Southeast Asia': 16, 'South Asia & Arabia': 12, 'Australia & Pacific': 10,
+        'East Asia': 10, 'Americas': 9, 'Africa & Indian Ocean': 8, 'Europe': 1}
+    storm = table.set_index('label')
+    assert storm.loc['Melissa', 'kind'] == 'Americas' and storm.loc['Melissa', 'size'] == '165'
+    assert storm.loc['Gabrielle', 'kind'] == 'Europe'                        # it reached Portugal and Spain
+    assert 'joined from 2 IBTrACS records' in storm.loc['Rae', 'detail']     # a hand-over between agencies
+    assert (table['size'] == '').sum() == 13                                  # no 1-minute wind given
+
+
+EXAMPLE_WORDS = re.compile(r'cable|submarine|greg|landing|gbps|telegeography|arcgis'
+                           r'|storm|cyclone|hurricane|typhoon|ibtracs', re.IGNORECASE)
 
 
 @pytest.mark.parametrize('name', ['d3_orthographic_globe.py', 'run_local.py', 'prep_lines.py', 'prep_defaults.json',

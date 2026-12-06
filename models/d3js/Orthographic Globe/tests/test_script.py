@@ -146,6 +146,12 @@ def test_no_basemap(template_lines, run):
     assert page_data(page)['options']['basemaps'] == []
 
 
+def test_hidden_wins_over_display_rules(template_lines, run):
+    """#years and the note start hidden and show only when needed; a display rule must not override that."""
+    _, _, page = run(template_lines.drop(columns=['time']), PARAMS)
+    assert '[hidden] { display: none !important; }' in page and '<div id="years" hidden>' in page
+
+
 def test_coarsest_basemap_only(template_lines, run):
     _, _, page = run(template_lines, {**PARAMS, 'Basemap': 'land-110m'})
     assert [b['url'].rsplit('/', 1)[1] for b in page_data(page)['options']['basemaps']] == ['land-110m.json']
@@ -418,6 +424,16 @@ def test_page_prints_times_at_their_precision(template_lines, run):
                  '["1999-04-02T08:05:00","datetime"],["",""]].map(([t, p]) => when(t, p))));'
     got = json.loads(subprocess.run(['node', '-e', probe], capture_output=True, text=True, check=True).stdout)
     assert got == ['1999', 'Apr 1999', '2 Apr 1999', '2 Apr 1999 08:05 UTC', '']
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node is not installed')
+def test_width_key_stays_within_the_sizes(template_lines, run):
+    _, _, page = run(template_lines)
+    js = re.search(r'(function widthTicks\(.*?\n}\n)', page, re.DOTALL).group(1)
+    probe = js + 'console.log(JSON.stringify([[25, 165, false], [0.56, 80000, true], [100, 110, false], [5, 5, true]]' \
+                 '.map(([lo, hi, log]) => widthTicks(lo, hi, log))));'
+    got = json.loads(subprocess.run(['node', '-e', probe], capture_output=True, text=True, check=True).stdout)
+    assert got == [[40, 80, 165], [0.6, 200, 80000], [30, 60, 100], [5]]
 
 
 def test_docstring_names_every_parameter_the_script_reads():

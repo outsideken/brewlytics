@@ -1,0 +1,30 @@
+{
+  "_about": "How prep_lines.py reads the 2025 tropical cyclone season (IBTrACS) and Natural Earth's populated places. Everything not here comes from this prep set's prep_defaults.json.",
+  "Lines File": "ibtracs_tracks_2025.geojson",
+  "Points File": "ne_places.geojson",
+  "Line Fields": {
+    "label": "Name",
+    "wkt": "wkt",
+    "size": "PeakWindKt",
+    "length": "LengthKm",
+    "time": "",
+    "dashed": "BelowHurricane",
+    "notes": "Notes",
+    "source": [
+      "URL"
+    ]
+  },
+  "Point Fields": {
+    "label": "name",
+    "longitude": "longitude",
+    "latitude": "latitude",
+    "country_code": "ISO3",
+    "country": "country",
+    "exact": ""
+  },
+  "Line Noun": [
+    "storm",
+    "storms"
+  ],
+  "Dashed Detail": "never reached 64 kt"
+}

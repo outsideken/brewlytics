@@ -186,6 +186,7 @@ unchanged. It wires `lines.csv`, then `points.csv` if it exists.
 | example | what |
 |---|---|
 | [submarine_cables_2018](examples/submarine_cables_2018/) | 265 submarine internet cables and 701 landing stations from Greg's Cable Map, as of April 2018; the station layer is heavily corrected, with every change logged |
+| [tropical_cyclones_2025](examples/tropical_cyclones_2025/) | 114 tropical cyclones of the 2025 season worldwide from IBTrACS, with the 439 towns within 100 km of a track; the same scripts, unchanged, with its own prep set and regions |
 
 ## Not yet
 
