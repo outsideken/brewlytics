@@ -13,7 +13,7 @@ It writes, into ``ibtracs_2025_prep/``:
 * ``ibtracs_tracks_2025.geojson``: one LineString per storm, its positions
   in time order. Spur rows (``TRACK_TYPE`` ending ``_spur``) are left out:
   they are alternative positions, not the storm's track. A named storm
-  that IBTrACS splits into two records, the second starting within
+  that IBTrACS splits into two records in one basin, the second starting within
   ``JOIN_HOURS`` of the first ending (a hand-over between agencies), is
   joined into one track. Longitudes are written from -180 to 180.
 * ``ne_places.geojson``: the places within ``NEAR_KM`` of a 2025 position,
@@ -83,17 +83,19 @@ def read_fixes(path):
 
 
 def records(fixes):
-    """The SIDs of each storm, in time order: same-named records that continue each other are one storm."""
-    spans = fixes.groupby('SID').agg(name=('NAME', 'first'), start=('ISO_TIME', 'min'), end=('ISO_TIME', 'max'))
+    """The SIDs of each storm, in time order: same-named records in one basin that continue each other are one storm."""
+    spans = fixes.groupby('SID').agg(name=('NAME', 'first'), basin=('BASIN', 'first'),
+                                     start=('ISO_TIME', 'min'), end=('ISO_TIME', 'max'))
     storms = []
     for sid, r in spans.sort_values('start', kind='stable').iterrows():
-        prev = next((s for s in storms if s['name'] == r['name'] and r['name'] not in ('UNNAMED', 'NOT_NAMED')
+        prev = next((s for s in storms if (s['name'], s['basin']) == (r['name'], r['basin'])
+                     and r['name'] not in ('UNNAMED', 'NOT_NAMED')
                      and 0 <= (pd.Timestamp(r['start']) - pd.Timestamp(s['end'])).total_seconds() <= JOIN_HOURS * 3600), None)
         if prev:
             prev['sids'].append(sid)
             prev['end'] = r['end']
         else:
-            storms.append({'name': r['name'], 'end': r['end'], 'sids': [sid]})
+            storms.append({'name': r['name'], 'basin': r['basin'], 'end': r['end'], 'sids': [sid]})
     return sorted((s['sids'] for s in storms), key=lambda sids: sids[0])
 
 

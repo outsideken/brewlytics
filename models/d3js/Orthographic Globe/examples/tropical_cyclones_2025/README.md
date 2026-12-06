@@ -76,7 +76,7 @@ The tests check that each step reproduces the committed files exactly.
   positions, not the storm's track.
 * **Records are joined.** IBTrACS split Rae and Iona into two records
   each, at a hand-over between agencies. A named record that starts within
-  12 hours of a same-named one ending continues it, so each is one storm.
+  12 hours of a same-named one in the same basin ending continues it, so each is one storm.
   Their tooltips say "joined from 2 IBTrACS records".
 * **Longitudes run from −180 to 180.** IBTrACS gives some from 0 to 360.
 * **Labels are unique**, since the prep joins rows by label: the storm's
