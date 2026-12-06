@@ -72,7 +72,7 @@ inputs.list : list of str
         Output file name; spaces become ``_`` and the extension is forced to
         ``.html``.
     Data Sources : str or dict, optional
-        JSON ``{"label": "url", ...}``, shown as links under the title.
+        JSON ``{"label": "url", ...}``, shown as links under the map.
     Table Roles : str or list, optional
         What each wired table is, in wiring order; default
         ``["points", "context", "areas", "lines"]``.
