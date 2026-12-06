@@ -35,18 +35,19 @@ Gibraltar. No stork-year here crossed at both.
 * **Year slider:** the stork-years that had started by each year, 1993 to
   2015.
 
-*Neither* is mostly two groups. The 14 stork-years of storks tagged in
-South Africa never cross the Mediterranean. Most of the rest are part
-years, 37 of them dashed: the tag stopped, or the year was spent in
-Africa or Europe, before the stork reached a bottleneck. Of the 9
+*Neither* (48) is mostly two groups. The 14 stork-years of storks tagged
+in South Africa never cross the Mediterranean; 12 of them are part years.
+Of the other 34, 25 are part years: the tag stopped, or the year was
+spent in Africa or Europe, before the stork reached a bottleneck. The 9
 full years left:
 
 * six wintered in Spain and never crossed: Donna (Belgium) three years,
   Jonas two, and one other German stork;
 * Annamarie (2007–2008) and Sophia (2001–2002) went east into Africa, but
   no daily position fell within 100 km of a bottleneck;
-* one juvenile from Saxony-Anhalt went east of the Black Sea and on to
-  Yemen.
+* one juvenile from Saxony-Anhalt crossed Türkiye between the Bosporus
+  and the Belen Pass, more than 100 km from either, and went on to Oman
+  and Yemen.
 
 So *Neither* means that no position came near a bottleneck, not that the
 stork stayed in Europe.
@@ -55,7 +56,7 @@ stork stayed in Europe.
 
 | file | from |
 |---|---|
-| `source/reference-data.csv` | the reference file of [MPIAB Argos white stork tracking (1991-2017)](https://doi.org/10.5441/001/1.k29d81dh) on the Movebank Data Repository, as downloaded: one row per tag deployment, 214 deployments on 207 storks |
+| `source/reference-data.csv` | the reference file of [MPIAB Argos white stork tracking (1991-2017)](https://doi.org/10.5441/001/1.k29d81dh) on the Movebank Data Repository, as downloaded: one row per tag deployment, 214 deployments on 209 storks |
 | `source/positions_visible.csv.gz` | the same package's Argos (222,661) and GPS (79,264) positions, less the ones Movebank flags as outliers: 181,017, in the six columns the builder reads |
 | `source/cut_snapshot.py` | cuts `positions_visible.csv.gz` from the two downloaded position files, which are too large to commit (51 MB and 12 MB) |
 | `source/build_data.py` | builds the prep set's two layers from the snapshot |
@@ -114,7 +115,8 @@ exactly. Cutting the snapshot twice gives the same bytes.
 
 Each line's detail gives when, at what age and where the stork was tagged,
 the days tracked and by which sensor, and the date it died if that was
-the year.
+the year. When two tags tracked a stork in one year, the detail names
+the tag behind most of its days.
 
 ### Bottlenecks and flyways
 
@@ -142,7 +144,10 @@ way the cables' corridors and the cyclones' regions did.
 * **One stork, many years.** Prinzesschen alone is 9 of the 86 eastern
   stork-years. Counts are of stork-years, not storks.
 * **Some storks were tagged more than once**, Prinzesschen five times.
-  Their years are joined by stork, whatever the tag.
+  Their years are joined by stork, whatever the tag; the detail names the
+  tag behind most of the year's days.
+* **Two tagging sites are uncertain in the source**, *Poland?* and
+  *Germany or Belgium?*, and are shown as written.
 
 ## What it showed
 

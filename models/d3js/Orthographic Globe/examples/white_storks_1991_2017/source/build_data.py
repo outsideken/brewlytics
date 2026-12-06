@@ -3,7 +3,7 @@
 * ``reference-data.csv``: one row per tag deployment of the Movebank Data
   Repository package "MPIAB Argos white stork tracking (1991-2017)"
   (Berthold et al. 2022, https://doi.org/10.5441/001/1.k29d81dh, CC0), as
-  downloaded: 214 deployments on 207 storks.
+  downloaded: 214 deployments on 209 storks.
 * ``positions_visible.csv.gz``: the package's Argos and GPS positions that
   Movebank does not flag as outliers, cut by ``cut_snapshot.py``.
 
@@ -132,7 +132,8 @@ def tracks_geojson(days, deployments):
         flown = km(xy).sum() if len(xy) > 1 else 0.0
         if flown < MIN_KM:
             continue
-        dep = deployments.loc[(g['tag'].iloc[0], animal)]
+        main_tag = g['tag'].value_counts().sort_index().idxmax()           # the tag behind most of the year's days
+        dep = deployments.loc[(main_tag, animal)]
         sensors = sorted({'GPS' if s == 'gps' else 'Argos' for s in g['sensor']})
         features.append({'type': 'Feature', 'geometry': {'type': 'LineString', 'coordinates': xy.tolist()},
                          'properties': {'Name': '%s, %d–%d' % (who[animal], season, season + 1), 'Animal': animal,
