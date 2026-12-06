@@ -1,0 +1,31 @@
+{
+  "_about": "How prep_lines.py reads the east Australian humpback whales (Movebank, Andrews-Goff et al. 2023) and their four tagging areas. Each whale's kind is its tagging group, from the data. Everything not here comes from this prep set's prep_defaults.json.",
+  "Lines File": "humpbacks_2008_2011.csv",
+  "Points File": "tagging_areas.geojson",
+  "Line Fields": {
+    "label": "label",
+    "wkt": "wkt",
+    "size": "size",
+    "length": "",
+    "time": "time",
+    "kind": "kind",
+    "dashed": "dashed",
+    "notes": "notes",
+    "source": [
+      "source"
+    ]
+  },
+  "Point Fields": {
+    "label": "name",
+    "longitude": "longitude",
+    "latitude": "latitude",
+    "country_code": "ISO3",
+    "country": "country",
+    "exact": ""
+  },
+  "Line Noun": [
+    "whale",
+    "whales"
+  ],
+  "Dashed Detail": ""
+}

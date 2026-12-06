@@ -8,6 +8,7 @@
     "size": "size",
     "length": "",
     "time": "time",
+    "kind": "",
     "dashed": "dashed",
     "notes": "",
     "source": [

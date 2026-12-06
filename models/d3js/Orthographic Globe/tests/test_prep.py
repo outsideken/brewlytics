@@ -71,6 +71,19 @@ def test_parts_are_joined_and_points_linked():
     assert unplaced == []
 
 
+def test_a_kind_field_wins_and_the_corridors_fill_blanks():
+    table = lines(('A', 'LINESTRING (-74 40.7, -9.1 38.7)', '', '', '', ''),
+                  ('A', 'LINESTRING (-9.1 38.7, 0 50)', '', '', '', ''),
+                  ('B', 'LINESTRING (-74 40.7, -60 30)', '', '', '', ''),
+                  ('C', 'LINESTRING (-9.1 38.7, -20 30)', '', '', '', ''))
+    table['group'] = ['', 'Group 1', '', 'Group 2']               # A's first part has none: its second gives it
+    fields = {**config()['Line Fields'], 'kind': 'group'}
+    out, _, _ = prep_lines.prep(table, points(LISBON, NEW_YORK), config(**{'Line Fields': fields}))
+    assert dict(zip(out['label'], out['kind'])) == {'A': 'Group 1', 'B': 'Americas', 'C': 'Group 2'}
+    unmapped, _, _ = prep_lines.prep(table, points(LISBON, NEW_YORK), config())
+    assert dict(zip(unmapped['label'], unmapped['kind'])) == {'A': 'Transatlantic', 'B': 'Americas', 'C': 'Europe'}
+
+
 def test_fallback_distance_only_when_nothing_is_near():
     table = lines(('Short', 'LINESTRING (-9.13 38.7, -20 30)', '', '', '', ''))    # stops ~2.6 km short of Lisbon
     near, _, _ = prep_lines.prep(table, points(LISBON), config())

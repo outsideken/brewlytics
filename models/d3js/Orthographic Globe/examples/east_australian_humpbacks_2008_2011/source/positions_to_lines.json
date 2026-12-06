@@ -1,0 +1,11 @@
+{
+  "_about": "How positions_to_lines.py reads the humpbacks' modelled positions: one line per whale, one position a day, dashed when tracked under 30 days.",
+  "Position Fields": {"track": "individual-local-identifier", "time": "timestamp",
+                      "longitude": "location-long", "latitude": "location-lat"},
+  "One Position A Day": true,
+  "Year Start Month": 0,
+  "Min Km": 0,
+  "Dashed Under Days": 30,
+  "Coordinate Decimals": 3,
+  "Source": "https://doi.org/10.5441/001/1.294"
+}

@@ -127,7 +127,8 @@ The header and the download both carry them.
 source (GeoJSON or CSV) into the two tables, from a JSON config. It joins
 a line's parts, links each point to the lines that pass within `Near Km`,
 gives each point a region from its country's ISO 3166-1 alpha-3 code and
-each line a kind from the regions it meets, and writes `lines.csv` and
+each line a kind (from a `kind` field when the data have one, else from
+the regions it meets), and writes `lines.csv` and
 `points.csv` in the globe's own column names. Points need a country code;
 the country name beside it is only for display.
 
@@ -169,6 +170,28 @@ points]`, in the order the globe's `Table Roles` expects, and
 no region, and the config used. The same file runs locally from the
 command line.
 
+## Tracks from positions
+
+When the data are positions (an animal, a vessel or a vehicle at a time
+and place), [`positions_to_lines.py`](positions_to_lines.py) turns them
+into lines first: one per track, or one per track per year (a year can
+start in any month, e.g. July–June). It can keep only some rows (one
+sensor, or a model's positions), thin each track to one position a day,
+drop short lines and dash those tracked for only a few days. It measures
+each line's great-circle km and writes the globe's own column names, so
+its table can go straight to the globe, or into a prep set as a CSV of
+lines. A day that crosses the 180° meridian keeps its place there, and a
+line that crosses it is drawn the short way round.
+
+```bash
+python positions_to_lines.py positions.csv.gz config.json lines.csv
+```
+
+**In brew**, paste it into a Python Script functional, wire the positions
+table as its table and the config as one JSON string in its list.
+`outputs.table` is the lines; `outputs.string` is Line Stats, with the
+config used.
+
 ## Run it locally
 
 ```bash
@@ -188,6 +211,7 @@ unchanged. It wires `lines.csv`, then `points.csv` if it exists.
 | [submarine_cables_2018](examples/submarine_cables_2018/) | 265 submarine internet cables and 701 landing stations from Greg's Cable Map, as of April 2018; the station layer is heavily corrected, with every change logged |
 | [tropical_cyclones_2025](examples/tropical_cyclones_2025/) | 114 tropical cyclones of the 2025 season worldwide from IBTrACS, with the 439 towns within 100 km of a track; the same scripts, unchanged, with its own prep set and regions |
 | [white_storks_1991_2017](examples/white_storks_1991_2017/) | 142 migration years of 88 wild white storks from the Max Planck Institute's satellite tracking (Movebank), coloured by flyway into Africa, with the six bottlenecks they cross |
+| [east_australian_humpbacks_2008_2011](examples/east_australian_humpbacks_2008_2011/) | 47 humpback whales satellite-tagged off eastern Australia and in East Antarctica (Movebank), one line each from `positions_to_lines.py`, coloured by tagging group from a `kind` field; one track crosses 180° |
 
 ## Not yet
 
