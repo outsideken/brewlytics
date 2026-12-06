@@ -8,6 +8,7 @@
     "size": "PeakWindKt",
     "length": "LengthKm",
     "time": "",
+    "kind": "",
     "dashed": "BelowHurricane",
     "notes": "Notes",
     "source": [

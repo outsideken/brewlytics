@@ -15,6 +15,9 @@ from conftest import HERE, page_data
 EXAMPLES = HERE / 'examples'
 
 EXPECTED = {
+    'east_australian_humpbacks_2008_2011': dict(rows=47, lines=47, parts=47, dashed=24, first='2008', last='2010',
+                                                size_range=[40.0, 7490.0], largest='Humpback 88741', points=4,
+                                                icod='2011-07-27', note_has='2008–2010'),
     'submarine_cables_2018': dict(rows=265, lines=265, parts=1148, dashed=28, first='1989', last='2018',
                                   size_range=[0.56, 80000.0], largest='PCCS', points=701,
                                   icod='2018-04-28', note_has='2018'),
@@ -184,11 +187,39 @@ def test_storks():
     assert len(south_africa) == 14 and set(south_africa['kind']) == {'Neither'}    # they never cross the Mediterranean
 
 
+def test_whale_layers_rebuild_from_the_snapshots(tmp_path, monkeypatch):
+    build = example_script('east_australian_humpbacks_2008_2011/source/build_data.py')
+    monkeypatch.setattr(build, 'PREP_SET', tmp_path)
+    build.main()
+    for name in ['humpbacks_2008_2011.csv', 'tagging_areas.geojson']:
+        assert (tmp_path / name).read_text(encoding='utf-8') == \
+            (EXAMPLES / 'east_australian_humpbacks_2008_2011' / 'movebank_humpbacks_2008_2011_prep' / name).read_text(
+                encoding='utf-8'), 'rerun: python source/build_data.py'
+
+
+def test_whales():
+    folder = EXAMPLES / 'east_australian_humpbacks_2008_2011'
+    table = pd.read_csv(folder / 'lines.csv', dtype=str, keep_default_na=False)
+    assert table['label'].is_unique
+    assert table['kind'].value_counts().to_dict() == {
+        'Eden 2008, migrating south': 15, 'East Antarctica 2010, feeding': 13,
+        'Evans Head 2009, migrating north': 13, 'Sunshine Coast 2010, migrating south': 6}
+    whale = table.set_index('label')
+    assert '-179.' in whale.loc['Humpback 88718', 'wkt'] and '179.' in whale.loc['Humpback 88718', 'wkt']  # crosses 180°
+    assert whale.loc['Humpback 88718', 'size'] == '4748'
+    assert not {'Humpback 53359', 'Humpback 88752', 'Humpback 96404'} & set(table['label'])   # no track over 2+ days
+    points = pd.read_csv(folder / 'points.csv', dtype=str, keep_default_na=False)
+    assert set(points['size']) == {'0'} and list(points['label'].str.extract(r': (\d+) whales')[0].astype(int)) == \
+        [14, 15, 14, 7]                                                   # landmarks, linked to no whale
+
+
 EXAMPLE_WORDS = re.compile(r'cable|submarine|greg|landing|gbps|telegeography|arcgis'
-                           r'|storm|cyclone|hurricane|typhoon|ibtracs|stork|movebank|ciconia|flyway', re.IGNORECASE)
+                           r'|storm|cyclone|hurricane|typhoon|ibtracs|stork|movebank|ciconia|flyway'
+                           r'|whale|humpback|megaptera|antarctic|tagging', re.IGNORECASE)
 
 
-@pytest.mark.parametrize('name', ['d3_orthographic_globe.py', 'run_local.py', 'prep_lines.py', 'prep_defaults.json',
+@pytest.mark.parametrize('name', ['d3_orthographic_globe.py', 'run_local.py', 'prep_lines.py', 'positions_to_lines.py',
+                                  'prep_defaults.json',
                                   'template/lines.csv', 'template/points.csv', 'template/params.json'])
 def test_reusable_files_are_dataset_agnostic(name):
     hits = sorted({m.group(0).lower() for m in EXAMPLE_WORDS.finditer((HERE / name).read_text())})

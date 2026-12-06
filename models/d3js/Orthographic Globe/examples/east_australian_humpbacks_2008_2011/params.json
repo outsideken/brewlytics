@@ -1,0 +1,34 @@
+{
+  "Map Title": "East Australian Humpback Whales, 2008–2011: {n} whales\nWidth shows the distance travelled; colour, where and when each whale was tagged",
+  "Page Title": "East Australian Humpback Whales 2008–2011",
+  "Map Filename": "Humpback_Whales_2008_2011.html",
+  "ICOD": "2011-07-27",
+  "Note": "Humpback whales of breeding stock E1, satellite-tagged in four groups off eastern Australia and in East Antarctica, 2008–2010, published on Movebank in 2023. One line per whale, from one daily position of the authors' state-space model track; 47 of the 50 tagged whales have a track over more than one day.",
+  "Data Sources": {
+    "Andrews-Goff et al. 2023, Australia's east coast humpback whales, Movebank Data Repository (CC0)": "https://doi.org/10.5441/001/1.294",
+    "Andrews-Goff et al. 2023, Biodiversity Data Journal (CC BY 4.0)": "https://doi.org/10.3897/BDJ.11.e114729"
+  },
+  "Table Roles": [
+    "lines",
+    "points"
+  ],
+  "Width Label": "Distance travelled",
+  "Width Unit": "km",
+  "Width Scale": "linear",
+  "Kind Label": "Tagged",
+  "Kind Colours": {
+    "Eden 2008, migrating south": "#1b9e77",
+    "Evans Head 2009, migrating north": "#d95f02",
+    "East Antarctica 2010, feeding": "#7570b3",
+    "Sunshine Coast 2010, migrating south": "#e7298a"
+  },
+  "Dashed Label": "Tracked under 30 days",
+  "Lines Label": "Whales",
+  "Points Label": "Tagging areas",
+  "Line Noun": [
+    "whale",
+    "whales"
+  ],
+  "Center Longitude": 160,
+  "Center Latitude": -45
+}

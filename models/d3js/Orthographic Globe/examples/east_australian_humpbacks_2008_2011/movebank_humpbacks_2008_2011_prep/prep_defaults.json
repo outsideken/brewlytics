@@ -1,0 +1,48 @@
+{
+  "_about": "This prep set's rules: the tagging areas are landmarks, linked to no whale (Near Km 0): a whale's first daily position can be 200 km from where it was tagged, so distance can't tell the whales tagged at a place from those passing it. Kinds come from the data, so there are no corridors. Everything else is the workflow's default.",
+  "Lines File": "",
+  "Points File": "",
+  "Line Fields": {
+    "label": "label",
+    "wkt": "wkt",
+    "size": "size",
+    "length": "",
+    "time": "time",
+    "kind": "",
+    "dashed": "dashed",
+    "notes": "",
+    "source": [
+      "source"
+    ]
+  },
+  "Line Flags": {},
+  "Point Fields": {
+    "label": "label",
+    "longitude": "longitude",
+    "latitude": "latitude",
+    "country_code": "country_code",
+    "country": "country",
+    "exact": ""
+  },
+  "Line Noun": [
+    "line",
+    "lines"
+  ],
+  "Length Unit": "km",
+  "Dashed Detail": "planned",
+  "Inexact Detail": "location approximate",
+  "Coordinate Decimals": 3,
+  "Near Km": 0.0,
+  "Fallback Km": 0.0,
+  "Regions": {
+    "Australia": [
+      "AUS"
+    ],
+    "Antarctica": [
+      "ATA"
+    ]
+  },
+  "Region Rules": [],
+  "Corridors": [],
+  "No Corridor": "Unknown"
+}

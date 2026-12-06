@@ -15,8 +15,9 @@ What it does:
 * **gives each point a region** from its country's ISO 3166-1 alpha-3
   code (``Region Rules``, then ``Regions``). A point with no region takes
   that of the nearest point that has one;
-* **gives each line a kind** (``Corridors``): the first rule that fits the
-  set of regions its points are in;
+* **gives each line a kind**: its ``kind`` field when one is mapped and
+  set, else the first ``Corridors`` rule that fits the set of regions its
+  points are in;
 * **writes** ``lines.csv`` and ``points.csv`` in the Orthographic Globe's own
   column names, so the globe needs no Schema for them.
 
@@ -31,8 +32,10 @@ Lines File, Points File : str
     and latitude columns.
 Line Fields : dict
     Source field for each of ``label``, ``wkt``, ``size``, ``length``,
-    ``time``, ``dashed``, ``notes``, and ``source`` (a list: the first
-    absolute http(s) URL wins). Blank means none.
+    ``time``, ``kind``, ``dashed``, ``notes``, and ``source`` (a list: the
+    first absolute http(s) URL wins). Blank means none. A line's ``kind``
+    is the first part's that is set; a line with none takes its kind from
+    the Corridors.
 Line Flags : dict
     ``{"field": "text"}``: the text joins a line's detail when the field
     is set on any part.
@@ -254,8 +257,9 @@ def join_lines(table, config):
     Returns
     -------
     pandas.DataFrame
-        ``label``, ``geometry``, ``size``, ``length``, ``time``,
-        ``dashed`` (bool), ``flags`` (texts), ``notes``, ``source``.
+        ``label``, ``geometry``, ``size``, ``length``, ``time``, ``kind``
+        ('' when unset), ``dashed`` (bool), ``flags`` (texts), ``notes``,
+        ``source``.
     """
     f = config['Line Fields']
     by_label = defaultdict(list)
@@ -272,6 +276,7 @@ def join_lines(table, config):
             'size': max(sizes) if sizes else None,
             'length': max(lengths) if lengths else None,
             'time': min(times) if times else '',
+            'kind': next((k for k in (text(field(r, f['kind'])) for r in rows) if k), ''),
             'dashed': bool(f['dashed']) and all(truthy(field(r, f['dashed'])) for r in rows),
             'flags': [t for name, t in config['Line Flags'].items() if any(truthy(r.get(name)) for r in rows)],
             'notes': list(dict.fromkeys(text(field(r, f['notes'])) for r in rows if text(field(r, f['notes'])))),
@@ -397,8 +402,8 @@ def prep(lines_table, points_table, config):
     points['region'] = fill_regions(raw, xy)
 
     met = [meets(g, xy, config['Near Km'], config['Fallback Km']) for g in lines['geometry']]
-    lines['kind'] = [corridor(set(points['region'].iloc[ix]) - {''}, config['Corridors'], config['No Corridor'])
-                     for ix in met]
+    lines['kind'] = [k or corridor(set(points['region'].iloc[ix]) - {''}, config['Corridors'], config['No Corridor'])
+                     for k, ix in zip(lines['kind'], met)]
     name = dict(zip(points['country_code'], points['country']))                 # one name per code
     lines['countries'] = ['; '.join(sorted({name[c] or c for c in points['country_code'].iloc[ix] if c})) for ix in met]
     labels = [[] for _ in range(len(points))]
