@@ -430,10 +430,11 @@ def test_page_prints_times_at_their_precision(template_lines, run):
 def test_width_key_stays_within_the_sizes(template_lines, run):
     _, _, page = run(template_lines)
     js = re.search(r'(function widthTicks\(.*?\n}\n)', page, re.DOTALL).group(1)
-    probe = js + 'console.log(JSON.stringify([[25, 165, false], [0.56, 80000, true], [100, 110, false], [5, 5, true]]' \
+    probe = js + 'console.log(JSON.stringify([[25, 165, false], [0.56, 80000, true], [100, 110, false], [5, 5, true],' \
+                 '[1005, 27408, false], [0, 0.3, false]]' \
                  '.map(([lo, hi, log]) => widthTicks(lo, hi, log))));'
     got = json.loads(subprocess.run(['node', '-e', probe], capture_output=True, text=True, check=True).stdout)
-    assert got == [[40, 80, 165], [0.6, 200, 80000], [30, 60, 100], [5]]
+    assert got == [[50, 100, 150], [0.6, 200, 80000], [50, 100], [5], [10000, 20000], [0.1, 0.2, 0.3]]
 
 
 def test_docstring_names_every_parameter_the_script_reads():

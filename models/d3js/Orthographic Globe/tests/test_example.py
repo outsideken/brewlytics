@@ -3,6 +3,7 @@
 import importlib.util
 import json
 import re
+from pathlib import Path
 
 import pandas as pd
 import pytest
@@ -20,6 +21,9 @@ EXPECTED = {
     'tropical_cyclones_2025': dict(rows=114, lines=114, parts=114, dashed=50, first='', last='',
                                    size_range=[25.0, 165.0], largest='Melissa', points=439,
                                    icod='2026-12-03', note_has='2025'),
+    'white_storks_1991_2017': dict(rows=142, lines=142, parts=142, dashed=77, first='1993', last='2015',
+                                   size_range=[1005.0, 27408.0], largest='Prinzesschen, 2004–2005', points=6,
+                                   icod='2017-01-21', note_has='1991–2017'),
 }
 
 
@@ -98,23 +102,23 @@ def test_busiest_landing_stations():
     assert stations.groupby('country_code')['country'].nunique().max() == 1   # one name per code
 
 
-def corrections_script():
-    spec = importlib.util.spec_from_file_location(
-        'apply_corrections', EXAMPLES / 'submarine_cables_2018' / 'apply_corrections.py')
+def example_script(path):
+    """A script in an example folder, as a module: ``path`` is relative to ``examples/``."""
+    spec = importlib.util.spec_from_file_location(Path(path).stem, EXAMPLES / path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
 
 
 def test_the_station_layer_is_the_published_one_plus_the_log():
-    fix = corrections_script()
+    fix = example_script('submarine_cables_2018/apply_corrections.py')
     published, log, corrected = fix.EXAMPLE
     rebuilt = fix.apply_corrections(json.loads(published.read_text(encoding='utf-8')), fix.read_log(log))
     assert rebuilt == json.loads(corrected.read_text(encoding='utf-8')), 'rerun: python apply_corrections.py'
 
 
 def test_a_log_that_no_longer_fits_fails():
-    fix = corrections_script()
+    fix = example_script('submarine_cables_2018/apply_corrections.py')
     layer = {'features': [{'properties': {'FID': 1, 'Country': 'UK'}}]}
     with pytest.raises(ValueError, match='was'):
         fix.apply_corrections(layer, [{'FID': '1', 'field': 'Country', 'was': 'USA', 'now': 'United States'}])
@@ -134,16 +138,8 @@ def test_cable_corridors():
     assert corridor['Vanuatu-Fiji Interchange Cable Network'] == 'Asia\u2013Pacific'   # within 5 km of Suva
 
 
-def storms_script():
-    spec = importlib.util.spec_from_file_location(
-        'build_data', EXAMPLES / 'tropical_cyclones_2025' / 'source' / 'build_data.py')
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
 def test_storm_layers_rebuild_from_the_snapshots(tmp_path, monkeypatch):
-    build = storms_script()
+    build = example_script('tropical_cyclones_2025/source/build_data.py')
     monkeypatch.setattr(build, 'PREP_SET', tmp_path)
     build.main()
     for name in ['ibtracs_tracks_2025.geojson', 'ne_places.geojson']:
@@ -165,8 +161,31 @@ def test_storms():
     assert (table['size'] == '').sum() == 13                                  # no 1-minute wind given
 
 
+def test_stork_layers_rebuild_from_the_snapshots(tmp_path, monkeypatch):
+    build = example_script('white_storks_1991_2017/source/build_data.py')
+    monkeypatch.setattr(build, 'PREP_SET', tmp_path)
+    build.main()
+    for name in ['storks_1991_2017.geojson', 'bottlenecks.geojson']:
+        assert (tmp_path / name).read_text(encoding='utf-8') == \
+            (EXAMPLES / 'white_storks_1991_2017' / 'movebank_storks_1991_2017_prep' / name).read_text(encoding='utf-8'), \
+            'rerun: python source/build_data.py'
+
+
+def test_storks():
+    table = pd.read_csv(EXAMPLES / 'white_storks_1991_2017' / 'lines.csv', dtype=str, keep_default_na=False)
+    assert table['label'].is_unique
+    assert table['kind'].value_counts().to_dict() == {
+        'East, by the Bosporus and the Levant': 86, 'Neither': 48, 'West, by Gibraltar': 8}
+    year = table.set_index('label')
+    assert (table['label'].str.startswith('Prinzesschen, ')).sum() == 9             # the stork tracked for a decade
+    assert year.loc['Max, 1999–2000', 'kind'] == 'West, by Gibraltar'               # tagged in Switzerland
+    assert not table['detail'].str.contains('hormone|translocat|M_ckern|\\?\\?', regex=True).any()
+    south_africa = table[table['detail'].str.contains('in South Africa')]
+    assert len(south_africa) == 14 and set(south_africa['kind']) == {'Neither'}    # they never cross the Mediterranean
+
+
 EXAMPLE_WORDS = re.compile(r'cable|submarine|greg|landing|gbps|telegeography|arcgis'
-                           r'|storm|cyclone|hurricane|typhoon|ibtracs', re.IGNORECASE)
+                           r'|storm|cyclone|hurricane|typhoon|ibtracs|stork|movebank|ciconia|flyway', re.IGNORECASE)
 
 
 @pytest.mark.parametrize('name', ['d3_orthographic_globe.py', 'run_local.py', 'prep_lines.py', 'prep_defaults.json',

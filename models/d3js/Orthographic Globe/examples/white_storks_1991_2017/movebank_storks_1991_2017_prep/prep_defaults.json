@@ -1,0 +1,69 @@
+{
+  "_about": "This prep set's rules: storks are linked to the bottlenecks within 100 km of a daily position, and each stork-year's flyway is the side of the Mediterranean it crossed on. Everything else is the workflow's default.",
+  "Lines File": "",
+  "Points File": "",
+  "Line Fields": {
+    "label": "label",
+    "wkt": "wkt",
+    "size": "size",
+    "length": "",
+    "time": "time",
+    "dashed": "dashed",
+    "notes": "",
+    "source": [
+      "source"
+    ]
+  },
+  "Line Flags": {},
+  "Point Fields": {
+    "label": "label",
+    "longitude": "longitude",
+    "latitude": "latitude",
+    "country_code": "country_code",
+    "country": "country",
+    "exact": ""
+  },
+  "Line Noun": [
+    "line",
+    "lines"
+  ],
+  "Length Unit": "km",
+  "Dashed Detail": "planned",
+  "Inexact Detail": "location approximate",
+  "Coordinate Decimals": 3,
+  "Near Km": 100.0,
+  "Fallback Km": 100.0,
+  "Regions": {
+    "West": [
+      "ESP"
+    ],
+    "East": [
+      "TUR",
+      "ISR",
+      "EGY"
+    ]
+  },
+  "Region Rules": [],
+  "Corridors": [
+    {
+      "name": "Both",
+      "all": [
+        "West",
+        "East"
+      ]
+    },
+    {
+      "name": "West, by Gibraltar",
+      "any": [
+        "West"
+      ]
+    },
+    {
+      "name": "East, by the Bosporus and the Levant",
+      "any": [
+        "East"
+      ]
+    }
+  ],
+  "No Corridor": "Neither"
+}

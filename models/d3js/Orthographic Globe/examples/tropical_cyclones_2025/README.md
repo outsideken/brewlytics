@@ -128,5 +128,6 @@ The second dataset found two bugs in the globe, both now fixed and tested:
   `[hidden] { display: none !important; }`.
 * **The width key went past the data.** It rounded its values to one
   significant figure, so a largest storm of 165 kt showed as 200 kt. The
-  cables example's log scale had hidden this. The key now stops at the
-  largest size: 40, 80 and 165 kt.
+  cables example's log scale had hidden this. The key now stays within
+  the data. Since the stork example, a linear key steps evenly: 50, 100
+  and 150 kt.
