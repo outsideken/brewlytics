@@ -10,12 +10,14 @@
   --bg: #fcfcfb; --ink: #1f1f1e; --ink-2: #55554f; --ink-3: #6e6e68;
   --rule: #e4e4df; --card: #ffffff; --accent: #137d5e;
   --g-0: #1b9e77; --g-1: #d95f02; --g-2: #7570b3; --g-3: #e7298a; --edge: #c4c4bd;
+  --q-0: #a50f15; --q-1: #ef3b2c; --q-2: #fc9272;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #1a1a19; --ink: #ecece8; --ink-2: #b4b4ad; --ink-3: #9a9a93;
     --rule: #33332f; --card: #222220; --accent: #4fc39f; --edge: #4a4a45;
+    --q-0: #ef3b2c; --q-1: #fc9272; --q-2: #fee0d2;
     color-scheme: dark;
   }
 }
@@ -36,6 +38,7 @@ h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color
 .card h3 { font-size: 1.15rem; margin: 0 0 2px; }
 .card .meta { color: var(--ink-3); font-size: 0.9rem; margin: 0 0 8px; }
 .card p { margin: 0 0 14px; color: var(--ink-2); }
+.card + .card { margin-top: 16px; }
 .links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
 .button {
   display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
@@ -89,6 +92,34 @@ footer a { color: var(--ink-2); }
         <a class="button" href="network-graph/the-simpsons.html">Open the graph</a>
         <a href="https://github.com/outsideken/brewlytics/tree/main/models/d3js/Force-Directed%20Network%20Graph">Read the lesson</a>
         <a href="https://github.com/outsideken/brewlytics/tree/main/models/d3js/Force-Directed%20Network%20Graph/examples">All five datasets</a>
+      </div>
+    </div>
+  </article>
+  <article class="card">
+    <svg viewBox="0 0 132 100" role="img" aria-label="Earthquakes as circles sized by magnitude along a plate boundary">
+      <path d="M8 22 C 40 30, 52 58, 70 66 S 108 70, 124 88" fill="none" stroke="var(--edge)" stroke-width="1.5"/>
+      <circle cx="30" cy="30" r="5" fill="var(--q-0)" fill-opacity="0.85"/>
+      <circle cx="47" cy="45" r="8" fill="var(--q-0)" fill-opacity="0.85"/>
+      <circle cx="62" cy="60" r="4" fill="var(--q-1)" fill-opacity="0.85"/>
+      <circle cx="82" cy="66" r="13" fill="var(--q-0)" fill-opacity="0.85"/>
+      <circle cx="82" cy="66" r="16" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+      <circle cx="104" cy="74" r="5" fill="var(--q-2)" fill-opacity="0.9"/>
+      <circle cx="117" cy="84" r="4" fill="var(--q-1)" fill-opacity="0.85"/>
+      <circle cx="18" cy="24" r="3" fill="var(--q-1)" fill-opacity="0.85"/>
+    </svg>
+    <div>
+      <h3>d3.js Bubble Map</h3>
+      <p class="meta">Example: USGS earthquakes · 480 of magnitude 4.5+ in the 30 days to 2 Dec 2026 · 1,609 volcanoes · plate boundaries</p>
+      <p>
+        A table of located points becomes a d3 bubble map: circle area shows magnitude, colour shows depth, and
+        the 13 of magnitude 6.0+ are ringed. Zoom in and the coastline sharpens; spin the map round, drag across
+        the time bar to show one window of time, and click a quake for its details. A dated snapshot: the feed was
+        read on 2 December 2026.
+      </p>
+      <div class="links">
+        <a class="button" href="bubble-map/usgs-earthquakes.html">Open the map</a>
+        <a href="https://github.com/outsideken/brewlytics/tree/main/models/d3js/Bubble%20Map">Read the lesson</a>
+        <a href="https://github.com/outsideken/brewlytics/tree/main/models/d3js/Bubble%20Map/examples/usgs_earthquakes">How the example was built</a>
       </div>
     </div>
   </article>
