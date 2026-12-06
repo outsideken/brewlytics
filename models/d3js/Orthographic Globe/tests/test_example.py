@@ -207,6 +207,8 @@ def test_whales():
     whale = table.set_index('label')
     assert '-179.' in whale.loc['Humpback 88718', 'wkt'] and '179.' in whale.loc['Humpback 88718', 'wkt']  # crosses 180°
     assert whale.loc['Humpback 88718', 'size'] == '4748'
+    assert whale.loc['Humpback 96403', 'wkt'].endswith('179.808 -69.218))')   # crosses within its last day:
+    assert '-179.' not in whale.loc['Humpback 96403', 'wkt']                    # the median stays east of 180°
     assert not {'Humpback 53359', 'Humpback 88752', 'Humpback 96404'} & set(table['label'])   # no track over 2+ days
     points = pd.read_csv(folder / 'points.csv', dtype=str, keep_default_na=False)
     assert set(points['size']) == {'0'} and list(points['label'].str.extract(r': (\d+) whales')[0].astype(int)) == \

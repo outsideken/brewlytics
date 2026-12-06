@@ -18,8 +18,11 @@ tagged there.
 Whales tagged migrating south, off Eden and off the Sunshine Coast, head
 south, and 11 of the 21 reach south of 60°S. Whales tagged migrating
 north, off Evans Head, go up the Queensland coast to about 16°S, off
-Cooktown. One whale, Humpback 88718, crosses the
-180° meridian at about 65°S.
+Cooktown. Two whales' modelled tracks cross the 180° meridian, and one
+of them is drawn: Humpback 88718 crosses between one day's position and
+the next, at about 65°S. Humpback 96403 crosses within its last day, at
+about 69°S, but most of that day's positions are still east of 180°, so
+its line ends at 179.8°E.
 
 ## What the page shows
 
@@ -129,6 +132,10 @@ comes from the data.
   within a day. They are a guide, not a measure.
 * **Tracks end when tags stop.** A short line is a short tag life, not a
   short journey; most tags lasted weeks, not a full migration.
+* **A gap in a track is drawn straight.** Days with no position are
+  joined by a great circle. Humpback 98100 has no position from 1 December
+  2010 to 1 July 2011, 212 days, and that one segment is 1,532 km of its
+  6,826 km.
 * **The calf, Humpback 98109,** was tagged in East Antarctica on 21
   February 2010, but its modelled track covers only 16 to 27 April 2010.
 
@@ -142,7 +149,9 @@ workflow, not in this example:
 * a `kind` field in the prep, for groups that the data name but places
   can't tell apart.
 
-It also brought the first track across the 180° meridian. A daily median
+It also brought the first tracks across the 180° meridian. A daily median
 there would average 179.9° and -179.9° to 0°, so `positions_to_lines.py`
-takes a day's longitudes round its first. The globe draws the crossing
-the short way round, because d3 joins positions by great circles.
+takes a day's longitudes round its first. The median can still fall on
+one side, as Humpback 96403's last day does. The globe draws a crossing
+between days the short way round, because d3 joins positions by great
+circles.
