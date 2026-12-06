@@ -168,6 +168,8 @@ from brewlytics import *
 ##              display rule had overridden the hidden attribute
 ## 2026-12-06 - The width key's values stay within the sizes: rounding had
 ##              shown 200 kt for a largest line of 165
+## 2026-12-06 - A linear width key steps evenly (10,000, 20,000 km), not
+##              7,000, 10,000 and the largest
 ##
 ################################################################################
 ################################################################################
@@ -981,11 +983,14 @@ const [sMin, sMax] = sizes.length ? d3.extent(sizes) : [1, 1];
 const widthScale = opt.widthScale === "log"
   ? d3.scaleLog().domain([sMin, sMax === sMin ? sMin * 10 : sMax]).range([W_MIN, W_MAX]).clamp(true)
   : d3.scaleLinear().domain([0, sMax || 1]).range([W_MIN, W_MAX]).clamp(true);
-// the width key's values, rounded to one significant figure but never past the data:
-// a linear key starts at 0 like its scale, so only the top is held to the largest size
+// the width key's values, never past the data. Log: the ends and the middle, to one significant
+// figure. Linear (from 0, like its scale): up to three even round steps, as d3.ticks picks them
 function widthTicks(lo, hi, log) {
-  const vs = log ? [lo, Math.sqrt(lo * hi), hi] : [hi / 4, hi / 2, hi];
-  return [...new Set(vs.map((v) => Math.min(hi, Math.max(log ? lo : 0, +v.toPrecision(1)))))];
+  if (log) return [...new Set([lo, Math.sqrt(lo * hi), hi].map((v) => Math.min(hi, Math.max(lo, +v.toPrecision(1)))))];
+  if (!(hi > 0)) return [hi];
+  const raw = hi / 3, p = 10 ** Math.floor(Math.log10(raw)), err = raw / p;
+  const step = p * (err >= Math.sqrt(50) ? 10 : err >= Math.sqrt(10) ? 5 : err >= Math.sqrt(2) ? 2 : 1);
+  return Array.from({ length: Math.floor(hi / step + 1e-9) }, (_, i) => +((i + 1) * step).toPrecision(12));
 }
 // a line with no size, when others have one, is drawn at mid width and faint: unknown, not small
 const W_NOSIZE = (W_MIN + W_MAX) / 2;

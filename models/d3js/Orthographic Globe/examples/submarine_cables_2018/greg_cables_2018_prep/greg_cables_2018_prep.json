@@ -9,5 +9,5 @@
   "Point Fields": {"label": "Name", "longitude": "longitude", "latitude": "latitude", "country_code": "ISO3",
                    "country": "Country", "exact": "ExactLocat"},
   "Line Noun": ["cable", "cables"],
-  "Dashed Detail": "not yet live in 2018"
+  "Dashed Detail": ""
 }

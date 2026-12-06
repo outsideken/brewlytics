@@ -95,8 +95,10 @@ defaults in [`prep_defaults.json`](../../prep_defaults.json);
   FEA counts as Europe–Asia although the snapshot's route includes a leg to
   New York. The planned BRICS Cable (Brazil, South Africa, India, China)
   counts as Africa. `countries` lists the countries each cable lands in;
-* **writes the popup's `detail`:** length, "not yet live in 2018", "includes
-  an overland route", and the snapshot's notes.
+* **writes the popup's `detail`:** length, "includes an overland route",
+  and the snapshot's notes. "Not yet live in 2018" is the globe's
+  `Dashed Label`, which the popup already shows, so `Dashed Detail` is
+  blank.
 
 Capacities are design capacities as the snapshot recorded them, not what
 was lit in 2018.

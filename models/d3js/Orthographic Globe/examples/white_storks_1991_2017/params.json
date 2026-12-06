@@ -1,0 +1,34 @@
+{
+  "Map Title": "White Stork Migration, 1991–2017: {n} stork-years\nWidth shows the distance flown; colour, the flyway into Africa",
+  "Page Title": "White Stork Migration 1991–2017",
+  "Map Filename": "White_Storks_1991_2017.html",
+  "ICOD": "2017-01-21",
+  "Note": "Wild storks of the Max Planck Institute's long-term satellite tracking, 1991–2017, published on Movebank in 2022; birds with hormone treatments, care-centre rearing or a translocation are left out. One line per stork per migration year (July–June), from one daily position; a year counts when the stork flew 1,000 km or more. The flyway is the bottleneck passed within 100 km; part years often reach neither.",
+  "Data Sources": {
+    "Berthold et al. 2022, MPIAB Argos white stork tracking (1991-2017), Movebank Data Repository (CC0)": "https://doi.org/10.5441/001/1.k29d81dh",
+    "Bottleneck coordinates: Wikipedia": "https://en.wikipedia.org/wiki/Bosporus"
+  },
+  "Table Roles": [
+    "lines",
+    "points"
+  ],
+  "Width Label": "Distance flown",
+  "Width Unit": "km",
+  "Width Scale": "linear",
+  "Kind Label": "Flyway",
+  "Kind Colours": {
+    "East, by the Bosporus and the Levant": "#d95f02",
+    "West, by Gibraltar": "#1b9e77",
+    "Both": "#7570b3",
+    "Neither": "#666666"
+  },
+  "Dashed Label": "Tracked under half the year",
+  "Lines Label": "Stork-years",
+  "Points Label": "Bottlenecks",
+  "Line Noun": [
+    "stork-year",
+    "stork-years"
+  ],
+  "Center Longitude": 20,
+  "Center Latitude": 25
+}
