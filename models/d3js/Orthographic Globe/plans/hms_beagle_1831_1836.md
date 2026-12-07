@@ -3,8 +3,9 @@
 Status: **planning**. Nothing is built yet. This document records what has
 been found and decided so far, and the open questions. Issue #44.
 
-Revision 2 (2026-12-07) takes in Cursor's planning review on PR #45. The
-changes are listed under [Revision 2](#revision-2-what-changed).
+Revision 3 (2026-12-07). Revision 2 took in Cursor's planning review on
+PR #45, and revision 3 takes in its re-review. The changes are listed at
+the end, under [Revisions](#revisions-what-changed).
 
 ## Why
 
@@ -98,8 +99,12 @@ where NNN is the page number plus 13 for the appendix's numbered pages.
 The handwritten logs are at The National Archives, Kew, and are out of
 scope: the ship's log, ADM 53/236; the captain's logs, ADM 51/3054 (4 July
 1831 to 31 December 1834) and ADM 51/3055 (1835 to 17 November 1836); and
-the master's log, ADM 52/4002. (The ADM 51 and 52 references are from
-Cursor's review and not yet checked by us.)
+the master's log, ADM 52/4002.
+* ADM 51/3054's catalogue description includes the Beagle from 4 July 1831
+  to 31 December 1834. The same piece also holds the 1830 log, so a
+  citation must give the date span.
+* The other references match the log indexes and Woram's bibliography.
+* All four stay marked unchecked until their catalogue pages are opened.
 
 ### For Darwin
 
@@ -155,11 +160,17 @@ approximate (±1–2%) until the build script reproduces them.
 ### Coverage
 
 The ship's journal runs from its first sea day, 27 December 1831, to 2
-October 1836. The itinerary starts on 28 December 1831 and omits 16
-November 1835, a day lost when the ship crossed the date line. Joining the
-two by civil date is therefore off by one at the start, and again after
-that November. The build must join on the itinerary's own dates, not by
-counting days.
+October 1836. The itinerary runs from 28 December 1831 (its day 1).
+
+**16 November 1835 is missing from both sources.**
+* The journal prints a row `16*` with no readings, and a footnote: "Called
+  this day Tuesday 17th Nov." That was the date-line adjustment at Tahiti,
+  between 15 and 17 November at Matavai Bay.
+* The itinerary leaves the date out too: "day not existing (dateline)".
+
+**The two sources are joined on the printed date.** Nothing shifts. 27
+December 1831 is a ship-only row, and 16 November 1835 is absent from both.
+Counting days instead of matching dates would slide every day after it.
 
 | what the ship's day has | days | share |
 |---|---|---|
@@ -183,10 +194,16 @@ A ditto mark (`..`) under a place name counts as that place. Positions are
 densest on the ocean legs: the Atlantic in 1832, the Pacific in late 1835,
 and the run home in 1836. The survey years are mostly place names.
 
-**Shore observations in the variation table.** Page 87 notes that from 12
-September 1835 the variations "hence to the Galapagos Islands" were
-observed on shore. Those rows are not the ship afloat. They need their own
-method code, or they would be drawn as the track.
+**The gap in the variation table, 1835.** Page 87 prints a note under
+the 25 March 1835 row and above 12 September: "Hence to the Galapagos
+Islands the variations were all observed on shore." It explains the gap
+between March and September. In those months the variations were taken on
+land, so no observations afloat were listed.
+
+**The rows after the note are afloat.** The table gives 4°42′ S 84°48′ W
+for 12 September and 2°58′ S 85°16′ W for 13 September. The journal's
+noons for those days are 5°05′ S 84°31′ W and 3°18′ S 85°49′ W, at sea
+about 400 km off Peru. **No row in the table is a shore observation.**
 
 ### Accuracy, checked against the page scans
 
@@ -244,15 +261,17 @@ scans):
   It should read 2 h 15 m. It is not a ship position. (Volume I of the
   *Narrative* has its own errata, for the first expedition.)
 
-**Open.**
-
-* **1835-03-25.** The journal gives 34°59′ S 78°03′ W. The run over those
-  days is 81°41′, 79°53′, **78°03′**, 76°15′, 73°54′, a smooth approach to
-  the coast. The variation table prints `35 11` / `71 45` on a 25th, under
-  a ditto mark below "March 1", just above the Galápagos note. The
-  latitudes agree and the longitudes do not. `71°45′` is the coastal
-  outlier. Until the row's month is settled on the scan, the journal's
-  value stands and the variation row is not used.
+**Settled: 1835-03-25.**
+* On page 87, the variation table's right-hand block reads 1835, Jan. 6,
+  Feb. 28, March 1 (`38 18` / `72 30`), then a ditto row for the 25th
+  (`35 11` / `71 45`). The month is March: Claude and Cursor both read it
+  on the scan.
+* The journal that day gives 34°59′ S 78°03′ W. Its run over those days is
+  81°41′, 79°53′, **78°03′**, 76°15′, 73°54′, a smooth approach to the
+  coast.
+* The latitudes agree and the longitudes do not. The variation table's
+  71°45′ is the coastal outlier. **It is logged and not used for the
+  track.**
 
 ## Method (proposed)
 
@@ -291,7 +310,6 @@ scans):
 7. **Method codes** for every position:
    * observed afloat (journal);
    * observed afloat (variation table);
-   * observed on shore (variation table, 1835);
    * port, from FitzRoy's table;
    * port, from a modern gazetteer;
    * Darwin, from the itinerary.
@@ -306,10 +324,16 @@ scans):
 * **Darwin's line is drawn only on his land days.** On sea days he is on
   the ship, and a second copy of the track would hide his departures from
   it. At anchor he is one point.
-* **Break the ship's line** at a port stay, and at any gap of more than a
-  few days. Draw an uncertain join dashed, using the template's existing
-  `dashed` flag. A great circle across a survey season would cross the land
-  and hide the back-and-forth.
+* **The line rule.** A solid segment joins only observations on
+  consecutive days. A port stay, a stretch of place names, or any longer
+  gap breaks the line.
+  * A dashed join, using the template's existing `dashed` flag, is only
+    for a short ocean gap: both ends are positions and the ship was
+    underway.
+  * The longest gap that may be dashed is set from the histogram of gaps,
+    once the table is keyed.
+  * A great circle drawn across a survey season would cross the land and
+    hide the back-and-forth.
 * **Pop-ups** give the date, the place and the method code, with a link to
   Darwin Online's diary for that day.
 * **A day slider** would be a new control: two markers, and the track
@@ -355,18 +379,18 @@ scans):
 | 2026-12-07 | Darwin's three states (underway, at anchor, on land) replace "most of the voyage on land". |
 | 2026-12-07 | One page, two layers. Darwin's line is drawn on his land days only. The day slider gets its own PR. |
 | 2026-12-07 | Old Weather's text is a cross-check only (it has no licence). |
+| 2026-12-07 | Join the ship and the itinerary on the printed date. 16 November 1835 is absent from both. |
+| 2026-12-07 | Solid line only between consecutive days. Ports, place names and longer gaps break it; dashed only for short ocean gaps. |
 | 2026-12-07 | The ship table is keyed from the public-domain scans (CC0). Darwin Online's transcription and Old Weather's text are cross-checks. The letter asks only for the itinerary's licence. |
 
 ## Open questions
 
-1. **1835-03-25.** Settle the variation row's month on the scan.
-2. **The variation table's 1835 shore rows.** Draw them as places, or leave
-   them out of the track?
-3. **Darwin's land days.** Map them from the itinerary's coordinates,
+1. **Darwin's land days.** Map them from the itinerary's coordinates,
    checked against the diary on Darwin Online.
-4. **Line breaks.** What gap, in days, breaks the ship's line?
-5. **The ADM 51 and ADM 52 references.** Confirm them in The National
-   Archives' catalogue before citing them.
+2. **The longest gap that may be dashed.** Set it from the gap histogram
+   once the table is keyed. The line rule itself is decided.
+3. **The National Archives references.** Confirm all four on their
+   catalogue pages before citing them.
 
 ## Phases (proposed)
 
@@ -380,7 +404,30 @@ scans):
 5. Documentation pass: methods, data dictionary, citation, licences, and
    possibly a Zenodo DOI.
 
-## Revision 2: what changed
+## Revisions: what changed
+
+### Revision 3
+
+From Cursor's re-review of revision 2:
+
+* **The date join.** 16 November 1835 is missing from the journal (`16*`,
+  "Called this day Tuesday 17th Nov.") as well as from the itinerary. So
+  the join on the printed date shifts nothing. Revision 2's "off by one
+  again after that November" was wrong.
+* **25 March 1835.** Settled as March on the scan. The variation
+  longitude is logged and not used.
+* **The shore note.** Cursor proposed limiting shore observations to 12
+  and 13 September 1835. We checked the journal, and those rows are at sea:
+  5°05′ S 84°31′ W and 3°18′ S 85°49′ W, against the table's 4°42′ S 84°48′
+  W and 2°58′ S 85°16′ W. The note explains the gap from March to
+  September. So **no row is a shore observation**, and the "observed on
+  shore" method code is dropped.
+* **The line rule.** Added, which settles the question of line breaks.
+  The dashed threshold waits for the gap histogram.
+* **ADM 51/3054.** It also holds the 1830 log, so a citation gives the
+  date span.
+
+### Revision 2
 
 From Cursor's planning review of revision 1 (commit e022a1b):
 
@@ -393,8 +440,8 @@ From Cursor's planning review of revision 1 (commit e022a1b):
   variation row's 71°45′ is not used.
 * **The page 88 erratum.** Located: it is a tide time at St. Michael's,
   not a position.
-* **The variation table's 1835 shore observations.** Now noted, and given
-  their own method code.
+* **The variation table's 1835 shore observations.** Noted, and given
+  their own method code. (Revision 3 found there are none.)
 * **The hemisphere rule.** Named places now fix the sign. The speed check
   alone misses a wrong sign at 180°.
 * **Sources.** Old Weather's digitisation added as a cross-check. The TNA
