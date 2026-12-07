@@ -259,9 +259,7 @@ scans):
 1. **Key from the scans.** The book is public domain. The ship table is
    keyed from the page scans, with Darwin Online's transcription and Old
    Weather's text as cross-checks. Every disagreement between them is
-   resolved against the scan and logged. (K decides whether the ship table
-   is keyed this way, or extracted from Darwin Online's transcription with
-   its permission; see [Licence](#licence-and-permission).)
+   resolved against the scan and logged. (Decided by K, 2026-12-07.)
 2. **Keep every observation.** Each row records: date, time, latitude,
    longitude, compass variation, barometer, temperatures, the place text,
    and the source page, table and block. Readings stay in their original
@@ -326,11 +324,12 @@ scans):
 * **The repository is CC0.** A data file under any other licence needs its
   own `LICENSE` file beside it.
 * **The ship table:** CC0. It is keyed from the public-domain book, citing
-  FitzRoy (1839), with Darwin Online cited as the finding aid. (If K
-  prefers to extract from Darwin Online's transcription, its
+  FitzRoy (1839), with Darwin Online cited as the finding aid. K decided
+  (2026-12-07) to key it from the scans rather than extract Darwin
+  Online's transcription. Its
   [permissions page](https://darwin-online.org.uk/reproductions.html) asks
   for written permission to reproduce its transcriptions in another
-  publication.)
+  publication, and this way no transcription is reproduced.
 * **The Darwin table** is Rookmaaker and van Wyhe's work: the Sea, Harbour
   and Land classes, and the coordinates of the harbour and land days. We
   ask them to license it.
@@ -356,27 +355,25 @@ scans):
 | 2026-12-07 | Darwin's three states (underway, at anchor, on land) replace "most of the voyage on land". |
 | 2026-12-07 | One page, two layers. Darwin's line is drawn on his land days only. The day slider gets its own PR. |
 | 2026-12-07 | Old Weather's text is a cross-check only (it has no licence). |
+| 2026-12-07 | The ship table is keyed from the public-domain scans (CC0). Darwin Online's transcription and Old Weather's text are cross-checks. The letter asks only for the itinerary's licence. |
 
 ## Open questions
 
-1. **How to source the ship table** (K's decision): key it from the
-   public-domain scans, or extract it from Darwin Online's transcription
-   with permission?
-2. **1835-03-25.** Settle the variation row's month on the scan.
-3. **The variation table's 1835 shore rows.** Draw them as places, or leave
+1. **1835-03-25.** Settle the variation row's month on the scan.
+2. **The variation table's 1835 shore rows.** Draw them as places, or leave
    them out of the track?
-4. **Darwin's land days.** Map them from the itinerary's coordinates,
+3. **Darwin's land days.** Map them from the itinerary's coordinates,
    checked against the diary on Darwin Online.
-5. **Line breaks.** What gap, in days, breaks the ship's line?
-6. **The ADM 51 and ADM 52 references.** Confirm them in The National
+4. **Line breaks.** What gap, in days, breaks the ship's line?
+5. **The ADM 51 and ADM 52 references.** Confirm them in The National
    Archives' catalogue before citing them.
 
 ## Phases (proposed)
 
 1. Plan agreed (this PR). Letter to Darwin Online sent.
-2. Ship table: keying or extraction script, corrections log, validation
-   tests and report, snapshot data. This can start before permission, if
-   it is keyed from the scans.
+2. Ship table, keyed from the scans: keying and checking scripts,
+   corrections log, validation tests and report, snapshot data. This needs
+   no permission, so it can start once the plan is agreed.
 3. Darwin table from the itinerary, once its licence is settled.
 4. Visualisation: two layers, and the line breaks. The day slider gets its
    own PR.
