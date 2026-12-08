@@ -31,8 +31,9 @@ This repository is a work in progress.
     
 * brewlytics Machine Learning
     * [Classify Ellipse Dataset Using a Trained 6-Class DecisionTreeClassifier](https://demo.brewlytics.com/app/#/build/cb916f8a-b83a-44b4-cbbc-499a3a3b6a27)
+        * [Make the tagged ellipse dataset](EllipseClassTagging.py)
+        * [Train the tree](Ellipse%20DecisionTree%20Classification)
         * [Apply the trained tree](ml/Classify_Ellipse_Dataset)
-        * [Train the tree](EllipseClassTagging.py)
 
 * brewlytics Sub-Models & Utilities
     * [Persist Resource with Auto-MIME Typing v2.0](https://github.com/outsideken/brewlytics/blob/main/submodels/Auto_MIME%20Type.md)
