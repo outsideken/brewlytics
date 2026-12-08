@@ -170,6 +170,10 @@ Nothing is done until CI passes on the PR. The workflows in
 - **d3js Timeline (reference / floor):** Python 3.14 with pandas 3.1.1, and
   Python 3.11 with pandas 2.1.4. Both run every test; the timeline has no
   version-dependent numbers.
+- **d3js Bubble Map (reference / floor):** Python 3.14 with pandas 3.1.1 and
+  shapely 2.2.0, and Python 3.11 with pandas 2.1.4 and shapely 2.0.6.
+  Both run every test except the parquet check, which needs pyarrow and
+  skips where it is missing.
 - **d3js Orthographic Globe (reference / floor):** Python 3.14 with pandas 3.1.1
   and shapely 2.2.0, and Python 3.11 with pandas 2.1.4 and shapely 2.0.6.
   Both run every test except the parquet checks, which need pyarrow and
