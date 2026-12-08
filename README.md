@@ -31,16 +31,12 @@ This repository is a work in progress.
     
 * brewlytics Machine Learning
     * [Classify Ellipse Dataset Using a Trained 6-Class DecisionTreeClassifier](https://demo.brewlytics.com/app/#/build/cb916f8a-b83a-44b4-cbbc-499a3a3b6a27)
-        * [Make the tagged ellipse dataset](EllipseClassTagging.py)
-        * [Train the tree](Ellipse%20DecisionTree%20Classification)
-        * [Apply the trained tree](ml/Classify_Ellipse_Dataset)
+        * [The four scripts, in order](ml/Ellipse%20Decision%20Tree/): plot the classes, make the tagged dataset, train the tree, apply it
 
 * brewlytics Sub-Models & Utilities
-    * [Persist Resource with Auto-MIME Typing v2.0](https://github.com/outsideken/brewlytics/blob/main/submodels/Auto_MIME%20Type.md)
-    * Save Resource with Email Notification
-        * [brewlytics Model](https://demo.brewlytics.com/app/#/build/858214aa-0574-48e1-be8a-666efe8445b5)
-        * [Github Python Script](https://github.com/outsideken/brewlytics/blob/main/submodels/SaveResource_w_EmailNotification)
-    * [brewlytics Notifications](https://github.com/outsideken/brewlytics/blob/main/submodels/brewlytics%20Notifications.md)
+    * [Persist Resource with Auto-MIME Typing v2.0](submodels/Auto-MIME%20Type/)
+    * [Save Resource with Email Notification](submodels/Save%20Resource%20with%20Email%20Notification/) — [model on demo](https://demo.brewlytics.com/app/#/build/858214aa-0574-48e1-be8a-666efe8445b5)
+    * [brewlytics Notifications](submodels/brewlytics%20Notifications/)
         
 <hr>
 

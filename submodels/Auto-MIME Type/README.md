@@ -8,8 +8,8 @@ Additional file extension-MIME type pairs can be added by editing the embedded t
 
 **Resources:**
 * [brewlytics Model - SM - Persist Resource with Auto-MIME Type v2.0](https://demo.brewlytics.com/app/#/build/21ee0049-1529-4c29-a2f3-61c3973f3b22)
-* [Github Python Script](https://github.com/outsideken/brewlytics/blob/main/submodels/Auto-MIME%20Type.py)
-* [Auto-MIME Type CSV (Updated 2022-04-28)](https://github.com/outsideken/brewlytics/blob/main/submodels/Auto-MIME%20Types%20(2022-04-28).csv)
+* [Github Python Script](auto_mime_type.py)
+* [Auto-MIME Type CSV (Updated 2022-04-28)](Auto-MIME%20Types%20%282022-04-28%29.csv)
 
 **Embedded Sub-Models:**
 * [SM - Github Python Script Fault-Tolerant Hosting](https://demo.brewlytics.com/app/#/build/53b3540c-28e5-4028-e9a6-5426e58f6e55)

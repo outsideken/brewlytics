@@ -26,11 +26,13 @@ are for *Define Python Script*), plus their data and docs.
 | Folder | What |
 |---|---|
 | `models/` | Analytic workflows. `models/d3js/` holds workflows whose output is a d3.js page; [index](models/d3js/README.md). |
-| `ml/` | Machine-learning examples. |
-| `submodels/` | Reusable sub-models and utilities. |
+| `ml/` | Machine-learning examples, one folder each. |
+| `submodels/` | Reusable sub-models and utilities, one folder each (script, `README.md`, data). |
 
-The root files (`DecisionTreeClassifier`, `Ellipse…`, `usgs.py`) predate this
-layout. Leave them in place unless K asks to move them.
+The 2022 scripts (`ml/Ellipse Decision Tree/`, `submodels/*/`, and the three
+single-file scripts in `models/`) predate the workflow-folder shape below:
+no `run_local.py` or tests. They were tidied into folders on 2026-12-08 (K);
+leave their code as it is unless K asks.
 
 ## The brew runtime contract
 

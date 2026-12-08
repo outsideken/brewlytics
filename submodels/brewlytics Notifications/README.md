@@ -5,7 +5,7 @@
 This brewlytics utility allows users to easily create HTML-formatted notification emails with a single drop in sub-model. This functionality allows the easy instrumentation of a model to catch internal errors that may occur during scheduled executions that may otherwise go unnoticed.
 
 **Resources:**
-* [Github Python Script](https://github.com/outsideken/brewlytics/blob/main/submodels/brewlytics%20Notifications.py)
+* [Github Python Script](brewlytics_notifications.py)
 
 **Embedded Sub-Models:**
 * [SM - Persist Resource with Email Notification](https://demo.brewlytics.com/app/#/build/858214aa-0574-48e1-be8a-666efe8445b5)
