@@ -461,8 +461,8 @@ if malformed_report_found:
     stub += '<hr>'
     stub += '<p><center>%s</center></p>' % poc
     
-    email = {'To{string}': 'toedfish@yahoo.com',
-             'CC{string}': 'toedfish@yahoo.com',
+    email = {'To{string}': 'analyst@example.com',  # replace with the recipient
+             'CC{string}': 'analyst@example.com',  # replace with the address to copy
              'Subject{string}': subject,
              'Body{string}': stub}
 

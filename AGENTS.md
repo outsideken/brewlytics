@@ -13,6 +13,10 @@ comment. Never point it at a local note.
 **This repo is public.** Don't commit personal information (names, emails,
 local paths), credentials or copyrighted material. Images need a clear licence
 (e.g. public domain on Wikimedia Commons) recorded next to them.
+`tests/test_no_personal_information.py` fails on email addresses and
+home-folder paths in tracked files; placeholders use `example.com`. Names and
+the rest are the reviewer's to check. Git keeps history, so anything committed
+stays public even after it is removed.
 
 ## What lives here
 
@@ -154,6 +158,8 @@ the Python scripts.
 Nothing is done until CI passes on the PR. The workflows in
 `.github/workflows/` are the source; keep these bullets in step with them.
 
+- **Repo rules** (`ci.yml`): Python 3.14 runs `tests/` at the repo root on
+  every PR: no email addresses or home-folder paths in tracked files.
 - **Pages / build** (`pages.yml`): runs `site/build.sh` on every PR, so a
   missing published page or a broken landing-page link fails the PR. It
   deploys only from `main`.

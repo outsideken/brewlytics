@@ -44,7 +44,7 @@ This repository is a work in progress.
         
 <hr>
 
-<p><center>For information about this Github repository, contact <a href="mailto:outsideken@gmail.com?subject=brewlyticsGithubRepository">outsideKen</a></center></p>
+<p><center>Questions or ideas about this repository: <a href="https://github.com/outsideken/brewlytics/issues">open an issue on GitHub</a>.</center></p>
 
 
 
