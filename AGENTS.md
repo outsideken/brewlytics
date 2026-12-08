@@ -29,10 +29,11 @@ are for *Define Python Script*), plus their data and docs.
 | `ml/` | Machine-learning examples, one folder each. |
 | `submodels/` | Reusable sub-models and utilities, one folder each (script, `README.md`, data). |
 
-The 2022 scripts (`ml/Ellipse Decision Tree/`, `submodels/*/`, and the three
-single-file scripts in `models/`) predate the workflow-folder shape below:
-no `run_local.py` or tests. They were tidied into folders on 2026-12-08 (K);
-leave their code as it is unless K asks.
+The 2022 scripts (`ml/Ellipse Decision Tree/`, `submodels/*/`) predate the
+workflow-folder shape below: no `run_local.py` or tests. They were tidied into
+folders on 2026-12-08 (K); leave their code as it is unless K asks. The 2022
+NGA Maritime Safety Broadcast, SpaceX Starlink and US-CERT scripts were removed
+the same day to be rewritten (K); they come back as workflow folders.
 
 ## The brew runtime contract
 
