@@ -188,7 +188,7 @@ if mime_error:
     email_body = email_template % values
     
     email = {'To': email_address,
-             'CC': 'outsideken@gmail.com',
+             'CC': 'admin@example.com',  # replace with the address to copy
              'Subject': subject,
              'Body': email_body}
     

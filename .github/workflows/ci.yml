@@ -10,6 +10,19 @@ permissions:
   contents: read
 
 jobs:
+  repo-rules:
+    name: Repo rules (no personal information)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Install
+        run: python -m pip install pytest
+      - name: Test
+        run: python -m pytest -v tests
+
   d3js-force-network-graph:
     name: d3js Force-Directed Network Graph (${{ matrix.name }})
     runs-on: ubuntu-latest

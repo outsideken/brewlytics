@@ -2,7 +2,7 @@
 ################################################################################
 ## SpaceX Starlink Catalog
 ## Manage SpaceX Starlink Catalog; Update from N2YO.com API
-## Author: K. Chadwick/N-ask
+## Author: outsideKen
 ## Created: 04 April 2020
 ## Updated: 26 September 2022
 ## 
