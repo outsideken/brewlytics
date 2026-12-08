@@ -17,11 +17,6 @@ This repository is a work in progress.
 
 <hr>
 
-* Analytic Workflows
-    * [SpaceX Starlink Constellation Dataset](models/SpaceX%20Starlink%20Constellation%20Dataset.py) — [model on demo](https://demo.brewlytics.com/app/#/build/64ab057a-2477-4309-b6fe-bfae7403c185)
-    * [NGA Maritime Safety Broadcast](models/NGA%20Maritime%20Safety%20Broadcast.py)
-    * [US-CERT National Cyber Awareness System Alerts](models/US%20CERT%20National%20Cyber%20Awareness%20System%20Alerts.py)
-
 * Visualizations
     * [d3.js workflows](models/d3js/README.md), the index of the four current lessons
         * [Force-Directed Network Graph](models/d3js/Force-Directed%20Network%20Graph/): nodes and edges → interactive page. Six examples: The Simpsons, Les Misérables, Florentine families, Henry VIII, Star Trek, the Solar System. [The Simpsons is live](https://outsideken.github.io/brewlytics/network-graph/the-simpsons.html).
