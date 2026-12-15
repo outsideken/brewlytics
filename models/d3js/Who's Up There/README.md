@@ -124,9 +124,12 @@ The first run needs an empty store: Persist a header-only file
   place's local time, with the zone's own abbreviation (EST, EDT). Predictions
   and tables stay in UTC. Without a `Time Zone` the page is UTC-only. The zone
   is not guessed from the coordinates, and an area has no single clock.
-* **No external check.** The example's numbers are what the code produces; the
-  tests pin them, but they have not been compared with a satellite tracker or
-  with observed detections.
+* **Only the orbit prediction is checked against outside numbers.** The engine's
+  SGP4 path reproduces the 666 published verification positions and velocities
+  (Vallado et al., the vectors the `sgp4` package ships) to 4 mm, and refuses the
+  one orbit the package refuses. The passes the engine builds on top of that
+  (elevation, off-nadir, sun, windows) are pinned by the tests but have not been
+  compared with a satellite tracker or with observed detections.
 * **A dense constellation gets counts, not windows**, and the page does not yet
   explain the empty sky that results.
 * **Orbits age.** The page's header shows when the data were fetched (the
