@@ -30,7 +30,8 @@ model's author sets, not in what the user types:
 
 The user supplies two things only: **Selections** (group names such as
 `"Group A"`, NORAD IDs such as `25544`, or the name of any group Celestrak
-publishes) and a **Location** (a name and a `POINT(lon lat)`).
+publishes) and a **Location** (a name and a `POINT(lon lat)`, and optionally a
+`Time Zone`).
 
 ## The three scripts
 
@@ -118,7 +119,11 @@ The first run needs an empty store: Persist a header-only file
 
 * **The place is one point.** An area (a country's waters, say) is predicted
   from a single point in it.
-* **Times are UTC**, with no local time.
+* **Times are UTC.** If the Location has a `Time Zone` (an IANA name such as
+  `America/New_York`), the page gains a button that shows every time in the
+  place's local time, with the zone's own abbreviation (EST, EDT). Predictions
+  and tables stay in UTC. Without a `Time Zone` the page is UTC-only. The zone
+  is not guessed from the coordinates, and an area has no single clock.
 * **No external check.** The example's numbers are what the code produces; the
   tests pin them, but they have not been compared with a satellite tracker or
   with observed detections.

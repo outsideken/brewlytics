@@ -185,6 +185,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4   # runs the page's own time-formatting JavaScript
+        with:
+          node-version: '22'
       - name: Cache the JPL ephemeris (public domain, about 33 MB)
         id: ephemeris
         uses: actions/cache@v4
