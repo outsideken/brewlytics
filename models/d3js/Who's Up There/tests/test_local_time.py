@@ -1,0 +1,87 @@
+"""Local time: an optional IANA Time Zone on the Location, shown beside UTC by a button on the page."""
+
+import json
+import re
+import shutil
+import subprocess
+
+import pytest
+
+from conftest import EXAMPLE, START
+
+NODE = shutil.which("node")
+
+
+def page_with(plot, engine, ephemeris, inputs, zone):
+    if zone is None:
+        inputs["location"].pop("Time Zone", None)
+    else:
+        inputs["location"]["Time Zone"] = zone
+    result = engine["whos_up_there"](inputs["location"], inputs["selections"], inputs["config"], inputs["orbits"],
+                                     ephemeris, START)
+    return plot["sky_plot_html"](result["Tables"]["Windows"], result["Tables"]["Tracks"], result["Summary"])
+
+
+def zone_in(page):
+    return json.loads(page.split("const D = ")[1].split(", NS =")[0])["zone"]
+
+
+def test_the_zone_reaches_the_page(plot, engine, ephemeris, inputs):
+    assert zone_in(page_with(plot, engine, ephemeris, inputs, "America/New_York")) == "America/New_York"
+
+
+def test_without_a_zone_the_page_has_none(plot, engine, ephemeris, inputs):
+    assert zone_in(page_with(plot, engine, ephemeris, inputs, None)) is None
+
+
+@pytest.mark.parametrize("bad", ["Mars/Olympus_Mons", "", "  ", 5, "../etc/passwd"])
+def test_a_zone_the_runtime_does_not_know_stops_the_run(engine, ephemeris, inputs, bad):
+    inputs["location"]["Time Zone"] = bad
+    with pytest.raises(ValueError, match="Time Zone"):
+        engine["whos_up_there"](inputs["location"], inputs["selections"], inputs["config"], inputs["orbits"],
+                                ephemeris, START)
+
+
+def test_the_example_page_carries_its_zone(plot):
+    page = next(EXAMPLE.glob("Sky_Plot_*.html")).read_text(encoding="utf-8")
+    assert zone_in(page) == "America/New_York"
+
+
+def helpers(page):
+    return re.search(r"// time helpers begin\n(.*?)// time helpers end", page, re.S).group(1)
+
+
+def run_helpers(page, zone, start, seconds, local=True):
+    """Run the page's own time helpers in node and return (stamp, hhmm, zone name) for each offset."""
+    script = ("const D = %s; const T0 = Date.parse(D.start);\n%s\nlocal = %s;\n"
+              "console.log(JSON.stringify(%s.map(s => [stamp(s), hhmm(s), zname(s)])));"
+              % (json.dumps({"start": start, "zone": zone}), helpers(page), "true" if local else "false",
+                 json.dumps(seconds)))
+    out = subprocess.run([NODE, "-e", script], capture_output=True, text=True, check=True).stdout
+    return json.loads(out)
+
+
+@pytest.fixture(scope="module")
+def page():
+    return next(EXAMPLE.glob("Sky_Plot_*.html")).read_text(encoding="utf-8")
+
+
+@pytest.mark.skipif(NODE is None, reason="node is not installed")
+def test_local_times_follow_the_zone_and_daylight_saving(page):
+    winter = run_helpers(page, "America/New_York", "2026-12-14T22:40:00Z", [0, 3600])
+    assert winter == [["12-14 17:40:00", "17:40", "EST"], ["12-14 18:40:00", "18:40", "EST"]]
+    summer = run_helpers(page, "America/New_York", "2026-07-01T03:30:00Z", [0])
+    assert summer == [["06-30 23:30:00", "23:30", "EDT"]]                      # the date moves back, too
+    spring = run_helpers(page, "America/New_York", "2026-03-08T06:30:00Z", [0, 3 * 3600])
+    assert [r[2] for r in spring] == ["EST", "EDT"]                            # the clock changes inside a run
+    half_hour = run_helpers(page, "Asia/Kolkata", "2026-12-14T22:40:00Z", [0])
+    assert half_hour[0][:2] == ["12-15 04:10:00", "04:10"]
+
+
+@pytest.mark.skipif(NODE is None, reason="node is not installed")
+def test_utc_is_unchanged_and_an_unknown_zone_falls_back_to_it(page):
+    utc = run_helpers(page, "America/New_York", "2026-12-14T22:40:00Z", [0], local=False)
+    assert utc == [["12-14 22:40:00", "22:40", "UTC"]]
+    script = ("const D = {start: '2026-12-14T22:40:00Z', zone: 'Mars/Olympus_Mons'}; const T0 = Date.parse(D.start);\n"
+              + helpers(page) + "\nconsole.log(JSON.stringify(ZONE));")
+    assert subprocess.run([NODE, "-e", script], capture_output=True, text=True, check=True).stdout.strip() == "null"

@@ -15,7 +15,9 @@ Inputs
 ------
 inputs.list : list of str
     [0] Location : JSON object, ``{"Name": "...", "Point": "POINT(lon lat)"}``,
-        optional ``"Elevation (m)"``. The output of the location helper.
+        optional ``"Elevation (m)"`` and optional ``"Time Zone"`` (an IANA name such as
+        ``"America/New_York"``, which lets the page show the place's local time beside
+        UTC; the predictions are always UTC). The output of the location helper.
     [1] Selections : JSON list of catalogue group names (case ignored) and
         NORAD IDs, e.g. ``["Group A", 25544]``.
 inputs.string : str
@@ -62,6 +64,7 @@ outputs.string : str
 from brewlytics import *
 
 import difflib
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 import hashlib
 import json
 import math
@@ -108,6 +111,18 @@ def jd_to_datetime(jd: float) -> datetime:
 def text_hash(text: str) -> str:
     """Short SHA-256 of a text, for provenance."""
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
+
+def check_time_zone(location: dict) -> None:
+    """The optional ``Time Zone`` must be an IANA name this runtime knows (it is only shown on the page)."""
+    name = location.get("Time Zone")
+    if name is None:
+        return
+    try:
+        ZoneInfo(name) if isinstance(name, str) and name.strip() else (_ for _ in ()).throw(ValueError)
+    except (ValueError, ZoneInfoNotFoundError, OSError):
+        raise ValueError("Location 'Time Zone' %r is not an IANA time zone name this runtime knows (for example "
+                         "'America/New_York'); remove it to show UTC only" % (name,)) from None
 
 
 def parse_point(wkt: str) -> tuple:
@@ -683,6 +698,7 @@ def whos_up_there(location: dict, selections: list, config: dict, gp: pd.DataFra
     run_groups = resolve_selections(selections, groups, gp, model, admin)
     check_size(run_groups, model, admin)
 
+    check_time_zone(location)
     lat, lon = parse_point(location["Point"])
     where = prediction_point(lat, lon, int(model["H3 Resolution"]))
     obs = observer(where["Lat"], where["Lon"], float(location.get("Elevation (m)", 0.0)))

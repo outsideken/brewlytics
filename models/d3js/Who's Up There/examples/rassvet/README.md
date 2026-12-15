@@ -37,6 +37,7 @@ python run_local.py examples/rassvet
 the scripts write; rerun the command and commit the new page together.
 
 [`selections.json`](selections.json) and [`location.json`](location.json) are what a
-user would type in brew; [`config.json`](config.json) holds only the one catalogue entry
+user would type in brew (the location's `Time Zone` is what gives the page its
+"Show America/New York time" button); [`config.json`](config.json) holds only the one catalogue entry
 this example needs, with the real model rules around it (its `Storage` UUIDs are
 placeholders).

@@ -79,6 +79,7 @@ def sky_plot_html(windows: pd.DataFrame, tracks: pd.DataFrame, summary: dict) ->
         "title": "%s over %s" % (", ".join(str(s) for s in summary["Provenance"]["Selections"]),
                                  summary["Location"]["Name"]),
         "start": summary["Start (UTC)"],
+        "zone": summary["Location"].get("Time Zone"),
         "length": seconds_from(start, summary["End (UTC)"]),
         "masks": summary["Mask Angles (Degrees)"],
         "passes": passes_from_tables(windows, tracks, start),
@@ -147,20 +148,30 @@ details { margin-top:24px; } footer { margin-top:24px; font-size:12px; }
 </div>
 <svg id="strip" viewBox="0 0 975 90" role="img" aria-label="Number of satellites in view over the outlook"></svg>
 <div class="controls">
-  <button id="play">Play</button><button id="next">Next pass</button>
+  <button id="play">Play</button><button id="next">Next pass</button><button id="zone" type="button" hidden></button>
   <input id="time" type="range" min="0" step="10" aria-label="Time">
   <label><input id="all" type="checkbox"> Show all passes</label>
 </div>
 <details><summary>All passes (table)</summary>
-  <table><thead><tr><th>Satellite</th><th>Start (UTC)</th><th>End (UTC)</th><th>Minutes</th><th>Max elevation</th></tr></thead><tbody id="list"></tbody></table>
+  <table><thead><tr><th>Satellite</th><th id="h-start">Start (UTC)</th><th id="h-end">End (UTC)</th><th>Minutes</th><th>Max elevation</th></tr></thead><tbody id="list"></tbody></table>
 </details>
 <footer class="soft" id="source"></footer>
 </main>
 <script>
 const D = __DATA__, NS = "http://www.w3.org/2000/svg", R = 160, $ = id => document.getElementById(id);
 const T0 = Date.parse(D.start);
-const stamp = s => new Date(T0 + s * 1000).toISOString().slice(5, 19).replace("T", " ");
-const hhmm = s => new Date(T0 + s * 1000).toISOString().slice(11, 16);
+// time helpers begin
+// Times are UTC. A place with a valid IANA "Time Zone" can also be read in its own local time (the button).
+const ZONE = (() => { try { return D.zone ? (new Intl.DateTimeFormat("en-US", { timeZone: D.zone }), D.zone) : null; } catch (e) { return null; } })();
+const LOCAL = ZONE && new Intl.DateTimeFormat("en-US", { timeZone: ZONE, month: "2-digit", day: "2-digit", hour: "2-digit",
+  minute: "2-digit", second: "2-digit", hourCycle: "h23", timeZoneName: "short" });
+let local = false;
+const lp = s => Object.fromEntries(LOCAL.formatToParts(new Date(T0 + s * 1000)).map(p => [p.type, p.value]));
+const stamp = s => local ? (q => `${q.month}-${q.day} ${q.hour}:${q.minute}:${q.second}`)(lp(s))
+  : new Date(T0 + s * 1000).toISOString().slice(5, 19).replace("T", " ");
+const hhmm = s => local ? (q => `${q.hour}:${q.minute}`)(lp(s)) : new Date(T0 + s * 1000).toISOString().slice(11, 16);
+const zname = s => local ? lp(s).timeZoneName : "UTC";
+// time helpers end
 const xy = (az, el) => { const r = R * (90 - el) / 90, a = az * Math.PI / 180; return [r * Math.sin(a), -r * Math.cos(a)]; };
 function el(parent, tag, attrs, text) {
   const e = document.createElementNS(NS, tag);
@@ -230,10 +241,10 @@ function showSatellite(p, t) {
   if (current) {
     const q = position(current, t);
     rows.push(["Now", "elevation " + q.el.toFixed(0) + "°, azimuth " + q.az.toFixed(0) + "°"],
-      ["This pass", hhmm(current.start) + " to " + hhmm(current.end) + " UTC, peak " + current.peak.toFixed(0) + "°"],
+      ["This pass", hhmm(current.start) + " to " + hhmm(current.end) + " " + zname(current.end) + ", peak " + current.peak.toFixed(0) + "°"],
       ["Leaves in", span(current.end - t)]);
   }
-  rows.push(["Next pass", next ? stamp(next.start).slice(0, 11) + " UTC" : "none in this run"],
+  rows.push(["Next pass", next ? stamp(next.start).slice(0, 11) + " " + zname(next.start) : "none in this run"],
     ["Passes in this run", mine.length]);
   startTip(p.name);
   const list = add(tip, "dl");
@@ -279,15 +290,26 @@ el(strip, "path", { fill: "var(--hi)", "fill-opacity": 0.35, stroke: "var(--hi)"
   d: `M${SX(0)},${SY(0)}` + counts.map((n, i) => `L${SX(i * 30)},${SY(n)}`).join("") + `L${SX(D.length)},${SY(0)}Z` });
 el(strip, "text", { x: 22, y: SY(peak) + 4, "text-anchor": "end" }, peak);
 el(strip, "text", { x: 22, y: SY(0) + 4, "text-anchor": "end" }, 0);
-for (let h = 0; h <= D.length / 3600; h += 3)
-  el(strip, "text", { x: SX(h * 3600), y: 84, "text-anchor": "middle" }, hhmm(h * 3600));
+const ticks = el(strip, "g", {});
+function drawTicks() {
+  ticks.replaceChildren();
+  for (let h = 0; h <= D.length / 3600; h += 3)
+    el(ticks, "text", { x: SX(h * 3600), y: 84, "text-anchor": "middle" }, hhmm(h * 3600));
+}
+drawTicks();
 const cursor = el(strip, "line", { y1: 4, y2: 68, stroke: "var(--ink)" });
 
-for (const p of D.passes) {
-  const tr = $("list").appendChild(document.createElement("tr"));
-  for (const v of [p.name, stamp(p.start), stamp(p.end), ((p.end - p.start) / 60).toFixed(1), p.peak.toFixed(0) + "°"])
-    tr.appendChild(document.createElement("td")).textContent = v;
+function fillList() {
+  $("list").replaceChildren();
+  for (const p of D.passes) {
+    const tr = $("list").appendChild(document.createElement("tr"));
+    for (const v of [p.name, stamp(p.start), stamp(p.end), ((p.end - p.start) / 60).toFixed(1), p.peak.toFixed(0) + "°"])
+      tr.appendChild(document.createElement("td")).textContent = v;
+  }
+  $("h-start").textContent = local ? "Start (local)" : "Start (UTC)";
+  $("h-end").textContent = local ? "End (local)" : "End (UTC)";
 }
+fillList();
 
 const slider = $("time"); slider.max = D.length;
 function draw(t) {
@@ -314,10 +336,10 @@ function draw(t) {
   }
   // the box belongs to a satellite in view: follow it, and close when it leaves
   if (chosen) { const p = now.find(q => q.norad === chosen.norad); if (p) showSatellite(chosen = p, t); else closeTip(); }
-  $("clock").textContent = stamp(t) + " UTC";
+  $("clock").textContent = stamp(t) + " " + zname(t);
   const next = D.passes.find(p => p.start > t);
   $("count").textContent = now.length ? now.length + " in view"
-    : next ? "None in view · next at " + hhmm(next.start) + " UTC" : "None in view";
+    : next ? "None in view · next at " + hhmm(next.start) + " " + zname(next.start) : "None in view";
   cursor.setAttribute("x1", SX(t)); cursor.setAttribute("x2", SX(t));
 }
 const showAll = () => ghost.style.display = $("all").checked ? "" : "none";
@@ -333,6 +355,12 @@ $("play").onclick = () => {
   $("play").textContent = "Pause";
   timer = setInterval(() => draw((+slider.value + 10) % D.length), 100);
 };
+if (ZONE) {
+  const zone = $("zone"); zone.hidden = false;
+  const label = () => zone.textContent = local ? "Show UTC" : "Show " + ZONE.replace(/_/g, " ") + " time";
+  zone.onclick = () => { local = !local; label(); drawTicks(); fillList(); draw(+slider.value); };
+  label();
+}
 draw(Math.max(0, counts.indexOf(peak)) * 30);
 </script></body></html>
 """

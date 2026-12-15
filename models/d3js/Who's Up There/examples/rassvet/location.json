@@ -1,4 +1,5 @@
 {
   "Name": "Washington Monument",
-  "Point": "POINT(-77.0353 38.8895)"
+  "Point": "POINT(-77.0353 38.8895)",
+  "Time Zone": "America/New_York"
 }
