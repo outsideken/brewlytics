@@ -4,7 +4,7 @@ Who's Up There? (Brewlytics Python Script functional): engine prototype.
 For one place and a set of satellites (catalogue groups or NORAD IDs), finds
 when each satellite can serve that place over the next hours, by the rules of
 its group's class, and returns the results as tables. The rules are data
-(rules_ontology.md): every class rule reduces to an elevation band seen from
+(the configuration's Model and Catalogue): every class rule reduces to an elevation band seen from
 the ground, plus optional sun and naked-eye filters.
 
 Runtime: brew "Geometry and Geography Processing" (skyfield, sgp4, numpy,
