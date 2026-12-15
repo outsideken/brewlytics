@@ -85,3 +85,16 @@ def test_utc_is_unchanged_and_an_unknown_zone_falls_back_to_it(page):
     script = ("const D = {start: '2026-12-14T22:40:00Z', zone: 'Mars/Olympus_Mons'}; const T0 = Date.parse(D.start);\n"
               + helpers(page) + "\nconsole.log(JSON.stringify(ZONE));")
     assert subprocess.run([NODE, "-e", script], capture_output=True, text=True, check=True).stdout.strip() == "null"
+
+
+def test_the_switch_has_fixed_labels_and_the_zone_name_is_only_a_tooltip(page):
+    """UTC | Local never changes width: the zone's name is not in the button text."""
+    assert '>UTC</button>' in page and '>Local</button>' in page
+    assert 'Show " + ZONE' not in page and "Show UTC" not in page
+    assert 'choices[1].title = "Local time at the place (" + ZONE' in page
+
+
+def test_a_page_without_a_zone_keeps_the_switch_hidden(plot, engine, ephemeris, inputs):
+    page = page_with(plot, engine, ephemeris, inputs, None)
+    assert 'id="zone" class="seg" role="group" aria-label="Time shown" hidden>' in page
+    assert ".seg[hidden] { display:none; }" in page          # a display rule must not un-hide it

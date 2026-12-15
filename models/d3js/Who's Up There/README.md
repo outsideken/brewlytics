@@ -120,7 +120,7 @@ The first run needs an empty store: Persist a header-only file
 * **The place is one point.** An area (a country's waters, say) is predicted
   from a single point in it.
 * **Times are UTC.** If the Location has a `Time Zone` (an IANA name such as
-  `America/New_York`), the page gains a button that shows every time in the
+  `America/New_York`), the page gains a fixed-width `UTC | Local` switch that shows every time in the
   place's local time, with the zone's own abbreviation (EST, EDT). Predictions
   and tables stay in UTC. Without a `Time Zone` the page is UTC-only. The zone
   is not guessed from the coordinates, and an area has no single clock.

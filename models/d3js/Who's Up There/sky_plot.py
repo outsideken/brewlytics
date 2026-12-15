@@ -120,6 +120,9 @@ input[type=range] { flex:1; min-width:200px; accent-color:var(--hi); }
 svg text { fill:var(--soft); font-size:11px; } svg text.name { fill:var(--ink); }
 #notes { margin-top:auto; padding-top:16px; margin-bottom:10px; font-size:11.5px; line-height:1.3; }
 #notes p { margin:4px 0 0; }
+.seg { display:inline-flex; } .seg[hidden] { display:none; } .seg button { min-width:60px; border-radius:0; padding:4px 10px; } .seg button + button { margin-left:-1px; }
+.seg button:first-child { border-radius:4px 0 0 4px; } .seg button:last-child { border-radius:0 4px 4px 0; }
+.seg button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
 #notes button { border:0; padding:0 0 0 6px; color:var(--hi); text-decoration:underline; }
 summary { cursor:pointer; } [hidden] { display:none !important; }
 /* the same box as the cable map's: it floats above the line that opened it */
@@ -148,7 +151,7 @@ details { margin-top:24px; } footer { margin-top:24px; font-size:12px; }
 </div>
 <svg id="strip" viewBox="0 0 975 90" role="img" aria-label="Number of satellites in view over the outlook"></svg>
 <div class="controls">
-  <button id="play">Play</button><button id="next">Next pass</button><button id="zone" type="button" hidden></button>
+  <button id="play">Play</button><button id="next">Next pass</button><span id="zone" class="seg" role="group" aria-label="Time shown" hidden><button type="button" data-local="0" aria-pressed="true">UTC</button><button type="button" data-local="1" aria-pressed="false">Local</button></span>
   <input id="time" type="range" min="0" step="10" aria-label="Time">
   <label><input id="all" type="checkbox"> Show all passes</label>
 </div>
@@ -356,10 +359,13 @@ $("play").onclick = () => {
   timer = setInterval(() => draw((+slider.value + 10) % D.length), 100);
 };
 if (ZONE) {
-  const zone = $("zone"); zone.hidden = false;
-  const label = () => zone.textContent = local ? "Show UTC" : "Show " + ZONE.replace(/_/g, " ") + " time";
-  zone.onclick = () => { local = !local; label(); drawTicks(); fillList(); draw(+slider.value); };
-  label();
+  const zone = $("zone"), choices = zone.querySelectorAll("button"); zone.hidden = false;
+  choices[1].title = "Local time at the place (" + ZONE.replace(/_/g, " ") + ")";
+  const show = want => {
+    local = want; choices.forEach(b => b.setAttribute("aria-pressed", String(!!+b.dataset.local === local)));
+    drawTicks(); fillList(); draw(+slider.value);
+  };
+  choices.forEach(b => b.onclick = () => { if (!!+b.dataset.local !== local) show(!local); });
 }
 draw(Math.max(0, counts.indexOf(peak)) * 30);
 </script></body></html>
