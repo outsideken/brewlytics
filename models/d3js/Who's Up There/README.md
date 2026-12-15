@@ -1,0 +1,141 @@
+# d3.js Who's Up There?
+
+Give it a place and some satellites. It tells you when each one passes
+overhead, and draws the passes as a sky plot: the sky as seen from that
+place, with each pass a track from where it rises to where it sets. It is
+three brewlytics **Python Script** functionals, chained, whose last step
+writes one self-contained `.html` page to `outputs.resource`.
+
+The method is the lesson; the satellites are interchangeable. The worked
+example runs the same unchanged scripts:
+
+| example | satellites | what it shows |
+|---|---|---|
+| [A Russian constellation over Washington](examples/rassvet/) | 46 | The 28 of them that pass above 25° in the 24 hours from 14 Dec 2026, 22:40 UTC, and why the other 18 never do |
+| [The full catalogue](examples/catalogue/) | 12 groups | The rules the author set for the model: ISS, imaging satellites, Iridium, OneWeb, Qianfan, Guowang, Starlink and more |
+
+## The question it answers
+
+*Which of these satellites can see (or be seen from) this place, and when?*
+That depends on the satellite's job, so the rules sit in a configuration the
+model's author sets, not in what the user types:
+
+* a communications satellite is *in view* when it is above an **elevation
+  mask** (the lowest angle a ground terminal can use);
+* an imaging satellite is *in view* when the place lies within its **off-nadir
+  limit** (how far it can tilt), and, for optical sensors, the sun is high
+  enough to light the scene;
+* a satellite on a **dense** constellation (thousands of them) gets a count of
+  how many are in view at once, not a window each.
+
+The user supplies two things only: **Selections** (group names such as
+`"Group A"`, NORAD IDs such as `25544`, or the name of any group Celestrak
+publishes) and a **Location** (a name and a `POINT(lon lat)`).
+
+## The three scripts
+
+| script | job | brew inputs → outputs |
+|---|---|---|
+| `orbit_store.py` | Fetches the orbits the Selections need from Celestrak and keeps them, so a repeat run makes no requests. | Selections, config, the stored file → the selected orbits, the whole store (for **Persist**), a run summary |
+| `whos_up_there.py` | The engine. Predicts the passes with SGP4 and applies the rules. | Location, Selections, config, the orbits, the JPL ephemeris → five tables and a run summary |
+| `sky_plot.py` | Draws the page. | The engine's first two tables and its run summary → the page |
+
+The engine's `outputs.tables` come in the order `Windows`, `Tracks`,
+`Status`, `Gaps`, `Counts`, so the first two connect straight to the plot's
+`inputs.tables[0]` and `[1]`. A test guards the order.
+
+Each script runs unchanged in brew and locally, and is a library when the
+flag named in its first lines is set (`run_local.py` does this).
+
+## The configuration (the model's rules)
+
+One JSON, five sections. The scripts read all of it at run time, so changing a
+rule never changes code. [`examples/catalogue/config.json`](examples/catalogue/config.json)
+is a complete one.
+
+| section | what it holds |
+|---|---|
+| `Model` | What each satellite class needs and how it decides "in view", the defaults (elevation mask, observer sun elevation, time steps), the class an unlisted group runs as, and the age past which an orbit is flagged stale (`Max TLE Age (Days)`) |
+| `Admin` | Limits: the longest outlook, the most satellites that get a window each, the SECLAB levels and the highest one this run may use |
+| `Storage` | The two brew resource UUIDs (the ephemeris and the orbit file). The scripts don't read them; the brew **Retrieve** and **Persist** nodes do. **Replace the placeholders with your own** |
+| `Orbits` | How the store behaves: the oldest an orbit may be before it is fetched again (12 h), how long unused rows are kept, the pause between requests, the timeout, the User-Agent and the two Celestrak URLs |
+| `Catalogue` | Named groups: a class, a SECLAB, the group's own limits (its elevation mask, off-nadir limit, sun elevation, minimum altitude), and either NORAD IDs or a Celestrak group to fetch, plus optional notes |
+
+**Where the numbers come from.** Only one rule in the catalogue carries a
+source: the RASSVET minimum altitude, with its reason and a link. The rest are
+the author's settings, **not published specifications**. In particular the
+25° masks of Qianfan and Guowang are placeholders, and the FIRMS and WorldView
+off-nadir limits were set from memory and not checked. Review them before you
+rely on a result; a rule that has a `Min Altitude Reason` and `Min Altitude
+Source` shows both on the page.
+
+## Celestrak etiquette
+
+The store follows Celestrak's published guidance, and the config keeps its
+numbers where you can see them:
+
+* it asks for the same data no more than once in `Max Age (Hours)` (at least 2);
+* it pauses `Pause (Seconds)` between requests;
+* it **never retries a 403**, and stops after any other error, so a block can't
+  become a flood;
+* it sends an honest, generic `User-Agent`. Keep personal details out of it.
+
+## Run it locally
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt pytest
+.venv/bin/python run_local.py                      # template/ -> template/Sky_Plot_Example_place_….html
+.venv/bin/python run_local.py examples/rassvet     # the worked example
+.venv/bin/python -m pytest tests
+```
+
+It needs the JPL planetary ephemeris `de440s.bsp` (about 33 MB, public
+domain), which this repository does not hold. Download it once from
+<https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp>
+to `~/.skyfield-data/de440s.bsp`, or point the environment variable
+`WHOS_UP_THERE_EPHEMERIS` at it. Without it the tests that need it skip.
+
+A data folder holds `location.json`, `selections.json`, `config.json`,
+`orbits.csv` (the orbit store's output table) and, optionally, `params.json`
+with `{"Start (UTC)": "2026-12-14T22:40:00Z"}` to fix the start. `run_local.py`
+skips the orbit store, so a local run makes no network request.
+
+## Wire it in brew
+
+1. **Orbit Store** script: Selections → `inputs.list[0]`; the config → `inputs.string`; the
+   file from **Retrieve** → `inputs.resources[0]`. Send `outputs.resource` to **Persist** (a
+   `.csv` MIME-type node), and `outputs.tables[0]` on.
+2. **Who's Up There** script: Location and Selections → `inputs.list[0]` and `[1]`; the
+   config → `inputs.string`; the orbits → `inputs.tables[0]`; the ephemeris
+   (a `.bsp` MIME-type node, from Retrieve) → `inputs.resources[0]`.
+3. **Sky Plot** script: the engine's `outputs.tables` → `inputs.tables`; its
+   `outputs.string` → `inputs.string`. The page is `outputs.resource`.
+
+The first run needs an empty store: Persist a header-only file
+(`NORAD_CAT_ID,Group,Fetched (UTC)`) once, so Retrieve has something to read.
+
+## What it does not do
+
+* **The place is one point.** An area (a country's waters, say) is predicted
+  from a single point in it.
+* **Times are UTC**, with no local time.
+* **No external check.** The example's numbers are what the code produces; the
+  tests pin them, but they have not been compared with a satellite tracker or
+  with observed detections.
+* **A dense constellation gets counts, not windows**, and the page does not yet
+  explain the empty sky that results.
+* **Orbits age.** The page's header shows when the data were fetched (the
+  run's ICOD). Predictions drift as an orbit's epoch gets old; past
+  `Max TLE Age (Days)` the engine still computes the windows but flags the
+  satellite `Stale TLE`.
+
+## Files
+
+| file | what |
+|---|---|
+| `orbit_store.py`, `whos_up_there.py`, `sky_plot.py` | **Paste into the three brew Python Script functionals.** The same files run locally and in CI. |
+| `run_local.py` | Runs the engine and the plot here on a data folder. |
+| `template/` | The smallest working input: one satellite, one place, plus `orbit_store_seed.csv`, the header-only file to Persist once so Retrieve has something to read. Start your own data here. |
+| `examples/` | `rassvet/` (data, sample page) and `catalogue/` (the full configuration). |
+| `tests/` | pytest suite; CI runs it on every pull request. The orbit store tests fake Celestrak, so nothing touches the network. |
+| `requirements*.txt` | What the scripts need, the reference pins and the floor pins (brew's runtime). |

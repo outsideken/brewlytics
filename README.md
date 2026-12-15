@@ -18,10 +18,11 @@ This repository is a work in progress.
 <hr>
 
 * Visualizations
-    * [d3.js workflows](models/d3js/README.md), the index of the four current lessons
+    * [d3.js workflows](models/d3js/README.md), the index of the five current lessons
         * [Force-Directed Network Graph](models/d3js/Force-Directed%20Network%20Graph/): nodes and edges → interactive page. Six examples: The Simpsons, Les Misérables, Florentine families, Henry VIII, Star Trek, the Solar System. [The Simpsons is live](https://outsideken.github.io/brewlytics/network-graph/the-simpsons.html).
         * [Timeline](models/d3js/Timeline/): events → a zoomable timeline. Example: Solar System discoveries.
         * [Bubble Map](models/d3js/Bubble%20Map/): located points → a bubble map. Example: USGS earthquakes. [Live](https://outsideken.github.io/brewlytics/bubble-map/usgs-earthquakes.html).
+        * [Who's Up There?](models/d3js/Who%27s%20Up%20There/): a place and satellites → a sky plot of their passes. Example: a Russian constellation over Washington. [Live](https://outsideken.github.io/brewlytics/whos-up-there/rassvet-over-washington.html).
         * [Orthographic Globe](models/d3js/Orthographic%20Globe/): lines → a globe you can turn. Four examples: submarine cables (2018), tropical cyclones (2025), white storks (1991–2017), east Australian humpback whales (2008–2011). [The cables are live](https://outsideken.github.io/brewlytics/orthographic-globe/submarine-cables-2018.html).
     
 * brewlytics Machine Learning

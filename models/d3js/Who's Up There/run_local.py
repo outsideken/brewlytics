@@ -1,0 +1,115 @@
+"""Run the Who's Up There? scripts locally, on a folder of inputs.
+
+brew chains three Python Scripts: ``orbit_store.py`` (keeps the orbits),
+``whos_up_there.py`` (finds the passes) and ``sky_plot.py`` (draws them). This
+runs the last two on the orbit table you give it, with the same code brew runs.
+The scripts are loaded as libraries, so the run can start at a fixed time and
+the sample page is the same every time. h3 is switched off, as it is in brew's
+runtime, so the prediction is made at the point itself.
+
+A data folder holds:
+
+* ``location.json``: ``{"Name": ..., "Point": "POINT(lon lat)"}``;
+* ``selections.json``: a list of group names and NORAD IDs;
+* ``config.json``: the model's rules (Model, Admin, Orbits, Catalogue);
+* ``orbits.csv``: the orbit store's output table (Celestrak GP columns plus
+  Group, Fetched (UTC) and LAUNCH_DATE);
+* ``params.json`` (optional): ``{"Start (UTC)": "2026-12-14T22:40:00Z"}``; the
+  default is now.
+
+The JPL ephemeris (``de440s.bsp``, about 33 MB, public domain) is read from the
+path in the environment variable WHOS_UP_THERE_EPHEMERIS, or from
+``~/.skyfield-data/de440s.bsp``. Get it from
+https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp
+
+The page is written into the data folder unless ``--out`` says otherwise.
+
+    python run_local.py                      # the minimal starter data in template/
+    python run_local.py examples/<name>      # one of the worked examples
+    python run_local.py my_data --out web    # your own folder
+"""
+
+import argparse
+import json
+import os
+import sys
+import types
+from datetime import datetime, timezone
+from pathlib import Path
+
+import pandas as pd
+
+HERE = Path(__file__).resolve().parent
+EPHEMERIS_DEFAULT = Path.home() / ".skyfield-data" / "de440s.bsp"
+FLAGS = {"whos_up_there.py": "WHOS_UP_THERE_LIBRARY", "sky_plot.py": "SKY_PLOT_LIBRARY",
+         "orbit_store.py": "ORBIT_STORE_LIBRARY"}
+
+
+def load_script(name: str) -> dict:
+    """A brew script's functions, without running its brew body."""
+    sys.modules.setdefault("brewlytics", types.SimpleNamespace(inputs=None, outputs=None))
+    names = {"__name__": Path(name).stem, FLAGS[name]: True}
+    exec(compile((HERE / name).read_text(encoding="utf-8"), name, "exec"), names)
+    return names
+
+
+def ephemeris_path() -> Path:
+    path = Path(os.environ.get("WHOS_UP_THERE_EPHEMERIS") or EPHEMERIS_DEFAULT).expanduser()
+    if not path.is_file():
+        raise FileNotFoundError("The JPL ephemeris is not at %s. Download de440s.bsp from "
+                                "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp "
+                                "and put it there, or set WHOS_UP_THERE_EPHEMERIS." % path)
+    return path
+
+
+def read_json(folder: Path, name: str, default=None):
+    path = folder / name
+    if not path.exists():
+        if default is None:
+            raise FileNotFoundError("%s has no %s" % (folder, name))
+        return default
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def run(location: dict, selections: list, config: dict, orbits: pd.DataFrame, now: datetime = None) -> dict:
+    """The engine and the plot on these inputs: {"Tables", "Summary", "Page", "Page Name"}."""
+    sys.modules["h3"] = None                       # brew's runtime has no h3
+    engine, plot = load_script("whos_up_there.py"), load_script("sky_plot.py")
+    result = engine["whos_up_there"](location, selections, config, orbits,
+                                     engine["load_ephemeris"](str(ephemeris_path())),
+                                     now or datetime.now(timezone.utc))
+    tables, summary = result["Tables"], result["Summary"]
+    return {"Tables": tables, "Summary": summary,
+            "Page": plot["sky_plot_html"](tables["Windows"], tables["Tracks"], summary),
+            "Page Name": plot["page_name"](summary)}
+
+
+def run_folder(folder, out_dir=None) -> dict:
+    """Run on a data folder; writes the page and returns run()'s result plus the page's path."""
+    folder = Path(folder).resolve()
+    start = read_json(folder, "params.json", {}).get("Start (UTC)")
+    now = datetime.fromisoformat(start.replace("Z", "+00:00")) if start else None
+    result = run(read_json(folder, "location.json"), read_json(folder, "selections.json"),
+                 read_json(folder, "config.json"),
+                 pd.read_csv(folder / "orbits.csv", dtype=str, keep_default_na=False), now)
+    out = Path(out_dir) if out_dir else folder
+    out.mkdir(parents=True, exist_ok=True)
+    result["Path"] = out / result["Page Name"]
+    result["Path"].write_text(result["Page"], encoding="utf-8")
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("folder", nargs="?", default=str(HERE / "template"),
+                        help="folder with the input files (default: template/)")
+    parser.add_argument("--out", help="where to write the page (default: the data folder)")
+    args = parser.parse_args()
+    result = run_folder(args.folder, args.out)
+    print("--- run summary ---")
+    print(json.dumps({k: result["Summary"][k] for k in ("Start (UTC)", "Rows", "Mask Angles (Degrees)")}, indent=2))
+    print("page:", result["Path"])
+
+
+if __name__ == "__main__":
+    main()
