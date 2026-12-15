@@ -1,0 +1,359 @@
+"""Who's Up There? sky plot: the engine's Windows and Tracks tables as one HTML page.
+
+Paste into a brew Python Script after the engine. Any runtime with pandas.
+
+Inputs
+------
+inputs.tables[0] : pandas.DataFrame   the engine's Windows table
+inputs.tables[1] : pandas.DataFrame   the engine's Tracks table
+inputs.string : str                   the engine's run summary (outputs.string)
+
+Outputs
+-------
+outputs.resource : str                the page, one self-contained HTML file
+"""
+from brewlytics import *
+
+import json
+import re
+from datetime import datetime
+
+import pandas as pd
+
+
+def seconds_from(start: datetime, stamp) -> float:
+    """Seconds from start to a UTC time, given as ISO text or as a date."""
+    t = pd.Timestamp(stamp)
+    if t.tzinfo is None:
+        t = t.tz_localize("UTC")
+    return (t - pd.Timestamp(start)).total_seconds()
+
+
+def passes_from_tables(windows: pd.DataFrame, tracks: pd.DataFrame, start: datetime) -> list:
+    """One record per window: name, times (seconds from start), peak and track points."""
+    typed = windows.assign(**{"NORAD ID": windows["NORAD ID"].astype(int)})     # tables may arrive as text
+    ordered = typed.assign(_start=[seconds_from(start, s) for s in typed["Start (UTC)"]]).sort_values(
+        ["NORAD ID", "_start"])
+    labels = ["%d-%d" % (n, k + 1) for n, k in zip(ordered["NORAD ID"], ordered.groupby("NORAD ID").cumcount())]
+    by_window = dict(tuple(tracks.groupby("Window")))
+    out = []
+    for label, (_, w) in zip(labels, ordered.iterrows()):
+        t = by_window[label]
+        out.append({
+            "name": str(w["Name"]), "norad": int(w["NORAD ID"]),
+            "start": seconds_from(start, w["Start (UTC)"]), "end": seconds_from(start, w["End (UTC)"]),
+            "peak": float(w["Max Elevation (Degrees)"]),
+            "points": [[round(seconds_from(start, s), 1), float(a), float(e)] for s, a, e in
+                       zip(t["Time (UTC)"], t["Azimuth (Degrees)"], t["Elevation (Degrees)"])],
+        })
+    return sorted(out, key=lambda p: p["start"])
+
+
+def left_out_notes(entries: list, start: datetime) -> list:
+    """The summary's "Left Out" entries: a one-line form, the full sentences and the satellite names."""
+    notes = []
+    for e in entries:
+        lead = "Not shown: %d of %d %s satellites" % (e["Count"], e["Of"], e["Group"])
+        why = "below %s km" % e["Min Altitude (km)"] if e["Reason"] == "Below Min Altitude" else e["Reason"]
+        short = "%d of %d satellites not shown (%s)" % (e["Count"], e["Of"], why)
+        if e["Reason"] == "Below Min Altitude":
+            launch = ""
+            if "Newest Launch" in e:
+                day = datetime.fromisoformat(e["Newest Launch"]["Date"])
+                age = (start.date() - day.date()).days
+                launch = "%d of them were launched on %d %s, %d days before this run, and may still be climbing." % (
+                    e["Newest Launch"]["Count"], day.day, day.strftime("%B %Y"), age)
+            text = ("%s, whose mean height (%s to %s km) is below this run's %s km minimum. %s %s They may still pass "
+                    "overhead; they are not drawn or counted." % (lead, e["Lowest (km)"], e["Highest (km)"],
+                                                                  e["Min Altitude (km)"], launch, e["Why"]))
+        else:
+            text = "%s, for which no orbit could be predicted (%s)." % (lead, e["Reason"])
+        notes.append({"short": short, "more": "Why", "text": " ".join(text.split()), "names": e["Satellites"],
+                      "source": e.get("Source")})
+    return notes
+
+
+def sky_plot_html(windows: pd.DataFrame, tracks: pd.DataFrame, summary: dict) -> str:
+    start = datetime.fromisoformat(summary["Start (UTC)"].replace("Z", "+00:00"))
+    data = {
+        "title": "%s over %s" % (", ".join(str(s) for s in summary["Provenance"]["Selections"]),
+                                 summary["Location"]["Name"]),
+        "start": summary["Start (UTC)"],
+        "length": seconds_from(start, summary["End (UTC)"]),
+        "masks": summary["Mask Angles (Degrees)"],
+        "passes": passes_from_tables(windows, tracks, start),
+        "satellites": summary.get("Satellites", {}),
+        "notes": left_out_notes(summary["Left Out"], start) + [
+            {"short": n.get("Short", "Note"), "more": "Details", "text": n["Text"], "names": [],
+             "source": n.get("Source")} for n in summary["Notes"]],
+        "source": "Data: Celestrak orbits fetched %s · Engine: whos_up_there.py · Plot: sky_plot.py · %s"
+                  % (summary["ICOD (UTC)"], summary["Prediction Point"]["Note"]),
+    }
+    return PAGE.replace("__DATA__", json.dumps(data).replace("<", "\\u003c"))
+
+
+PAGE = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky plot</title>
+<style>
+:root { color-scheme:light; --bg:#ffffff; --ink:#1a1a1a; --soft:#666666; --grid:#d9d9d9; --ghost:#bdbdbd; --hi:#08519c; --tip-bg:#ffffff; }
+:root[data-theme="dark"] { color-scheme:dark; --bg:#141414; --ink:#f0f0f0; --soft:#a0a0a0; --grid:#3a3a3a; --ghost:#5a5a5a; --hi:#6baed6; --tip-bg:#262624; }
+#theme { float:right; }
+body { margin:0; padding:24px; background:var(--bg); color:var(--ink); font:14px/1.4 system-ui, sans-serif; }
+main { max-width:960px; margin:0 auto; }
+h1 { font-size:20px; margin:0; } .soft { color:var(--soft); }
+.head { display:flex; gap:12px; align-items:center; } .logo { width:44px; height:44px; flex:none; }
+.row { display:flex; flex-wrap:wrap; gap:32px; margin-top:16px; align-items:flex-start; }
+#sky { width:min(100%, 480px); height:auto; }
+/* the notes sit at the foot of the column, level with the "S" under the sky plot */
+#side { flex:1; min-width:280px; align-self:stretch; display:flex; flex-direction:column; }
+#clock { font-size:28px; font-variant-numeric:tabular-nums; }
+table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+th { text-align:left; font-weight:500; color:var(--soft); }
+th, td { padding:3px 10px 3px 0; white-space:nowrap; }
+#strip { width:100%; height:auto; cursor:pointer; touch-action:none; margin-top:12px; }
+.controls { display:flex; gap:8px; align-items:center; margin-top:8px; flex-wrap:wrap; }
+button { font:inherit; color:var(--ink); background:none; border:1px solid var(--grid); border-radius:4px; padding:4px 12px; cursor:pointer; }
+input[type=range] { flex:1; min-width:200px; accent-color:var(--hi); }
+svg text { fill:var(--soft); font-size:11px; } svg text.name { fill:var(--ink); }
+#notes { margin-top:auto; padding-top:16px; margin-bottom:10px; font-size:11.5px; line-height:1.3; }
+#notes p { margin:4px 0 0; }
+#notes button { border:0; padding:0 0 0 6px; color:var(--hi); text-decoration:underline; }
+summary { cursor:pointer; } [hidden] { display:none !important; }
+/* the same box as the cable map's: it floats above the line that opened it */
+#notes { position:relative; }
+#tip { position:absolute; right:0; bottom:100%; width:min(340px, 100%); max-height:380px; overflow:auto; z-index:2; text-align:left;
+  background:var(--tip-bg); color:var(--ink); border:1px solid var(--grid); border-radius:6px; padding:8px 12px;
+  font-size:12px; line-height:1.4; box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+#tip b { display:block; font-weight:600; font-size:13px; margin-right:24px; }
+#tip div { color:var(--soft); margin-top:6px; }
+#tip dl { display:grid; grid-template-columns:auto 1fr; gap:2px 12px; margin:6px 0 0; } #tip dt { color:var(--soft); } #tip dd { margin:0; }
+#now button { border:0; padding:0; border-radius:0; text-align:left; } #now button:hover { color:var(--hi); text-decoration:underline; }
+#sky .hit { fill:transparent; cursor:pointer; }
+#tip .close { position:absolute; top:4px; right:6px; padding:0 4px; color:var(--soft); text-decoration:none; } #notes details { margin-top:4px; } #notes summary { cursor:pointer; }
+a { color:var(--hi); }
+details { margin-top:24px; } footer { margin-top:24px; font-size:12px; }
+</style></head><body><main>
+<button id="theme" type="button"></button>
+<div class="head"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24.5" fill="none" stroke="var(--soft)" stroke-width="2"/><g fill="none" stroke="var(--soft)" stroke-opacity=".45" stroke-width="1.6"><circle cx="32" cy="32" r="15.9"/><path d="M7.5 32H56.5M32 7.5V56.5"/></g><g fill="none" stroke="var(--hi)" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"><path d="M11.5 41.25Q28.75 21.25 50 18.75"/><path d="M18.75 50Q33.75 37.5 47.5 48.75"/><path d="M15 21.25Q37.5 28.75 51.25 40"/></g><circle cx="17.8" cy="34.6" r="2.2" fill="var(--hi)" fill-opacity="0.35" stroke="var(--bg)" stroke-width="1"/><circle cx="23.7" cy="29.7" r="2.6" fill="var(--hi)" fill-opacity="0.5" stroke="var(--bg)" stroke-width="1"/><circle cx="29.8" cy="25.6" r="3" fill="var(--hi)" fill-opacity="0.7" stroke="var(--bg)" stroke-width="1"/><circle cx="36.0" cy="22.5" r="4" fill="var(--hi)" fill-opacity="1" stroke="var(--bg)" stroke-width="1"/></svg><div><h1 id="title"></h1><div class="soft" id="sub"></div></div></div>
+<div class="row">
+  <svg id="sky" viewBox="-190 -190 380 380" role="img" aria-label="Sky plot: north up, east right, zenith at centre"></svg>
+  <div id="side">
+    <div id="clock"></div><div class="soft" id="count"></div>
+    <table><thead><tr><th>Satellite</th><th>Elevation</th><th>Azimuth</th><th>Leaves in</th></tr></thead><tbody id="now"></tbody></table>
+    <div id="notes" class="soft"><div id="tip" role="dialog" aria-label="Note" hidden></div></div>
+  </div>
+</div>
+<svg id="strip" viewBox="0 0 975 90" role="img" aria-label="Number of satellites in view over the outlook"></svg>
+<div class="controls">
+  <button id="play">Play</button><button id="next">Next pass</button>
+  <input id="time" type="range" min="0" step="10" aria-label="Time">
+  <label><input id="all" type="checkbox"> Show all passes</label>
+</div>
+<details><summary>All passes (table)</summary>
+  <table><thead><tr><th>Satellite</th><th>Start (UTC)</th><th>End (UTC)</th><th>Minutes</th><th>Max elevation</th></tr></thead><tbody id="list"></tbody></table>
+</details>
+<footer class="soft" id="source"></footer>
+</main>
+<script>
+const D = __DATA__, NS = "http://www.w3.org/2000/svg", R = 160, $ = id => document.getElementById(id);
+const T0 = Date.parse(D.start);
+const stamp = s => new Date(T0 + s * 1000).toISOString().slice(5, 19).replace("T", " ");
+const hhmm = s => new Date(T0 + s * 1000).toISOString().slice(11, 16);
+const xy = (az, el) => { const r = R * (90 - el) / 90, a = az * Math.PI / 180; return [r * Math.sin(a), -r * Math.cos(a)]; };
+function el(parent, tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  return parent.appendChild(e);
+}
+const path = p => "M" + p.points.map(q => xy(q[1], q[2]).map(v => v.toFixed(1)).join(",")).join("L");
+function position(p, t) {
+  const q = p.points; let i = 1;
+  while (i < q.length - 1 && q[i][0] < t) i++;
+  const a = q[i - 1], b = q[i], f = Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0] || 1)));
+  const u = xy(a[1], a[2]), v = xy(b[1], b[2]);
+  const x = u[0] + f * (v[0] - u[0]), y = u[1] + f * (v[1] - u[1]);
+  return { x, y, el: 90 - 90 * Math.hypot(x, y) / R, az: (Math.atan2(x, -y) * 180 / Math.PI + 360) % 360 };
+}
+const up = t => D.passes.filter(p => p.start <= t && t <= p.end);
+
+// Follows the system until the button is used; the choice is kept where the browser allows it.
+function theme(mode) {
+  document.documentElement.dataset.theme = mode;
+  $("theme").textContent = mode === "dark" ? "Light mode" : "Dark mode";
+}
+let saved = null;
+try { saved = localStorage.getItem("sky-plot-theme"); } catch (e) {}
+theme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+$("theme").onclick = () => {
+  theme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  try { localStorage.setItem("sky-plot-theme", document.documentElement.dataset.theme); } catch (e) {}
+};
+
+$("title").textContent = D.title;
+$("sub").textContent = "Start " + D.start + " · " + D.length / 3600 + " h · north up, east right · rings every 30°"
+  + (D.masks.length ? " · dashed: " + D.masks.join("°, ") + "° mask" : "");
+const [before, after] = D.source.split("Celestrak");
+
+// Only web addresses become links; anything else stays plain text.
+function link(url, text) {
+  if (!/^https?:\\/\\//i.test(url)) return text;
+  const a = document.createElement("a");
+  a.href = url; a.textContent = text; a.target = "_blank"; a.rel = "noopener noreferrer";
+  return a;
+}
+$("source").append(before, link("https://celestrak.org/NORAD/elements/", "Celestrak"), after);
+let timer = null;
+// One line per note beside the plot; the full wording opens in a box over the column.
+const tip = $("tip");
+const add = (parent, tag, text) => { const e = parent.appendChild(document.createElement(tag)); if (text) e.textContent = text; return e; };
+let chosen = null;                        // the satellite in the box, so that it follows the clock
+const closeTip = () => { tip.hidden = true; chosen = null; };
+function startTip(title) {
+  tip.replaceChildren();
+  add(tip, "b", title);
+  const close = add(tip, "button", "\u00d7");
+  close.type = "button"; close.className = "close"; close.setAttribute("aria-label", "Close"); close.onclick = closeTip;
+  tip.hidden = false;
+}
+const span = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+function showSatellite(p, t) {
+  const o = D.satellites[p.norad] || {}, mine = D.passes.filter(q => q.norad === p.norad);
+  const current = mine.find(q => q.start <= t && t <= q.end), next = mine.find(q => q.start > t);
+  const rows = [["NORAD ID", p.norad], ["Designator", o["Designator"]], ["Launched", o["Launch Date"]],
+    ["Height", o["Mean Altitude (km)"] && "about " + o["Mean Altitude (km)"] + " km"],
+    ["Inclination", o["Inclination (Degrees)"] && o["Inclination (Degrees)"] + "°"],
+    ["One orbit", o["Period (Minutes)"] && o["Period (Minutes)"] + " min"],
+    ["Orbit data", o["TLE Epoch (UTC)"] && o["TLE Epoch (UTC)"].slice(0, 16).replace("T", " ") + " UTC"]];
+  if (current) {
+    const q = position(current, t);
+    rows.push(["Now", "elevation " + q.el.toFixed(0) + "°, azimuth " + q.az.toFixed(0) + "°"],
+      ["This pass", hhmm(current.start) + " to " + hhmm(current.end) + " UTC, peak " + current.peak.toFixed(0) + "°"],
+      ["Leaves in", span(current.end - t)]);
+  }
+  rows.push(["Next pass", next ? stamp(next.start).slice(0, 11) + " UTC" : "none in this run"],
+    ["Passes in this run", mine.length]);
+  startTip(p.name);
+  const list = add(tip, "dl");
+  for (const [k, v] of rows) if (v !== undefined && v !== "") { add(list, "dt", k); add(list, "dd", String(v)); }
+  add(tip, "div").append(link("https://www.n2yo.com/satellite/?s=" + p.norad, "N2YO page for this satellite"));
+}
+const pause = () => { if (timer) { clearInterval(timer); timer = null; $("play").textContent = "Play"; } };
+// Pause on press: the clock redraws the dots, and a redrawn dot would lose the click.
+function pick(element, p) {
+  element.addEventListener("pointerdown", pause);
+  element.addEventListener("click", e => { e.stopPropagation(); chosen = p; showSatellite(p, +slider.value); });
+}
+function openTip(n) {
+  chosen = null;
+  startTip(n.short);
+  add(tip, "div", n.text);
+  if (n.source) add(tip, "div", "Source: ").append(link(n.source.URL, n.source.Title));
+  if (n.names.length) add(tip, "div", n.names.join(", "));
+}
+for (const n of D.notes) {
+  const line = add($("notes"), "p", n.short);
+  const more = add(line, "button", n.more);
+  more.type = "button";
+  more.onclick = e => { e.stopPropagation(); openTip(n); };
+}
+tip.onclick = e => e.stopPropagation();
+document.addEventListener("click", closeTip);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeTip(); });
+
+const sky = $("sky");
+for (const e of [0, 30, 60]) el(sky, "circle", { r: R * (90 - e) / 90, fill: "none", stroke: "var(--grid)" });
+for (const m of D.masks) el(sky, "circle", { r: R * (90 - m) / 90, fill: "none", stroke: "var(--soft)", "stroke-dasharray": "3 4" });
+el(sky, "path", { d: `M-${R},0H${R}M0,-${R}V${R}`, stroke: "var(--grid)", fill: "none" });
+for (const [t, x, y] of [["N", 0, -R - 8], ["E", R + 12, 4], ["S", 0, R + 18], ["W", -R - 12, 4]])
+  el(sky, "text", { x, y, "text-anchor": "middle" }, t);
+const ghost = el(sky, "g", {}), live = el(sky, "g", {});
+for (const p of D.passes) el(ghost, "path", { d: path(p), fill: "none", stroke: "var(--ghost)", "stroke-width": 0.7 });
+
+const counts = [];
+for (let t = 0; t <= D.length; t += 30) counts.push(up(t).length);
+const peak = Math.max(1, ...counts), strip = $("strip"), SX = t => 30 + 920 * t / D.length, SY = n => 66 - 56 * n / peak;
+el(strip, "path", { fill: "var(--hi)", "fill-opacity": 0.35, stroke: "var(--hi)",
+  d: `M${SX(0)},${SY(0)}` + counts.map((n, i) => `L${SX(i * 30)},${SY(n)}`).join("") + `L${SX(D.length)},${SY(0)}Z` });
+el(strip, "text", { x: 22, y: SY(peak) + 4, "text-anchor": "end" }, peak);
+el(strip, "text", { x: 22, y: SY(0) + 4, "text-anchor": "end" }, 0);
+for (let h = 0; h <= D.length / 3600; h += 3)
+  el(strip, "text", { x: SX(h * 3600), y: 84, "text-anchor": "middle" }, hhmm(h * 3600));
+const cursor = el(strip, "line", { y1: 4, y2: 68, stroke: "var(--ink)" });
+
+for (const p of D.passes) {
+  const tr = $("list").appendChild(document.createElement("tr"));
+  for (const v of [p.name, stamp(p.start), stamp(p.end), ((p.end - p.start) / 60).toFixed(1), p.peak.toFixed(0) + "°"])
+    tr.appendChild(document.createElement("td")).textContent = v;
+}
+
+const slider = $("time"); slider.max = D.length;
+function draw(t) {
+  slider.value = t;
+  const now = up(t);
+  live.replaceChildren(); $("now").replaceChildren();
+  for (const p of now) {
+    const q = position(p, t), left = p.end - t;
+    el(live, "path", { d: path(p), fill: "none", stroke: "var(--hi)", "stroke-width": 1.5, "stroke-opacity": 0.45 });
+    const dot = el(live, "circle", { cx: q.x, cy: q.y, r: 5, fill: "var(--hi)", stroke: "var(--bg)", "stroke-width": 2 });
+    el(dot, "title", {}, `${p.name} · elevation ${q.el.toFixed(0)}° · azimuth ${q.az.toFixed(0)}°`);
+    if (now.length <= 6) el(live, "text", { x: q.x + 8, y: q.y + 4, class: "name" }, p.name);
+    const hit = el(live, "circle", { cx: q.x, cy: q.y, r: 12, class: "hit" });
+    el(hit, "title", {}, p.name + " · click for details");
+    pick(hit, p);
+    const tr = $("now").appendChild(document.createElement("tr"));
+    for (const v of [p.name, q.el.toFixed(0) + "°", q.az.toFixed(0) + "°",
+                     Math.floor(left / 60) + ":" + String(Math.floor(left % 60)).padStart(2, "0")])
+      tr.appendChild(document.createElement("td")).textContent = v;
+    const name = tr.cells[0];
+    name.textContent = "";
+    const button = name.appendChild(document.createElement("button"));
+    button.type = "button"; button.textContent = p.name; pick(button, p);
+  }
+  // the box belongs to a satellite in view: follow it, and close when it leaves
+  if (chosen) { const p = now.find(q => q.norad === chosen.norad); if (p) showSatellite(chosen = p, t); else closeTip(); }
+  $("clock").textContent = stamp(t) + " UTC";
+  const next = D.passes.find(p => p.start > t);
+  $("count").textContent = now.length ? now.length + " in view"
+    : next ? "None in view · next at " + hhmm(next.start) + " UTC" : "None in view";
+  cursor.setAttribute("x1", SX(t)); cursor.setAttribute("x2", SX(t));
+}
+const showAll = () => ghost.style.display = $("all").checked ? "" : "none";
+$("all").onchange = showAll; showAll();
+slider.oninput = () => draw(+slider.value);
+$("next").onclick = () => { const t = +slider.value, p = D.passes.find(p => p.start > t + 1); if (p) draw(Math.min(D.length, Math.ceil(p.start / 10) * 10 + 10)); };
+const seek = e => { const b = strip.getBoundingClientRect(), x = (e.clientX - b.left) * 975 / b.width;
+  draw(Math.round(Math.min(D.length, Math.max(0, (x - 30) / 920 * D.length)) / 10) * 10); };
+strip.onpointerdown = e => { strip.setPointerCapture(e.pointerId); seek(e); };
+strip.onpointermove = e => { if (e.buttons) seek(e); };
+$("play").onclick = () => {
+  if (timer) { clearInterval(timer); timer = null; $("play").textContent = "Play"; return; }
+  $("play").textContent = "Pause";
+  timer = setInterval(() => draw((+slider.value + 10) % D.length), 100);
+};
+draw(Math.max(0, counts.indexOf(peak)) * 30);
+</script></body></html>
+"""
+
+
+def page_name(summary: dict) -> str:
+    """The page's file name: the place and the start date, with characters brew's file handling dislikes replaced."""
+    name = "Sky Plot %s %s.html" % (summary["Location"]["Name"], summary["Start (UTC)"][:10])
+    return re.sub(r"[^A-Za-z0-9._-]+", "_", name)
+
+
+# --------------------------------------------------------------------------
+# brew body
+# --------------------------------------------------------------------------
+
+# Runs in brew. A local runner sets SKY_PLOT_LIBRARY = True to load only the functions.
+if not globals().get("SKY_PLOT_LIBRARY"):
+    _summary = json.loads(inputs.string)
+    _page = sky_plot_html(inputs.tables[0], inputs.tables[1], _summary)
+    _name = page_name(_summary)
+    with open(_name, "w", encoding="utf-8") as _f:
+        _f.write(_page)
+    outputs.resource = _name
+    print("Sky plot: %d passes -> %s" % (len(inputs.tables[0]), _name))

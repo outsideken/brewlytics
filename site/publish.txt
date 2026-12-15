@@ -3,3 +3,4 @@
 models/d3js/Force-Directed Network Graph/examples/simpsons/The_Simpsons_Network.html -> network-graph/the-simpsons.html
 models/d3js/Bubble Map/examples/usgs_earthquakes/USGS_Earthquakes.html -> bubble-map/usgs-earthquakes.html
 models/d3js/Orthographic Globe/examples/submarine_cables_2018/Submarine_Cables_2018.html -> orthographic-globe/submarine-cables-2018.html
+models/d3js/Who's Up There/examples/rassvet/Sky_Plot_Washington_Monument_2026-12-14.html -> whos-up-there/rassvet-over-washington.html

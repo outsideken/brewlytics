@@ -1,0 +1,7 @@
+# The versions that produced the committed example (CI "reference" job).
+# Update these pins, rerun run_local.py examples/rassvet and commit the new page together.
+pandas==3.0.5
+numpy==2.5.1
+skyfield==1.55
+sgp4==2.27
+jplephem==2.24

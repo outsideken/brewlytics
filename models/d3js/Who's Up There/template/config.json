@@ -1,0 +1,75 @@
+{
+  "Model": {
+    "Default Min Elevation (Degrees)": 10,
+    "Max Observer Sun Elevation (Degrees)": -6,
+    "Max TLE Age (Days)": 3,
+    "Step (Seconds)": 30,
+    "Track Step (Seconds)": 30,
+    "H3 Resolution": 7,
+    "Fallback Class": "Generic",
+    "Classes": {
+      "EO Imaging": {
+        "Outputs": [
+          "Windows"
+        ]
+      },
+      "SAR Imaging": {
+        "Outputs": [
+          "Windows"
+        ]
+      },
+      "Sparse Comms": {
+        "Outputs": [
+          "Windows",
+          "Gaps"
+        ]
+      },
+      "Dense Comms": {
+        "Outputs": [
+          "Counts",
+          "Gaps"
+        ]
+      },
+      "Generic": {
+        "Outputs": [
+          "Windows"
+        ]
+      }
+    }
+  },
+  "Admin": {
+    "Outlook (Hours)": 24,
+    "Max Outlook (Hours)": 48,
+    "Max Satellites For Windows": 1000,
+    "SECLAB Levels": [
+      "UNCLASSIFIED",
+      "RESTRICTED"
+    ],
+    "Max SECLAB": "UNCLASSIFIED"
+  },
+  "Storage": {
+    "Ephemeris UUID": "replace-with-your-ephemeris-resource-uuid",
+    "Orbit File UUID": "replace-with-your-orbit-file-resource-uuid"
+  },
+  "Orbits": {
+    "Max Age (Hours)": 12,
+    "Retention (Days)": 14,
+    "Pause (Seconds)": 5,
+    "Timeout (Seconds)": 60,
+    "User Agent": "brewlytics-whos-up-there/0.1",
+    "GP URL": "https://celestrak.org/NORAD/elements/gp.php",
+    "SATCAT URL": "https://celestrak.org/satcat/records.php"
+  },
+  "Catalogue": {
+    "Groups": [
+      {
+        "Name": "Example group",
+        "Class": "Generic",
+        "SECLAB": "UNCLASSIFIED",
+        "NORAD": [
+          25544
+        ]
+      }
+    ]
+  }
+}

@@ -157,3 +157,47 @@ jobs:
         run: python -c "import sys, pandas, shapely; print('python', sys.version.split()[0], '| pandas', pandas.__version__, '| shapely', shapely.__version__)"
       - name: Test
         run: python -m pytest -v tests
+
+  d3js-whos-up-there:
+    name: d3js Who's Up There (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The pins that produced the committed example: every test, exact numbers included.
+          - name: reference
+            python: '3.14'
+            requirements: requirements-reference.txt
+            pytest_args: ''
+          # The versions brew's runtime provides. The exact-number tests (marked `reference`) are skipped.
+          - name: floor
+            python: '3.11'
+            requirements: requirements-floor.txt
+            pytest_args: -m "not reference"
+    defaults:
+      run:
+        working-directory: models/d3js/Who's Up There
+    env:
+      WHOS_UP_THERE_EPHEMERIS: ${{ github.workspace }}/de440s.bsp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Cache the JPL ephemeris (public domain, about 33 MB)
+        id: ephemeris
+        uses: actions/cache@v4
+        with:
+          path: de440s.bsp
+          key: jpl-de440s
+      - name: Download the JPL ephemeris
+        if: steps.ephemeris.outputs.cache-hit != 'true'
+        working-directory: ${{ github.workspace }}
+        run: curl -fsSL -o de440s.bsp https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp
+      - name: Install
+        run: python -m pip install -r ${{ matrix.requirements }} pytest
+      - name: Versions
+        run: python -c "import sys, pandas, numpy, skyfield, sgp4; print('python', sys.version.split()[0], '| pandas', pandas.__version__, '| numpy', numpy.__version__, '| skyfield', skyfield.__version__, '| sgp4', sgp4.__version__)"
+      - name: Test
+        run: python -m pytest -v ${{ matrix.pytest_args }} tests

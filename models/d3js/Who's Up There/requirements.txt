@@ -1,0 +1,6 @@
+# What the scripts need (brew provides it; listed for local runs and CI).
+pandas
+numpy
+skyfield
+sgp4
+jplephem

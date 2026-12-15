@@ -1,0 +1,6 @@
+# The versions brew's "Geometry and Geography Processing" runtime provides (CI "floor" job).
+pandas==2.3.3
+numpy==2.2.6
+skyfield==1.55
+sgp4==2.27
+jplephem==2.24
