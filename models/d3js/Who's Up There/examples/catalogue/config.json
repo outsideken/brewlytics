@@ -109,9 +109,13 @@
           66315
         ],
         "Incidence Range (Degrees)": [
-          29,
-          46
-        ]
+          29.1,
+          46.0
+        ],
+        "Limits Source": {
+          "Title": "SentiWiki, Sentinel-1 mission, Table 5: Interferometric Wide swath incidence angle 29.1 to 46.0 degrees (IW mode only)",
+          "URL": "https://sentiwiki.copernicus.eu/web/s1-mission"
+        }
       },
       {
         "Name": "Iridium",
@@ -193,17 +197,33 @@
         ]
       },
       {
-        "Name": "FIRMS",
+        "Name": "FIRMS MODIS",
         "Class": "EO Imaging",
         "SECLAB": "UNCLASSIFIED",
         "NORAD": [
           25994,
-          27424,
+          27424
+        ],
+        "Max Off-Nadir (Degrees)": 55,
+        "Limits Source": {
+          "Title": "NASA, MODIS: swath 2300 km at 110 degrees (plus or minus 55) from 705 km altitude",
+          "URL": "https://science.nasa.gov/mission/aqua/modis/"
+        }
+      },
+      {
+        "Name": "FIRMS VIIRS",
+        "Class": "EO Imaging",
+        "SECLAB": "UNCLASSIFIED",
+        "NORAD": [
           37849,
           43013,
           54234
         ],
-        "Max Off-Nadir (Degrees)": 55
+        "Max Off-Nadir (Degrees)": 56.28,
+        "Limits Source": {
+          "Title": "NOAA, VIIRS SDR User's Guide: scan angle plus or minus 56.28 degrees from nadir",
+          "URL": "https://star.nesdis.noaa.gov/jpss/documents/UserGuides/VIIRS_SDR_Users_Guide.pdf"
+        }
       }
     ]
   }

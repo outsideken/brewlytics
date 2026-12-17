@@ -62,11 +62,12 @@ is a complete one.
 | `Orbits` | How the store behaves: the oldest an orbit may be before it is fetched again (12 h), how long unused rows are kept, the pause between requests, the timeout, the User-Agent and the two Celestrak URLs |
 | `Catalogue` | Named groups: a class, a SECLAB, the group's own limits (its elevation mask, off-nadir limit, sun elevation, minimum altitude), and either NORAD IDs or a Celestrak group to fetch, plus optional notes |
 
-**Where the numbers come from.** Only one rule in the catalogue carries a
-source: the RASSVET minimum altitude, with its reason and a link. The rest are
-the author's settings, **not published specifications**. In particular the
-25° masks of Qianfan and Guowang are placeholders, and the FIRMS and WorldView
-off-nadir limits were set from memory and not checked. Review them before you
+**Where the numbers come from.** Four rules in the catalogue carry a
+source: Sentinel-1's incidence range, the FIRMS MODIS and FIRMS VIIRS scan
+angles, and the RASSVET minimum altitude (with its reason and a link). The rest
+are the author's settings, **not published specifications**. In particular the
+25° masks of Qianfan and Guowang are placeholders, and the WorldView limits
+were set from memory and not checked. Review them before you
 rely on a result; a rule that has a `Min Altitude Reason` and `Min Altitude
 Source` shows both on the page.
 
@@ -74,7 +75,7 @@ The page never draws a limit in silence. Every run adds a note for each group's
 elevation, off-nadir, incidence and sun limits. Give the group a `Limits Source`
 (`{"Title": ..., "URL": ...}`) and the note shows the source; without one it says
 the limits are the author's settings and have not been checked, and the windows
-are provisional. Today no group has a `Limits Source`, so all of them say so.
+are provisional. Today Sentinel-1, FIRMS MODIS and FIRMS VIIRS have one; the rest say so.
 
 ## Celestrak etiquette
 
