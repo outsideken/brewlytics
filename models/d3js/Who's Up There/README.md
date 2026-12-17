@@ -70,6 +70,12 @@ off-nadir limits were set from memory and not checked. Review them before you
 rely on a result; a rule that has a `Min Altitude Reason` and `Min Altitude
 Source` shows both on the page.
 
+The page never draws a limit in silence. Every run adds a note for each group's
+elevation, off-nadir, incidence and sun limits. Give the group a `Limits Source`
+(`{"Title": ..., "URL": ...}`) and the note shows the source; without one it says
+the limits are the author's settings and have not been checked, and the windows
+are provisional. Today no group has a `Limits Source`, so all of them say so.
+
 ## Celestrak etiquette
 
 The store follows Celestrak's published guidance, and the config keeps its

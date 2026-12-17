@@ -36,6 +36,13 @@ def test_the_example_numbers(result):
     assert (left_out["Lowest (km)"], left_out["Highest (km)"]) == (EXPECTED["below"]["lowest"], EXPECTED["below"]["highest"])
 
 
+def test_the_run_says_its_limits_are_not_checked_and_the_page_shows_it(result):
+    """The example's 25 degree mask has no source, so the run carries that as a note, first, then the page shows it."""
+    first = result["Summary"]["Notes"][0]
+    assert first["Short"] == "RASSVET: limits not checked" and "minimum elevation of 25°" in first["Text"]
+    assert "RASSVET: limits not checked" in result["Page"]
+
+
 def test_the_engine_tables_come_in_the_order_the_plot_reads(result):
     summary, tables = result["Summary"], result["Tables"]
     assert {name: len(t) for name, t in tables.items()} == summary["Rows"]

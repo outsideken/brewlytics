@@ -39,8 +39,12 @@ inputs.string : str
         out and reported as "Below Min Altitude". Optional "Min Altitude
         Reason": why, in words, for the run summary and the plot, and "Min
         Altitude Source": {"Title": "...", "URL": "..."} for where that comes from.
-        Optional "Notes": [{"Text": "...", "Source": {...}}], caveats shown with
-        every run of the group.
+        Optional "Limits Source": {"Title": "...", "URL": "..."}: where the
+        group's elevation, off-nadir, incidence and sun limits come from. Every
+        run shows a note on those limits: with the source when there is one,
+        otherwise saying they are the workflow author's settings and have not
+        been checked. Optional "Notes": [{"Text": "...", "Source": {...}}],
+        caveats shown with every run of the group.
 inputs.tables[0] : pandas.DataFrame
     Current orbits for the run's selections: the orbit store script's outputs.tables[0].
     Celestrak GP (OMM) CSV columns, plus "Group" (the
@@ -521,6 +525,17 @@ def check_admin(admin) -> dict:
     return admin
 
 
+def check_limits_source(group: dict) -> None:
+    """A group's optional "Limits Source" must name its Title and a web address."""
+    if "Limits Source" not in group:
+        return
+    source = group["Limits Source"]
+    if not (isinstance(source, dict) and isinstance(source.get("Title"), str) and isinstance(source.get("URL"), str)
+            and source["URL"].lower().startswith(("http://", "https://"))):
+        raise ValueError("Group %r: 'Limits Source' needs a 'Title' and an http(s) 'URL', got %r"
+                         % (group.get("Name"), source))
+
+
 def check_catalogue(catalogue: dict, model: dict, admin: dict) -> dict:
     """Group name (lower case) -> group; every group needs a known Class and SECLAB."""
     groups = {}
@@ -534,6 +549,7 @@ def check_catalogue(catalogue: dict, model: dict, admin: dict) -> dict:
             raise ValueError("Group %r: SECLAB %r is not one of %s" % (name, g.get("SECLAB"), admin["SECLAB Levels"]))
         if ("NORAD" in g) == ("Source" in g):
             raise ValueError("Group %r needs exactly one of 'NORAD' or 'Source'" % name)
+        check_limits_source(g)
         groups[name.lower()] = g
     return groups
 
@@ -646,6 +662,33 @@ def mask_angles(groups: list, model: dict) -> list:
     default = model["Default Min Elevation (Degrees)"]
     return sorted({g.get("Min Elevation (Degrees)", default) for g in groups
                    if "Max Off-Nadir (Degrees)" not in g and "Incidence Range (Degrees)" not in g})
+
+
+def limits_text(group: dict, default_min: float) -> str:
+    """The limits that decide when a group's satellites count as in view, in words."""
+    parts = []
+    if "Min Elevation (Degrees)" in group:
+        parts.append("a minimum elevation of %g°" % group["Min Elevation (Degrees)"])
+    if "Incidence Range (Degrees)" in group:
+        low, high = group["Incidence Range (Degrees)"]
+        parts.append("an incidence angle of %g° to %g°" % (low, high))
+    if "Max Off-Nadir (Degrees)" in group:
+        parts.append("a viewing angle of at most %g° off-nadir" % group["Max Off-Nadir (Degrees)"])
+    if "Min Sun Elevation (Degrees)" in group:
+        parts.append("the sun at least %g° above the horizon" % group["Min Sun Elevation (Degrees)"])
+    if not parts:
+        parts.append("the model's default minimum elevation of %g°" % default_min)
+    return ", ".join(parts[:-1]) + (" and " if len(parts) > 1 else "") + parts[-1]
+
+
+def limits_note(group: dict, default_min: float) -> dict:
+    """The note every run shows for a group's limits: the source if given, else that they are unchecked."""
+    text = "%s uses %s." % (group["Name"], limits_text(group, default_min))
+    if "Limits Source" in group:
+        return {"Short": "%s: limits" % group["Name"], "Text": text, "Source": group["Limits Source"]}
+    return {"Short": "%s: limits not checked" % group["Name"],
+            "Text": text + " These are the workflow author's settings and have not been checked against a source,"
+                    " so treat the windows as provisional."}
 
 
 LEFT_OUT_STATUSES = ("Below Min Altitude", "Unknown", "No Orbit")
@@ -833,7 +876,8 @@ def whos_up_there(location: dict, selections: list, config: dict, gp: pd.DataFra
         "Rows": {name: len(t) for name, t in tables.items()},
         "Mask Angles (Degrees)": mask_angles([rg["Group"] for rg in run_groups], model),
         "Left Out": left_out(status, [rg["Group"] for rg in run_groups]),
-        "Notes": [n for rg in run_groups for n in rg["Group"].get("Notes", [])],
+        "Notes": [n for rg in run_groups for n in
+                  [limits_note(rg["Group"], model["Default Min Elevation (Degrees)"])] + rg["Group"].get("Notes", [])],
         "Satellites": {str(n): orbit_details(satrec_from_gp(gp_rows[n]), gp_rows[n])
                        for n in sorted({w["NORAD ID"] for w in windows})},
         "Provenance": {"Orbits Hash": text_hash(used.to_csv(index=False)),
