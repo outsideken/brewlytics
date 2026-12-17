@@ -1,4 +1,4 @@
-# d3.js Who's Up There?
+# Who's Up There?
 
 Give it a place and some satellites. It tells you when each one passes
 overhead, and draws the passes as a sky plot: the sky as seen from that
