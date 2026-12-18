@@ -17,6 +17,7 @@ today would find different passes.
 | Passes (windows) | 51 |
 | Satellites with at least one pass | 28 |
 | Elevation mask | 25° |
+| Limits | The page notes that the 25° is the author's setting and has not been checked against a source |
 | Left out | 18 satellites, "Below Min Altitude": their mean height is 301 to 353 km, under the 450 km the catalogue sets for RASSVET (it cites a report that most of the constellation has reached about 510 km, so lower ones are not assumed to be in service). 16 of them launched on 3 December 2026 |
 | Gaps with no satellite in view | 28 |
 

@@ -664,26 +664,35 @@ def mask_angles(groups: list, model: dict) -> list:
                    if "Max Off-Nadir (Degrees)" not in g and "Incidence Range (Degrees)" not in g})
 
 
-def limits_text(group: dict, default_min: float) -> str:
+def limits_text(group: dict, model: dict) -> str:
     """The limits that decide when a group's satellites count as in view, in words."""
+    default = model["Default Min Elevation (Degrees)"]
+    band = elevation_band(group, default)
+    # Sun and naked-eye rules filter windows only, so a class that is only counted does not apply them.
+    windows = "Windows" in model["Classes"][group["Class"]]["Outputs"]
     parts = []
     if "Min Elevation (Degrees)" in group:
         parts.append("a minimum elevation of %g°" % group["Min Elevation (Degrees)"])
+    elif band["Min"] is not None and "Incidence Range (Degrees)" not in group:
+        parts.append("the model's default minimum elevation of %g°" % default)
     if "Incidence Range (Degrees)" in group:
         low, high = group["Incidence Range (Degrees)"]
-        parts.append("an incidence angle of %g° to %g°" % (low, high))
+        # An explicit minimum elevation replaces the one the upper incidence angle gives.
+        parts.append("an incidence angle of at least %g°" % low if "Min Elevation (Degrees)" in group
+                     else "an incidence angle of %g° to %g°" % (low, high))
     if "Max Off-Nadir (Degrees)" in group:
         parts.append("a viewing angle of at most %g° off-nadir" % group["Max Off-Nadir (Degrees)"])
-    if "Min Sun Elevation (Degrees)" in group:
+    if windows and "Min Sun Elevation (Degrees)" in group:
         parts.append("the sun at least %g° above the horizon" % group["Min Sun Elevation (Degrees)"])
-    if not parts:
-        parts.append("the model's default minimum elevation of %g°" % default_min)
+    if windows and group.get("Visible To Eye?"):
+        parts.append("a sunlit satellite")
+        parts.append("the sun no higher than %g° at the place" % model["Max Observer Sun Elevation (Degrees)"])
     return ", ".join(parts[:-1]) + (" and " if len(parts) > 1 else "") + parts[-1]
 
 
-def limits_note(group: dict, default_min: float) -> dict:
+def limits_note(group: dict, model: dict) -> dict:
     """The note every run shows for a group's limits: the source if given, else that they are unchecked."""
-    text = "%s uses %s." % (group["Name"], limits_text(group, default_min))
+    text = "%s uses %s." % (group["Name"], limits_text(group, model))
     if "Limits Source" in group:
         return {"Short": "%s: limits" % group["Name"], "Text": text, "Source": group["Limits Source"]}
     return {"Short": "%s: limits not checked" % group["Name"],
@@ -877,7 +886,7 @@ def whos_up_there(location: dict, selections: list, config: dict, gp: pd.DataFra
         "Mask Angles (Degrees)": mask_angles([rg["Group"] for rg in run_groups], model),
         "Left Out": left_out(status, [rg["Group"] for rg in run_groups]),
         "Notes": [n for rg in run_groups for n in
-                  [limits_note(rg["Group"], model["Default Min Elevation (Degrees)"])] + rg["Group"].get("Notes", [])],
+                  [limits_note(rg["Group"], model)] + rg["Group"].get("Notes", [])],
         "Satellites": {str(n): orbit_details(satrec_from_gp(gp_rows[n]), gp_rows[n])
                        for n in sorted({w["NORAD ID"] for w in windows})},
         "Provenance": {"Orbits Hash": text_hash(used.to_csv(index=False)),

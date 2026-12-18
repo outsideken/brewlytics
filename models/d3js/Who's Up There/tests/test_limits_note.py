@@ -2,11 +2,12 @@
 
 import pytest
 
-DEFAULT = 10
+MODEL = {"Default Min Elevation (Degrees)": 10, "Max Observer Sun Elevation (Degrees)": -6,
+         "Classes": {"Sparse": {"Outputs": ["Windows"]}, "Dense": {"Outputs": ["Counts"]}}}
 
 
 def note(engine, group):
-    return engine["limits_note"](dict({"Name": "G"}, **group), DEFAULT)
+    return engine["limits_note"](dict({"Name": "G", "Class": "Sparse"}, **group), MODEL)
 
 
 def test_an_unsourced_limit_says_it_has_not_been_checked(engine):
@@ -48,3 +49,33 @@ def test_a_malformed_limits_source_stops_the_run(engine, bad):
 def test_a_well_formed_limits_source_passes(engine):
     engine["check_limits_source"]({"Name": "G", "Limits Source": {"Title": "T", "URL": "http://example.org/x"}})
     engine["check_limits_source"]({"Name": "G"})
+
+
+@pytest.mark.parametrize("group", [
+    {}, {"Min Sun Elevation (Degrees)": 15}, {"Visible To Eye?": True}, {"Min Elevation (Degrees)": 25},
+    {"Max Off-Nadir (Degrees)": 30}, {"Incidence Range (Degrees)": [29, 46]}])
+def test_the_default_is_named_exactly_when_the_engine_applies_it(engine, group):
+    applied = not ({"Min Elevation (Degrees)", "Incidence Range (Degrees)"} & set(group)) \
+        and engine["elevation_band"](group, 10)["Min"] == 10
+    assert ("default minimum elevation of 10°" in note(engine, group)["Text"]) == applied
+
+
+def test_a_sun_only_group_names_the_default_mask_it_draws(engine):
+    group = {"Name": "G", "Class": "Sparse", "Min Sun Elevation (Degrees)": 15}
+    assert engine["mask_angles"]([group], MODEL) == [10]
+    assert "the model's default minimum elevation of 10° and the sun at least 15°" in note(engine, group)["Text"]
+
+
+def test_a_naked_eye_group_names_the_naked_eye_rules(engine):
+    text = note(engine, {"Visible To Eye?": True})["Text"]
+    assert "a sunlit satellite and the sun no higher than -6° at the place" in text
+
+
+def test_a_counted_class_does_not_claim_a_sun_rule_it_does_not_apply(engine):
+    text = note(engine, {"Class": "Dense", "Min Sun Elevation (Degrees)": 15, "Visible To Eye?": True})["Text"]
+    assert "sun" not in text
+
+
+def test_a_minimum_elevation_replaces_the_upper_incidence_angle(engine):
+    text = note(engine, {"Min Elevation (Degrees)": 5, "Incidence Range (Degrees)": [29, 46]})["Text"]
+    assert "an incidence angle of at least 29°" in text and "46°" not in text
