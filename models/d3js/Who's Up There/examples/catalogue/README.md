@@ -11,7 +11,8 @@ classes, the limits, the orbit store's behaviour and twelve named groups.
 | Iridium, OneWeb, Qianfan, Guowang, RASSVET | Sparse Comms | a Celestrak group, fetched by the orbit store |
 | Starlink | Dense Comms | a Celestrak group, fetched; shown as counts |
 
-Treat the rule values as the author's settings to review. Only RASSVET's
+Treat the rule values as the author's settings to review; the page says so for
+every group, because none has a `Limits Source`. Only RASSVET's
 minimum altitude has a source. The 25° masks of Qianfan and Guowang are
 placeholders, and FIRMS's 55° off-nadir and the WorldView limits were set from
 memory and not checked. `Storage` holds placeholder UUIDs: put your own brew
