@@ -72,7 +72,7 @@ rely on a result; a rule that has a `Min Altitude Reason` and `Min Altitude
 Source` shows both on the page.
 
 The page never draws a limit in silence. Every run adds a note for each group's
-elevation, off-nadir, incidence and sun limits. Give the group a `Limits Source`
+elevation, off-nadir, incidence, sun and naked-eye limits. Give the group a `Limits Source`
 (`{"Title": ..., "URL": ...}`) and the note shows the source; without one it says
 the limits are the author's settings and have not been checked, and the windows
 are provisional. Today Sentinel-1, FIRMS MODIS and FIRMS VIIRS have one; the rest say so.
