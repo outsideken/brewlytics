@@ -221,8 +221,8 @@
         ],
         "Max Off-Nadir (Degrees)": 56.28,
         "Limits Source": {
-          "Title": "NOAA, VIIRS SDR User's Guide: scan angle plus or minus 56.28 degrees from nadir",
-          "URL": "https://star.nesdis.noaa.gov/jpss/documents/UserGuides/VIIRS_SDR_Users_Guide.pdf"
+          "Title": "NOAA Technical Report NESDIS 142, VIIRS SDR User's Guide v1.3: Earth view scan angle plus or minus 56.28 degrees from nadir",
+          "URL": "https://ncc.nesdis.noaa.gov/documents/documentation/viirs-users-guide-tech-report-142a-v1.3.pdf"
         }
       }
     ]
