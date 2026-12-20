@@ -58,11 +58,11 @@ def celestrak(orbit_store):
 def run(orbit_store, celestrak):
     sleeps = []
 
-    def _run(selections, store=None, now=NOW, config=CONFIG, get=None):
+    def _run(satellites, store=None, now=NOW, config=CONFIG, get=None):
         sleeps.clear()
         celestrak.calls.clear()
         store = orbit_store["read_store"](None) if store is None else store
-        result = orbit_store["orbit_store"](selections, config, store, now, get=get or celestrak, sleep=sleeps.append)
+        result = orbit_store["orbit_store"](satellites, config, store, now, get=get or celestrak, sleep=sleeps.append)
         result["Sleeps"] = list(sleeps)
         return result
     return _run
@@ -126,10 +126,10 @@ def test_a_missing_decayed_id_is_a_failed_query_not_an_error(run, orbit_store):
     assert orbit_store["problems"](result["Summary"])[0].startswith("CATNR=99999")
 
 
-@pytest.mark.parametrize("selection", ["a&b=1", "x y", "../up", "name;drop"])
-def test_names_that_could_alter_the_web_address_are_refused(run, selection):
+@pytest.mark.parametrize("satellite", ["a&b=1", "x y", "../up", "name;drop"])
+def test_names_that_could_alter_the_web_address_are_refused(run, satellite):
     with pytest.raises(ValueError, match="not a catalogue group"):
-        run([selection])
+        run([satellite])
 
 
 def test_the_orbit_rules_are_checked(run):
@@ -143,8 +143,8 @@ def test_the_orbit_rules_are_checked(run):
         run(["Named"], config={"Catalogue": CATALOGUE})
 
 
-def test_selections_become_the_queries_to_keep_fresh(orbit_store):
-    units = orbit_store["selection_units"](["named", "Plain", "Listed", 25544, "Some-Group", "named"], CATALOGUE)
+def test_satellites_become_the_queries_to_keep_fresh(orbit_store):
+    units = orbit_store["satellite_units"](["named", "Plain", "Listed", 25544, "Some-Group", "named"], CATALOGUE)
     assert [(u["Kind"], u.get("Group"), u.get("Query"), u.get("NORAD")) for u in units] == [
         ("group", "TAG", "NAME=EXAMPLE", None), ("group", "plain", "GROUP=plain", None),
         ("id", None, None, 25544), ("id", None, None, 20580),

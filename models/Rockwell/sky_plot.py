@@ -7,6 +7,8 @@ Inputs
 inputs.tables[0] : pandas.DataFrame   the engine's Windows table
 inputs.tables[1] : pandas.DataFrame   the engine's Tracks table
 inputs.string : str                   the engine's run summary (outputs.string)
+inputs.list[0] : the workflow's request, if the node passes it; not read here (the
+                 summary already holds the place and the satellites)
 
 Outputs
 -------
@@ -89,7 +91,7 @@ def configuration_label(details: dict) -> str:
 def sky_plot_html(windows: pd.DataFrame, tracks: pd.DataFrame, summary: dict) -> str:
     start = datetime.fromisoformat(summary["Start (UTC)"].replace("Z", "+00:00"))
     data = {
-        "title": "%s over %s" % (", ".join(str(s) for s in summary["Provenance"]["Selections"]),
+        "title": "%s over %s" % (", ".join(str(s) for s in summary["Provenance"]["Satellites"]),
                                  summary["Location"]["Name"]),
         "start": summary["Start (UTC)"],
         "zone": summary["Location"].get("Time Zone"),

@@ -17,7 +17,7 @@ def page_with(plot, engine, ephemeris, inputs, zone):
         inputs["location"].pop("Time Zone", None)
     else:
         inputs["location"]["Time Zone"] = zone
-    result = engine["rockwell"](inputs["location"], inputs["selections"], inputs["config"], inputs["orbits"],
+    result = engine["rockwell"](inputs["location"], inputs["satellites"], inputs["config"], inputs["orbits"],
                                      ephemeris, START)
     return plot["sky_plot_html"](result["Tables"]["Windows"], result["Tables"]["Tracks"], result["Summary"])
 
@@ -38,7 +38,7 @@ def test_without_a_zone_the_page_has_none(plot, engine, ephemeris, inputs):
 def test_a_zone_the_runtime_does_not_know_stops_the_run(engine, ephemeris, inputs, bad):
     inputs["location"]["Time Zone"] = bad
     with pytest.raises(ValueError, match="Time Zone"):
-        engine["rockwell"](inputs["location"], inputs["selections"], inputs["config"], inputs["orbits"],
+        engine["rockwell"](inputs["location"], inputs["satellites"], inputs["config"], inputs["orbits"],
                                 ephemeris, START)
 
 

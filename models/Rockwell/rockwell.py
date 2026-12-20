@@ -15,12 +15,14 @@ point's H3 cell (cacheable); without it, at the point itself.
 Inputs
 ------
 inputs.list : list of str
-    [0] Location : JSON object, ``{"Name": "...", "Point": "POINT(lon lat)"}``,
-        optional ``"Elevation (m)"`` and optional ``"Time Zone"`` (an IANA name such as
-        ``"America/New_York"``, which lets the page show the place's local time beside
-        UTC; the predictions are always UTC). The output of the location helper.
-    [1] Selections : JSON list of catalogue group names (case ignored), NORAD IDs
-        and Celestrak group names, e.g. ``["Group A", 25544, "a-celestrak-group"]``.
+    [0] Request : the workflow's request, a JSON object. This script reads two keys
+        and leaves the rest alone:
+        "Location" : an object, ``{"Name": "...", "Point": "POINT(lon lat)"}``, with
+            optional ``"CC"``, ``"Elevation (m)"`` and ``"Time Zone"`` (an IANA name such as
+            ``"America/New_York"``, which lets the page show the place's local time beside
+            UTC; the predictions are always UTC).
+        "Satellites" : a list of catalogue group names (case ignored), NORAD IDs
+            and Celestrak group names, e.g. ``["Group A", 25544, "a-celestrak-group"]``.
 inputs.string : str
     The configuration (JSON). Read here:
     "Model" : every rule default and the class table. Nothing is defaulted in
@@ -51,7 +53,7 @@ inputs.string : str
         Repository", "Config File", "Review By"). No rule depends on it; it is
         copied into the run summary.
 inputs.tables[0] : pandas.DataFrame
-    Current orbits for the run's selections: the orbit store script's outputs.tables[0].
+    Current orbits for the run's satellites: the orbit store script's outputs.tables[0].
     Celestrak GP (OMM) CSV columns, plus "Group" (the
     Celestrak group a row was fetched for) and "Fetched (UTC)". An optional
     "LAUNCH_DATE" column (from Celestrak's SATCAT) is passed on to the plot.
@@ -506,7 +508,7 @@ def track(sat: Satrec, clock: Clock, obs: dict, lo: float, hi: float, step: floa
 
 
 # --------------------------------------------------------------------------
-# Configuration, selections and the catalogue
+# Configuration, satellites and the catalogue
 # --------------------------------------------------------------------------
 
 def require(section, keys: tuple, name: str) -> dict:
@@ -583,7 +585,7 @@ def fetched_group_members(name: str, gp: pd.DataFrame) -> list:
 
 
 def check_size(run_groups: list, model: dict, admin: dict) -> None:
-    """Stop a selection too large for per-satellite windows (the time grows with the satellites)."""
+    """Stop a request too large for per-satellite windows (the time grows with the satellites)."""
     limit = admin["Max Satellites For Windows"]
     for rg in run_groups:
         if "Windows" in model["Classes"][rg["Group"]["Class"]]["Outputs"] and len(rg["NORAD"]) > limit:
@@ -592,8 +594,8 @@ def check_size(run_groups: list, model: dict, admin: dict) -> None:
                              % (rg["Group"]["Name"], len(rg["NORAD"]), limit))
 
 
-def resolve_selections(selections: list, groups: dict, gp: pd.DataFrame, model: dict, admin: dict) -> list:
-    """Selections -> run groups: [{"Group": catalogue group, "NORAD": [...]}].
+def resolve_satellites(satellites: list, groups: dict, gp: pd.DataFrame, model: dict, admin: dict) -> list:
+    """Satellites -> run groups: [{"Group": catalogue group, "NORAD": [...]}].
 
     A NORAD ID that belongs to a catalogue group uses that group's rules; any
     other runs as Generic at the lowest SECLAB. An unknown name stops the run.
@@ -603,7 +605,7 @@ def resolve_selections(selections: list, groups: dict, gp: pd.DataFrame, model: 
         for n in group_members(g, gp):
             owner.setdefault(n, g)
     out = []
-    for item in selections:
+    for item in satellites:
         text = str(item).strip()
         if text.isdigit():
             n = int(text)
@@ -621,7 +623,7 @@ def resolve_selections(selections: list, groups: dict, gp: pd.DataFrame, model: 
             members = fetched_group_members(text, gp)
             if not members:
                 close = difflib.get_close_matches(text.lower(), [g["Name"].lower() for g in groups.values()], n=1)
-                raise ValueError("Unknown selection %r.%s Catalogue groups: %s; or give a NORAD ID, or a "
+                raise ValueError("Unknown entry %r in Satellites.%s Catalogue groups: %s; or give a NORAD ID, or a "
                                  "Celestrak group name whose orbits are in the orbit table."
                                  % (item, " Did you mean %r?" % groups[close[0]]["Name"] if close else "",
                                     ", ".join(g["Name"] for g in groups.values())))
@@ -634,12 +636,34 @@ def resolve_selections(selections: list, groups: dict, gp: pd.DataFrame, model: 
     return out
 
 
+def read_request(raw, keys: list) -> dict:
+    """The workflow's request: a JSON object (text, or already parsed) that holds every key in `keys`.
+
+    The request is inputs.list[0] of every script. A script takes only the parts it needs,
+    "Location" and "Satellites"; the other keys (a distribution list, say) are left alone.
+    """
+    try:
+        request = json.loads(raw) if isinstance(raw, (str, bytes)) else raw
+    except json.JSONDecodeError as err:
+        raise ValueError("inputs.list[0], the request, is not valid JSON: %s" % err) from None
+    if not isinstance(request, dict):
+        raise ValueError('inputs.list[0] must be a JSON object, the request, with "%s"' % '" and "'.join(keys))
+    for key in keys:
+        if key not in request:
+            raise ValueError('The request (inputs.list[0]) has no "%s"' % key)
+    if "Location" in keys and not isinstance(request["Location"], dict):
+        raise ValueError('The request\'s "Location" must be an object with "Name" and "Point"')
+    if "Satellites" in keys and not isinstance(request["Satellites"], list):
+        raise ValueError('The request\'s "Satellites" must be a list of group names, NORAD IDs or Celestrak groups')
+    return request
+
+
 def prediction_point(lat: float, lon: float, resolution: int) -> dict:
     """The H3 cell centre the prediction runs at; the point itself if h3 is missing."""
     try:
         import h3
     except ImportError:
-        return {"Lat": lat, "Lon": lon, "H3 Cell": None, "Note": "h3 not installed: predicted at the point"}
+        return {"Lat": lat, "Lon": lon, "H3 Cell": None, "Note": "predicted at the point itself"}
     cell = h3.latlng_to_cell(lat, lon, resolution)
     clat, clon = h3.cell_to_latlng(cell)
     return {"Lat": clat, "Lon": clon, "H3 Cell": cell, "Note": "predicted at the H3 cell centre"}
@@ -755,13 +779,13 @@ def orbit_details(sat: Satrec, row: dict) -> dict:
             "Period (Minutes)": round(2 * math.pi / sat.no_kozai, 1), "TLE Epoch (UTC)": iso(tle_epoch(sat))}
 
 
-def rockwell(location: dict, selections: list, config: dict, gp: pd.DataFrame, eph,
+def rockwell(location: dict, satellites: list, config: dict, gp: pd.DataFrame, eph,
                   now: datetime) -> dict:
     """Run the engine. Returns {"Tables": {...}, "Summary": {...}}."""
     model = check_model(config.get("Model"))
     admin = check_admin(config.get("Admin"))
     groups = check_catalogue(config.get("Catalogue", {}), model, admin)
-    run_groups = resolve_selections(selections, groups, gp, model, admin)
+    run_groups = resolve_satellites(satellites, groups, gp, model, admin)
     check_size(run_groups, model, admin)
 
     check_time_zone(location)
@@ -906,7 +930,7 @@ def rockwell(location: dict, selections: list, config: dict, gp: pd.DataFrame, e
         "Provenance": {"Orbits Hash": text_hash(used.to_csv(index=False)),
                        "Config Hash": text_hash(json.dumps(config, sort_keys=True)),
                        "Configuration Details": configuration_details(config),
-                       "Selections": selections},
+                       "Satellites": satellites},
     }
     return {"Tables": tables, "Summary": summary}
 
@@ -917,11 +941,8 @@ def rockwell(location: dict, selections: list, config: dict, gp: pd.DataFrame, e
 
 # Runs in brew. A local runner sets ROCKWELL_LIBRARY = True to load only the functions.
 if not globals().get("ROCKWELL_LIBRARY"):
-    _overwatch = json.loads(inputs.list[0])
-    _location = _overwatch["Location"]
-    _selections = _overwatch["Satellites"]
-    
-    _result = rockwell(_location, _selections, json.loads(inputs.string), inputs.tables[0],
+    _request = read_request(inputs.list[0], ["Location", "Satellites"])
+    _result = rockwell(_request["Location"], _request["Satellites"], json.loads(inputs.string), inputs.tables[0],
                             load_ephemeris(inputs.resources[0]), datetime.now(timezone.utc))
     _t = _result["Tables"]
     outputs.tables = [_t[k].astype(str) for k in ("Windows", "Tracks", "Status", "Gaps", "Counts")]

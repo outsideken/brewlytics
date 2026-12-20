@@ -60,8 +60,8 @@ def ephemeris(engine):
 
 @pytest.fixture
 def inputs():
-    """The RASSVET example's inputs: location, selections, config, orbits."""
-    return dict(location=read_json(EXAMPLE / "location.json"), selections=read_json(EXAMPLE / "selections.json"),
+    """The RASSVET example's inputs: location, satellites, config, orbits."""
+    return dict(location=read_json(EXAMPLE / "location.json"), satellites=read_json(EXAMPLE / "satellites.json"),
                 config=read_json(EXAMPLE / "config.json"), orbits=text_table(EXAMPLE / "orbits.csv"))
 
 

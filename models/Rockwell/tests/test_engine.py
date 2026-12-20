@@ -12,14 +12,14 @@ from conftest import EXAMPLE, START, brew, text_table
 
 def now_run(engine, ephemeris, inputs, **changes):
     given = {**inputs, **changes}
-    return engine["rockwell"](given["location"], given["selections"], given["config"], given["orbits"],
+    return engine["rockwell"](given["location"], given["satellites"], given["config"], given["orbits"],
                                    ephemeris, START)
 
 
 def test_an_unknown_name_gets_a_did_you_mean(engine, ephemeris, inputs):
     inputs["config"]["Catalogue"]["Groups"][0]["Name"] = "Group Alpha"
     with pytest.raises(ValueError, match="Did you mean 'Group Alpha'"):
-        now_run(engine, ephemeris, inputs, selections=["Group Alfa"])
+        now_run(engine, ephemeris, inputs, satellites=["Group Alfa"])
 
 
 def test_a_group_with_no_orbits_says_where_to_look(engine, ephemeris, inputs):
@@ -51,7 +51,7 @@ def test_a_typed_group_runs_with_the_fallback_class(engine, ephemeris, inputs):
     """A name the catalogue lacks is tried as a fetched group and runs with the lowest SECLAB."""
     inputs["config"]["Catalogue"]["Groups"] = []
     inputs["orbits"] = inputs["orbits"].assign(Group="typed-group")
-    result = now_run(engine, ephemeris, inputs, selections=["typed-group"])
+    result = now_run(engine, ephemeris, inputs, satellites=["typed-group"])
     assert result["Summary"]["Rows"]["Status"] == len(inputs["orbits"])
 
 
@@ -71,7 +71,7 @@ def test_the_brew_bodies_chain(ephemeris, inputs, tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     ephemeris_file = run_local.ephemeris_path()
     config = json.dumps(inputs["config"])
-    engine_out = brew("rockwell.py", list=[json.dumps(inputs["location"]), json.dumps(inputs["selections"])],
+    engine_out = brew("rockwell.py", list=[json.dumps({"Location": inputs["location"], "Satellites": inputs["satellites"]})],
                       string=config, tables=[inputs["orbits"]], resources=[str(ephemeris_file)])
     summary = json.loads(engine_out.string)
     assert [len(t) for t in engine_out.tables] == [summary["Rows"][n] for n in

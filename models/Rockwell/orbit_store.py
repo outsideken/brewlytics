@@ -2,12 +2,12 @@
 Rockwell orbit store (Brewlytics Python Script functional).
 
 Keeps one table of current orbits (Celestrak GP, with launch dates from SATCAT)
-and hands the engine only the rows a run's Selections need. A group or satellite
+and hands the engine only the rows a run's Satellites need. A group or satellite
 is fetched from Celestrak only when the store lacks it or holds it older than the
 configured age; everything else is reused, so Celestrak is asked for little and
 never for the same data twice within its two-hour update cycle.
 
-Each selection becomes one thing to fetch:
+Each entry of Satellites becomes one thing to fetch:
     a catalogue group with a Celestrak source -> that group's query
     a catalogue group with listed NORAD IDs   -> one query per ID
     a NORAD ID                                -> its own query
@@ -16,9 +16,10 @@ Each selection becomes one thing to fetch:
 Inputs
 ------
 inputs.list : list of str
-    [0] Selections : JSON list of catalogue group names (case ignored), NORAD IDs
+    [0] Request : the workflow's request, a JSON object. This script reads its
+        "Satellites": a list of catalogue group names (case ignored), NORAD IDs
         and Celestrak group names, e.g. ``["Group A", 25544, "a-celestrak-group"]``.
-        The same list the engine gets.
+        Every other key is left alone. The same request the engine gets.
 inputs.string : str
     The configuration (JSON). Read here: "Catalogue" (to turn a group name into
     its Celestrak query) and "Orbits": "Max Age (Hours)" (at least 2),
@@ -32,7 +33,7 @@ inputs.resources[0] : str, optional
 Outputs
 -------
 outputs.tables : list of pandas.DataFrame
-    [Orbits]: the rows the selections need, freshest first. Celestrak GP (OMM)
+    [Orbits]: the rows the satellites need, freshest first. Celestrak GP (OMM)
     columns, plus "Group" (the Celestrak group a row was fetched for, empty for
     a single ID), "Fetched (UTC)" and "LAUNCH_DATE". The engine's inputs.tables[0].
 outputs.table : pandas.DataFrame
@@ -137,7 +138,7 @@ def prune(store: pd.DataFrame, now: datetime, days: float) -> pd.DataFrame:
 
 
 # --------------------------------------------------------------------------
-# Selections -> what to fetch
+# Satellites -> what to fetch
 # --------------------------------------------------------------------------
 
 def id_unit(norad: int) -> dict:
@@ -156,11 +157,11 @@ def catalogue_units(group: dict) -> list:
     return [id_unit(n) for n in group["NORAD"]]
 
 
-def selection_units(selections: list, catalogue: dict) -> list:
-    """Selections -> units to keep fresh, each once, in order."""
+def satellite_units(satellites: list, catalogue: dict) -> list:
+    """Satellites -> units to keep fresh, each once, in order."""
     groups = {g["Name"].lower(): g for g in catalogue.get("Groups", [])}
     units = []
-    for item in selections:
+    for item in satellites:
         text = str(item).strip()
         if text.isdigit():
             found = [id_unit(int(text))]
@@ -256,7 +257,7 @@ def replace_rows(store: pd.DataFrame, unit: dict, fresh: pd.DataFrame) -> pd.Dat
 
 
 def selected_rows(store: pd.DataFrame, units: list) -> pd.DataFrame:
-    """The store's rows for the selections, freshest first, one per group and satellite."""
+    """The store's rows for the satellites, freshest first, one per group and satellite."""
     groups = {u["Group"] for u in units if u["Kind"] == "group"}
     ids = {str(u["NORAD"]) for u in units if u["Kind"] == "id"}
     rows = store[store["Group"].isin(groups) | store["NORAD_CAT_ID"].isin(ids)]
@@ -268,11 +269,11 @@ def selected_rows(store: pd.DataFrame, units: list) -> pd.DataFrame:
 # One run
 # --------------------------------------------------------------------------
 
-def orbit_store(selections: list, config: dict, store: pd.DataFrame, now: datetime,
+def orbit_store(satellites: list, config: dict, store: pd.DataFrame, now: datetime,
                 get=http_get, sleep=time.sleep) -> dict:
-    """Bring the store up to date for the selections. Returns {"Selected", "Store", "Summary"}."""
+    """Bring the store up to date for the satellites. Returns {"Selected", "Store", "Summary"}."""
     rules = check_rules(config)
-    units = selection_units(selections, config.get("Catalogue", {}))
+    units = satellite_units(satellites, config.get("Catalogue", {}))
     max_age = timedelta(hours=float(rules["Max Age (Hours)"]))
     request = paced(get, float(rules["Pause (Seconds)"]), sleep)
     log, halted = [], False
@@ -307,6 +308,28 @@ def orbit_store(selections: list, config: dict, store: pd.DataFrame, now: dateti
     return {"Selected": ordered(chosen), "Store": ordered(store), "Summary": summary}
 
 
+def read_request(raw, keys: list) -> dict:
+    """The workflow's request: a JSON object (text, or already parsed) that holds every key in `keys`.
+
+    The request is inputs.list[0] of every script. A script takes only the parts it needs,
+    "Location" and "Satellites"; the other keys (a distribution list, say) are left alone.
+    """
+    try:
+        request = json.loads(raw) if isinstance(raw, (str, bytes)) else raw
+    except json.JSONDecodeError as err:
+        raise ValueError("inputs.list[0], the request, is not valid JSON: %s" % err) from None
+    if not isinstance(request, dict):
+        raise ValueError('inputs.list[0] must be a JSON object, the request, with "%s"' % '" and "'.join(keys))
+    for key in keys:
+        if key not in request:
+            raise ValueError('The request (inputs.list[0]) has no "%s"' % key)
+    if "Location" in keys and not isinstance(request["Location"], dict):
+        raise ValueError('The request\'s "Location" must be an object with "Name" and "Point"')
+    if "Satellites" in keys and not isinstance(request["Satellites"], list):
+        raise ValueError('The request\'s "Satellites" must be a list of group names, NORAD IDs or Celestrak groups')
+    return request
+
+
 def problems(summary: dict) -> list:
     """One line for every query that did not come back clean, for the run's print output."""
     return ["%s: %s %s" % (q["Query"], q["Action"].lower(), q["Message"])
@@ -320,24 +343,16 @@ def problems(summary: dict) -> list:
 # Runs in brew. A local test sets ORBIT_STORE_LIBRARY = True to load only the functions.
 if not globals().get("ORBIT_STORE_LIBRARY"):
     _stored = (getattr(inputs, "resources", None) or [None])[0]
-
-    _overwatch = json.loads(inputs.list[0])
-    _satellites = _overwatch["Satellites"]
-    _result = orbit_store(_satellites, 
-                          json.loads(inputs.string), 
-                          read_store(_stored),
+    _request = read_request(inputs.list[0], ["Satellites"])
+    _result = orbit_store(_request["Satellites"], json.loads(inputs.string), read_store(_stored),
                           datetime.now(timezone.utc))
-    
     with open(STORE_NAME, "w", newline="", encoding="utf-8") as _f:
         _result["Store"].to_csv(_f, index=False)
-        
     outputs.resource = STORE_NAME
     outputs.tables = [_result["Selected"].astype(str)]
     outputs.table = _result["Selected"].astype(str)
     outputs.string = json.dumps(_result["Summary"], indent=2, default=str)
-    
     for _line in problems(_result["Summary"]):
         print(_line)
-        
     print("Orbit store: %d requests, %d rows for this run, %d stored"
           % (_result["Summary"]["Requests"], _result["Summary"]["Selected Rows"], _result["Summary"]["Store Rows"]))

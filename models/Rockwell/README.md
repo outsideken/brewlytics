@@ -31,7 +31,7 @@ model's author sets, not in what the user types:
 * a satellite on a **dense** constellation (thousands of them) gets a count of
   how many are in view at once, not a window each.
 
-The user supplies two things only: **Selections** (group names such as
+The user supplies two things only: **Satellites** (group names such as
 `"Group A"`, NORAD IDs such as `25544`, or the name of any group Celestrak
 publishes) and a **Location** (a name and a `POINT(lon lat)`, and optionally a
 `Time Zone`).
@@ -40,8 +40,8 @@ publishes) and a **Location** (a name and a `POINT(lon lat)`, and optionally a
 
 | script | job | brew inputs → outputs |
 |---|---|---|
-| `orbit_store.py` | Fetches the orbits the Selections need from Celestrak and keeps them, so a repeat run makes no requests. | Selections, config, the stored file → the selected orbits, the whole store (for **Persist**), a run summary |
-| `rockwell.py` | The engine. Predicts the passes with SGP4 and applies the rules. | Location, Selections, config, the orbits, the JPL ephemeris → five tables and a run summary |
+| `orbit_store.py` | Fetches the orbits the Satellites need from Celestrak and keeps them, so a repeat run makes no requests. | The request (Satellites), config, the stored file → the selected orbits, the whole store (for **Persist**), a run summary |
+| `rockwell.py` | The engine. Predicts the passes with SGP4 and applies the rules. | The request (Location, Satellites), config, the orbits, the JPL ephemeris → five tables and a run summary |
 | `sky_plot.py` | Draws the page. | The engine's first two tables and its run summary → the page |
 
 The engine's `outputs.tables` come in the order `Windows`, `Tracks`,
@@ -115,20 +115,31 @@ domain), which this repository does not hold. Download it once from
 to `~/.skyfield-data/de440s.bsp`, or point the environment variable
 `ROCKWELL_EPHEMERIS` at it. Without it the tests that need it skip.
 
-A data folder holds `location.json`, `selections.json`, `config.json`,
+A data folder holds `location.json`, `satellites.json`, `config.json`,
 `orbits.csv` (the orbit store's output table) and, optionally, `params.json`
 with `{"Start (UTC)": "2026-12-14T22:40:00Z"}` to fix the start. `run_local.py`
 skips the orbit store, so a local run makes no network request.
 
 ## Wire it in brew
 
-1. **Orbit Store** script: Selections → `inputs.list[0]`; the config → `inputs.string`; the
+Every script takes the same **request** as `inputs.list[0]`: a JSON object with a
+`Location` (`Name`, `Point`, optionally `CC`, `Elevation (m)`, `Time Zone`) and
+`Satellites` (the Satellites), for example
+`{"Location": {"Name": "Somewhere", "Point": "POINT(-77.49 38.455)", "CC": "US"}, "Satellites": ["Group A", 25544]}`.
+Each script takes out the parts it needs (the Orbit Store reads `Satellites`, the engine
+reads `Location` and `Satellites`, the plot reads neither) and leaves
+every other key alone, so the request may carry what the rest of the model needs.
+A script stops and names the problem if the request is not valid JSON, or lacks a key
+it needs (the Orbit Store needs only `Satellites`).
+
+1. **Orbit Store** script: the request → `inputs.list[0]`; the config → `inputs.string`; the
    file from **Retrieve** → `inputs.resources[0]`. Send `outputs.resource` to **Persist** (a
    `.csv` MIME-type node), and `outputs.tables[0]` on.
-2. **Rockwell** script: Location and Selections → `inputs.list[0]` and `[1]`; the
+2. **Rockwell** script: the request → `inputs.list[0]`; the
    config → `inputs.string`; the orbits → `inputs.tables[0]`; the ephemeris
    (a `.bsp` MIME-type node, from Retrieve) → `inputs.resources[0]`.
-3. **Sky Plot** script: the engine's `outputs.tables` → `inputs.tables`; its
+3. **Sky Plot** script: the request may be passed as `inputs.list[0]` too (it is not
+   read); the engine's `outputs.tables` → `inputs.tables`; its
    `outputs.string` → `inputs.string`. The page is `outputs.resource`.
 
 The first run needs an empty store: Persist a header-only file
