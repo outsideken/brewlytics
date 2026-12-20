@@ -13,6 +13,7 @@ inputs.list[0] : the workflow's request, if the node passes it; not read here (t
 Outputs
 -------
 outputs.resource : str                the page, one self-contained HTML file
+outputs.string : str                  the page's file name, as text (the same as outputs.resource)
 
 The page's footer names the configuration's "Version" and "Version Date" when
 the summary carries them.
@@ -406,4 +407,5 @@ if not globals().get("SKY_PLOT_LIBRARY"):
     with open(_name, "w", encoding="utf-8") as _f:
         _f.write(_page)
     outputs.resource = _name
+    outputs.string = _name
     print("Sky plot: %d passes -> %s" % (len(inputs.tables[0]), _name))
