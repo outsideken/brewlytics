@@ -30,6 +30,6 @@ def test_the_details_must_be_an_object(engine):
                                   "template/config.json"])
 def test_each_committed_config_says_where_it_lives(path):
     details = json.loads((HERE / path).read_text(encoding="utf-8"))["Configuration Details"]
-    assert details["Config File"] == "models/d3js/Who's Up There/" + path
+    assert details["Config File"] == "models/Who's Up There/" + path
     assert set(details) == {"Version", "Version Date", "Change Note", "Maintainer", "Git Repository",
                             "Config File", "Review By"}

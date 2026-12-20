@@ -5,7 +5,7 @@
     "Change Note": "Split FIRMS into MODIS and VIIRS; Sentinel-1 incidence 29.1 to 46.0; added limit sources",
     "Maintainer": "Workflow owner",
     "Git Repository": "https://github.com/outsideken/brewlytics",
-    "Config File": "models/d3js/Who's Up There/examples/catalogue/config.json",
+    "Config File": "models/Who's Up There/examples/catalogue/config.json",
     "Review By": "2027-06-20"
   },
   "Model": {

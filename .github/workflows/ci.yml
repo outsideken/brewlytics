@@ -158,8 +158,8 @@ jobs:
       - name: Test
         run: python -m pytest -v tests
 
-  d3js-whos-up-there:
-    name: d3js Who's Up There (${{ matrix.name }})
+  whos-up-there:
+    name: Who's Up There (${{ matrix.name }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -177,7 +177,7 @@ jobs:
             pytest_args: -m "not reference"
     defaults:
       run:
-        working-directory: models/d3js/Who's Up There
+        working-directory: models/Who's Up There
     env:
       WHOS_UP_THERE_EPHEMERIS: ${{ github.workspace }}/de440s.bsp
     steps:

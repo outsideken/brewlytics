@@ -5,7 +5,7 @@
     "Change Note": "First versioned copy",
     "Maintainer": "Workflow owner",
     "Git Repository": "https://github.com/outsideken/brewlytics",
-    "Config File": "models/d3js/Who's Up There/template/config.json",
+    "Config File": "models/Who's Up There/examples/rassvet/config.json",
     "Review By": "2027-06-20"
   },
   "Model": {
@@ -72,12 +72,30 @@
   "Catalogue": {
     "Groups": [
       {
-        "Name": "Example group",
-        "Class": "Generic",
+        "Name": "RASSVET",
+        "Class": "Sparse Comms",
         "SECLAB": "UNCLASSIFIED",
-        "NORAD": [
-          25544
-        ]
+        "Source": {
+          "Celestrak Group": "RASSVET",
+          "Query": "NAME=RASSVET"
+        },
+        "Min Elevation (Degrees)": 25,
+        "Notes": [
+          {
+            "Short": "No. 23: sources disagree",
+            "Text": "Unresolved: KeepTrack reports that Rassvet-3 No. 23 never raised its orbit and has probably re-entered, without official confirmation. Celestrak data of 12 December 2026 shows an object named RASSVET-3 23 at about 462 km, above this group's minimum height. The two may number the satellites differently.",
+            "Source": {
+              "Title": "KeepTrack, 10 December 2026",
+              "URL": "https://keeptrack.space/deep-dive/russias-rassvet-constellation"
+            }
+          }
+        ],
+        "Min Altitude (km)": 450,
+        "Min Altitude Reason": "KeepTrack reports that most RASSVET-3 satellites have reached about 510 km, so lower ones are not assumed to be in service.",
+        "Min Altitude Source": {
+          "Title": "KeepTrack, 10 December 2026",
+          "URL": "https://keeptrack.space/deep-dive/russias-rassvet-constellation"
+        }
       }
     ]
   }
