@@ -1,4 +1,13 @@
 {
+  "Configuration Details": {
+    "Version": "1.0",
+    "Version Date": "2026-12-20",
+    "Change Note": "First versioned copy",
+    "Maintainer": "Workflow owner",
+    "Git Repository": "https://github.com/outsideken/brewlytics",
+    "Config File": "models/d3js/Who's Up There/template/config.json",
+    "Review By": "2027-06-20"
+  },
   "Model": {
     "Default Min Elevation (Degrees)": 10,
     "Max Observer Sun Elevation (Degrees)": -6,

@@ -73,6 +73,16 @@ def left_out_notes(entries: list, start: datetime) -> list:
     return notes
 
 
+def configuration_label(details: dict) -> str:
+    """The footer's words for the configuration that made the run; "" if it names no version or date."""
+    version, date = details.get("Version"), details.get("Version Date")
+    if version and date:
+        return " · Configuration %s (%s)" % (version, date)
+    if version or date:
+        return " · Configuration %s" % (version or date)
+    return ""
+
+
 def sky_plot_html(windows: pd.DataFrame, tracks: pd.DataFrame, summary: dict) -> str:
     start = datetime.fromisoformat(summary["Start (UTC)"].replace("Z", "+00:00"))
     data = {
@@ -87,8 +97,9 @@ def sky_plot_html(windows: pd.DataFrame, tracks: pd.DataFrame, summary: dict) ->
         "notes": left_out_notes(summary["Left Out"], start) + [
             {"short": n.get("Short", "Note"), "more": "Details", "text": n["Text"], "names": [],
              "source": n.get("Source")} for n in summary["Notes"]],
-        "source": "Data: Celestrak orbits fetched %s · Engine: whos_up_there.py · Plot: sky_plot.py · %s"
-                  % (summary["ICOD (UTC)"], summary["Prediction Point"]["Note"]),
+        "source": "Data: Celestrak orbits fetched %s · Engine: whos_up_there.py · Plot: sky_plot.py · %s%s"
+                  % (summary["ICOD (UTC)"], summary["Prediction Point"]["Note"],
+                     configuration_label(summary["Provenance"].get("Configuration Details", {}))),
     }
     return PAGE.replace("__DATA__", json.dumps(data).replace("<", "\\u003c"))
 
