@@ -917,8 +917,10 @@ def rockwell(location: dict, selections: list, config: dict, gp: pd.DataFrame, e
 
 # Runs in brew. A local runner sets ROCKWELL_LIBRARY = True to load only the functions.
 if not globals().get("ROCKWELL_LIBRARY"):
-    _location = json.loads(inputs.list[0])
-    _selections = json.loads(inputs.list[1])
+    _overwatch = json.loads(inputs.list[0])
+    _location = _overwatch["Location"]
+    _selections = _overwatch["Satellites"]
+    
     _result = rockwell(_location, _selections, json.loads(inputs.string), inputs.tables[0],
                             load_ephemeris(inputs.resources[0]), datetime.now(timezone.utc))
     _t = _result["Tables"]
