@@ -7,6 +7,8 @@ Inputs
 inputs.tables[0] : pandas.DataFrame   the engine's Windows table
 inputs.tables[1] : pandas.DataFrame   the engine's Tracks table
 inputs.string : str                   the engine's run summary (outputs.string)
+inputs.list[0] : the workflow's request, if the node passes it; not read here (the
+                 summary already holds the place and the selections)
 
 Outputs
 -------

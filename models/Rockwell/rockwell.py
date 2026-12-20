@@ -15,12 +15,14 @@ point's H3 cell (cacheable); without it, at the point itself.
 Inputs
 ------
 inputs.list : list of str
-    [0] Location : JSON object, ``{"Name": "...", "Point": "POINT(lon lat)"}``,
-        optional ``"Elevation (m)"`` and optional ``"Time Zone"`` (an IANA name such as
-        ``"America/New_York"``, which lets the page show the place's local time beside
-        UTC; the predictions are always UTC). The output of the location helper.
-    [1] Selections : JSON list of catalogue group names (case ignored), NORAD IDs
-        and Celestrak group names, e.g. ``["Group A", 25544, "a-celestrak-group"]``.
+    [0] Request : the workflow's request, a JSON object. This script reads two keys
+        and leaves the rest alone:
+        "Location" : an object, ``{"Name": "...", "Point": "POINT(lon lat)"}``, with
+            optional ``"CC"``, ``"Elevation (m)"`` and ``"Time Zone"`` (an IANA name such as
+            ``"America/New_York"``, which lets the page show the place's local time beside
+            UTC; the predictions are always UTC).
+        "Satellites" : a list of catalogue group names (case ignored), NORAD IDs
+            and Celestrak group names, e.g. ``["Group A", 25544, "a-celestrak-group"]``.
 inputs.string : str
     The configuration (JSON). Read here:
     "Model" : every rule default and the class table. Nothing is defaulted in
@@ -634,6 +636,23 @@ def resolve_selections(selections: list, groups: dict, gp: pd.DataFrame, model: 
     return out
 
 
+def read_request(raw, keys: list) -> dict:
+    """The workflow's request: a JSON object (text, or already parsed) that holds every key in `keys`.
+
+    The request is inputs.list[0] of every script. A script takes only the parts it needs,
+    "Location" and "Satellites"; the other keys (a distribution list, say) are left alone.
+    """
+    request = json.loads(raw) if isinstance(raw, (str, bytes)) else raw
+    if not isinstance(request, dict):
+        raise ValueError('inputs.list[0] must be a JSON object, the request, with "%s"' % '" and "'.join(keys))
+    for key in keys:
+        if key not in request:
+            raise ValueError('The request (inputs.list[0]) has no "%s"' % key)
+    if "Satellites" in keys and not isinstance(request["Satellites"], list):
+        raise ValueError('The request\'s "Satellites" must be a list of group names, NORAD IDs or Celestrak groups')
+    return request
+
+
 def prediction_point(lat: float, lon: float, resolution: int) -> dict:
     """The H3 cell centre the prediction runs at; the point itself if h3 is missing."""
     try:
@@ -917,9 +936,8 @@ def rockwell(location: dict, selections: list, config: dict, gp: pd.DataFrame, e
 
 # Runs in brew. A local runner sets ROCKWELL_LIBRARY = True to load only the functions.
 if not globals().get("ROCKWELL_LIBRARY"):
-    _location = json.loads(inputs.list[0])
-    _selections = json.loads(inputs.list[1])
-    _result = rockwell(_location, _selections, json.loads(inputs.string), inputs.tables[0],
+    _request = read_request(inputs.list[0], ["Location", "Satellites"])
+    _result = rockwell(_request["Location"], _request["Satellites"], json.loads(inputs.string), inputs.tables[0],
                             load_ephemeris(inputs.resources[0]), datetime.now(timezone.utc))
     _t = _result["Tables"]
     outputs.tables = [_t[k].astype(str) for k in ("Windows", "Tracks", "Status", "Gaps", "Counts")]

@@ -16,9 +16,10 @@ Each selection becomes one thing to fetch:
 Inputs
 ------
 inputs.list : list of str
-    [0] Selections : JSON list of catalogue group names (case ignored), NORAD IDs
+    [0] Request : the workflow's request, a JSON object. This script reads its
+        "Satellites": a list of catalogue group names (case ignored), NORAD IDs
         and Celestrak group names, e.g. ``["Group A", 25544, "a-celestrak-group"]``.
-        The same list the engine gets.
+        Every other key is left alone. The same request the engine gets.
 inputs.string : str
     The configuration (JSON). Read here: "Catalogue" (to turn a group name into
     its Celestrak query) and "Orbits": "Max Age (Hours)" (at least 2),
@@ -307,6 +308,23 @@ def orbit_store(selections: list, config: dict, store: pd.DataFrame, now: dateti
     return {"Selected": ordered(chosen), "Store": ordered(store), "Summary": summary}
 
 
+def read_request(raw, keys: list) -> dict:
+    """The workflow's request: a JSON object (text, or already parsed) that holds every key in `keys`.
+
+    The request is inputs.list[0] of every script. A script takes only the parts it needs,
+    "Location" and "Satellites"; the other keys (a distribution list, say) are left alone.
+    """
+    request = json.loads(raw) if isinstance(raw, (str, bytes)) else raw
+    if not isinstance(request, dict):
+        raise ValueError('inputs.list[0] must be a JSON object, the request, with "%s"' % '" and "'.join(keys))
+    for key in keys:
+        if key not in request:
+            raise ValueError('The request (inputs.list[0]) has no "%s"' % key)
+    if "Satellites" in keys and not isinstance(request["Satellites"], list):
+        raise ValueError('The request\'s "Satellites" must be a list of group names, NORAD IDs or Celestrak groups')
+    return request
+
+
 def problems(summary: dict) -> list:
     """One line for every query that did not come back clean, for the run's print output."""
     return ["%s: %s %s" % (q["Query"], q["Action"].lower(), q["Message"])
@@ -320,7 +338,8 @@ def problems(summary: dict) -> list:
 # Runs in brew. A local test sets ORBIT_STORE_LIBRARY = True to load only the functions.
 if not globals().get("ORBIT_STORE_LIBRARY"):
     _stored = (getattr(inputs, "resources", None) or [None])[0]
-    _result = orbit_store(json.loads(inputs.list[0]), json.loads(inputs.string), read_store(_stored),
+    _request = read_request(inputs.list[0], ["Satellites"])
+    _result = orbit_store(_request["Satellites"], json.loads(inputs.string), read_store(_stored),
                           datetime.now(timezone.utc))
     with open(STORE_NAME, "w", newline="", encoding="utf-8") as _f:
         _result["Store"].to_csv(_f, index=False)
