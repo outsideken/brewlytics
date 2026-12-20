@@ -2,12 +2,12 @@
 Rockwell orbit store (Brewlytics Python Script functional).
 
 Keeps one table of current orbits (Celestrak GP, with launch dates from SATCAT)
-and hands the engine only the rows a run's Selections need. A group or satellite
+and hands the engine only the rows a run's Satellites need. A group or satellite
 is fetched from Celestrak only when the store lacks it or holds it older than the
 configured age; everything else is reused, so Celestrak is asked for little and
 never for the same data twice within its two-hour update cycle.
 
-Each selection becomes one thing to fetch:
+Each entry of Satellites becomes one thing to fetch:
     a catalogue group with a Celestrak source -> that group's query
     a catalogue group with listed NORAD IDs   -> one query per ID
     a NORAD ID                                -> its own query
@@ -33,7 +33,7 @@ inputs.resources[0] : str, optional
 Outputs
 -------
 outputs.tables : list of pandas.DataFrame
-    [Orbits]: the rows the selections need, freshest first. Celestrak GP (OMM)
+    [Orbits]: the rows the satellites need, freshest first. Celestrak GP (OMM)
     columns, plus "Group" (the Celestrak group a row was fetched for, empty for
     a single ID), "Fetched (UTC)" and "LAUNCH_DATE". The engine's inputs.tables[0].
 outputs.table : pandas.DataFrame
@@ -138,7 +138,7 @@ def prune(store: pd.DataFrame, now: datetime, days: float) -> pd.DataFrame:
 
 
 # --------------------------------------------------------------------------
-# Selections -> what to fetch
+# Satellites -> what to fetch
 # --------------------------------------------------------------------------
 
 def id_unit(norad: int) -> dict:
@@ -157,11 +157,11 @@ def catalogue_units(group: dict) -> list:
     return [id_unit(n) for n in group["NORAD"]]
 
 
-def selection_units(selections: list, catalogue: dict) -> list:
-    """Selections -> units to keep fresh, each once, in order."""
+def satellite_units(satellites: list, catalogue: dict) -> list:
+    """Satellites -> units to keep fresh, each once, in order."""
     groups = {g["Name"].lower(): g for g in catalogue.get("Groups", [])}
     units = []
-    for item in selections:
+    for item in satellites:
         text = str(item).strip()
         if text.isdigit():
             found = [id_unit(int(text))]
@@ -257,7 +257,7 @@ def replace_rows(store: pd.DataFrame, unit: dict, fresh: pd.DataFrame) -> pd.Dat
 
 
 def selected_rows(store: pd.DataFrame, units: list) -> pd.DataFrame:
-    """The store's rows for the selections, freshest first, one per group and satellite."""
+    """The store's rows for the satellites, freshest first, one per group and satellite."""
     groups = {u["Group"] for u in units if u["Kind"] == "group"}
     ids = {str(u["NORAD"]) for u in units if u["Kind"] == "id"}
     rows = store[store["Group"].isin(groups) | store["NORAD_CAT_ID"].isin(ids)]
@@ -269,11 +269,11 @@ def selected_rows(store: pd.DataFrame, units: list) -> pd.DataFrame:
 # One run
 # --------------------------------------------------------------------------
 
-def orbit_store(selections: list, config: dict, store: pd.DataFrame, now: datetime,
+def orbit_store(satellites: list, config: dict, store: pd.DataFrame, now: datetime,
                 get=http_get, sleep=time.sleep) -> dict:
-    """Bring the store up to date for the selections. Returns {"Selected", "Store", "Summary"}."""
+    """Bring the store up to date for the satellites. Returns {"Selected", "Store", "Summary"}."""
     rules = check_rules(config)
-    units = selection_units(selections, config.get("Catalogue", {}))
+    units = satellite_units(satellites, config.get("Catalogue", {}))
     max_age = timedelta(hours=float(rules["Max Age (Hours)"]))
     request = paced(get, float(rules["Pause (Seconds)"]), sleep)
     log, halted = [], False

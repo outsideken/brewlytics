@@ -31,7 +31,7 @@ model's author sets, not in what the user types:
 * a satellite on a **dense** constellation (thousands of them) gets a count of
   how many are in view at once, not a window each.
 
-The user supplies two things only: **Selections** (group names such as
+The user supplies two things only: **Satellites** (group names such as
 `"Group A"`, NORAD IDs such as `25544`, or the name of any group Celestrak
 publishes) and a **Location** (a name and a `POINT(lon lat)`, and optionally a
 `Time Zone`).
@@ -40,7 +40,7 @@ publishes) and a **Location** (a name and a `POINT(lon lat)`, and optionally a
 
 | script | job | brew inputs → outputs |
 |---|---|---|
-| `orbit_store.py` | Fetches the orbits the Selections need from Celestrak and keeps them, so a repeat run makes no requests. | The request (Satellites), config, the stored file → the selected orbits, the whole store (for **Persist**), a run summary |
+| `orbit_store.py` | Fetches the orbits the Satellites need from Celestrak and keeps them, so a repeat run makes no requests. | The request (Satellites), config, the stored file → the selected orbits, the whole store (for **Persist**), a run summary |
 | `rockwell.py` | The engine. Predicts the passes with SGP4 and applies the rules. | The request (Location, Satellites), config, the orbits, the JPL ephemeris → five tables and a run summary |
 | `sky_plot.py` | Draws the page. | The engine's first two tables and its run summary → the page |
 
@@ -115,7 +115,7 @@ domain), which this repository does not hold. Download it once from
 to `~/.skyfield-data/de440s.bsp`, or point the environment variable
 `ROCKWELL_EPHEMERIS` at it. Without it the tests that need it skip.
 
-A data folder holds `location.json`, `selections.json`, `config.json`,
+A data folder holds `location.json`, `satellites.json`, `config.json`,
 `orbits.csv` (the orbit store's output table) and, optionally, `params.json`
 with `{"Start (UTC)": "2026-12-14T22:40:00Z"}` to fix the start. `run_local.py`
 skips the orbit store, so a local run makes no network request.
@@ -124,10 +124,10 @@ skips the orbit store, so a local run makes no network request.
 
 Every script takes the same **request** as `inputs.list[0]`: a JSON object with a
 `Location` (`Name`, `Point`, optionally `CC`, `Elevation (m)`, `Time Zone`) and
-`Satellites` (the Selections), for example
+`Satellites` (the Satellites), for example
 `{"Location": {"Name": "Somewhere", "Point": "POINT(-77.49 38.455)", "CC": "US"}, "Satellites": ["Group A", 25544]}`.
-Each script takes out the parts it needs (the Orbit Store and the engine read
-`Satellites`, the engine also reads `Location`, the plot reads neither) and leaves
+Each script takes out the parts it needs (the Orbit Store reads `Satellites`, the engine
+reads `Location` and `Satellites`, the plot reads neither) and leaves
 every other key alone, so the request may carry what the rest of the model needs.
 A missing `Location` or `Satellites` stops the run and names it.
 

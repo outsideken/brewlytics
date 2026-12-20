@@ -48,4 +48,4 @@ def test_the_engine_body_takes_the_request(ephemeris, inputs, tmp_path, monkeypa
     plain = brew("rockwell.py", list=[json.dumps(request(Location=inputs["location"]))], **given)
     again = brew("rockwell.py", list=[json.dumps(request(Location=inputs["location"], Extra="ignored"))], **given)
     assert json.loads(plain.string)["Rows"] == json.loads(again.string)["Rows"]
-    assert json.loads(plain.string)["Provenance"]["Selections"] == ["RASSVET"]
+    assert json.loads(plain.string)["Provenance"]["Satellites"] == ["RASSVET"]

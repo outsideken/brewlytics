@@ -53,7 +53,7 @@ inputs.string : str
         Repository", "Config File", "Review By"). No rule depends on it; it is
         copied into the run summary.
 inputs.tables[0] : pandas.DataFrame
-    Current orbits for the run's selections: the orbit store script's outputs.tables[0].
+    Current orbits for the run's satellites: the orbit store script's outputs.tables[0].
     Celestrak GP (OMM) CSV columns, plus "Group" (the
     Celestrak group a row was fetched for) and "Fetched (UTC)". An optional
     "LAUNCH_DATE" column (from Celestrak's SATCAT) is passed on to the plot.
@@ -508,7 +508,7 @@ def track(sat: Satrec, clock: Clock, obs: dict, lo: float, hi: float, step: floa
 
 
 # --------------------------------------------------------------------------
-# Configuration, selections and the catalogue
+# Configuration, satellites and the catalogue
 # --------------------------------------------------------------------------
 
 def require(section, keys: tuple, name: str) -> dict:
@@ -585,7 +585,7 @@ def fetched_group_members(name: str, gp: pd.DataFrame) -> list:
 
 
 def check_size(run_groups: list, model: dict, admin: dict) -> None:
-    """Stop a selection too large for per-satellite windows (the time grows with the satellites)."""
+    """Stop a request too large for per-satellite windows (the time grows with the satellites)."""
     limit = admin["Max Satellites For Windows"]
     for rg in run_groups:
         if "Windows" in model["Classes"][rg["Group"]["Class"]]["Outputs"] and len(rg["NORAD"]) > limit:
@@ -594,8 +594,8 @@ def check_size(run_groups: list, model: dict, admin: dict) -> None:
                              % (rg["Group"]["Name"], len(rg["NORAD"]), limit))
 
 
-def resolve_selections(selections: list, groups: dict, gp: pd.DataFrame, model: dict, admin: dict) -> list:
-    """Selections -> run groups: [{"Group": catalogue group, "NORAD": [...]}].
+def resolve_satellites(satellites: list, groups: dict, gp: pd.DataFrame, model: dict, admin: dict) -> list:
+    """Satellites -> run groups: [{"Group": catalogue group, "NORAD": [...]}].
 
     A NORAD ID that belongs to a catalogue group uses that group's rules; any
     other runs as Generic at the lowest SECLAB. An unknown name stops the run.
@@ -605,7 +605,7 @@ def resolve_selections(selections: list, groups: dict, gp: pd.DataFrame, model: 
         for n in group_members(g, gp):
             owner.setdefault(n, g)
     out = []
-    for item in selections:
+    for item in satellites:
         text = str(item).strip()
         if text.isdigit():
             n = int(text)
@@ -623,7 +623,7 @@ def resolve_selections(selections: list, groups: dict, gp: pd.DataFrame, model: 
             members = fetched_group_members(text, gp)
             if not members:
                 close = difflib.get_close_matches(text.lower(), [g["Name"].lower() for g in groups.values()], n=1)
-                raise ValueError("Unknown selection %r.%s Catalogue groups: %s; or give a NORAD ID, or a "
+                raise ValueError("Unknown entry %r in Satellites.%s Catalogue groups: %s; or give a NORAD ID, or a "
                                  "Celestrak group name whose orbits are in the orbit table."
                                  % (item, " Did you mean %r?" % groups[close[0]]["Name"] if close else "",
                                     ", ".join(g["Name"] for g in groups.values())))
@@ -774,13 +774,13 @@ def orbit_details(sat: Satrec, row: dict) -> dict:
             "Period (Minutes)": round(2 * math.pi / sat.no_kozai, 1), "TLE Epoch (UTC)": iso(tle_epoch(sat))}
 
 
-def rockwell(location: dict, selections: list, config: dict, gp: pd.DataFrame, eph,
+def rockwell(location: dict, satellites: list, config: dict, gp: pd.DataFrame, eph,
                   now: datetime) -> dict:
     """Run the engine. Returns {"Tables": {...}, "Summary": {...}}."""
     model = check_model(config.get("Model"))
     admin = check_admin(config.get("Admin"))
     groups = check_catalogue(config.get("Catalogue", {}), model, admin)
-    run_groups = resolve_selections(selections, groups, gp, model, admin)
+    run_groups = resolve_satellites(satellites, groups, gp, model, admin)
     check_size(run_groups, model, admin)
 
     check_time_zone(location)
@@ -925,7 +925,7 @@ def rockwell(location: dict, selections: list, config: dict, gp: pd.DataFrame, e
         "Provenance": {"Orbits Hash": text_hash(used.to_csv(index=False)),
                        "Config Hash": text_hash(json.dumps(config, sort_keys=True)),
                        "Configuration Details": configuration_details(config),
-                       "Selections": selections},
+                       "Satellites": satellites},
     }
     return {"Tables": tables, "Summary": summary}
 

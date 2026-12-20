@@ -10,7 +10,7 @@ runtime, so the prediction is made at the point itself.
 A data folder holds:
 
 * ``location.json``: ``{"Name": ..., "Point": "POINT(lon lat)"}``;
-* ``selections.json``: a list of catalogue group names, NORAD IDs and
+* ``satellites.json``: a list of catalogue group names, NORAD IDs and
   Celestrak group names;
 * ``config.json``: the model's rules (Model, Admin, Orbits, Catalogue) and the
   optional ``Configuration Details``;
@@ -73,11 +73,11 @@ def read_json(folder: Path, name: str, default=None):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def run(location: dict, selections: list, config: dict, orbits: pd.DataFrame, now: datetime = None) -> dict:
+def run(location: dict, satellites: list, config: dict, orbits: pd.DataFrame, now: datetime = None) -> dict:
     """The engine and the plot on these inputs: {"Tables", "Summary", "Page", "Page Name"}."""
     sys.modules["h3"] = None                       # brew's runtime has no h3
     engine, plot = load_script("rockwell.py"), load_script("sky_plot.py")
-    result = engine["rockwell"](location, selections, config, orbits,
+    result = engine["rockwell"](location, satellites, config, orbits,
                                      engine["load_ephemeris"](str(ephemeris_path())),
                                      now or datetime.now(timezone.utc))
     tables, summary = result["Tables"], result["Summary"]
@@ -91,7 +91,7 @@ def run_folder(folder, out_dir=None) -> dict:
     folder = Path(folder).resolve()
     start = read_json(folder, "params.json", {}).get("Start (UTC)")
     now = datetime.fromisoformat(start.replace("Z", "+00:00")) if start else None
-    result = run(read_json(folder, "location.json"), read_json(folder, "selections.json"),
+    result = run(read_json(folder, "location.json"), read_json(folder, "satellites.json"),
                  read_json(folder, "config.json"),
                  pd.read_csv(folder / "orbits.csv", dtype=str, keep_default_na=False), now)
     out = Path(out_dir) if out_dir else folder
