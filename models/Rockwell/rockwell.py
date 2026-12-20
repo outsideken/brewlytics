@@ -1,7 +1,8 @@
 """
 Rockwell (Brewlytics Python Script functional): engine prototype.
 
-For one place and a set of satellites (catalogue groups or NORAD IDs), finds
+For one place and a set of satellites (catalogue groups, NORAD IDs or
+Celestrak groups), finds
 when each satellite can serve that place over the next hours, by the rules of
 its group's class, and returns the results as tables. The rules are data
 (the configuration's Model and Catalogue): every class rule reduces to an elevation band seen from

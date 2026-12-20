@@ -10,7 +10,8 @@ runtime, so the prediction is made at the point itself.
 A data folder holds:
 
 * ``location.json``: ``{"Name": ..., "Point": "POINT(lon lat)"}``;
-* ``selections.json``: a list of group names and NORAD IDs;
+* ``selections.json``: a list of catalogue group names, NORAD IDs and
+  Celestrak group names;
 * ``config.json``: the model's rules (Model, Admin, Orbits, Catalogue) and the
   optional ``Configuration Details``;
 * ``orbits.csv``: the orbit store's output table (Celestrak GP columns plus
