@@ -320,15 +320,24 @@ def problems(summary: dict) -> list:
 # Runs in brew. A local test sets ORBIT_STORE_LIBRARY = True to load only the functions.
 if not globals().get("ORBIT_STORE_LIBRARY"):
     _stored = (getattr(inputs, "resources", None) or [None])[0]
-    _result = orbit_store(json.loads(inputs.list[0]), json.loads(inputs.string), read_store(_stored),
+
+    _overwatch = json.loads(inputs.list[0])
+    _satellites = _overwatch["Satellites"]
+    _result = orbit_store(_satellites, 
+                          json.loads(inputs.string), 
+                          read_store(_stored),
                           datetime.now(timezone.utc))
+    
     with open(STORE_NAME, "w", newline="", encoding="utf-8") as _f:
         _result["Store"].to_csv(_f, index=False)
+        
     outputs.resource = STORE_NAME
     outputs.tables = [_result["Selected"].astype(str)]
     outputs.table = _result["Selected"].astype(str)
     outputs.string = json.dumps(_result["Summary"], indent=2, default=str)
+    
     for _line in problems(_result["Summary"]):
         print(_line)
+        
     print("Orbit store: %d requests, %d rows for this run, %d stored"
           % (_result["Summary"]["Requests"], _result["Summary"]["Selected Rows"], _result["Summary"]["Store Rows"]))
