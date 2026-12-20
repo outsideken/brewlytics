@@ -36,7 +36,7 @@ def read_json(path):
 
 @pytest.fixture(scope="session")
 def engine():
-    return run_local.load_script("whos_up_there.py")
+    return run_local.load_script("rockwell.py")
 
 
 @pytest.fixture(scope="session")

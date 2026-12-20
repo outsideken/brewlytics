@@ -1,5 +1,5 @@
 """
-Who's Up There? (Brewlytics Python Script functional): engine prototype.
+Rockwell (Brewlytics Python Script functional): engine prototype.
 
 For one place and a set of satellites (catalogue groups or NORAD IDs), finds
 when each satellite can serve that place over the next hours, by the rules of
@@ -754,7 +754,7 @@ def orbit_details(sat: Satrec, row: dict) -> dict:
             "Period (Minutes)": round(2 * math.pi / sat.no_kozai, 1), "TLE Epoch (UTC)": iso(tle_epoch(sat))}
 
 
-def whos_up_there(location: dict, selections: list, config: dict, gp: pd.DataFrame, eph,
+def rockwell(location: dict, selections: list, config: dict, gp: pd.DataFrame, eph,
                   now: datetime) -> dict:
     """Run the engine. Returns {"Tables": {...}, "Summary": {...}}."""
     model = check_model(config.get("Model"))
@@ -914,11 +914,11 @@ def whos_up_there(location: dict, selections: list, config: dict, gp: pd.DataFra
 # brew body
 # --------------------------------------------------------------------------
 
-# Runs in brew. A local runner sets WHOS_UP_THERE_LIBRARY = True to load only the functions.
-if not globals().get("WHOS_UP_THERE_LIBRARY"):
+# Runs in brew. A local runner sets ROCKWELL_LIBRARY = True to load only the functions.
+if not globals().get("ROCKWELL_LIBRARY"):
     _location = json.loads(inputs.list[0])
     _selections = json.loads(inputs.list[1])
-    _result = whos_up_there(_location, _selections, json.loads(inputs.string), inputs.tables[0],
+    _result = rockwell(_location, _selections, json.loads(inputs.string), inputs.tables[0],
                             load_ephemeris(inputs.resources[0]), datetime.now(timezone.utc))
     _t = _result["Tables"]
     outputs.tables = [_t[k].astype(str) for k in ("Windows", "Tracks", "Status", "Gaps", "Counts")]

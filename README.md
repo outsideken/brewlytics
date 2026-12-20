@@ -18,7 +18,7 @@ This repository is a work in progress.
 <hr>
 
 * Visualizations
-    * [Who's Up There?](models/Who%27s%20Up%20There/): a place and satellites → a sky plot of their passes. Example: a Russian constellation over Washington. [Live](https://outsideken.github.io/brewlytics/whos-up-there/rassvet-over-washington.html).
+    * [Rockwell](models/Rockwell/): a place and satellites → a sky plot of their passes. Example: a Russian constellation over Washington. [Live](https://outsideken.github.io/brewlytics/rockwell/rassvet-over-washington.html).
     * [d3.js workflows](models/d3js/README.md), the index of the four current lessons
         * [Force-Directed Network Graph](models/d3js/Force-Directed%20Network%20Graph/): nodes and edges → interactive page. Six examples: The Simpsons, Les Misérables, Florentine families, Henry VIII, Star Trek, the Solar System. [The Simpsons is live](https://outsideken.github.io/brewlytics/network-graph/the-simpsons.html).
         * [Timeline](models/d3js/Timeline/): events → a zoomable timeline. Example: Solar System discoveries.

@@ -1,4 +1,4 @@
-# Who's Up There?
+# Rockwell
 
 Give it a place and some satellites. It tells you when each one passes
 overhead, and draws the passes as a sky plot: the sky as seen from that
@@ -41,7 +41,7 @@ publishes) and a **Location** (a name and a `POINT(lon lat)`, and optionally a
 | script | job | brew inputs → outputs |
 |---|---|---|
 | `orbit_store.py` | Fetches the orbits the Selections need from Celestrak and keeps them, so a repeat run makes no requests. | Selections, config, the stored file → the selected orbits, the whole store (for **Persist**), a run summary |
-| `whos_up_there.py` | The engine. Predicts the passes with SGP4 and applies the rules. | Location, Selections, config, the orbits, the JPL ephemeris → five tables and a run summary |
+| `rockwell.py` | The engine. Predicts the passes with SGP4 and applies the rules. | Location, Selections, config, the orbits, the JPL ephemeris → five tables and a run summary |
 | `sky_plot.py` | Draws the page. | The engine's first two tables and its run summary → the page |
 
 The engine's `outputs.tables` come in the order `Windows`, `Tracks`,
@@ -113,7 +113,7 @@ It needs the JPL planetary ephemeris `de440s.bsp` (about 33 MB, public
 domain), which this repository does not hold. Download it once from
 <https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp>
 to `~/.skyfield-data/de440s.bsp`, or point the environment variable
-`WHOS_UP_THERE_EPHEMERIS` at it. Without it the tests that need it skip.
+`ROCKWELL_EPHEMERIS` at it. Without it the tests that need it skip.
 
 A data folder holds `location.json`, `selections.json`, `config.json`,
 `orbits.csv` (the orbit store's output table) and, optionally, `params.json`
@@ -125,7 +125,7 @@ skips the orbit store, so a local run makes no network request.
 1. **Orbit Store** script: Selections → `inputs.list[0]`; the config → `inputs.string`; the
    file from **Retrieve** → `inputs.resources[0]`. Send `outputs.resource` to **Persist** (a
    `.csv` MIME-type node), and `outputs.tables[0]` on.
-2. **Who's Up There** script: Location and Selections → `inputs.list[0]` and `[1]`; the
+2. **Rockwell** script: Location and Selections → `inputs.list[0]` and `[1]`; the
    config → `inputs.string`; the orbits → `inputs.tables[0]`; the ephemeris
    (a `.bsp` MIME-type node, from Retrieve) → `inputs.resources[0]`.
 3. **Sky Plot** script: the engine's `outputs.tables` → `inputs.tables`; its
@@ -160,7 +160,7 @@ The first run needs an empty store: Persist a header-only file
 
 | file | what |
 |---|---|
-| `orbit_store.py`, `whos_up_there.py`, `sky_plot.py` | **Paste into the three brew Python Script functionals.** The same files run locally and in CI. |
+| `orbit_store.py`, `rockwell.py`, `sky_plot.py` | **Paste into the three brew Python Script functionals.** The same files run locally and in CI. |
 | `run_local.py` | Runs the engine and the plot here on a data folder. |
 | `template/` | The smallest working input: one satellite, one place, plus `orbit_store_seed.csv`, the header-only file to Persist once so Retrieve has something to read. Start your own data here. |
 | `examples/` | `rassvet/` (data, sample page) and `catalogue/` (the full configuration). |
