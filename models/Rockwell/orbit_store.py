@@ -314,12 +314,17 @@ def read_request(raw, keys: list) -> dict:
     The request is inputs.list[0] of every script. A script takes only the parts it needs,
     "Location" and "Satellites"; the other keys (a distribution list, say) are left alone.
     """
-    request = json.loads(raw) if isinstance(raw, (str, bytes)) else raw
+    try:
+        request = json.loads(raw) if isinstance(raw, (str, bytes)) else raw
+    except json.JSONDecodeError as err:
+        raise ValueError("inputs.list[0], the request, is not valid JSON: %s" % err) from None
     if not isinstance(request, dict):
         raise ValueError('inputs.list[0] must be a JSON object, the request, with "%s"' % '" and "'.join(keys))
     for key in keys:
         if key not in request:
             raise ValueError('The request (inputs.list[0]) has no "%s"' % key)
+    if "Location" in keys and not isinstance(request["Location"], dict):
+        raise ValueError('The request\'s "Location" must be an object with "Name" and "Point"')
     if "Satellites" in keys and not isinstance(request["Satellites"], list):
         raise ValueError('The request\'s "Satellites" must be a list of group names, NORAD IDs or Celestrak groups')
     return request

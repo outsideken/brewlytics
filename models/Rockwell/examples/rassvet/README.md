@@ -37,8 +37,9 @@ python run_local.py examples/rassvet
 `test_committed_sample_page_is_current` fails if the committed page is not what
 the scripts write; rerun the command and commit the new page together.
 
-[`satellites.json`](satellites.json) and [`location.json`](location.json) are what a
-user would type in brew (the location's `Time Zone` is what gives the page its
+[`satellites.json`](satellites.json) and [`location.json`](location.json) are the two
+parts of the request a user gives brew (as one object, `{"Location": ..., "Satellites": ...}`;
+the local runner reads them as two files; the location's `Time Zone` is what gives the page its
 `UTC | Local` switch); [`config.json`](config.json) holds only the one catalogue entry
 this example needs, with the real model rules around it (its `Storage` UUIDs are
 placeholders).

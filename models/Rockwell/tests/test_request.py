@@ -28,7 +28,9 @@ def test_the_request_may_be_text_or_parsed(script, engine, orbit_store):
     ('"RASSVET"', "must be a JSON object"),
     ('{"Location": {}}', 'has no "Satellites"'),
     ('{"Satellites": ["RASSVET"]}', 'has no "Location"'),
-    ('{"Location": {}, "Satellites": "RASSVET"}', "must be a list")])
+    ('{"Location": {}, "Satellites": "RASSVET"}', "must be a list"),
+    ('{"Location": "Somewhere", "Satellites": []}', 'must be an object'),
+    ("not json", "not valid JSON")])
 def test_a_bad_request_says_what_is_wrong(script, raw, message, engine, orbit_store):
     read = {"rockwell": engine, "orbit_store": orbit_store}[script]["read_request"]
     with pytest.raises(ValueError, match=message):

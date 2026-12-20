@@ -129,7 +129,8 @@ Every script takes the same **request** as `inputs.list[0]`: a JSON object with 
 Each script takes out the parts it needs (the Orbit Store reads `Satellites`, the engine
 reads `Location` and `Satellites`, the plot reads neither) and leaves
 every other key alone, so the request may carry what the rest of the model needs.
-A missing `Location` or `Satellites` stops the run and names it.
+A script stops and names the problem if the request is not valid JSON, or lacks a key
+it needs (the Orbit Store needs only `Satellites`).
 
 1. **Orbit Store** script: the request → `inputs.list[0]`; the config → `inputs.string`; the
    file from **Retrieve** → `inputs.resources[0]`. Send `outputs.resource` to **Persist** (a
