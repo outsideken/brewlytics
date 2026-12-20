@@ -1,4 +1,7 @@
 {
+  "Configuration Details": {
+    "Version Date": "2026-12-20"
+  },
   "Model": {
     "Default Min Elevation (Degrees)": 10,
     "Max Observer Sun Elevation (Degrees)": -6,
