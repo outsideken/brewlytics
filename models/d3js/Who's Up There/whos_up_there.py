@@ -117,6 +117,14 @@ def text_hash(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
+def configuration_details(config: dict) -> dict:
+    """The optional "Configuration Details" (version, date, maintainer and so on), carried into the run summary."""
+    details = config.get("Configuration Details", {})
+    if not isinstance(details, dict):
+        raise ValueError("'Configuration Details' must be a JSON object, got %r" % (details,))
+    return details
+
+
 def check_time_zone(location: dict) -> None:
     """The optional ``Time Zone`` must be an IANA name this runtime knows (it is only shown on the page)."""
     name = location.get("Time Zone")
@@ -891,6 +899,7 @@ def whos_up_there(location: dict, selections: list, config: dict, gp: pd.DataFra
                        for n in sorted({w["NORAD ID"] for w in windows})},
         "Provenance": {"Orbits Hash": text_hash(used.to_csv(index=False)),
                        "Config Hash": text_hash(json.dumps(config, sort_keys=True)),
+                       "Configuration Details": configuration_details(config),
                        "Selections": selections},
     }
     return {"Tables": tables, "Summary": summary}

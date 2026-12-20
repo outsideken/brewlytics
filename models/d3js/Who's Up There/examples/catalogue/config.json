@@ -1,6 +1,12 @@
 {
   "Configuration Details": {
-    "Version Date": "2026-12-20"
+    "Version": "1.0",
+    "Version Date": "2026-12-20",
+    "Change Note": "Split FIRMS into MODIS and VIIRS; Sentinel-1 incidence 29.1 to 46.0; added limit sources",
+    "Maintainer": "Workflow owner",
+    "Git Repository": "https://github.com/outsideken/brewlytics",
+    "Config File": "models/d3js/Who's Up There/examples/catalogue/config.json",
+    "Review By": "2027-06-20"
   },
   "Model": {
     "Default Min Elevation (Degrees)": 10,

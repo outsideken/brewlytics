@@ -77,6 +77,13 @@ elevation, off-nadir, incidence, sun and naked-eye limits. Give the group a `Lim
 the limits are the author's settings and have not been checked, and the windows
 are provisional. Today Sentinel-1, FIRMS MODIS and FIRMS VIIRS have one; the rest say so.
 
+**Which configuration made a run.** An optional `Configuration Details` object
+records `Version`, `Version Date`, `Change Note`, `Maintainer`,
+`Git Repository`, `Config File` and `Review By`. The run summary carries all of
+it (under `Provenance`) and the page's footer shows the version and date. Change
+them whenever you change a rule. Use a role, not a person's name or address, in
+a copy that is published.
+
 ## Celestrak etiquette
 
 The store follows Celestrak's published guidance, and the config keeps its
