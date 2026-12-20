@@ -1,7 +1,7 @@
 # The full catalogue
 
 [`config.json`](config.json) is a complete configuration for the model: the
-classes, the limits, the orbit store's behaviour and twelve named groups.
+classes, the limits, the orbit store's behaviour and thirteen named groups.
 
 | group | class | how it is found |
 |---|---|---|

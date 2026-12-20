@@ -12,7 +12,7 @@ example runs the same unchanged scripts:
 | example | satellites | what it shows |
 |---|---|---|
 | [A Russian constellation over Washington](examples/rassvet/) | 46 | The 28 of them that fly above the catalogue's 450 km minimum altitude and pass above 25° in the 24 hours from 14 Dec 2026, 22:40 UTC, and the 18 that are left out for flying lower |
-| [The full catalogue](examples/catalogue/) | 12 groups | The rules the author set for the model: ISS, imaging satellites, Iridium, OneWeb, Qianfan, Guowang, Starlink and more |
+| [The full catalogue](examples/catalogue/) | 13 groups | The rules the author set for the model: ISS, imaging satellites, Iridium, OneWeb, Qianfan, Guowang, Starlink and more |
 
 ## The question it answers
 
