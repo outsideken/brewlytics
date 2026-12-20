@@ -658,7 +658,7 @@ def prediction_point(lat: float, lon: float, resolution: int) -> dict:
     try:
         import h3
     except ImportError:
-        return {"Lat": lat, "Lon": lon, "H3 Cell": None, "Note": "h3 not installed: predicted at the point"}
+        return {"Lat": lat, "Lon": lon, "H3 Cell": None, "Note": "predicted at the point itself"}
     cell = h3.latlng_to_cell(lat, lon, resolution)
     clat, clon = h3.cell_to_latlng(cell)
     return {"Lat": clat, "Lon": clon, "H3 Cell": cell, "Note": "predicted at the H3 cell centre"}
