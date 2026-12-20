@@ -24,7 +24,10 @@ model's author sets, not in what the user types:
   mask** (the lowest angle a ground terminal can use);
 * an imaging satellite is *in view* when the place lies within its **off-nadir
   limit** (how far it can tilt), and, for optical sensors, the sun is high
-  enough to light the scene;
+  enough to light the scene; a radar satellite is limited by its **incidence
+  angle** instead, and needs no sun;
+* a satellite marked to be **seen by eye** (the catalogue's ISS) must also be
+  sunlit while the sky at the place is dark;
 * a satellite on a **dense** constellation (thousands of them) gets a count of
   how many are in view at once, not a window each.
 
@@ -46,7 +49,7 @@ The engine's `outputs.tables` come in the order `Windows`, `Tracks`,
 `inputs.tables[0]` and `[1]`. A test guards the order.
 
 Each script runs unchanged in brew and locally, and is a library when the
-flag named in its first lines is set (`run_local.py` does this).
+flag named just above its brew body is set (`run_local.py` does this).
 
 ## The configuration (the model's rules)
 
@@ -148,7 +151,7 @@ The first run needs an empty store: Persist a header-only file
   compared with a satellite tracker or with observed detections.
 * **A dense constellation gets counts, not windows**, and the page does not yet
   explain the empty sky that results.
-* **Orbits age.** The page's header shows when the data were fetched (the
+* **Orbits age.** The page's footer shows when the data were fetched (the
   run's ICOD). Predictions drift as an orbit's epoch gets old; past
   `Max TLE Age (Days)` the engine still computes the windows but flags the
   satellite `Stale TLE`.

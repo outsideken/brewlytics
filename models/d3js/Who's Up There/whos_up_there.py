@@ -18,8 +18,8 @@ inputs.list : list of str
         optional ``"Elevation (m)"`` and optional ``"Time Zone"`` (an IANA name such as
         ``"America/New_York"``, which lets the page show the place's local time beside
         UTC; the predictions are always UTC). The output of the location helper.
-    [1] Selections : JSON list of catalogue group names (case ignored) and
-        NORAD IDs, e.g. ``["Group A", 25544]``.
+    [1] Selections : JSON list of catalogue group names (case ignored), NORAD IDs
+        and Celestrak group names, e.g. ``["Group A", 25544, "a-celestrak-group"]``.
 inputs.string : str
     The configuration (JSON). Read here:
     "Model" : every rule default and the class table. Nothing is defaulted in
@@ -67,8 +67,8 @@ outputs.table : pandas.DataFrame
     The Windows table again, for a quick look.
 outputs.string : str
     Run summary (JSON): location, prediction point, start and end, ICOD,
-    highest SECLAB, row counts, provenance (including the "Configuration
-    Details").
+    highest SECLAB, row counts, mask angles, satellites left out, notes,
+    satellite details and provenance (including the "Configuration Details").
 """
 from brewlytics import *
 
@@ -914,7 +914,7 @@ def whos_up_there(location: dict, selections: list, config: dict, gp: pd.DataFra
 # brew body
 # --------------------------------------------------------------------------
 
-# Runs in brew. The notebook sets WHOS_UP_THERE_LIBRARY = True to load only the functions.
+# Runs in brew. A local runner sets WHOS_UP_THERE_LIBRARY = True to load only the functions.
 if not globals().get("WHOS_UP_THERE_LIBRARY"):
     _location = json.loads(inputs.list[0])
     _selections = json.loads(inputs.list[1])
