@@ -12,7 +12,7 @@ from conftest import EXAMPLE, START, brew, text_table
 
 def now_run(engine, ephemeris, inputs, **changes):
     given = {**inputs, **changes}
-    return engine["whos_up_there"](given["location"], given["selections"], given["config"], given["orbits"],
+    return engine["rockwell"](given["location"], given["selections"], given["config"], given["orbits"],
                                    ephemeris, START)
 
 
@@ -71,7 +71,7 @@ def test_the_brew_bodies_chain(ephemeris, inputs, tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     ephemeris_file = run_local.ephemeris_path()
     config = json.dumps(inputs["config"])
-    engine_out = brew("whos_up_there.py", list=[json.dumps(inputs["location"]), json.dumps(inputs["selections"])],
+    engine_out = brew("rockwell.py", list=[json.dumps(inputs["location"]), json.dumps(inputs["selections"])],
                       string=config, tables=[inputs["orbits"]], resources=[str(ephemeris_file)])
     summary = json.loads(engine_out.string)
     assert [len(t) for t in engine_out.tables] == [summary["Rows"][n] for n in

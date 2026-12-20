@@ -5,7 +5,7 @@
     "Change Note": "First versioned copy",
     "Maintainer": "Workflow owner",
     "Git Repository": "https://github.com/outsideken/brewlytics",
-    "Config File": "models/d3js/Who's Up There/template/config.json",
+    "Config File": "models/Rockwell/template/config.json",
     "Review By": "2027-06-20"
   },
   "Model": {
@@ -65,7 +65,7 @@
     "Retention (Days)": 14,
     "Pause (Seconds)": 5,
     "Timeout (Seconds)": 60,
-    "User Agent": "brewlytics-whos-up-there/0.1",
+    "User Agent": "brewlytics-rockwell/0.1",
     "GP URL": "https://celestrak.org/NORAD/elements/gp.php",
     "SATCAT URL": "https://celestrak.org/satcat/records.php"
   },

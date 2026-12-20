@@ -1,5 +1,5 @@
 """
-Who's Up There? orbit store (Brewlytics Python Script functional).
+Rockwell orbit store (Brewlytics Python Script functional).
 
 Keeps one table of current orbits (Celestrak GP, with launch dates from SATCAT)
 and hands the engine only the rows a run's Selections need. A group or satellite

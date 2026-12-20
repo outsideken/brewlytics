@@ -1,7 +1,8 @@
 """
-Who's Up There? (Brewlytics Python Script functional): engine prototype.
+Rockwell (Brewlytics Python Script functional): engine prototype.
 
-For one place and a set of satellites (catalogue groups or NORAD IDs), finds
+For one place and a set of satellites (catalogue groups, NORAD IDs or
+Celestrak groups), finds
 when each satellite can serve that place over the next hours, by the rules of
 its group's class, and returns the results as tables. The rules are data
 (the configuration's Model and Catalogue): every class rule reduces to an elevation band seen from
@@ -18,10 +19,10 @@ inputs.list : list of str
         optional ``"Elevation (m)"`` and optional ``"Time Zone"`` (an IANA name such as
         ``"America/New_York"``, which lets the page show the place's local time beside
         UTC; the predictions are always UTC). The output of the location helper.
-    [1] Selections : JSON list of catalogue group names (case ignored) and
-        NORAD IDs, e.g. ``["Group A", 25544]``.
+    [1] Selections : JSON list of catalogue group names (case ignored), NORAD IDs
+        and Celestrak group names, e.g. ``["Group A", 25544, "a-celestrak-group"]``.
 inputs.string : str
-    The configuration (JSON) with three parts:
+    The configuration (JSON). Read here:
     "Model" : every rule default and the class table. Nothing is defaulted in
         code: a missing key stops the run and names it. Keys: "Default Min
         Elevation (Degrees)", "Max Observer Sun Elevation (Degrees)", "Max TLE
@@ -45,6 +46,10 @@ inputs.string : str
         otherwise saying they are the workflow author's settings and have not
         been checked. Optional "Notes": [{"Text": "...", "Source": {...}}],
         caveats shown with every run of the group.
+    "Configuration Details" : optional object saying which configuration this
+        is ("Version", "Version Date", "Change Note", "Maintainer", "Git
+        Repository", "Config File", "Review By"). No rule depends on it; it is
+        copied into the run summary.
 inputs.tables[0] : pandas.DataFrame
     Current orbits for the run's selections: the orbit store script's outputs.tables[0].
     Celestrak GP (OMM) CSV columns, plus "Group" (the
@@ -63,7 +68,8 @@ outputs.table : pandas.DataFrame
     The Windows table again, for a quick look.
 outputs.string : str
     Run summary (JSON): location, prediction point, start and end, ICOD,
-    highest SECLAB, row counts, provenance.
+    highest SECLAB, row counts, mask angles, satellites left out, notes,
+    satellite details and provenance (including the "Configuration Details").
 """
 from brewlytics import *
 
@@ -749,7 +755,7 @@ def orbit_details(sat: Satrec, row: dict) -> dict:
             "Period (Minutes)": round(2 * math.pi / sat.no_kozai, 1), "TLE Epoch (UTC)": iso(tle_epoch(sat))}
 
 
-def whos_up_there(location: dict, selections: list, config: dict, gp: pd.DataFrame, eph,
+def rockwell(location: dict, selections: list, config: dict, gp: pd.DataFrame, eph,
                   now: datetime) -> dict:
     """Run the engine. Returns {"Tables": {...}, "Summary": {...}}."""
     model = check_model(config.get("Model"))
@@ -909,11 +915,11 @@ def whos_up_there(location: dict, selections: list, config: dict, gp: pd.DataFra
 # brew body
 # --------------------------------------------------------------------------
 
-# Runs in brew. The notebook sets WHOS_UP_THERE_LIBRARY = True to load only the functions.
-if not globals().get("WHOS_UP_THERE_LIBRARY"):
+# Runs in brew. A local runner sets ROCKWELL_LIBRARY = True to load only the functions.
+if not globals().get("ROCKWELL_LIBRARY"):
     _location = json.loads(inputs.list[0])
     _selections = json.loads(inputs.list[1])
-    _result = whos_up_there(_location, _selections, json.loads(inputs.string), inputs.tables[0],
+    _result = rockwell(_location, _selections, json.loads(inputs.string), inputs.tables[0],
                             load_ephemeris(inputs.resources[0]), datetime.now(timezone.utc))
     _t = _result["Tables"]
     outputs.tables = [_t[k].astype(str) for k in ("Windows", "Tracks", "Status", "Gaps", "Counts")]

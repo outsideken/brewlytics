@@ -77,7 +77,7 @@ EXAMPLE_WORDS = re.compile(r"rassvet|starlink|iridium|oneweb|qianfan|guowang|wor
                            re.IGNORECASE)
 
 
-@pytest.mark.parametrize("name", ["whos_up_there.py", "orbit_store.py", "sky_plot.py", "run_local.py",
+@pytest.mark.parametrize("name", ["rockwell.py", "orbit_store.py", "sky_plot.py", "run_local.py",
                                   "template/config.json", "template/location.json", "template/selections.json"])
 def test_reusable_files_are_dataset_agnostic(name):
     hits = sorted({m.group(0).lower() for m in EXAMPLE_WORDS.finditer((HERE / name).read_text(encoding="utf-8"))})

@@ -21,7 +21,7 @@ today would find different passes.
 | Left out | 18 satellites, "Below Min Altitude": their mean height is 301 to 353 km, under the 450 km the catalogue sets for RASSVET (it cites a report that most of the constellation has reached about 510 km, so lower ones are not assumed to be in service). 16 of them launched on 3 December 2026 |
 | Gaps with no satellite in view | 28 |
 
-Nothing is dropped silently: the 18 appear in the plot's header with their
+Nothing is dropped silently: the 18 appear in the notes beside the plot with their
 reason, and in the engine's `Status` table. They are left out by that rule, not
 because they never pass: propagated over the same 24 hours, every one of them
 reaches at least 25° (the lowest peak is about 30°). The page says they may still pass

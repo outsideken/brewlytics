@@ -36,10 +36,11 @@ h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color
   background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 20px;
 }
 .card svg { width: 132px; height: 100px; display: block; }
-.card h4 { font-size: 1.15rem; font-weight: 700; margin: 0 0 2px; }
+.card h3, .card h4 { font-size: 1.15rem; font-weight: 700; margin: 0 0 2px; }
 .card .meta { color: var(--ink-3); font-size: 0.9rem; margin: 0 0 8px; }
 .card p { margin: 0 0 14px; color: var(--ink-2); }
 .card + .card { margin-top: 16px; }
+.card + .library { margin-top: 32px; }
 .links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
 .button {
   display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
@@ -70,6 +71,35 @@ footer a { color: var(--ink-2); }
   </p>
 
   <h2>Visualizations</h2>
+  <article class="card">
+    <svg viewBox="0 0 132 100" role="img" aria-label="A sky plot: concentric elevation rings with three satellite passes as arcs from horizon to horizon">
+      <circle cx="66" cy="50" r="44" fill="none" stroke="var(--edge)" stroke-width="1.5"/>
+      <circle cx="66" cy="50" r="29" fill="none" stroke="var(--edge)" stroke-width="1" stroke-dasharray="3 3"/>
+      <circle cx="66" cy="50" r="14" fill="none" stroke="var(--edge)" stroke-width="1"/>
+      <path d="M30 76 C 44 40, 74 22, 96 24" fill="none" stroke="var(--g-0)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M24 44 C 52 52, 78 64, 108 68" fill="none" stroke="var(--g-1)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M58 92 C 56 70, 66 40, 84 10" fill="none" stroke="var(--g-2)" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="96" cy="24" r="3" fill="var(--ink-2)"/>
+      <circle cx="108" cy="68" r="3" fill="var(--ink-2)"/>
+      <circle cx="84" cy="10" r="3" fill="var(--ink-2)"/>
+    </svg>
+    <div>
+      <h3>Rockwell</h3>
+      <p class="meta">Example: a Russian constellation over Washington · 51 passes by 28 of 46 satellites in 24 hours from 14 Dec 2026, 22:40 UTC · Celestrak orbits</p>
+      <p>
+        A place and some satellites become a sky plot: each pass is a track across the sky from where the satellite
+        rises to where it sets, and a time slider moves through the day. The rules for what counts as "in view" live
+        in a configuration, so the model's users only choose a place and satellites. Satellites below their working
+        altitude are left out, and the page says which and why. The page is plain JavaScript and SVG, with no
+        libraries. A dated snapshot: the orbits were fetched on 13 December 2026.
+      </p>
+      <div class="links">
+        <a class="button" href="rockwell/rassvet-over-washington.html">Open the sky plot</a>
+        <a href="https://github.com/outsideken/brewlytics/tree/main/models/Rockwell">Read the lesson</a>
+        <a href="https://github.com/outsideken/brewlytics/tree/main/models/Rockwell/examples/rassvet">How the example was built</a>
+      </div>
+    </div>
+  </article>
   <section class="library">
     <h3>d3js</h3>
     <article class="card">
@@ -151,35 +181,6 @@ footer a { color: var(--ink-2); }
           <a class="button" href="orthographic-globe/submarine-cables-2018.html">Open the globe</a>
           <a href="https://github.com/outsideken/brewlytics/tree/main/models/d3js/Orthographic%20Globe">Read the lesson</a>
           <a href="https://github.com/outsideken/brewlytics/tree/main/models/d3js/Orthographic%20Globe/examples/submarine_cables_2018">How the example was built</a>
-        </div>
-      </div>
-    </article>
-    <article class="card">
-      <svg viewBox="0 0 132 100" role="img" aria-label="A sky plot: concentric elevation rings with three satellite passes as arcs from horizon to horizon">
-        <circle cx="66" cy="50" r="44" fill="none" stroke="var(--edge)" stroke-width="1.5"/>
-        <circle cx="66" cy="50" r="29" fill="none" stroke="var(--edge)" stroke-width="1" stroke-dasharray="3 3"/>
-        <circle cx="66" cy="50" r="14" fill="none" stroke="var(--edge)" stroke-width="1"/>
-        <path d="M30 76 C 44 40, 74 22, 96 24" fill="none" stroke="var(--g-0)" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M24 44 C 52 52, 78 64, 108 68" fill="none" stroke="var(--g-1)" stroke-width="2" stroke-linecap="round"/>
-        <path d="M58 92 C 56 70, 66 40, 84 10" fill="none" stroke="var(--g-2)" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="96" cy="24" r="3" fill="var(--ink-2)"/>
-        <circle cx="108" cy="68" r="3" fill="var(--ink-2)"/>
-        <circle cx="84" cy="10" r="3" fill="var(--ink-2)"/>
-      </svg>
-      <div>
-        <h4>Who's Up There?</h4>
-        <p class="meta">Example: a Russian constellation over Washington · 51 passes by 28 of 46 satellites in 24 hours from 14 Dec 2026, 22:40 UTC · Celestrak orbits</p>
-        <p>
-          A place and some satellites become a sky plot: each pass is a track across the sky from where the satellite
-          rises to where it sets, and a time slider moves through the day. The rules for what counts as "in view" live
-          in a configuration, so the model's users only choose a place and satellites. Satellites below their working
-          altitude are left out, and the page says which and why. The page is plain JavaScript and SVG, with no
-          libraries. A dated snapshot: the orbits were fetched on 13 December 2026.
-        </p>
-        <div class="links">
-          <a class="button" href="whos-up-there/rassvet-over-washington.html">Open the sky plot</a>
-          <a href="https://github.com/outsideken/brewlytics/tree/main/models/d3js/Who%27s%20Up%20There">Read the lesson</a>
-          <a href="https://github.com/outsideken/brewlytics/tree/main/models/d3js/Who%27s%20Up%20There/examples/rassvet">How the example was built</a>
         </div>
       </div>
     </article>

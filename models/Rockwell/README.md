@@ -1,4 +1,4 @@
-# Who's Up There?
+# Rockwell
 
 Give it a place and some satellites. It tells you when each one passes
 overhead, and draws the passes as a sky plot: the sky as seen from that
@@ -24,7 +24,10 @@ model's author sets, not in what the user types:
   mask** (the lowest angle a ground terminal can use);
 * an imaging satellite is *in view* when the place lies within its **off-nadir
   limit** (how far it can tilt), and, for optical sensors, the sun is high
-  enough to light the scene;
+  enough to light the scene; a radar satellite is limited by its **incidence
+  angle** instead, and needs no sun;
+* a satellite marked to be **seen by eye** (the catalogue's ISS) must also be
+  sunlit while the sky at the place is dark;
 * a satellite on a **dense** constellation (thousands of them) gets a count of
   how many are in view at once, not a window each.
 
@@ -38,7 +41,7 @@ publishes) and a **Location** (a name and a `POINT(lon lat)`, and optionally a
 | script | job | brew inputs → outputs |
 |---|---|---|
 | `orbit_store.py` | Fetches the orbits the Selections need from Celestrak and keeps them, so a repeat run makes no requests. | Selections, config, the stored file → the selected orbits, the whole store (for **Persist**), a run summary |
-| `whos_up_there.py` | The engine. Predicts the passes with SGP4 and applies the rules. | Location, Selections, config, the orbits, the JPL ephemeris → five tables and a run summary |
+| `rockwell.py` | The engine. Predicts the passes with SGP4 and applies the rules. | Location, Selections, config, the orbits, the JPL ephemeris → five tables and a run summary |
 | `sky_plot.py` | Draws the page. | The engine's first two tables and its run summary → the page |
 
 The engine's `outputs.tables` come in the order `Windows`, `Tracks`,
@@ -46,11 +49,12 @@ The engine's `outputs.tables` come in the order `Windows`, `Tracks`,
 `inputs.tables[0]` and `[1]`. A test guards the order.
 
 Each script runs unchanged in brew and locally, and is a library when the
-flag named in its first lines is set (`run_local.py` does this).
+flag named just above its brew body is set (`run_local.py` does this).
 
 ## The configuration (the model's rules)
 
-One JSON, five sections. The scripts read all of it at run time, so changing a
+One JSON: five sections of rules, and an optional `Configuration Details` block
+that says which version they are. The scripts read it at run time, so changing a
 rule never changes code. [`examples/catalogue/config.json`](examples/catalogue/config.json)
 is a complete one.
 
@@ -61,6 +65,7 @@ is a complete one.
 | `Storage` | The two brew resource UUIDs (the ephemeris and the orbit file). The scripts don't read them; the brew **Retrieve** and **Persist** nodes do. **Replace the placeholders with your own** |
 | `Orbits` | How the store behaves: the oldest an orbit may be before it is fetched again (12 h), how long unused rows are kept, the pause between requests, the timeout, the User-Agent and the two Celestrak URLs |
 | `Catalogue` | Named groups: a class, a SECLAB, the group's own limits (its elevation mask, off-nadir limit, sun elevation, minimum altitude), and either NORAD IDs or a Celestrak group to fetch, plus optional notes |
+| `Configuration Details` | Optional, and not a rule: the version, its date, what changed and who maintains it (see below) |
 
 **Where the numbers come from.** Four rules in the catalogue carry a
 source: Sentinel-1's incidence range, the FIRMS MODIS and FIRMS VIIRS scan
@@ -108,7 +113,7 @@ It needs the JPL planetary ephemeris `de440s.bsp` (about 33 MB, public
 domain), which this repository does not hold. Download it once from
 <https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp>
 to `~/.skyfield-data/de440s.bsp`, or point the environment variable
-`WHOS_UP_THERE_EPHEMERIS` at it. Without it the tests that need it skip.
+`ROCKWELL_EPHEMERIS` at it. Without it the tests that need it skip.
 
 A data folder holds `location.json`, `selections.json`, `config.json`,
 `orbits.csv` (the orbit store's output table) and, optionally, `params.json`
@@ -120,7 +125,7 @@ skips the orbit store, so a local run makes no network request.
 1. **Orbit Store** script: Selections → `inputs.list[0]`; the config → `inputs.string`; the
    file from **Retrieve** → `inputs.resources[0]`. Send `outputs.resource` to **Persist** (a
    `.csv` MIME-type node), and `outputs.tables[0]` on.
-2. **Who's Up There** script: Location and Selections → `inputs.list[0]` and `[1]`; the
+2. **Rockwell** script: Location and Selections → `inputs.list[0]` and `[1]`; the
    config → `inputs.string`; the orbits → `inputs.tables[0]`; the ephemeris
    (a `.bsp` MIME-type node, from Retrieve) → `inputs.resources[0]`.
 3. **Sky Plot** script: the engine's `outputs.tables` → `inputs.tables`; its
@@ -146,7 +151,7 @@ The first run needs an empty store: Persist a header-only file
   compared with a satellite tracker or with observed detections.
 * **A dense constellation gets counts, not windows**, and the page does not yet
   explain the empty sky that results.
-* **Orbits age.** The page's header shows when the data were fetched (the
+* **Orbits age.** The page's footer shows when the data were fetched (the
   run's ICOD). Predictions drift as an orbit's epoch gets old; past
   `Max TLE Age (Days)` the engine still computes the windows but flags the
   satellite `Stale TLE`.
@@ -155,7 +160,7 @@ The first run needs an empty store: Persist a header-only file
 
 | file | what |
 |---|---|
-| `orbit_store.py`, `whos_up_there.py`, `sky_plot.py` | **Paste into the three brew Python Script functionals.** The same files run locally and in CI. |
+| `orbit_store.py`, `rockwell.py`, `sky_plot.py` | **Paste into the three brew Python Script functionals.** The same files run locally and in CI. |
 | `run_local.py` | Runs the engine and the plot here on a data folder. |
 | `template/` | The smallest working input: one satellite, one place, plus `orbit_store_seed.csv`, the header-only file to Persist once so Retrieve has something to read. Start your own data here. |
 | `examples/` | `rassvet/` (data, sample page) and `catalogue/` (the full configuration). |

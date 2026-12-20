@@ -1,4 +1,4 @@
-"""Who's Up There? sky plot: the engine's Windows and Tracks tables as one HTML page.
+"""Rockwell sky plot: the engine's Windows and Tracks tables as one HTML page.
 
 Paste into a brew Python Script after the engine. Any runtime with pandas.
 
@@ -11,6 +11,9 @@ inputs.string : str                   the engine's run summary (outputs.string)
 Outputs
 -------
 outputs.resource : str                the page, one self-contained HTML file
+
+The page's footer names the configuration's "Version" and "Version Date" when
+the summary carries them.
 """
 from brewlytics import *
 
@@ -97,7 +100,7 @@ def sky_plot_html(windows: pd.DataFrame, tracks: pd.DataFrame, summary: dict) ->
         "notes": left_out_notes(summary["Left Out"], start) + [
             {"short": n.get("Short", "Note"), "more": "Details", "text": n["Text"], "names": [],
              "source": n.get("Source")} for n in summary["Notes"]],
-        "source": "Data: Celestrak orbits fetched %s · Engine: whos_up_there.py · Plot: sky_plot.py · %s%s"
+        "source": "Data: Celestrak orbits fetched %s · Engine: rockwell.py · Plot: sky_plot.py · %s%s"
                   % (summary["ICOD (UTC)"], summary["Prediction Point"]["Note"],
                      configuration_label(summary["Provenance"].get("Configuration Details", {}))),
     }

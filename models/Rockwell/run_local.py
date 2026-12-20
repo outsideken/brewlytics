@@ -1,7 +1,7 @@
-"""Run the Who's Up There? scripts locally, on a folder of inputs.
+"""Run the Rockwell scripts locally, on a folder of inputs.
 
 brew chains three Python Scripts: ``orbit_store.py`` (keeps the orbits),
-``whos_up_there.py`` (finds the passes) and ``sky_plot.py`` (draws them). This
+``rockwell.py`` (finds the passes) and ``sky_plot.py`` (draws them). This
 runs the last two on the orbit table you give it, with the same code brew runs.
 The scripts are loaded as libraries, so the run can start at a fixed time and
 the sample page is the same every time. h3 is switched off, as it is in brew's
@@ -10,15 +10,17 @@ runtime, so the prediction is made at the point itself.
 A data folder holds:
 
 * ``location.json``: ``{"Name": ..., "Point": "POINT(lon lat)"}``;
-* ``selections.json``: a list of group names and NORAD IDs;
-* ``config.json``: the model's rules (Model, Admin, Orbits, Catalogue);
+* ``selections.json``: a list of catalogue group names, NORAD IDs and
+  Celestrak group names;
+* ``config.json``: the model's rules (Model, Admin, Orbits, Catalogue) and the
+  optional ``Configuration Details``;
 * ``orbits.csv``: the orbit store's output table (Celestrak GP columns plus
   Group, Fetched (UTC) and LAUNCH_DATE);
 * ``params.json`` (optional): ``{"Start (UTC)": "2026-12-14T22:40:00Z"}``; the
   default is now.
 
 The JPL ephemeris (``de440s.bsp``, about 33 MB, public domain) is read from the
-path in the environment variable WHOS_UP_THERE_EPHEMERIS, or from
+path in the environment variable ROCKWELL_EPHEMERIS, or from
 ``~/.skyfield-data/de440s.bsp``. Get it from
 https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp
 
@@ -41,7 +43,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 EPHEMERIS_DEFAULT = Path.home() / ".skyfield-data" / "de440s.bsp"
-FLAGS = {"whos_up_there.py": "WHOS_UP_THERE_LIBRARY", "sky_plot.py": "SKY_PLOT_LIBRARY",
+FLAGS = {"rockwell.py": "ROCKWELL_LIBRARY", "sky_plot.py": "SKY_PLOT_LIBRARY",
          "orbit_store.py": "ORBIT_STORE_LIBRARY"}
 
 
@@ -54,11 +56,11 @@ def load_script(name: str) -> dict:
 
 
 def ephemeris_path() -> Path:
-    path = Path(os.environ.get("WHOS_UP_THERE_EPHEMERIS") or EPHEMERIS_DEFAULT).expanduser()
+    path = Path(os.environ.get("ROCKWELL_EPHEMERIS") or EPHEMERIS_DEFAULT).expanduser()
     if not path.is_file():
         raise FileNotFoundError("The JPL ephemeris is not at %s. Download de440s.bsp from "
                                 "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp "
-                                "and put it there, or set WHOS_UP_THERE_EPHEMERIS." % path)
+                                "and put it there, or set ROCKWELL_EPHEMERIS." % path)
     return path
 
 
@@ -74,8 +76,8 @@ def read_json(folder: Path, name: str, default=None):
 def run(location: dict, selections: list, config: dict, orbits: pd.DataFrame, now: datetime = None) -> dict:
     """The engine and the plot on these inputs: {"Tables", "Summary", "Page", "Page Name"}."""
     sys.modules["h3"] = None                       # brew's runtime has no h3
-    engine, plot = load_script("whos_up_there.py"), load_script("sky_plot.py")
-    result = engine["whos_up_there"](location, selections, config, orbits,
+    engine, plot = load_script("rockwell.py"), load_script("sky_plot.py")
+    result = engine["rockwell"](location, selections, config, orbits,
                                      engine["load_ephemeris"](str(ephemeris_path())),
                                      now or datetime.now(timezone.utc))
     tables, summary = result["Tables"], result["Summary"]
