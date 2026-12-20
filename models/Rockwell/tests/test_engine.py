@@ -80,6 +80,7 @@ def test_the_brew_bodies_chain(ephemeris, inputs, tmp_path, monkeypatch):
     assert list(engine_out.tables[1].columns[:2]) == ["NORAD ID", "Window"]       # Tracks is the second table
     plot_out = brew("sky_plot.py", tables=engine_out.tables[:2], string=engine_out.string)
     assert plot_out.resource.endswith(".html") and " " not in plot_out.resource
+    assert plot_out.string == plot_out.resource                                  # the file name, as text
     assert (tmp_path / plot_out.resource).read_text(encoding="utf-8").lower().startswith("<!doctype html>")
 
 

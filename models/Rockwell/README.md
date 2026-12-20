@@ -140,7 +140,8 @@ it needs (the Orbit Store needs only `Satellites`).
    (a `.bsp` MIME-type node, from Retrieve) → `inputs.resources[0]`.
 3. **Sky Plot** script: the request may be passed as `inputs.list[0]` too (it is not
    read); the engine's `outputs.tables` → `inputs.tables`; its
-   `outputs.string` → `inputs.string`. The page is `outputs.resource`.
+   `outputs.string` → `inputs.string`. The page is `outputs.resource`, and
+   its file name is `outputs.string`.
 
 The first run needs an empty store: Persist a header-only file
 (`NORAD_CAT_ID,Group,Fetched (UTC)`) once, so Retrieve has something to read.
