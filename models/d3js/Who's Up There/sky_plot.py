@@ -11,6 +11,9 @@ inputs.string : str                   the engine's run summary (outputs.string)
 Outputs
 -------
 outputs.resource : str                the page, one self-contained HTML file
+
+The page's footer names the configuration's "Version" and "Version Date" when
+the summary carries them.
 """
 from brewlytics import *
 

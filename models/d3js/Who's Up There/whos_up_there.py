@@ -21,7 +21,7 @@ inputs.list : list of str
     [1] Selections : JSON list of catalogue group names (case ignored) and
         NORAD IDs, e.g. ``["Group A", 25544]``.
 inputs.string : str
-    The configuration (JSON) with three parts:
+    The configuration (JSON). Read here:
     "Model" : every rule default and the class table. Nothing is defaulted in
         code: a missing key stops the run and names it. Keys: "Default Min
         Elevation (Degrees)", "Max Observer Sun Elevation (Degrees)", "Max TLE
@@ -45,6 +45,10 @@ inputs.string : str
         otherwise saying they are the workflow author's settings and have not
         been checked. Optional "Notes": [{"Text": "...", "Source": {...}}],
         caveats shown with every run of the group.
+    "Configuration Details" : optional object saying which configuration this
+        is ("Version", "Version Date", "Change Note", "Maintainer", "Git
+        Repository", "Config File", "Review By"). No rule depends on it; it is
+        copied into the run summary.
 inputs.tables[0] : pandas.DataFrame
     Current orbits for the run's selections: the orbit store script's outputs.tables[0].
     Celestrak GP (OMM) CSV columns, plus "Group" (the
@@ -63,7 +67,8 @@ outputs.table : pandas.DataFrame
     The Windows table again, for a quick look.
 outputs.string : str
     Run summary (JSON): location, prediction point, start and end, ICOD,
-    highest SECLAB, row counts, provenance.
+    highest SECLAB, row counts, provenance (including the "Configuration
+    Details").
 """
 from brewlytics import *
 

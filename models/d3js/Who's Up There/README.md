@@ -50,7 +50,8 @@ flag named in its first lines is set (`run_local.py` does this).
 
 ## The configuration (the model's rules)
 
-One JSON, five sections. The scripts read all of it at run time, so changing a
+One JSON: five sections of rules, and an optional `Configuration Details` block
+that says which version they are. The scripts read it at run time, so changing a
 rule never changes code. [`examples/catalogue/config.json`](examples/catalogue/config.json)
 is a complete one.
 
@@ -61,6 +62,7 @@ is a complete one.
 | `Storage` | The two brew resource UUIDs (the ephemeris and the orbit file). The scripts don't read them; the brew **Retrieve** and **Persist** nodes do. **Replace the placeholders with your own** |
 | `Orbits` | How the store behaves: the oldest an orbit may be before it is fetched again (12 h), how long unused rows are kept, the pause between requests, the timeout, the User-Agent and the two Celestrak URLs |
 | `Catalogue` | Named groups: a class, a SECLAB, the group's own limits (its elevation mask, off-nadir limit, sun elevation, minimum altitude), and either NORAD IDs or a Celestrak group to fetch, plus optional notes |
+| `Configuration Details` | Optional, and not a rule: the version, its date, what changed and who maintains it (see below) |
 
 **Where the numbers come from.** Four rules in the catalogue carry a
 source: Sentinel-1's incidence range, the FIRMS MODIS and FIRMS VIIRS scan

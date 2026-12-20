@@ -11,7 +11,8 @@ A data folder holds:
 
 * ``location.json``: ``{"Name": ..., "Point": "POINT(lon lat)"}``;
 * ``selections.json``: a list of group names and NORAD IDs;
-* ``config.json``: the model's rules (Model, Admin, Orbits, Catalogue);
+* ``config.json``: the model's rules (Model, Admin, Orbits, Catalogue) and the
+  optional ``Configuration Details``;
 * ``orbits.csv``: the orbit store's output table (Celestrak GP columns plus
   Group, Fetched (UTC) and LAUNCH_DATE);
 * ``params.json`` (optional): ``{"Start (UTC)": "2026-12-14T22:40:00Z"}``; the
