@@ -639,9 +639,10 @@ def resolve_satellites(satellites: list, groups: dict, gp: pd.DataFrame, model: 
 def window_meaning_note() -> dict:
     """The note every run carries last: what a window is, and what it is not."""
     return {"Short": "What a window means",
-            "Text": "A window is the time a satellite is above the minimum elevation at this place, found from its "
-                    "orbit alone. It does not show beam, swath or imaging coverage, or that the satellite can "
-                    "serve or see the place."}
+            "Text": "A window is the time a satellite meets its group's in-view rules at this place: an elevation "
+                    "or viewing-angle limit and, where the group has them, sun conditions, worked out from its "
+                    "orbit and, for the sun rules, the sun's position. It does not show beam, swath or imaging "
+                    "coverage, or that the satellite can serve or see the place."}
 
 
 def read_request(raw, keys: list) -> dict:

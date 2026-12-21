@@ -46,7 +46,10 @@ def test_the_run_says_its_limits_are_not_checked_and_the_page_shows_it(result):
 def test_every_run_says_what_a_window_means_and_the_page_shows_it(result):
     """The last note is the same for every run: a window is geometry, not beam or imaging coverage."""
     last = result["Summary"]["Notes"][-1]
-    assert last["Short"] == "What a window means" and "does not show beam, swath or imaging coverage" in last["Text"]
+    assert last["Short"] == "What a window means"
+    assert "meets its group's in-view rules" in last["Text"] and "sun conditions" in last["Text"]
+    assert "above the minimum elevation" not in last["Text"] and "orbit alone" not in last["Text"]   # not the whole test
+    assert "does not show beam, swath or imaging coverage" in last["Text"]
     assert "What a window means" in result["Page"]
 
 
