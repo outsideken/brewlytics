@@ -148,6 +148,12 @@ The first run needs an empty store: Persist a header-only file
 
 ## What it does not do
 
+* **A window is geometry, not coverage.** It is the time a satellite meets its
+  group's in-view rules at the place: an elevation or viewing-angle limit and,
+  where the group has them, sun conditions, worked out from its orbit and, for
+  the sun rules, the sun's position. It does not show a beam, an imaging swath,
+  or that the satellite can serve or see the place. Every run says so in its notes.
+
 * **The place is one point.** An area (a country's waters, say) is predicted
   from a single point in it.
 * **Times are UTC.** If the Location has a `Time Zone` (an IANA name such as
