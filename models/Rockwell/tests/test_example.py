@@ -43,6 +43,26 @@ def test_the_run_says_its_limits_are_not_checked_and_the_page_shows_it(result):
     assert "RASSVET: limits not checked" in result["Page"]
 
 
+def test_a_groups_own_notes_are_under_its_limits_note(result):
+    """One RASSVET line; the No. 23 disagreement keeps its title and its source, which is not the limits'."""
+    notes = result["Summary"]["Notes"]
+    assert [n["Short"] for n in notes] == ["RASSVET: limits not checked", "What a window means"]
+    limits, (caveat,) = notes[0], notes[0]["Caveats"]
+    assert "Source" not in limits and "No. 23" not in limits["Text"]
+    assert caveat["Short"] == "No. 23: sources disagree" and caveat["Source"]["Title"] == "KeepTrack, 10 December 2026"
+    plain = re.search(r'<div id="plain">.*?(?=<div id="app" hidden>)', result["Page"], re.S).group()
+    before, after = plain.split("<b>No. 23: sources disagree.</b>")
+    assert "KeepTrack, 10 December 2026</a>" not in before.split("<b>RASSVET: limits not checked.</b>")[1]
+    assert "KeepTrack, 10 December 2026</a>" in after
+
+
+def test_the_timeline_comes_first_with_and_without_scripts(result):
+    page = result["Page"]
+    assert page.index("Sky plot shows") < page.index('id="clock"')
+    assert page.index('id="clock"') < page.index('<svg id="sky"') < page.index('<svg id="strip"') < page.index('<div id="side">')
+    assert page.index('<svg id="plain-strip"') < page.index("<table>")
+
+
 def test_every_run_says_what_a_window_means_and_the_page_shows_it(result):
     """The last note is the same for every run: a window is geometry, not beam or imaging coverage."""
     last = result["Summary"]["Notes"][-1]
@@ -58,17 +78,27 @@ def test_the_page_reads_without_scripts(result):
     plain = re.search(r'<div id="plain">.*?(?=<div id="app" hidden>)', result["Page"], re.S).group()
     assert "RASSVET over Washington Monument" in plain and "open it in your browser" in plain
     assert plain.count("<tr><td>") == len(result["Tables"]["Windows"])
-    assert "What a window means." in plain and "does not show beam, swath or imaging coverage" in plain
+    assert "No. 23" in plain and "What a window means." in plain and "does not show beam, swath or imaging coverage" in plain
     assert "<script" not in plain
     assert result["Page"].rstrip().split("\n")[-2] == '$("plain").remove(); $("app").hidden = false;'
 
 
 def test_the_plain_version_escapes_its_text(plot):
     data = {"start": "2026-12-14T22:40:00Z", "length": 3600.0, "title": "<b> & co", "source": "s",
-            "passes": [], "notes": [{"short": "<i>", "text": "a < b", "source": {"URL": "javascript:alert(1)"}}]}
+            "passes": [], "notes": [{"short": "<i>", "text": "a < b", "source": {"URL": "javascript:alert(1)"},
+                                                   "caveats": [{"short": "c", "text": "t", "source": {"URL": "javascript:alert(2)"}}]}]}
     plain = plot["plain_html"](data)
     assert "&lt;b&gt; &amp; co" in plain and "a &lt; b" in plain and "javascript:" not in plain
     assert "No individual passes are listed" in plain
+
+
+def test_the_plain_version_dates_an_end_after_midnight_and_counts_one_hour(plot):
+    across = {"name": "A", "start": 3000.0, "end": 4200.0, "peak": 30.0}     # 23:50 to 00:10
+    data = {"start": "2026-12-14T23:00:00Z", "length": 3600.0, "title": "t", "source": "s",
+            "passes": [across], "notes": []}
+    plain = plot["plain_html"](data)
+    assert "<td>12-14 23:50</td><td>12-15 00:10</td>" in plain
+    assert "1 hour from 2026-12-14 23:00 UTC" in plain
 
 
 def test_the_engine_tables_come_in_the_order_the_plot_reads(result):

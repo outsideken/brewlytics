@@ -47,7 +47,8 @@ inputs.string : str
         run shows a note on those limits: with the source when there is one,
         otherwise saying they are the workflow author's settings and have not
         been checked. Optional "Notes": [{"Text": "...", "Source": {...}}],
-        caveats shown with every run of the group.
+        caveats shown with every run of the group, under its limits note, each
+        with its "Short" title and source.
     "Configuration Details" : optional object saying which configuration this
         is ("Version", "Version Date", "Change Note", "Maintainer", "Git
         Repository", "Config File", "Review By"). No rule depends on it; it is
@@ -747,6 +748,17 @@ def limits_note(group: dict, model: dict) -> dict:
                     " so treat the windows as provisional."}
 
 
+def group_note(group: dict, model: dict) -> dict:
+    """One note per group: its limits note, carrying the group's own "Notes" as "Caveats".
+
+    Each caveat keeps its own title and source: a caveat's source says nothing about the limits.
+    """
+    note = limits_note(group, model)
+    if group.get("Notes"):
+        note["Caveats"] = group["Notes"]
+    return note
+
+
 LEFT_OUT_STATUSES = ("Below Min Altitude", "Unknown", "No Orbit")
 
 
@@ -932,8 +944,7 @@ def rockwell(location: dict, satellites: list, config: dict, gp: pd.DataFrame, e
         "Rows": {name: len(t) for name, t in tables.items()},
         "Mask Angles (Degrees)": mask_angles([rg["Group"] for rg in run_groups], model),
         "Left Out": left_out(status, [rg["Group"] for rg in run_groups]),
-        "Notes": [n for rg in run_groups for n in
-                  [limits_note(rg["Group"], model)] + rg["Group"].get("Notes", [])] + [window_meaning_note()],
+        "Notes": [group_note(rg["Group"], model) for rg in run_groups] + [window_meaning_note()],
         "Satellites": {str(n): orbit_details(satrec_from_gp(gp_rows[n]), gp_rows[n])
                        for n in sorted({w["NORAD ID"] for w in windows})},
         "Provenance": {"Orbits Hash": text_hash(used.to_csv(index=False)),
