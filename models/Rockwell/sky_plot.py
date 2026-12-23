@@ -20,9 +20,10 @@ the summary carries them.
 """
 from brewlytics import *
 
+import html
 import json
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import pandas as pd
 
@@ -89,6 +90,34 @@ def configuration_label(details: dict) -> str:
     return ""
 
 
+def plain_html(data: dict) -> str:
+    """The page's answer without scripts: the passes (UTC) and the notes, as ordinary HTML.
+
+    A phone's mail preview shows an attached page without running it, so everything drawn by
+    script is blank there. This block is what that reader sees; the script removes it.
+    """
+    start = datetime.fromisoformat(data["start"].replace("Z", "+00:00"))
+    def when(seconds: float, form: str) -> str:
+        return (start + timedelta(seconds=seconds)).strftime(form)
+    rows = "".join("<tr><td>%s</td><td>%s</td><td>%s</td><td>%.0f°</td></tr>"
+                   % (html.escape(p["name"]), when(p["start"], "%m-%d %H:%M"), when(p["end"], "%H:%M"), p["peak"])
+                   for p in data["passes"])
+    listing = ("<table><thead><tr><th>Satellite</th><th>Start</th><th>End</th><th>Max el.</th></tr></thead>"
+               "<tbody>%s</tbody></table>" % rows) if rows else "<p>No individual passes are listed. See the notes.</p>"
+    notes = ""
+    for n in data["notes"]:
+        source = n.get("source") or {}
+        url = str(source.get("URL", ""))
+        link = (' <a href="%s">%s</a>' % (html.escape(url), html.escape(str(source.get("Title", url))))
+                if re.match("https?://", url) else "")
+        notes += "<p><b>%s.</b> %s%s</p>" % (html.escape(n["short"]), html.escape(n["text"]), link)
+    return ('<div id="plain"><h1>%s</h1><p class="soft">%g hours from %s UTC. All times are UTC.</p>'
+            "<p><b>For the sky plot, save this file and open it in your browser.</b></p>"
+            '%s<div class="soft">%s</div><p class="soft">%s</p></div>'
+            % (html.escape(data["title"]), data["length"] / 3600, when(0, "%Y-%m-%d %H:%M"), listing, notes,
+               html.escape(data["source"])))
+
+
 def sky_plot_html(windows: pd.DataFrame, tracks: pd.DataFrame, summary: dict) -> str:
     start = datetime.fromisoformat(summary["Start (UTC)"].replace("Z", "+00:00"))
     data = {
@@ -107,7 +136,8 @@ def sky_plot_html(windows: pd.DataFrame, tracks: pd.DataFrame, summary: dict) ->
                   % (summary["ICOD (UTC)"], summary["Prediction Point"]["Note"],
                      configuration_label(summary["Provenance"].get("Configuration Details", {}))),
     }
-    return PAGE.replace("__DATA__", json.dumps(data).replace("<", "\\u003c"))
+    parts = {"__PLAIN__": plain_html(data), "__DATA__": json.dumps(data).replace("<", "\\u003c")}
+    return re.sub("__PLAIN__|__DATA__", lambda m: parts[m.group()], PAGE)     # one pass: neither can fill the other
 
 
 PAGE = """<!doctype html>
@@ -155,7 +185,10 @@ summary { cursor:pointer; } [hidden] { display:none !important; }
 #tip .close { position:absolute; top:4px; right:6px; padding:0 4px; color:var(--soft); text-decoration:none; } #notes details { margin-top:4px; } #notes summary { cursor:pointer; }
 a { color:var(--hi); }
 details { margin-top:24px; } footer { margin-top:24px; font-size:12px; }
+#plain th, #plain td { padding-right:8px; }
 </style></head><body><main>
+__PLAIN__
+<div id="app" hidden>
 <button id="theme" type="button"></button>
 <div class="head"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24.5" fill="none" stroke="var(--soft)" stroke-width="2"/><g fill="none" stroke="var(--soft)" stroke-opacity=".45" stroke-width="1.6"><circle cx="32" cy="32" r="15.9"/><path d="M7.5 32H56.5M32 7.5V56.5"/></g><g fill="none" stroke="var(--hi)" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"><path d="M11.5 41.25Q28.75 21.25 50 18.75"/><path d="M18.75 50Q33.75 37.5 47.5 48.75"/><path d="M15 21.25Q37.5 28.75 51.25 40"/></g><circle cx="17.8" cy="34.6" r="2.2" fill="var(--hi)" fill-opacity="0.35" stroke="var(--bg)" stroke-width="1"/><circle cx="23.7" cy="29.7" r="2.6" fill="var(--hi)" fill-opacity="0.5" stroke="var(--bg)" stroke-width="1"/><circle cx="29.8" cy="25.6" r="3" fill="var(--hi)" fill-opacity="0.7" stroke="var(--bg)" stroke-width="1"/><circle cx="36.0" cy="22.5" r="4" fill="var(--hi)" fill-opacity="1" stroke="var(--bg)" stroke-width="1"/></svg><div><h1 id="title"></h1><div class="soft" id="sub"></div></div></div>
 <div class="row">
@@ -176,6 +209,7 @@ details { margin-top:24px; } footer { margin-top:24px; font-size:12px; }
   <table><thead><tr><th>Satellite</th><th id="h-start">Start (UTC)</th><th id="h-end">End (UTC)</th><th>Minutes</th><th>Max elevation</th></tr></thead><tbody id="list"></tbody></table>
 </details>
 <footer class="soft" id="source"></footer>
+</div>
 </main>
 <script>
 const D = __DATA__, NS = "http://www.w3.org/2000/svg", R = 160, $ = id => document.getElementById(id);
@@ -385,6 +419,8 @@ if (ZONE) {
   choices.forEach(b => b.onclick = () => { if (!!+b.dataset.local !== local) show(!local); });
 }
 draw(Math.max(0, counts.indexOf(peak)) * 30);
+// last, so that a page whose script did not run, or stopped early, keeps the plain version
+$("plain").remove(); $("app").hidden = false;
 </script></body></html>
 """
 

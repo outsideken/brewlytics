@@ -148,6 +148,9 @@ The first run needs an empty store: Persist a header-only file
 
 ## What it does not do
 
+* **The plot needs scripts.** A phone's mail preview does not run them, so the
+  page also holds a plain list of the passes (UTC) and the notes, which the
+  script replaces with the plot when the file is opened in a browser.
 * **A window is geometry, not coverage.** It is the time a satellite meets its
   group's in-view rules at the place: an elevation or viewing-angle limit and,
   where the group has them, sun conditions, worked out from its orbit and, for

@@ -53,6 +53,24 @@ def test_every_run_says_what_a_window_means_and_the_page_shows_it(result):
     assert "What a window means" in result["Page"]
 
 
+def test_the_page_reads_without_scripts(result):
+    """A mail preview runs no script: the passes and the notes must be in the HTML itself."""
+    plain = re.search(r'<div id="plain">.*?(?=<div id="app" hidden>)', result["Page"], re.S).group()
+    assert "RASSVET over Washington Monument" in plain and "open it in your browser" in plain
+    assert plain.count("<tr><td>") == len(result["Tables"]["Windows"])
+    assert "What a window means." in plain and "does not show beam, swath or imaging coverage" in plain
+    assert "<script" not in plain
+    assert result["Page"].rstrip().split("\n")[-2] == '$("plain").remove(); $("app").hidden = false;'
+
+
+def test_the_plain_version_escapes_its_text(plot):
+    data = {"start": "2026-12-14T22:40:00Z", "length": 3600.0, "title": "<b> & co", "source": "s",
+            "passes": [], "notes": [{"short": "<i>", "text": "a < b", "source": {"URL": "javascript:alert(1)"}}]}
+    plain = plot["plain_html"](data)
+    assert "&lt;b&gt; &amp; co" in plain and "a &lt; b" in plain and "javascript:" not in plain
+    assert "No individual passes are listed" in plain
+
+
 def test_the_engine_tables_come_in_the_order_the_plot_reads(result):
     summary, tables = result["Summary"], result["Tables"]
     assert {name: len(t) for name, t in tables.items()} == summary["Rows"]
