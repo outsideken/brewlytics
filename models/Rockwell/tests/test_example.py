@@ -71,6 +71,15 @@ def test_the_plain_version_escapes_its_text(plot):
     assert "No individual passes are listed" in plain
 
 
+def test_the_plain_version_dates_an_end_after_midnight_and_counts_one_hour(plot):
+    across = {"name": "A", "start": 3000.0, "end": 4200.0, "peak": 30.0}     # 23:50 to 00:10
+    data = {"start": "2026-12-14T23:00:00Z", "length": 3600.0, "title": "t", "source": "s",
+            "passes": [across], "notes": []}
+    plain = plot["plain_html"](data)
+    assert "<td>12-14 23:50</td><td>12-15 00:10</td>" in plain
+    assert "1 hour from 2026-12-14 23:00 UTC" in plain
+
+
 def test_the_engine_tables_come_in_the_order_the_plot_reads(result):
     summary, tables = result["Summary"], result["Tables"]
     assert {name: len(t) for name, t in tables.items()} == summary["Rows"]

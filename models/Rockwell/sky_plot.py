@@ -99,8 +99,12 @@ def plain_html(data: dict) -> str:
     start = datetime.fromisoformat(data["start"].replace("Z", "+00:00"))
     def when(seconds: float, form: str) -> str:
         return (start + timedelta(seconds=seconds)).strftime(form)
+    def end_of(p: dict) -> str:
+        """The end's time, with its date only when the pass crosses midnight."""
+        other_day = when(p["end"], "%m-%d") != when(p["start"], "%m-%d")
+        return when(p["end"], "%m-%d %H:%M" if other_day else "%H:%M")
     rows = "".join("<tr><td>%s</td><td>%s</td><td>%s</td><td>%.0f°</td></tr>"
-                   % (html.escape(p["name"]), when(p["start"], "%m-%d %H:%M"), when(p["end"], "%H:%M"), p["peak"])
+                   % (html.escape(p["name"]), when(p["start"], "%m-%d %H:%M"), end_of(p), p["peak"])
                    for p in data["passes"])
     listing = ("<table><thead><tr><th>Satellite</th><th>Start</th><th>End</th><th>Max el.</th></tr></thead>"
                "<tbody>%s</tbody></table>" % rows) if rows else "<p>No individual passes are listed. See the notes.</p>"
@@ -111,10 +115,11 @@ def plain_html(data: dict) -> str:
         link = (' <a href="%s">%s</a>' % (html.escape(url), html.escape(str(source.get("Title", url))))
                 if re.match("https?://", url) else "")
         notes += "<p><b>%s.</b> %s%s</p>" % (html.escape(n["short"]), html.escape(n["text"]), link)
-    return ('<div id="plain"><h1>%s</h1><p class="soft">%g hours from %s UTC. All times are UTC.</p>'
+    return ('<div id="plain"><h1>%s</h1><p class="soft">%g hour%s from %s UTC. All times are UTC.</p>'
             "<p><b>For the sky plot, save this file and open it in your browser.</b></p>"
             '%s<div class="soft">%s</div><p class="soft">%s</p></div>'
-            % (html.escape(data["title"]), data["length"] / 3600, when(0, "%Y-%m-%d %H:%M"), listing, notes,
+            % (html.escape(data["title"]), data["length"] / 3600, "" if data["length"] == 3600 else "s",
+               when(0, "%Y-%m-%d %H:%M"), listing, notes,
                html.escape(data["source"])))
 
 
@@ -186,6 +191,15 @@ summary { cursor:pointer; } [hidden] { display:none !important; }
 a { color:var(--hi); }
 details { margin-top:24px; } footer { margin-top:24px; font-size:12px; }
 #plain th, #plain td { padding-right:8px; }
+#passes { overflow-x:auto; } #tip { box-sizing:border-box; }
+@media (max-width:600px) {
+  body { padding:16px; }
+  /* the theme button takes its own line, so the title has the full width */
+  #theme { float:none; display:block; margin:0 0 8px auto; } .logo { width:32px; height:32px; }
+  #passes table { font-size:12px; } #passes th, #passes td { padding-right:6px; }
+  /* room for a finger on Why and Details */
+  #notes p { margin:0; padding:6px 0; } #notes p button { padding:7px 10px; margin:-7px 0; }
+}
 </style></head><body><main>
 __PLAIN__
 <div id="app" hidden>
@@ -205,8 +219,8 @@ __PLAIN__
   <input id="time" type="range" min="0" step="10" aria-label="Time">
   <label><input id="all" type="checkbox"> Show all passes</label>
 </div>
-<details><summary>All passes (table)</summary>
-  <table><thead><tr><th>Satellite</th><th id="h-start">Start (UTC)</th><th id="h-end">End (UTC)</th><th>Minutes</th><th>Max elevation</th></tr></thead><tbody id="list"></tbody></table>
+<details id="passes"><summary>All passes (table)</summary>
+  <table><thead><tr><th>Satellite</th><th id="h-start">Start (UTC)</th><th id="h-end">End (UTC)</th><th>Min</th><th>Max el.</th></tr></thead><tbody id="list"></tbody></table>
 </details>
 <footer class="soft" id="source"></footer>
 </div>
@@ -339,25 +353,36 @@ for (const p of D.passes) el(ghost, "path", { d: path(p), fill: "none", stroke: 
 
 const counts = [];
 for (let t = 0; t <= D.length; t += 30) counts.push(up(t).length);
-const peak = Math.max(1, ...counts), strip = $("strip"), SX = t => 30 + 920 * t / D.length, SY = n => 66 - 56 * n / peak;
-el(strip, "path", { fill: "var(--hi)", "fill-opacity": 0.35, stroke: "var(--hi)",
-  d: `M${SX(0)},${SY(0)}` + counts.map((n, i) => `L${SX(i * 30)},${SY(n)}`).join("") + `L${SX(D.length)},${SY(0)}Z` });
-el(strip, "text", { x: 22, y: SY(peak) + 4, "text-anchor": "end" }, peak);
-el(strip, "text", { x: 22, y: SY(0) + 4, "text-anchor": "end" }, 0);
-const ticks = el(strip, "g", {});
+const peak = Math.max(1, ...counts), strip = $("strip"), SY = n => 66 - 56 * n / peak;
+// The strip is drawn one unit to the pixel, so its labels are the same size on a phone as on a desk.
+let W = 975, ticks, cursor;
+const SX = t => 30 + (W - 55) * t / D.length;
 function drawTicks() {
   ticks.replaceChildren();
-  for (let h = 0; h <= D.length / 3600; h += 3)
+  for (let h = 0, step = W < 600 ? 6 : 3; h <= D.length / 3600; h += step)
     el(ticks, "text", { x: SX(h * 3600), y: 84, "text-anchor": "middle" }, hhmm(h * 3600));
 }
-drawTicks();
-const cursor = el(strip, "line", { y1: 4, y2: 68, stroke: "var(--ink)" });
+function drawStrip() {
+  W = Math.min(975, Math.max(260, document.querySelector("main").clientWidth));
+  strip.setAttribute("viewBox", `0 0 ${W} 90`);
+  strip.replaceChildren();
+  el(strip, "path", { fill: "var(--hi)", "fill-opacity": 0.35, stroke: "var(--hi)",
+    d: `M${SX(0)},${SY(0)}` + counts.map((n, i) => `L${SX(i * 30)},${SY(n)}`).join("") + `L${SX(D.length)},${SY(0)}Z` });
+  el(strip, "text", { x: 22, y: SY(peak) + 4, "text-anchor": "end" }, peak);
+  el(strip, "text", { x: 22, y: SY(0) + 4, "text-anchor": "end" }, 0);
+  ticks = el(strip, "g", {});
+  drawTicks();
+  cursor = el(strip, "line", { y1: 4, y2: 68, stroke: "var(--ink)" });
+}
+drawStrip();
 
 function fillList() {
   $("list").replaceChildren();
   for (const p of D.passes) {
     const tr = $("list").appendChild(document.createElement("tr"));
-    for (const v of [p.name, stamp(p.start), stamp(p.end), ((p.end - p.start) / 60).toFixed(1), p.peak.toFixed(0) + "°"])
+    const from = stamp(p.start), to = stamp(p.end);
+    for (const v of [p.name, from, to.slice(0, 5) === from.slice(0, 5) ? to.slice(6) : to,
+                     ((p.end - p.start) / 60).toFixed(1), p.peak.toFixed(0) + "°"])
       tr.appendChild(document.createElement("td")).textContent = v;
   }
   $("h-start").textContent = local ? "Start (local)" : "Start (UTC)";
@@ -400,8 +425,9 @@ const showAll = () => ghost.style.display = $("all").checked ? "" : "none";
 $("all").onchange = showAll; showAll();
 slider.oninput = () => draw(+slider.value);
 $("next").onclick = () => { const t = +slider.value, p = D.passes.find(p => p.start > t + 1); if (p) draw(Math.min(D.length, Math.ceil(p.start / 10) * 10 + 10)); };
-const seek = e => { const b = strip.getBoundingClientRect(), x = (e.clientX - b.left) * 975 / b.width;
-  draw(Math.round(Math.min(D.length, Math.max(0, (x - 30) / 920 * D.length)) / 10) * 10); };
+const seek = e => { const b = strip.getBoundingClientRect(), x = (e.clientX - b.left) * W / b.width;
+  draw(Math.round(Math.min(D.length, Math.max(0, (x - 30) / (W - 55) * D.length)) / 10) * 10); };
+window.addEventListener("resize", () => { drawStrip(); draw(+slider.value); });
 strip.onpointerdown = e => { strip.setPointerCapture(e.pointerId); seek(e); };
 strip.onpointermove = e => { if (e.buttons) seek(e); };
 $("play").onclick = () => {
