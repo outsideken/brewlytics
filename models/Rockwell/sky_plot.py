@@ -76,7 +76,7 @@ def left_out_notes(entries: list, start: datetime) -> list:
         else:
             text = "%s, for which no orbit could be predicted (%s)." % (lead, e["Reason"])
         notes.append({"short": short, "more": "Why", "text": " ".join(text.split()), "names": e["Satellites"],
-                      "source": e.get("Source")})
+                      "sources": [e["Source"]] if e.get("Source") else []})
     return notes
 
 
@@ -88,6 +88,33 @@ def configuration_label(details: dict) -> str:
     if version or date:
         return " · Configuration %s" % (version or date)
     return ""
+
+
+def plain_strip(data: dict, start: datetime) -> str:
+    """The number in view over the outlook as a drawing that needs no script; "" with no passes."""
+    length = data["length"]
+    if not data["passes"] or length <= 0:
+        return ""
+    steps = sorted([(max(0.0, p["start"]), 1) for p in data["passes"]] +
+                   [(min(length, p["end"]), -1) for p in data["passes"]])
+    count, shape = 0, []
+    for t, change in steps:
+        shape.append((t, count))
+        count += change
+        shape.append((t, count))
+    peak = max(1, max(n for _, n in shape))
+    def x(t: float) -> float:
+        return 20 + 303 * t / length
+    def y(n: int) -> float:
+        return 66 - 56 * n / peak
+    path = "M%.1f,66" % x(0) + "".join("L%.1f,%.1f" % (x(t), y(n)) for t, n in shape) + "L%.1f,66" % x(length)
+    hours = "".join('<text x="%.1f" y="84" text-anchor="middle">%s</text>'
+                    % (x(h * 3600), (start + timedelta(hours=h)).strftime("%H:%M"))
+                    for h in range(0, int(length // 3600) + 1, 6))
+    return ('<svg id="plain-strip" viewBox="0 0 343 90" role="img" aria-label="Number of satellites in view; '
+            'flat stretches on the baseline are gaps"><path d="%s" fill="var(--hi)" fill-opacity=".35" '
+            'stroke="var(--hi)"/><text x="14" y="14" text-anchor="end">%d</text>'
+            '<text x="14" y="70" text-anchor="end">0</text>%s</svg>' % (path, peak, hours))
 
 
 def plain_html(data: dict) -> str:
@@ -110,16 +137,17 @@ def plain_html(data: dict) -> str:
                "<tbody>%s</tbody></table>" % rows) if rows else "<p>No individual passes are listed. See the notes.</p>"
     notes = ""
     for n in data["notes"]:
-        source = n.get("source") or {}
-        url = str(source.get("URL", ""))
-        link = (' <a href="%s">%s</a>' % (html.escape(url), html.escape(str(source.get("Title", url))))
-                if re.match("https?://", url) else "")
+        link = ""
+        for source in n.get("sources", []):
+            url = str(source.get("URL", ""))
+            if re.match("https?://", url):
+                link += ' <a href="%s">%s</a>' % (html.escape(url), html.escape(str(source.get("Title", url))))
         notes += "<p><b>%s.</b> %s%s</p>" % (html.escape(n["short"]), html.escape(n["text"]), link)
     return ('<div id="plain"><h1>%s</h1><p class="soft">%g hour%s from %s UTC. All times are UTC.</p>'
             "<p><b>For the sky plot, save this file and open it in your browser.</b></p>"
-            '%s<div class="soft">%s</div><p class="soft">%s</p></div>'
+            '%s%s<div class="soft">%s</div><p class="soft">%s</p></div>'
             % (html.escape(data["title"]), data["length"] / 3600, "" if data["length"] == 3600 else "s",
-               when(0, "%Y-%m-%d %H:%M"), listing, notes,
+               when(0, "%Y-%m-%d %H:%M"), plain_strip(data, start), listing, notes,
                html.escape(data["source"])))
 
 
@@ -136,7 +164,7 @@ def sky_plot_html(windows: pd.DataFrame, tracks: pd.DataFrame, summary: dict) ->
         "satellites": summary.get("Satellites", {}),
         "notes": left_out_notes(summary["Left Out"], start) + [
             {"short": n.get("Short", "Note"), "more": "Details", "text": n["Text"], "names": [],
-             "source": n.get("Source")} for n in summary["Notes"]],
+             "sources": n.get("Sources") or ([n["Source"]] if "Source" in n else [])} for n in summary["Notes"]],
         "source": "Data: Celestrak orbits fetched %s · Engine: rockwell.py · Plot: sky_plot.py · %s%s"
                   % (summary["ICOD (UTC)"], summary["Prediction Point"]["Note"],
                      configuration_label(summary["Provenance"].get("Configuration Details", {}))),
@@ -158,14 +186,16 @@ main { max-width:960px; margin:0 auto; }
 h1 { font-size:20px; margin:0; } .soft { color:var(--soft); }
 .head { display:flex; gap:12px; align-items:center; } .logo { width:44px; height:44px; flex:none; }
 .row { display:flex; flex-wrap:wrap; gap:32px; margin-top:16px; align-items:flex-start; }
-#sky { width:min(100%, 480px); height:auto; }
+/* short enough that the date, the plot and the timeline share the first screen */
+#sky { width:min(100%, 480px, max(260px, 100vh - 360px)); height:auto; }
 /* the notes sit at the foot of the column, level with the "S" under the sky plot */
 #side { flex:1; min-width:280px; align-self:stretch; display:flex; flex-direction:column; }
+#now-time { margin-top:12px; }
 #clock { font-size:28px; font-variant-numeric:tabular-nums; }
 table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
 th { text-align:left; font-weight:500; color:var(--soft); }
 th, td { padding:3px 10px 3px 0; white-space:nowrap; }
-#strip { width:100%; height:auto; cursor:pointer; touch-action:none; margin-top:12px; }
+#strip { width:100%; height:auto; cursor:pointer; touch-action:none; order:1; flex-basis:100%; }
 .controls { display:flex; gap:8px; align-items:center; margin-top:8px; flex-wrap:wrap; }
 button { font:inherit; color:var(--ink); background:none; border:1px solid var(--grid); border-radius:4px; padding:4px 12px; cursor:pointer; }
 input[type=range] { flex:1; min-width:200px; accent-color:var(--hi); }
@@ -191,7 +221,10 @@ summary { cursor:pointer; } [hidden] { display:none !important; }
 a { color:var(--hi); }
 details { margin-top:24px; } footer { margin-top:24px; font-size:12px; }
 #plain th, #plain td { padding-right:8px; }
+#plain-strip { display:block; width:100%; max-width:600px; height:auto; margin:8px 0 12px; }
 #passes { overflow-x:auto; } #tip { box-sizing:border-box; }
+/* one column: the timeline sits right under the sky plot, ahead of the tables */
+@media (max-width:840px) { .row { row-gap:8px; justify-content:center; } #strip { order:0; } #side { flex-basis:100%; } }
 @media (max-width:600px) {
   body { padding:16px; }
   /* the theme button takes its own line, so the title has the full width */
@@ -205,15 +238,15 @@ __PLAIN__
 <div id="app" hidden>
 <button id="theme" type="button"></button>
 <div class="head"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24.5" fill="none" stroke="var(--soft)" stroke-width="2"/><g fill="none" stroke="var(--soft)" stroke-opacity=".45" stroke-width="1.6"><circle cx="32" cy="32" r="15.9"/><path d="M7.5 32H56.5M32 7.5V56.5"/></g><g fill="none" stroke="var(--hi)" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"><path d="M11.5 41.25Q28.75 21.25 50 18.75"/><path d="M18.75 50Q33.75 37.5 47.5 48.75"/><path d="M15 21.25Q37.5 28.75 51.25 40"/></g><circle cx="17.8" cy="34.6" r="2.2" fill="var(--hi)" fill-opacity="0.35" stroke="var(--bg)" stroke-width="1"/><circle cx="23.7" cy="29.7" r="2.6" fill="var(--hi)" fill-opacity="0.5" stroke="var(--bg)" stroke-width="1"/><circle cx="29.8" cy="25.6" r="3" fill="var(--hi)" fill-opacity="0.7" stroke="var(--bg)" stroke-width="1"/><circle cx="36.0" cy="22.5" r="4" fill="var(--hi)" fill-opacity="1" stroke="var(--bg)" stroke-width="1"/></svg><div><h1 id="title"></h1><div class="soft" id="sub"></div></div></div>
+<div id="now-time"><div id="clock"></div><div class="soft" id="count"></div></div>
 <div class="row">
   <svg id="sky" viewBox="-190 -190 380 380" role="img" aria-label="Sky plot: north up, east right, zenith at centre"></svg>
+  <svg id="strip" viewBox="0 0 975 90" role="img" aria-label="Number of satellites in view over the outlook"></svg>
   <div id="side">
-    <div id="clock"></div><div class="soft" id="count"></div>
     <table><thead><tr><th>Satellite</th><th>Elevation</th><th>Azimuth</th><th>Leaves in</th></tr></thead><tbody id="now"></tbody></table>
     <div id="notes" class="soft"><div id="tip" role="dialog" aria-label="Note" hidden></div></div>
   </div>
 </div>
-<svg id="strip" viewBox="0 0 975 90" role="img" aria-label="Number of satellites in view over the outlook"></svg>
 <div class="controls">
   <button id="play">Play</button><button id="next">Next pass</button><span id="zone" class="seg" role="group" aria-label="Time shown" hidden><button type="button" data-local="0" aria-pressed="true">UTC</button><button type="button" data-local="1" aria-pressed="false">Local</button></span>
   <input id="time" type="range" min="0" step="10" aria-label="Time">
@@ -329,7 +362,7 @@ function openTip(n) {
   chosen = null;
   startTip(n.short);
   add(tip, "div", n.text);
-  if (n.source) add(tip, "div", "Source: ").append(link(n.source.URL, n.source.Title));
+  for (const s of n.sources) add(tip, "div", "Source: ").append(link(s.URL, s.Title));
   if (n.names.length) add(tip, "div", n.names.join(", "));
 }
 for (const n of D.notes) {
