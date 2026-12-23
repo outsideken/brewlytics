@@ -47,7 +47,8 @@ inputs.string : str
         run shows a note on those limits: with the source when there is one,
         otherwise saying they are the workflow author's settings and have not
         been checked. Optional "Notes": [{"Text": "...", "Source": {...}}],
-        caveats shown with every run of the group, in the same note as its limits.
+        caveats shown with every run of the group, under its limits note, each
+        with its "Short" title and source.
     "Configuration Details" : optional object saying which configuration this
         is ("Version", "Version Date", "Change Note", "Maintainer", "Git
         Repository", "Config File", "Review By"). No rule depends on it; it is
@@ -748,15 +749,13 @@ def limits_note(group: dict, model: dict) -> dict:
 
 
 def group_note(group: dict, model: dict) -> dict:
-    """One note per group: its limits note, with the group's own "Notes" folded into the text."""
+    """One note per group: its limits note, carrying the group's own "Notes" as "Caveats".
+
+    Each caveat keeps its own title and source: a caveat's source says nothing about the limits.
+    """
     note = limits_note(group, model)
-    extra = group.get("Notes", [])
-    if not extra:
-        return note
-    note["Text"] = " ".join([note["Text"]] + [n["Text"] for n in extra])
-    sources = [s for s in [note.pop("Source", None)] + [n.get("Source") for n in extra] if s]
-    if sources:
-        note["Sources"] = [s for i, s in enumerate(sources) if s not in sources[:i]]
+    if group.get("Notes"):
+        note["Caveats"] = group["Notes"]
     return note
 
 

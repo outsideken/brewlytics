@@ -76,7 +76,7 @@ def left_out_notes(entries: list, start: datetime) -> list:
         else:
             text = "%s, for which no orbit could be predicted (%s)." % (lead, e["Reason"])
         notes.append({"short": short, "more": "Why", "text": " ".join(text.split()), "names": e["Satellites"],
-                      "sources": [e["Source"]] if e.get("Source") else []})
+                      "source": e.get("Source")})
     return notes
 
 
@@ -117,6 +117,14 @@ def plain_strip(data: dict, start: datetime) -> str:
             '<text x="14" y="70" text-anchor="end">0</text>%s</svg>' % (path, peak, hours))
 
 
+def plain_link(source: dict) -> str:
+    """A link to a note's source, for http(s) addresses only; "" otherwise."""
+    url = str((source or {}).get("URL", ""))
+    if not re.match("https?://", url):
+        return ""
+    return ' <a href="%s">%s</a>' % (html.escape(url), html.escape(str(source.get("Title", url))))
+
+
 def plain_html(data: dict) -> str:
     """The page's answer without scripts: the passes (UTC) and the notes, as ordinary HTML.
 
@@ -137,12 +145,9 @@ def plain_html(data: dict) -> str:
                "<tbody>%s</tbody></table>" % rows) if rows else "<p>No individual passes are listed. See the notes.</p>"
     notes = ""
     for n in data["notes"]:
-        link = ""
-        for source in n.get("sources", []):
-            url = str(source.get("URL", ""))
-            if re.match("https?://", url):
-                link += ' <a href="%s">%s</a>' % (html.escape(url), html.escape(str(source.get("Title", url))))
-        notes += "<p><b>%s.</b> %s%s</p>" % (html.escape(n["short"]), html.escape(n["text"]), link)
+        for part in [n] + n.get("caveats", []):
+            notes += "<p><b>%s.</b> %s%s</p>" % (html.escape(part["short"]), html.escape(part["text"]),
+                                                 plain_link(part.get("source")))
     return ('<div id="plain"><h1>%s</h1><p class="soft">%g hour%s from %s UTC. All times are UTC.</p>'
             "<p><b>For the sky plot, save this file and open it in your browser.</b></p>"
             '%s%s<div class="soft">%s</div><p class="soft">%s</p></div>'
@@ -164,7 +169,9 @@ def sky_plot_html(windows: pd.DataFrame, tracks: pd.DataFrame, summary: dict) ->
         "satellites": summary.get("Satellites", {}),
         "notes": left_out_notes(summary["Left Out"], start) + [
             {"short": n.get("Short", "Note"), "more": "Details", "text": n["Text"], "names": [],
-             "sources": n.get("Sources") or ([n["Source"]] if "Source" in n else [])} for n in summary["Notes"]],
+             "source": n.get("Source"),
+             "caveats": [{"short": c.get("Short", "Note"), "text": c["Text"], "source": c.get("Source")}
+                         for c in n.get("Caveats", [])]} for n in summary["Notes"]],
         "source": "Data: Celestrak orbits fetched %s · Engine: rockwell.py · Plot: sky_plot.py · %s%s"
                   % (summary["ICOD (UTC)"], summary["Prediction Point"]["Note"],
                      configuration_label(summary["Provenance"].get("Configuration Details", {}))),
@@ -362,7 +369,9 @@ function openTip(n) {
   chosen = null;
   startTip(n.short);
   add(tip, "div", n.text);
-  for (const s of n.sources) add(tip, "div", "Source: ").append(link(s.URL, s.Title));
+  const sourced = s => { if (s) add(tip, "div", "Source: ").append(link(s.URL, s.Title)); };
+  sourced(n.source);
+  for (const c of n.caveats || []) { add(tip, "b", c.short); add(tip, "div", c.text); sourced(c.source); }
   if (n.names.length) add(tip, "div", n.names.join(", "));
 }
 for (const n of D.notes) {
