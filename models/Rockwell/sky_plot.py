@@ -108,9 +108,11 @@ def plain_strip(data: dict, start: datetime) -> str:
     def y(n: int) -> float:
         return 66 - 56 * n / peak
     path = "M%.1f,66" % x(0) + "".join("L%.1f,%.1f" % (x(t), y(n)) for t, n in shape) + "L%.1f,66" % x(length)
-    hours = "".join('<text x="%.1f" y="84" text-anchor="middle">%s</text>'
-                    % (x(h * 3600), (start + timedelta(hours=h)).strftime("%H:%M"))
-                    for h in range(0, int(length // 3600) + 1, 6))
+    long = length > 36 * 3600                          # then fewer labels, each with its date
+    hours = "".join('<text x="%.1f" y="84" text-anchor="%s">%s</text>'
+                    % (x(h * 3600), "end" if long and x(h * 3600) > 283 else "middle",
+                       (start + timedelta(hours=h)).strftime("%m-%d %H:%M" if long else "%H:%M"))
+                    for h in range(0, int(length // 3600) + 1, 24 if long else 6))
     return ('<svg id="plain-strip" viewBox="0 0 343 90" role="img" aria-label="Number of satellites in view; '
             'flat stretches on the baseline are gaps"><path d="%s" fill="var(--hi)" fill-opacity=".35" '
             'stroke="var(--hi)"/><text x="14" y="14" text-anchor="end">%d</text>'
@@ -148,7 +150,7 @@ def plain_html(data: dict) -> str:
         for part in [n] + n.get("caveats", []):
             notes += "<p><b>%s.</b> %s%s</p>" % (html.escape(part["short"]), html.escape(part["text"]),
                                                  plain_link(part.get("source")))
-    return ('<div id="plain"><h1>%s</h1><p class="soft">%g hour%s from %s UTC. All times are UTC.</p>'
+    return ('<div id="plain"><h1>%s</h1><p class="soft">%.4g hour%s from %s UTC. All times are UTC.</p>'
             "<p><b>For the sky plot, save this file and open it in your browser.</b></p>"
             '%s%s<div class="soft">%s</div><p class="soft">%s</p></div>'
             % (html.escape(data["title"]), data["length"] / 3600, "" if data["length"] == 3600 else "s",
@@ -312,7 +314,7 @@ $("theme").onclick = () => {
 };
 
 $("title").textContent = D.title;
-$("sub").textContent = "Start " + D.start + " · " + D.length / 3600 + " h · north up, east right · rings every 30°"
+$("sub").textContent = "Start " + D.start + " · " + +(D.length / 3600).toFixed(1) + " h · north up, east right · rings every 30°"
   + (D.masks.length ? " · dashed: " + D.masks.join("°, ") + "° mask" : "");
 const [before, after] = D.source.split("Celestrak");
 
@@ -401,8 +403,13 @@ let W = 975, ticks, cursor;
 const SX = t => 30 + (W - 55) * t / D.length;
 function drawTicks() {
   ticks.replaceChildren();
-  for (let h = 0, step = W < 600 ? 6 : 3; h <= D.length / 3600; h += step)
-    el(ticks, "text", { x: SX(h * 3600), y: 84, "text-anchor": "middle" }, hhmm(h * 3600));
+  // over a day or so, fewer labels, each with its date
+  const hours = D.length / 3600, long = hours > 36;
+  const step = long ? (hours > 48 && W < 600 ? 24 : 12 * (W < 600 || hours > 96 ? 2 : 1)) : W < 600 ? 6 : 3;
+  for (let h = 0; h <= hours; h += step) {
+    const x = SX(h * 3600), anchor = long && x > W - 60 ? "end" : "middle";
+    el(ticks, "text", { x, y: 84, "text-anchor": anchor }, long ? stamp(h * 3600).slice(0, 11) : hhmm(h * 3600));
+  }
 }
 function drawStrip() {
   W = Math.min(975, Math.max(260, document.querySelector("main").clientWidth));
@@ -463,7 +470,7 @@ function draw(t) {
   $("clock").textContent = stamp(t) + " " + zname(t);
   const next = D.passes.find(p => p.start > t);
   $("count").textContent = now.length ? now.length + " in view"
-    : next ? "None in view · next at " + hhmm(next.start) + " " + zname(next.start) : "None in view";
+    : next ? "None in view · next at " + (D.length > 86400 ? stamp(next.start).slice(0, 5) + " " : "") + hhmm(next.start) + " " + zname(next.start) : "None in view";
   cursor.setAttribute("x1", SX(t)); cursor.setAttribute("x2", SX(t));
 }
 const showAll = () => ghost.style.display = $("all").checked ? "" : "none";

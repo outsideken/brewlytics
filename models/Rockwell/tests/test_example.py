@@ -46,7 +46,9 @@ def test_the_run_says_its_limits_are_not_checked_and_the_page_shows_it(result):
 def test_a_groups_own_notes_are_under_its_limits_note(result):
     """One RASSVET line; the No. 23 disagreement keeps its title and its source, which is not the limits'."""
     notes = result["Summary"]["Notes"]
-    assert [n["Short"] for n in notes] == ["RASSVET: limits not checked", "What a window means"]
+    # the sample's oldest orbit is 3.3 days before the end of its period, so it warns about that too
+    assert [n["Short"] for n in notes] == ["RASSVET: limits not checked", "Far from the orbit data",
+                                           "What a window means"]
     limits, (caveat,) = notes[0], notes[0]["Caveats"]
     assert "Source" not in limits and "No. 23" not in limits["Text"]
     assert caveat["Short"] == "No. 23: sources disagree" and caveat["Source"]["Title"] == "KeepTrack, 10 December 2026"
