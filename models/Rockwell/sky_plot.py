@@ -222,6 +222,7 @@ th, td { padding:3px 10px 3px 0; white-space:nowrap; }
 button { font:inherit; color:var(--ink); background:none; border:1px solid var(--grid); border-radius:4px; padding:4px 12px; cursor:pointer; }
 input[type=range] { flex:1; min-width:200px; accent-color:var(--hi); }
 svg text { fill:var(--soft); font-size:11px; } svg text.name { fill:var(--ink); }
+#sky text.key { font-size:10px; stroke:var(--bg); stroke-width:3; paint-order:stroke; }
 #notes { margin-top:auto; padding-top:16px; margin-bottom:10px; font-size:11.5px; line-height:1.3; }
 #notes p { margin:4px 0 0; }
 .seg { display:inline-flex; } .seg[hidden] { display:none; } .seg button { min-width:60px; border-radius:0; padding:4px 10px; } .seg button + button { margin-left:-1px; }
@@ -401,11 +402,33 @@ document.addEventListener("click", closeTip);
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeTip(); });
 
 const sky = $("sky");
+// Ground under the mask is shaded only when no pass dips into it: with mixed rules some passes may count there.
+const low = D.masks.length ? Math.min(...D.masks) : 0;
+if (low > 0 && D.passes.every(p => p.points.every(q => q[2] > low - 0.5))) {
+  const ring = r => `M${-r},0a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0Z`;
+  el(el(sky, "path", { d: ring(R) + ring(R * (90 - low) / 90), "fill-rule": "evenodd", fill: "var(--ghost)", "fill-opacity": 0.3 }),
+     "title", {}, `Below ${low}°: too low to count`);
+}
 for (const e of [0, 30, 60]) el(sky, "circle", { r: R * (90 - e) / 90, fill: "none", stroke: "var(--grid)" });
 for (const m of D.masks) el(sky, "circle", { r: R * (90 - m) / 90, fill: "none", stroke: "var(--soft)", "stroke-dasharray": "3 4" });
 el(sky, "path", { d: `M-${R},0H${R}M0,-${R}V${R}`, stroke: "var(--grid)", fill: "none" });
 for (const [t, x, y] of [["N", 0, -R - 8], ["E", R + 12, 4], ["S", 0, R + 18], ["W", -R - 12, 4]])
   el(sky, "text", { x, y, "text-anchor": "middle" }, t);
+// What the centre, the edge and the rings are, written on the plot. The labels lie between the compass lines.
+for (const [t, az, e] of [["60°", 135, 66], ["30°", 135, 37], ["horizon", 225, 6]]) {
+  const [x, y] = xy(az, e);
+  el(sky, "text", { x, y: y + 4, "text-anchor": "middle", class: "key" }, t);
+}
+el(sky, "circle", { r: 2, fill: "var(--soft)" });
+el(sky, "text", { x: 0, y: 14, "text-anchor": "middle", class: "key" }, "overhead");
+// An arrowhead where a track ends shows which way the satellite is heading.
+function arrow(parent, p, fill) {
+  const q = p.points, [x, y] = xy(q[q.length - 1][1], q[q.length - 1][2]);
+  let i = q.length - 2, u = xy(q[i][1], q[i][2]);
+  while (i > 0 && Math.hypot(x - u[0], y - u[1]) < 3) { i--; u = xy(q[i][1], q[i][2]); }
+  const turn = Math.atan2(y - u[1], x - u[0]) * 180 / Math.PI;
+  el(parent, "path", { d: "M3,0L-7,-4.5L-7,4.5Z", fill, transform: `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${turn.toFixed(1)})` });
+}
 const ghost = el(sky, "g", {}), live = el(sky, "g", {});
 for (const p of D.passes) el(ghost, "path", { d: path(p), fill: "none", stroke: "var(--ghost)", "stroke-width": 0.7 });
 
@@ -464,6 +487,7 @@ function draw(t) {
   for (const p of now) {
     const q = position(p, t), left = p.end - t;
     el(live, "path", { d: path(p), fill: "none", stroke: "var(--hi)", "stroke-width": 1.5, "stroke-opacity": 0.45 });
+    arrow(live, p, "var(--hi)");
     const dot = el(live, "circle", { cx: q.x, cy: q.y, r: 5, fill: "var(--hi)", stroke: "var(--bg)", "stroke-width": 2 });
     el(dot, "title", {}, `${p.name} · elevation ${q.el.toFixed(0)}° · azimuth ${q.az.toFixed(0)}°`);
     if (now.length <= 6) el(live, "text", { x: q.x + 8, y: q.y + 4, class: "name" }, p.name);
