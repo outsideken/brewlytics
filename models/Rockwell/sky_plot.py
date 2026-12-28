@@ -222,7 +222,8 @@ th, td { padding:3px 10px 3px 0; white-space:nowrap; }
 button { font:inherit; color:var(--ink); background:none; border:1px solid var(--grid); border-radius:4px; padding:4px 12px; cursor:pointer; }
 input[type=range] { flex:1; min-width:200px; accent-color:var(--hi); }
 svg text { fill:var(--soft); font-size:11px; } svg text.name { fill:var(--ink); }
-#sky text.key { font-size:10px; stroke:var(--bg); stroke-width:3; paint-order:stroke; }
+#sky text.key { font-size:10px; stroke:var(--bg); stroke-width:3; paint-order:stroke; pointer-events:none; }
+#sky .band { cursor:pointer; }
 #notes { margin-top:auto; padding-top:16px; margin-bottom:10px; font-size:11.5px; line-height:1.3; }
 #notes p { margin:4px 0 0; }
 .seg { display:inline-flex; } .seg[hidden] { display:none; } .seg button { min-width:60px; border-radius:0; padding:4px 10px; } .seg button + button { margin-left:-1px; }
@@ -246,6 +247,8 @@ details { margin-top:24px; } footer { margin-top:24px; font-size:12px; }
 #plain th, #plain td { padding-right:8px; }
 #plain-strip { display:block; width:100%; max-width:600px; height:auto; margin:8px 0 12px; }
 #passes { overflow-x:auto; } #tip { box-sizing:border-box; }
+/* on a narrow screen the notes can be below the fold, so the box is pinned to the foot of the screen instead */
+@media (max-width:840px) { #tip { position:fixed; left:12px; right:12px; bottom:12px; width:auto; max-height:55vh; } }
 /* one column: the timeline sits right under the sky plot, ahead of the tables */
 @media (max-width:840px) { .row { row-gap:8px; justify-content:center; } #strip { order:0; } #side { flex-basis:100%; } }
 @media (max-width:600px) {
@@ -406,8 +409,15 @@ const sky = $("sky");
 const low = D.masks.length ? Math.min(...D.masks) : 0;
 if (low > 0 && D.passes.every(p => p.points.every(q => q[2] > low - 0.5))) {
   const ring = r => `M${-r},0a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0Z`;
-  el(el(sky, "path", { d: ring(R) + ring(R * (90 - low) / 90), "fill-rule": "evenodd", fill: "var(--ghost)", "fill-opacity": 0.3 }),
-     "title", {}, `Below ${low}°: too low to count`);
+  // It explains itself: on hover with a mouse, and in the note box on a tap, click or Enter.
+  const band = el(sky, "path", { d: ring(R) + ring(R * (90 - low) / 90), "fill-rule": "evenodd", fill: "var(--ghost)",
+    "fill-opacity": 0.3, class: "band", tabindex: 0, role: "button", "aria-label": `What the grey ring shows: below ${low}°` });
+  el(band, "title", {}, `Below ${low}°: too low to count · click for details`);
+  const explain = e => { e.stopPropagation(); openTip({ short: `Grey ring: below ${low}°`, names: [],
+    text: `The outer edge is the horizon and the dashed line is ${low}° above it. A satellite between them is up, `
+      + "but too low to count, so it is not shown." }); };
+  band.addEventListener("click", explain);
+  band.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); explain(e); } });
 }
 for (const e of [0, 30, 60]) el(sky, "circle", { r: R * (90 - e) / 90, fill: "none", stroke: "var(--grid)" });
 for (const m of D.masks) el(sky, "circle", { r: R * (90 - m) / 90, fill: "none", stroke: "var(--soft)", "stroke-dasharray": "3 4" });
@@ -421,14 +431,6 @@ for (const [t, az, e] of [["60°", 135, 66], ["30°", 135, 37], ["horizon", 225,
 }
 el(sky, "circle", { r: 2, fill: "var(--soft)" });
 el(sky, "text", { x: 0, y: 14, "text-anchor": "middle", class: "key" }, "overhead");
-// An arrowhead where a track ends shows which way the satellite is heading.
-function arrow(parent, p, fill) {
-  const q = p.points, [x, y] = xy(q[q.length - 1][1], q[q.length - 1][2]);
-  let i = q.length - 2, u = xy(q[i][1], q[i][2]);
-  while (i > 0 && Math.hypot(x - u[0], y - u[1]) < 3) { i--; u = xy(q[i][1], q[i][2]); }
-  const turn = Math.atan2(y - u[1], x - u[0]) * 180 / Math.PI;
-  el(parent, "path", { d: "M3,0L-7,-4.5L-7,4.5Z", fill, transform: `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${turn.toFixed(1)})` });
-}
 const ghost = el(sky, "g", {}), live = el(sky, "g", {});
 for (const p of D.passes) el(ghost, "path", { d: path(p), fill: "none", stroke: "var(--ghost)", "stroke-width": 0.7 });
 
@@ -487,7 +489,6 @@ function draw(t) {
   for (const p of now) {
     const q = position(p, t), left = p.end - t;
     el(live, "path", { d: path(p), fill: "none", stroke: "var(--hi)", "stroke-width": 1.5, "stroke-opacity": 0.45 });
-    arrow(live, p, "var(--hi)");
     const dot = el(live, "circle", { cx: q.x, cy: q.y, r: 5, fill: "var(--hi)", stroke: "var(--bg)", "stroke-width": 2 });
     el(dot, "title", {}, `${p.name} · elevation ${q.el.toFixed(0)}° · azimuth ${q.az.toFixed(0)}°`);
     if (now.length <= 6) el(live, "text", { x: q.x + 8, y: q.y + 4, class: "name" }, p.name);
