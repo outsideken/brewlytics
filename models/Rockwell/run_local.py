@@ -16,8 +16,9 @@ A data folder holds:
   optional ``Configuration Details``;
 * ``orbits.csv``: the orbit store's output table (Celestrak GP columns plus
   Group, Fetched (UTC) and LAUNCH_DATE);
-* ``params.json`` (optional): ``{"Start (UTC)": "2026-12-14T22:40:00Z"}``; the
-  default is now.
+* ``params.json`` (optional): ``{"Start (UTC)": "2026-12-14T22:40:00Z"}``, the
+  execution time (default now), and optionally ``"Time Range"`` and
+  ``"Max Outlook (Hours)"`` as in the request.
 
 The JPL ephemeris (``de440s.bsp``, about 33 MB, public domain) is read from the
 path in the environment variable ROCKWELL_EPHEMERIS, or from
@@ -73,13 +74,14 @@ def read_json(folder: Path, name: str, default=None):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def run(location: dict, satellites: list, config: dict, orbits: pd.DataFrame, now: datetime = None) -> dict:
+def run(location: dict, satellites: list, config: dict, orbits: pd.DataFrame, now: datetime = None,
+        time_range: str = None, max_outlook: float = None) -> dict:
     """The engine and the plot on these inputs: {"Tables", "Summary", "Page", "Page Name"}."""
     sys.modules["h3"] = None                       # brew's runtime has no h3
     engine, plot = load_script("rockwell.py"), load_script("sky_plot.py")
     result = engine["rockwell"](location, satellites, config, orbits,
                                      engine["load_ephemeris"](str(ephemeris_path())),
-                                     now or datetime.now(timezone.utc))
+                                     now or datetime.now(timezone.utc), time_range, max_outlook)
     tables, summary = result["Tables"], result["Summary"]
     return {"Tables": tables, "Summary": summary,
             "Page": plot["sky_plot_html"](tables["Windows"], tables["Tracks"], summary),
@@ -89,11 +91,13 @@ def run(location: dict, satellites: list, config: dict, orbits: pd.DataFrame, no
 def run_folder(folder, out_dir=None) -> dict:
     """Run on a data folder; writes the page and returns run()'s result plus the page's path."""
     folder = Path(folder).resolve()
-    start = read_json(folder, "params.json", {}).get("Start (UTC)")
+    params = read_json(folder, "params.json", {})
+    start = params.get("Start (UTC)")
     now = datetime.fromisoformat(start.replace("Z", "+00:00")) if start else None
     result = run(read_json(folder, "location.json"), read_json(folder, "satellites.json"),
                  read_json(folder, "config.json"),
-                 pd.read_csv(folder / "orbits.csv", dtype=str, keep_default_na=False), now)
+                 pd.read_csv(folder / "orbits.csv", dtype=str, keep_default_na=False), now,
+                 params.get("Time Range"), params.get("Max Outlook (Hours)"))
     out = Path(out_dir) if out_dir else folder
     out.mkdir(parents=True, exist_ok=True)
     result["Path"] = out / result["Page Name"]

@@ -23,6 +23,13 @@ inputs.list : list of str
             UTC; the predictions are always UTC).
         "Satellites" : a list of catalogue group names (case ignored), NORAD IDs
             and Celestrak group names, e.g. ``["Group A", 25544, "a-celestrak-group"]``.
+        "Time Range" : optional ``"start|end"``, each with a "Z" or an offset,
+            e.g. ``"2027-01-02T00:00:00Z|2027-01-02T23:59:59Z"``. Without one the
+            run covers the execution day from 00:00Z to "Outlook (Hours)" after
+            execution. A longer range than allowed is replaced by that default,
+            and a note says so.
+        "Max Outlook (Hours)" : optional; the longest "Time Range" this request
+            accepts, never above the configuration's "Max Outlook (Hours)".
 inputs.string : str
     The configuration (JSON). Read here:
     "Model" : every rule default and the class table. Nothing is defaulted in
@@ -668,6 +675,65 @@ def read_request(raw, keys: list) -> dict:
     return request
 
 
+def parse_time_range(text: str) -> tuple:
+    """``"2027-01-02T00:00:00Z|2027-01-02T23:59:59Z"`` -> (start, end) as UTC datetimes."""
+    example = 'two times with a "Z" or an offset, "start|end", e.g. "2027-01-02T00:00:00Z|2027-01-02T23:59:59Z"'
+    try:
+        start, end = (datetime.fromisoformat(part.strip().replace("Z", "+00:00")) for part in text.split("|"))
+    except (AttributeError, ValueError):
+        raise ValueError('The request\'s "Time Range" must be %s, got %r' % (example, text)) from None
+    if start.tzinfo is None or end.tzinfo is None:
+        raise ValueError('The request\'s "Time Range" must be %s, got %r' % (example, text))
+    if end <= start:
+        raise ValueError('The request\'s "Time Range" ends before it starts: %r' % text)
+    return start.astimezone(timezone.utc), end.astimezone(timezone.utc)
+
+
+def range_limit(admin: dict, max_outlook=None) -> float:
+    """The longest "Time Range" (hours) accepted: the request's own limit, never above Admin's."""
+    ceiling = float(admin["Max Outlook (Hours)"])
+    if max_outlook is None:
+        return ceiling
+    if isinstance(max_outlook, bool) or not isinstance(max_outlook, (int, float)) or not max_outlook > 0:
+        raise ValueError('The request\'s "Max Outlook (Hours)" must be a number above 0, got %r' % (max_outlook,))
+    return min(float(max_outlook), ceiling)
+
+
+def run_period(now: datetime, admin: dict, time_range: str = None, max_outlook=None) -> tuple:
+    """(start, end, note) for a run.
+
+    A "Time Range" no longer than the limit is used as given. With none, or a longer one, the run covers
+    the execution day from 00:00Z to "Outlook (Hours)" after execution; a longer one is reported in `note`.
+    """
+    now = now.astimezone(timezone.utc).replace(second=0, microsecond=0)
+    default = (now.replace(hour=0, minute=0), now + timedelta(hours=float(admin["Outlook (Hours)"])))
+    limit = range_limit(admin, max_outlook)
+    if not time_range:
+        return default + (None,)
+    start, end = parse_time_range(time_range)
+    hours = (end - start).total_seconds() / 3600
+    if hours <= limit:
+        return start, end, None
+    note = {"Short": "Requested time range not used",
+            "Text": "The request asked for %s to %s, %.1f hours. The most accepted here is %g hours, so this run "
+                    "shows the default period instead: from the start of the execution day to %g hours after "
+                    "execution." % (iso(start), iso(end), hours, limit, admin["Outlook (Hours)"])}
+    return default + (note,)
+
+
+def orbit_age_note(start: datetime, end: datetime, epochs: list, max_days: float) -> dict:
+    """A note when part of the run is further than "Max TLE Age (Days)" from an orbit it uses; else None."""
+    if not epochs:
+        return None
+    days = max(max((end - e).total_seconds(), (e - start).total_seconds()) for e in epochs) / 86400
+    if days <= max_days:
+        return None
+    return {"Short": "Far from the orbit data",
+            "Text": "Part of this period is %.1f days from the date of an orbit used for it, beyond the %g-day "
+                    "limit. Predictions get less reliable with that distance, so treat the times as provisional."
+                    % (days, max_days)}
+
+
 def prediction_point(lat: float, lon: float, resolution: int) -> dict:
     """The H3 cell centre the prediction runs at; the point itself if h3 is missing."""
     try:
@@ -801,7 +867,7 @@ def orbit_details(sat: Satrec, row: dict) -> dict:
 
 
 def rockwell(location: dict, satellites: list, config: dict, gp: pd.DataFrame, eph,
-                  now: datetime) -> dict:
+                  now: datetime, time_range: str = None, max_outlook: float = None) -> dict:
     """Run the engine. Returns {"Tables": {...}, "Summary": {...}}."""
     model = check_model(config.get("Model"))
     admin = check_admin(config.get("Admin"))
@@ -814,8 +880,8 @@ def rockwell(location: dict, satellites: list, config: dict, gp: pd.DataFrame, e
     where = prediction_point(lat, lon, int(model["H3 Resolution"]))
     obs = observer(where["Lat"], where["Lon"], float(location.get("Elevation (m)", 0.0)))
 
-    start = now.astimezone(timezone.utc).replace(second=0, microsecond=0)
-    end_s = float(admin["Outlook (Hours)"]) * 3600
+    start, end, period_note = run_period(now, admin, time_range, max_outlook)
+    end_s = (end - start).total_seconds()
     ts = load.timescale(builtin=True)
     clock = Clock(ts, start)
     step = float(model["Step (Seconds)"])
@@ -938,13 +1004,18 @@ def rockwell(location: dict, satellites: list, config: dict, gp: pd.DataFrame, e
         "Schema Version": SCHEMA_VERSION,
         "Location": location,
         "Prediction Point": where,
-        "Start (UTC)": iso(start), "End (UTC)": when(end_s), "Outlook (Hours)": admin["Outlook (Hours)"],
+        "Start (UTC)": iso(start), "End (UTC)": when(end_s), "Outlook (Hours)": round(end_s / 3600, 2),
         "ICOD (UTC)": min(used["Fetched (UTC)"]) if len(used) and "Fetched (UTC)" in used else None,
         "Highest SECLAB": max((rg["Group"]["SECLAB"] for rg in run_groups), key=rank.get),
         "Rows": {name: len(t) for name, t in tables.items()},
         "Mask Angles (Degrees)": mask_angles([rg["Group"] for rg in run_groups], model),
         "Left Out": left_out(status, [rg["Group"] for rg in run_groups]),
-        "Notes": [group_note(rg["Group"], model) for rg in run_groups] + [window_meaning_note()],
+        "Notes": [group_note(rg["Group"], model) for rg in run_groups]
+                 + [n for n in (period_note, orbit_age_note(
+                     start, end, [datetime.fromisoformat(x["TLE Epoch (UTC)"].replace("Z", "+00:00"))
+                                  for x in status if x.get("TLE Epoch (UTC)") and x["Status"] not in LEFT_OUT_STATUSES],
+                     float(model["Max TLE Age (Days)"]))) if n]
+                 + [window_meaning_note()],
         "Satellites": {str(n): orbit_details(satrec_from_gp(gp_rows[n]), gp_rows[n])
                        for n in sorted({w["NORAD ID"] for w in windows})},
         "Provenance": {"Orbits Hash": text_hash(used.to_csv(index=False)),
@@ -963,7 +1034,8 @@ def rockwell(location: dict, satellites: list, config: dict, gp: pd.DataFrame, e
 if not globals().get("ROCKWELL_LIBRARY"):
     _request = read_request(inputs.list[0], ["Location", "Satellites"])
     _result = rockwell(_request["Location"], _request["Satellites"], json.loads(inputs.string), inputs.tables[0],
-                            load_ephemeris(inputs.resources[0]), datetime.now(timezone.utc))
+                            load_ephemeris(inputs.resources[0]), datetime.now(timezone.utc),
+                            _request.get("Time Range"), _request.get("Max Outlook (Hours)"))
     _t = _result["Tables"]
     outputs.tables = [_t[k].astype(str) for k in ("Windows", "Tracks", "Status", "Gaps", "Counts")]
     outputs.table = _t["Windows"].astype(str)
