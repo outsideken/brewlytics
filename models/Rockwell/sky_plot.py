@@ -419,11 +419,11 @@ if (low > 0 && D.passes.every(p => p.points.every(q => q[2] > low - 0.5))) {
   const ring = r => `M${-r},0a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0Z`;
   // It explains itself: on hover with a mouse, and in the note box on a tap, click or Enter.
   const band = el(sky, "path", { d: ring(R) + ring(R * (90 - low) / 90), "fill-rule": "evenodd", fill: "var(--ghost)",
-    "fill-opacity": 0.3, class: "band", tabindex: 0, role: "button", "aria-label": `What the grey ring shows: below ${low}°` });
-  el(band, "title", {}, `Below ${low}°: too low to count · click for details`);
-  const explain = e => { e.stopPropagation(); openTip({ short: `Grey ring: below ${low}°`, names: [],
-    text: `The outer edge is the horizon and the dashed line is ${low}° above it. A satellite between them is up, `
-      + "but too low to count, so it is not shown." }); };
+    "fill-opacity": 0.3, class: "band", tabindex: 0, role: "button", "aria-label": `What the grey ring shows: below ${low}° elevation` });
+  el(band, "title", {}, `Below ${low}° elevation: too low to count · click for details`);
+  const explain = e => { e.stopPropagation(); openTip({ short: `Grey ring: below ${low}° elevation`, names: [],
+    text: `Elevation is the angle above the horizon. The outer edge is 0° (the horizon) and the dashed line is `
+      + `${low}°. A satellite between them is up, but too low to count, so it is not shown.` }); };
   band.addEventListener("click", explain);
   band.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); explain(e); } });
 }
