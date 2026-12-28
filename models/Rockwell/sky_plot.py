@@ -224,7 +224,6 @@ input[type=range] { flex:1; min-width:200px; accent-color:var(--hi); }
 svg text { fill:var(--soft); font-size:11px; } svg text.name { fill:var(--ink); }
 #sky text.key { font-size:10px; stroke:var(--bg); stroke-width:3; paint-order:stroke; pointer-events:none; }
 #sky .band { cursor:pointer; }
-#sky .trace { fill:none; stroke:transparent; stroke-width:9; pointer-events:stroke; cursor:pointer; }
 #notes { margin-top:auto; padding-top:16px; margin-bottom:10px; font-size:11.5px; line-height:1.3; }
 #notes p { margin:4px 0 0; }
 .seg { display:inline-flex; } .seg[hidden] { display:none; } .seg button { min-width:60px; border-radius:0; padding:4px 10px; } .seg button + button { margin-left:-1px; }
@@ -249,8 +248,7 @@ details { margin-top:24px; } footer { margin-top:24px; font-size:12px; }
 #plain-strip { display:block; width:100%; max-width:600px; height:auto; margin:8px 0 12px; }
 #passes { overflow-x:auto; } #tip { box-sizing:border-box; }
 /* on a narrow screen the notes can be below the fold, so the box is pinned to the foot of the screen instead */
-@media (max-width:840px) { #tip { position:fixed; left:12px; right:12px; bottom:12px; width:auto; max-height:55vh; }
-  #tip.top { top:12px; bottom:auto; } }
+@media (max-width:840px) { #tip { position:fixed; left:12px; right:12px; bottom:12px; width:auto; max-height:55vh; } }
 /* one column: the timeline sits right under the sky plot, ahead of the tables */
 @media (max-width:840px) { .row { row-gap:8px; justify-content:center; } #strip { order:0; } #side { flex-basis:100%; } }
 @media (max-width:600px) {
@@ -351,9 +349,8 @@ let timer = null;
 const tip = $("tip");
 const add = (parent, tag, text) => { const e = parent.appendChild(document.createElement(tag)); if (text) e.textContent = text; return e; };
 let chosen = null;                        // the satellite in the box, so that it follows the clock
-const closeTip = () => { tip.hidden = true; chosen = null; unpick(); };
+const closeTip = () => { tip.hidden = true; chosen = null; };
 function startTip(title) {
-  unpick();
   tip.replaceChildren();
   add(tip, "b", title);
   const close = add(tip, "button", "\u00d7");
@@ -435,43 +432,7 @@ for (const [t, az, e] of [["60°", 135, 66], ["30°", 135, 37], ["horizon", 225,
 el(sky, "circle", { r: 2, fill: "var(--soft)" });
 el(sky, "text", { x: 0, y: 14, "text-anchor": "middle", class: "key" }, "overhead");
 const ghost = el(sky, "g", {}), live = el(sky, "g", {});
-// One pass picked out of "all passes": its track is darkened here and its time is marked on the timeline.
-const selected = el(sky, "g", {});
-sky.insertBefore(selected, live);
-let picked = null, mark = null;
-for (const p of D.passes) {
-  el(ghost, "path", { d: path(p), fill: "none", stroke: "var(--ghost)", "stroke-width": 0.7 });
-  const hit = el(ghost, "path", { d: path(p), class: "trace" });
-  el(hit, "title", {}, `${p.name} · click to see when`);
-  hit.addEventListener("click", e => { e.stopPropagation(); showPass(p); });
-}
-function markStrip() {
-  if (mark) mark.remove();
-  mark = null;
-  if (!picked) return;
-  const x = SX(picked.start), w = Math.max(3, SX(picked.end) - x), mid = x + w / 2;
-  mark = el(strip, "g", {});
-  el(mark, "rect", { x, y: 8, width: w, height: 58, fill: "var(--ink)", "fill-opacity": 0.55 });
-  el(mark, "path", { d: `M${mid},10l-6,-9h12Z`, fill: "var(--ink)" });
-}
-function unpick() {
-  picked = null;
-  selected.replaceChildren();
-  markStrip();
-  tip.classList.remove("top");
-}
-function showPass(p) {
-  chosen = null;
-  startTip(p.name);
-  picked = p;
-  el(selected, "path", { d: path(p), fill: "none", stroke: "var(--ink)", "stroke-width": 2 });
-  markStrip();
-  tip.classList.add("top");                   // clear of the timeline on a narrow screen
-  add(tip, "div", `${stamp(p.start).slice(0, 11)} to ${hhmm(p.end)} ${zname(p.end)} · peak ${p.peak.toFixed(0)}°`);
-  const go = add(add(tip, "div"), "button", "Go to this pass");
-  go.type = "button";
-  go.onclick = () => { pause(); draw(Math.round(p.points.reduce((a, q) => q[2] > a[2] ? q : a)[0])); };
-}
+for (const p of D.passes) el(ghost, "path", { d: path(p), fill: "none", stroke: "var(--ghost)", "stroke-width": 0.7 });
 
 const counts = [];
 for (let t = 0; t <= D.length; t += 30) counts.push(up(t).length);
@@ -500,8 +461,6 @@ function drawStrip() {
   ticks = el(strip, "g", {});
   drawTicks();
   cursor = el(strip, "line", { y1: 4, y2: 68, stroke: "var(--ink)" });
-  mark = null;                              // the strip was cleared, so mark the picked pass again
-  markStrip();
 }
 drawStrip();
 
@@ -635,7 +594,6 @@ function drawMap(now, t) {
 }
 const showAll = () => {
   ghost.style.display = $("all").checked ? "" : "none";
-  if (!$("all").checked && picked) closeTip();
   if (chart) chart.ghosts.style.display = ghost.style.display;
 };
 $("all").onchange = showAll; showAll();
