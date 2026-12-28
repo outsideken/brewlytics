@@ -301,6 +301,10 @@ const day = s => (q => `${q.weekday} ${q.day} ${q.month}`)(lp(s));
 const hhmm = s => (q => `${q.hour}:${q.minute}`)(lp(s));
 const stamp = s => `${day(s)}, ${hhmm(s)}`;
 const zname = s => local ? lp(s).timeZoneName : "UTC";
+// how far local time is from UTC at that moment ("UTC−5"), so a reader elsewhere can convert it
+const OFFSET = ZONE && new Intl.DateTimeFormat("en-US", { timeZone: ZONE, timeZoneName: "shortOffset" });
+const offset = s => (v => v === "GMT" ? "UTC+0" : v.replace("GMT", "UTC").replace("-", "\u2212"))(
+  OFFSET.formatToParts(new Date(T0 + s * 1000)).find(p => p.type === "timeZoneName").value);
 // time helpers end
 const xy = (az, el) => { const r = R * (90 - el) / 90, a = az * Math.PI / 180; return [r * Math.sin(a), -r * Math.cos(a)]; };
 function el(parent, tag, attrs, text) {
@@ -487,7 +491,7 @@ const slider = $("time"); slider.max = D.length;
 const opening = Math.max(0, counts.indexOf(peak)) * 30, busiest = counts.includes(peak);
 function draw(t) {
   slider.value = t;
-  $("why").textContent = busiest && t === opening ? " · busiest moment" : "";
+  $("why").textContent = (busiest && t === opening ? " · busiest moment" : "") + (local ? " · local time is " + offset(t) : "");
   const now = up(t);
   live.replaceChildren(); $("now").replaceChildren();
   for (const p of now) {
