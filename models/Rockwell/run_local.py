@@ -17,8 +17,7 @@ A data folder holds:
 * ``orbits.csv``: the orbit store's output table (Celestrak GP columns plus
   Group, Fetched (UTC) and LAUNCH_DATE);
 * ``params.json`` (optional): ``{"Start (UTC)": "2026-12-14T22:40:00Z"}``, the
-  execution time (default now), and optionally ``"Time Range"`` and
-  ``"Max Outlook (Hours)"`` as in the request.
+  execution time (default now), and optionally ``"Time Range"`` as in the request.
 
 The JPL ephemeris (``de440s.bsp``, about 33 MB, public domain) is read from the
 path in the environment variable ROCKWELL_EPHEMERIS, or from
@@ -75,13 +74,13 @@ def read_json(folder: Path, name: str, default=None):
 
 
 def run(location: dict, satellites: list, config: dict, orbits: pd.DataFrame, now: datetime = None,
-        time_range: str = None, max_outlook: float = None) -> dict:
+        time_range: str = None) -> dict:
     """The engine and the plot on these inputs: {"Tables", "Summary", "Page", "Page Name"}."""
     sys.modules["h3"] = None                       # brew's runtime has no h3
     engine, plot = load_script("rockwell.py"), load_script("sky_plot.py")
     result = engine["rockwell"](location, satellites, config, orbits,
                                      engine["load_ephemeris"](str(ephemeris_path())),
-                                     now or datetime.now(timezone.utc), time_range, max_outlook)
+                                     now or datetime.now(timezone.utc), time_range)
     tables, summary = result["Tables"], result["Summary"]
     return {"Tables": tables, "Summary": summary,
             "Page": plot["sky_plot_html"](tables["Windows"], tables["Tracks"], summary),
@@ -97,7 +96,7 @@ def run_folder(folder, out_dir=None) -> dict:
     result = run(read_json(folder, "location.json"), read_json(folder, "satellites.json"),
                  read_json(folder, "config.json"),
                  pd.read_csv(folder / "orbits.csv", dtype=str, keep_default_na=False), now,
-                 params.get("Time Range"), params.get("Max Outlook (Hours)"))
+                 params.get("Time Range"))
     out = Path(out_dir) if out_dir else folder
     out.mkdir(parents=True, exist_ok=True)
     result["Path"] = out / result["Page Name"]

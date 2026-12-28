@@ -132,13 +132,10 @@ every other key alone, so the request may carry what the rest of the model needs
 A script stops and names the problem if the request is not valid JSON, or lacks a key
 it needs (the Orbit Store needs only `Satellites`).
 
-The request may also set the period:
-
-* `"Time Range": "2027-01-02T00:00:00Z|2027-01-02T23:59:59Z"`: start and end,
-  each with a `Z` or an offset. A range that ends before it starts, or cannot be
-  read, stops the run.
-* `"Max Outlook (Hours)": 72`: the longest range this request accepts, never above
-  the configuration's `Admin` → `Max Outlook (Hours)`.
+The request may also set the period with `"Time Range":
+"2027-01-02T00:00:00Z|2027-01-02T23:59:59Z"`: start and end, each with a `Z` or
+an offset. A range that ends before it starts, or cannot be read, stops the run.
+The longest range accepted is the configuration's `Admin` → `Max Outlook (Hours)`.
 
 With no range, or a longer one, the run covers the execution day from 00:00Z to
 `Outlook (Hours)` after execution; a longer one is also reported on the page. A

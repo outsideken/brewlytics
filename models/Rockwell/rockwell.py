@@ -26,10 +26,8 @@ inputs.list : list of str
         "Time Range" : optional ``"start|end"``, each with a "Z" or an offset,
             e.g. ``"2027-01-02T00:00:00Z|2027-01-02T23:59:59Z"``. Without one the
             run covers the execution day from 00:00Z to "Outlook (Hours)" after
-            execution. A longer range than allowed is replaced by that default,
-            and a note says so.
-        "Max Outlook (Hours)" : optional; the longest "Time Range" this request
-            accepts, never above the configuration's "Max Outlook (Hours)".
+            execution. A range longer than "Admin" "Max Outlook (Hours)" is
+            replaced by that default, and a note says so.
 inputs.string : str
     The configuration (JSON). Read here:
     "Model" : every rule default and the class table. Nothing is defaulted in
@@ -689,25 +687,15 @@ def parse_time_range(text: str) -> tuple:
     return start.astimezone(timezone.utc), end.astimezone(timezone.utc)
 
 
-def range_limit(admin: dict, max_outlook=None) -> float:
-    """The longest "Time Range" (hours) accepted: the request's own limit, never above Admin's."""
-    ceiling = float(admin["Max Outlook (Hours)"])
-    if max_outlook is None:
-        return ceiling
-    if isinstance(max_outlook, bool) or not isinstance(max_outlook, (int, float)) or not max_outlook > 0:
-        raise ValueError('The request\'s "Max Outlook (Hours)" must be a number above 0, got %r' % (max_outlook,))
-    return min(float(max_outlook), ceiling)
-
-
-def run_period(now: datetime, admin: dict, time_range: str = None, max_outlook=None) -> tuple:
+def run_period(now: datetime, admin: dict, time_range: str = None) -> tuple:
     """(start, end, note) for a run.
 
-    A "Time Range" no longer than the limit is used as given. With none, or a longer one, the run covers
+    A "Time Range" no longer than Admin's "Max Outlook (Hours)" is used as given. With none, or a longer one, the run covers
     the execution day from 00:00Z to "Outlook (Hours)" after execution; a longer one is reported in `note`.
     """
     now = now.astimezone(timezone.utc).replace(second=0, microsecond=0)
     default = (now.replace(hour=0, minute=0), now + timedelta(hours=float(admin["Outlook (Hours)"])))
-    limit = range_limit(admin, max_outlook)
+    limit = float(admin["Max Outlook (Hours)"])
     if not time_range:
         return default + (None,)
     start, end = parse_time_range(time_range)
@@ -715,7 +703,7 @@ def run_period(now: datetime, admin: dict, time_range: str = None, max_outlook=N
     if hours <= limit:
         return start, end, None
     note = {"Short": "Requested time range not used",
-            "Text": "The request asked for %s to %s, %.1f hours. The most accepted here is %g hours, so this run "
+            "Text": "The request asked for %s to %s, %.1f hours. The most accepted is %g hours, so this run "
                     "shows the default period instead: from the start of the execution day to %g hours after "
                     "execution." % (iso(start), iso(end), hours, limit, admin["Outlook (Hours)"])}
     return default + (note,)
@@ -867,7 +855,7 @@ def orbit_details(sat: Satrec, row: dict) -> dict:
 
 
 def rockwell(location: dict, satellites: list, config: dict, gp: pd.DataFrame, eph,
-                  now: datetime, time_range: str = None, max_outlook: float = None) -> dict:
+                  now: datetime, time_range: str = None) -> dict:
     """Run the engine. Returns {"Tables": {...}, "Summary": {...}}."""
     model = check_model(config.get("Model"))
     admin = check_admin(config.get("Admin"))
@@ -880,7 +868,7 @@ def rockwell(location: dict, satellites: list, config: dict, gp: pd.DataFrame, e
     where = prediction_point(lat, lon, int(model["H3 Resolution"]))
     obs = observer(where["Lat"], where["Lon"], float(location.get("Elevation (m)", 0.0)))
 
-    start, end, period_note = run_period(now, admin, time_range, max_outlook)
+    start, end, period_note = run_period(now, admin, time_range)
     end_s = (end - start).total_seconds()
     ts = load.timescale(builtin=True)
     clock = Clock(ts, start)
@@ -1035,7 +1023,7 @@ if not globals().get("ROCKWELL_LIBRARY"):
     _request = read_request(inputs.list[0], ["Location", "Satellites"])
     _result = rockwell(_request["Location"], _request["Satellites"], json.loads(inputs.string), inputs.tables[0],
                             load_ephemeris(inputs.resources[0]), datetime.now(timezone.utc),
-                            _request.get("Time Range"), _request.get("Max Outlook (Hours)"))
+                            _request.get("Time Range"))
     _t = _result["Tables"]
     outputs.tables = [_t[k].astype(str) for k in ("Windows", "Tracks", "Status", "Gaps", "Counts")]
     outputs.table = _t["Windows"].astype(str)
