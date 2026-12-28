@@ -320,7 +320,9 @@ function reach() {
 function buildMap() {
   const circle = reach();
   const far = Math.max(100, circle ? circle.km : 0, ...D.passes.flatMap(p => p.points.map(q => apart(q[3], q[4]))));
-  const perUnit = far * 1.15 / 190;                                                       // km per drawing unit
+  // The circle is the sky plot's mask ring seen on the ground, so it is drawn the same size and stays put
+  // when the view is switched. With no circle, the scale fits the tracks.
+  const perUnit = circle ? circle.km / (R * (90 - D.masks[0]) / 90) : far * 1.15 / 190;     // km per drawing unit
   const atZero = 156.54303 * Math.cos(LAT * RAD);                                         // km per tile pixel, zoom 0
   const z = Math.min(9, Math.max(0, Math.round(Math.log2(atZero / (1.1 * perUnit)))));
   const s = atZero / 2 ** z / perUnit, size = 256 * 2 ** z;
