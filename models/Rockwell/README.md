@@ -157,7 +157,7 @@ The first run needs an empty store: Persist a header-only file
 
 ## What it does not do
 
-* **The Map view uses OpenStreetMap's tiles**, fetched only when "Map" is
+* **Map View uses OpenStreetMap's tiles**, fetched only when "Map View" is
   pressed: the server then learns roughly which area is being viewed. Their use
   is subject to OSM's [tile usage policy](https://operations.osmfoundation.org/policies/tiles/),
   which suits light use and promises no service. Without them the view shows the

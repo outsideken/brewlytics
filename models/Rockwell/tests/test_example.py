@@ -60,7 +60,7 @@ def test_a_groups_own_notes_are_under_its_limits_note(result):
 
 def test_the_timeline_comes_first_with_and_without_scripts(result):
     page = result["Page"]
-    assert page.index("Sky plot shows") < page.index('id="clock"')
+    assert page.index("Sky view shows") < page.index('id="clock"')
     assert page.index('id="clock"') < page.index('<svg id="sky"') < page.index('<svg id="strip"') < page.index('<div id="side">')
     assert page.index('<svg id="plain-strip"') < page.index("<table>")
 

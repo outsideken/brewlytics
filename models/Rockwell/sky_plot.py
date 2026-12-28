@@ -15,8 +15,8 @@ Outputs
 outputs.resource : str                the page, one self-contained HTML file
 outputs.string : str                  the page's file name, as text (the same as outputs.resource)
 
-The page's "Map" view draws the ground under each satellite on OpenStreetMap
-tiles. They are the page's only request to another server, made when "Map" is
+The page's "Map View" draws the ground under each satellite on OpenStreetMap
+tiles. They are the page's only request to another server, made when "Map View" is
 first pressed.
 
 The page's footer names the configuration's "Version" and "Version Date" when
@@ -260,7 +260,7 @@ __PLAIN__
 <div id="app" hidden>
 <button id="theme" type="button"></button>
 <div class="head"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24.5" fill="none" stroke="var(--soft)" stroke-width="2"/><g fill="none" stroke="var(--soft)" stroke-opacity=".45" stroke-width="1.6"><circle cx="32" cy="32" r="15.9"/><path d="M7.5 32H56.5M32 7.5V56.5"/></g><g fill="none" stroke="var(--hi)" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"><path d="M11.5 41.25Q28.75 21.25 50 18.75"/><path d="M18.75 50Q33.75 37.5 47.5 48.75"/><path d="M15 21.25Q37.5 28.75 51.25 40"/></g><circle cx="17.8" cy="34.6" r="2.2" fill="var(--hi)" fill-opacity="0.35" stroke="var(--bg)" stroke-width="1"/><circle cx="23.7" cy="29.7" r="2.6" fill="var(--hi)" fill-opacity="0.5" stroke="var(--bg)" stroke-width="1"/><circle cx="29.8" cy="25.6" r="3" fill="var(--hi)" fill-opacity="0.7" stroke="var(--bg)" stroke-width="1"/><circle cx="36.0" cy="22.5" r="4" fill="var(--hi)" fill-opacity="1" stroke="var(--bg)" stroke-width="1"/></svg><div><h1 id="title"></h1><div class="soft" id="sub"></div></div></div>
-<div id="now-time"><div class="soft"><span id="shows">Sky plot shows</span><span id="why"></span></div><div id="clock"></div><div class="count-row"><div class="soft" id="count"></div><span id="view" class="seg" role="group" aria-label="View" hidden><button type="button" aria-pressed="true">Sky</button><button type="button" aria-pressed="false">Map</button></span></div></div>
+<div id="now-time"><div class="soft"><span id="shows">Sky view shows</span><span id="why"></span></div><div id="clock"></div><div class="count-row"><div class="soft" id="count"></div><span id="view" class="seg" role="group" aria-label="View" hidden><button type="button" aria-pressed="true">Sky View</button><button type="button" aria-pressed="false">Map View</button></span></div></div>
 <div class="row">
   <svg id="sky" viewBox="-190 -190 380 380" role="img" aria-label="Sky plot: north up, east right, zenith at centre"></svg>
   <svg id="map" viewBox="-190 -190 380 380" role="img" aria-label="Map: the ground under each satellite, north up" hidden></svg>
@@ -580,7 +580,7 @@ if (D.passes.length && D.passes[0].points[0].length > 4) {
     if (wanted && !chart) { chart = buildMap(); showAll(); }
     sky.style.display = wanted ? "none" : ""; map.toggleAttribute("hidden", !wanted);
     choices.forEach((c, k) => c.setAttribute("aria-pressed", String(k === i)));
-    $("shows").textContent = wanted ? "Map shows" : "Sky plot shows";
+    $("shows").textContent = wanted ? "Map view shows" : "Sky view shows";
     draw(+slider.value);
   });
 }
