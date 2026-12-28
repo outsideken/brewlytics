@@ -157,6 +157,11 @@ The first run needs an empty store: Persist a header-only file
 
 ## What it does not do
 
+* **Map View uses OpenStreetMap's tiles**, fetched only when "Map View" is
+  pressed: the server then learns roughly which area is being viewed. Their use
+  is subject to OSM's [tile usage policy](https://operations.osmfoundation.org/policies/tiles/),
+  which suits light use and promises no service. Without them the view shows the
+  circle, tracks and scale bar on plain ground.
 * **The plot needs scripts.** A phone's mail preview does not run them, so the
   page also holds a timeline, a plain list of the passes (UTC) and the notes, which the
   script replaces with the plot when the file is opened in a browser.
