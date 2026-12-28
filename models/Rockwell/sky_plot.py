@@ -211,7 +211,7 @@ h1 { font-size:20px; margin:0; } .soft { color:var(--soft); }
 #map[hidden] { display:none; } #map .land { fill:var(--grid); }
 /* the tiles are greyed to sit in the page's palette, and turned over for dark mode; the overlays use its colours */
 #map image { filter:grayscale(1) contrast(.9) brightness(1.04); }
-:root[data-theme="dark"] #map image { filter:grayscale(1) invert(1) contrast(.85) brightness(.85); }
+:root[data-theme="dark"] #map image { filter:grayscale(1) invert(1) contrast(.95) brightness(1.35); }
 #map text, #map text.name { fill:var(--ink); stroke:var(--bg); stroke-width:3; paint-order:stroke; }
 #clock { font-size:28px; font-variant-numeric:tabular-nums; }
 table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
