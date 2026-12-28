@@ -1,0 +1,43 @@
+"""The Map view: the ground under each satellite comes from the engine; tiles are asked for only on demand."""
+
+import math
+import re
+
+import numpy as np
+import pytest
+
+import run_local
+
+
+def test_the_ground_under_a_position(engine):
+    equator, pole = np.array([[0.0, 7000.0, 0.0]]), np.array([[0.0, 0.0, 7000.0]])
+    lat, lon = engine["sub_points"](equator)
+    assert (lat[0], lon[0]) == (0.0, 90.0) and engine["sub_points"](pole)[0][0] == 90.0
+    lat, _ = engine["sub_points"](np.array([[4000.0, 0.0, 4000.0]]))
+    assert 45.0 < lat[0] < 45.3                                    # geodetic, a little above the geocentric 45
+
+
+@pytest.fixture(scope="module")
+def run():
+    try:
+        run_local.ephemeris_path()
+    except FileNotFoundError as err:
+        pytest.skip(str(err))
+    return run_local.run_folder(run_local.HERE / "examples" / "rassvet", None)
+
+
+def test_every_track_point_has_the_ground_under_it(run):
+    tracks = run["Tables"]["Tracks"]
+    assert tracks["Latitude (Degrees)"].abs().max() < 90 and tracks["Longitude (Degrees)"].abs().max() <= 180
+    # above a 25 degree mask at about 500 km, a satellite is within roughly 1000 km of the place
+    lat, lon = np.radians(tracks["Latitude (Degrees)"]), np.radians(tracks["Longitude (Degrees)"])
+    here, east = math.radians(38.8895), math.radians(-77.0353)
+    km = 6371 * np.arccos(np.clip(np.sin(here) * np.sin(lat) + math.cos(here) * np.cos(lat) * np.cos(lon - east), -1, 1))
+    assert km.max() < 1000
+
+
+def test_the_page_names_the_tile_server_only_inside_the_map_builder(run):
+    page = run["Page"]
+    assert re.findall(r"tile\.openstreetmap\.org", page) == ["tile.openstreetmap.org"]
+    assert page.index("function buildMap()") < page.index("tile.openstreetmap.org") < page.index("function under(p, t)")
+    assert "© OpenStreetMap contributors" in page and '<svg id="map"' in page

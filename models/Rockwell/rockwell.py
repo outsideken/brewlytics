@@ -505,12 +505,20 @@ def peak(sat: Satrec, clock: Clock, obs: dict, lo: float, hi: float) -> float:
     return (a + b) / 2
 
 
+def sub_points(r: np.ndarray) -> tuple:
+    """Geodetic latitude and longitude (degrees) under ITRS positions `r` (n, 3), on the WGS84 ellipsoid."""
+    e2 = 0.00669437999014
+    lat = np.degrees(np.arctan2(r[:, 2], (1 - e2) * np.hypot(r[:, 0], r[:, 1])))
+    return lat, np.degrees(np.arctan2(r[:, 1], r[:, 0]))
+
+
 def track(sat: Satrec, clock: Clock, obs: dict, lo: float, hi: float, step: float) -> tuple:
-    """Times, azimuths and elevations through a window (both ends included)."""
+    """Times, azimuths, elevations and the ground below, through a window (both ends included)."""
     secs = np.unique(np.concatenate([np.arange(lo, hi, step), [hi]]))
     r, _ = positions([sat], clock, secs)
     el, az = look_angles(r[0], obs)
-    return secs, az, el
+    lat, lon = sub_points(r[0])
+    return secs, az, el, lat, lon
 
 
 # --------------------------------------------------------------------------
@@ -756,7 +764,8 @@ STATUS_COLUMNS = ["NORAD ID", "Name", "Group", "Class", "Regime", "Status", "Win
                   "TLE Age (Hours)", "Note", "SECLAB"]
 GAP_COLUMNS = ["Group", "Start (UTC)", "End (UTC)", "Duration (Seconds)", "Clipped Start?", "Clipped End?", "SECLAB"]
 COUNT_COLUMNS = ["Group", "Time (UTC)", "In View", "SECLAB"]
-TRACK_COLUMNS = ["NORAD ID", "Window", "Time (UTC)", "Azimuth (Degrees)", "Elevation (Degrees)"]
+TRACK_COLUMNS = ["NORAD ID", "Window", "Time (UTC)", "Azimuth (Degrees)", "Elevation (Degrees)",
+                 "Latitude (Degrees)", "Longitude (Degrees)"]
 
 
 def mask_angles(groups: list, model: dict) -> list:
@@ -953,12 +962,14 @@ def rockwell(location: dict, satellites: list, config: dict, gp: pd.DataFrame, e
                                                    round(float(sun_elevation(eph, clock, obs, np.array([p]))[0]), 1),
                                                "Clipped Start?": lo <= 0, "Clipped End?": hi >= end_s,
                                                "H3 Cell": where["H3 Cell"]}))
-                        t_s, t_az, t_el = track(sat, clock, obs, lo, hi, float(model["Track Step (Seconds)"]))
+                        t_s, t_az, t_el, t_lat, t_lon = track(sat, clock, obs, lo, hi, float(model["Track Step (Seconds)"]))
                         label = "%d-%d" % (meta["NORAD ID"], number)
                         track_rows.extend({"NORAD ID": meta["NORAD ID"], "Window": label, "Time (UTC)": when(s),
                                            "Azimuth (Degrees)": round(float(a), 2),
-                                           "Elevation (Degrees)": round(float(e), 2)}
-                                          for s, a, e in zip(t_s, t_az, t_el))
+                                           "Elevation (Degrees)": round(float(e), 2),
+                                           "Latitude (Degrees)": round(float(la), 3),
+                                           "Longitude (Degrees)": round(float(lo_), 3)}
+                                          for s, a, e, la, lo_ in zip(t_s, t_az, t_el, t_lat, t_lon))
                     status.append(dict(base, **meta, Status="Stale TLE" if meta["Stale"] else
                                        ("Windows" if found else "No Windows"), Windows=len(found),
                                        Note="TLE older than %s days; windows still computed" % model["Max TLE Age (Days)"]

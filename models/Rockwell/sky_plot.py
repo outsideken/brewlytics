@@ -15,6 +15,10 @@ Outputs
 outputs.resource : str                the page, one self-contained HTML file
 outputs.string : str                  the page's file name, as text (the same as outputs.resource)
 
+The page's "Map" view draws the ground under each satellite on OpenStreetMap
+tiles. They are the page's only request to another server, made when "Map" is
+first pressed.
+
 The page's footer names the configuration's "Version" and "Version Date" when
 the summary carries them.
 """
@@ -46,12 +50,13 @@ def passes_from_tables(windows: pd.DataFrame, tracks: pd.DataFrame, start: datet
     out = []
     for label, (_, w) in zip(labels, ordered.iterrows()):
         t = by_window[label]
+        ground = ([t["Latitude (Degrees)"], t["Longitude (Degrees)"]] if "Latitude (Degrees)" in t else [])
         out.append({
             "name": str(w["Name"]), "norad": int(w["NORAD ID"]),
             "start": seconds_from(start, w["Start (UTC)"]), "end": seconds_from(start, w["End (UTC)"]),
             "peak": float(w["Max Elevation (Degrees)"]),
-            "points": [[round(seconds_from(start, s), 1), float(a), float(e)] for s, a, e in
-                       zip(t["Time (UTC)"], t["Azimuth (Degrees)"], t["Elevation (Degrees)"])],
+            "points": [[round(seconds_from(start, s), 1), *map(float, rest)] for s, *rest in
+                       zip(t["Time (UTC)"], t["Azimuth (Degrees)"], t["Elevation (Degrees)"], *ground)],
         })
     return sorted(out, key=lambda p: p["start"])
 
@@ -167,6 +172,7 @@ def sky_plot_html(windows: pd.DataFrame, tracks: pd.DataFrame, summary: dict) ->
         "zone": summary["Location"].get("Time Zone"),
         "length": seconds_from(start, summary["End (UTC)"]),
         "masks": summary["Mask Angles (Degrees)"],
+        "place": [summary["Prediction Point"]["Lat"], summary["Prediction Point"]["Lon"]],
         "passes": passes_from_tables(windows, tracks, start),
         "satellites": summary.get("Satellites", {}),
         "notes": left_out_notes(summary["Left Out"], start) + [
@@ -196,10 +202,17 @@ h1 { font-size:20px; margin:0; } .soft { color:var(--soft); }
 .head { display:flex; gap:12px; align-items:center; } .logo { width:44px; height:44px; flex:none; }
 .row { display:flex; flex-wrap:wrap; gap:32px; margin-top:16px; align-items:flex-start; }
 /* short enough that the date, the plot and the timeline share the first screen */
-#sky { width:min(100%, 480px, max(260px, 100vh - 380px)); height:auto; }
+#sky { width:min(100%, 480px, max(260px, 100vh - 392px)); height:auto; }
 /* the notes sit at the foot of the column, level with the "S" under the sky plot */
 #side { flex:1; min-width:280px; align-self:stretch; display:flex; flex-direction:column; }
 #now-time { margin-top:12px; }
+.count-row { display:flex; justify-content:space-between; align-items:center; gap:8px; min-height:30px; }
+#map { width:min(100%, 480px, max(260px, 100vh - 392px)); height:auto; border-radius:6px; }
+#map[hidden] { display:none; } #map .land { fill:var(--grid); }
+/* the tiles are greyed to sit in the page's palette, and turned over for dark mode; the overlays use its colours */
+#map image { filter:grayscale(1) contrast(.9) brightness(1.04); }
+:root[data-theme="dark"] #map image { filter:grayscale(1) invert(1) contrast(.85) brightness(.85); }
+#map text, #map text.name { fill:var(--ink); stroke:var(--bg); stroke-width:3; paint-order:stroke; }
 #clock { font-size:28px; font-variant-numeric:tabular-nums; }
 table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
 th { text-align:left; font-weight:500; color:var(--soft); }
@@ -225,7 +238,7 @@ summary { cursor:pointer; } [hidden] { display:none !important; }
 #tip div { color:var(--soft); margin-top:6px; }
 #tip dl { display:grid; grid-template-columns:auto 1fr; gap:2px 12px; margin:6px 0 0; } #tip dt { color:var(--soft); } #tip dd { margin:0; }
 #now button { border:0; padding:0; border-radius:0; text-align:left; } #now button:hover { color:var(--hi); text-decoration:underline; }
-#sky .hit { fill:transparent; cursor:pointer; }
+#sky .hit, #map .hit { fill:transparent; stroke:none; cursor:pointer; }
 #tip .close { position:absolute; top:4px; right:6px; padding:0 4px; color:var(--soft); text-decoration:none; } #notes details { margin-top:4px; } #notes summary { cursor:pointer; }
 a { color:var(--hi); }
 details { margin-top:24px; } footer { margin-top:24px; font-size:12px; }
@@ -247,9 +260,10 @@ __PLAIN__
 <div id="app" hidden>
 <button id="theme" type="button"></button>
 <div class="head"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24.5" fill="none" stroke="var(--soft)" stroke-width="2"/><g fill="none" stroke="var(--soft)" stroke-opacity=".45" stroke-width="1.6"><circle cx="32" cy="32" r="15.9"/><path d="M7.5 32H56.5M32 7.5V56.5"/></g><g fill="none" stroke="var(--hi)" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"><path d="M11.5 41.25Q28.75 21.25 50 18.75"/><path d="M18.75 50Q33.75 37.5 47.5 48.75"/><path d="M15 21.25Q37.5 28.75 51.25 40"/></g><circle cx="17.8" cy="34.6" r="2.2" fill="var(--hi)" fill-opacity="0.35" stroke="var(--bg)" stroke-width="1"/><circle cx="23.7" cy="29.7" r="2.6" fill="var(--hi)" fill-opacity="0.5" stroke="var(--bg)" stroke-width="1"/><circle cx="29.8" cy="25.6" r="3" fill="var(--hi)" fill-opacity="0.7" stroke="var(--bg)" stroke-width="1"/><circle cx="36.0" cy="22.5" r="4" fill="var(--hi)" fill-opacity="1" stroke="var(--bg)" stroke-width="1"/></svg><div><h1 id="title"></h1><div class="soft" id="sub"></div></div></div>
-<div id="now-time"><div class="soft">Sky plot shows<span id="why"></span></div><div id="clock"></div><div class="soft" id="count"></div></div>
+<div id="now-time"><div class="soft"><span id="shows">Sky plot shows</span><span id="why"></span></div><div id="clock"></div><div class="count-row"><div class="soft" id="count"></div><span id="view" class="seg" role="group" aria-label="View" hidden><button type="button" aria-pressed="true">Sky</button><button type="button" aria-pressed="false">Map</button></span></div></div>
 <div class="row">
   <svg id="sky" viewBox="-190 -190 380 380" role="img" aria-label="Sky plot: north up, east right, zenith at centre"></svg>
+  <svg id="map" viewBox="-190 -190 380 380" role="img" aria-label="Map: the ground under each satellite, north up" hidden></svg>
   <svg id="strip" viewBox="0 0 975 90" role="img" aria-label="Number of satellites in view over the outlook"></svg>
   <div id="side">
     <table><thead><tr><th>Satellite</th><th>Elevation</th><th>Azimuth</th><th>Leaves in</th></tr></thead><tbody id="now"></tbody></table>
@@ -472,10 +486,102 @@ function draw(t) {
   $("count").textContent = now.length ? now.length + " in view"
     : next ? "None in view · next at " + (D.length > 86400 ? stamp(next.start).slice(0, 5) + " " : "") + hhmm(next.start) + " " + zname(next.start) : "None in view";
   cursor.setAttribute("x1", SX(t)); cursor.setAttribute("x2", SX(t));
+  if (chart && !map.hidden) drawMap(now, t);
 }
-const showAll = () => ghost.style.display = $("all").checked ? "" : "none";
+// The Map view: where each satellite is over the ground, on OpenStreetMap tiles. Nothing is asked of the
+// tile server until Map is first pressed, so a reader who never presses it tells it nothing about the place.
+const map = $("map"), RE = 6371, RAD = Math.PI / 180, [LAT, LON] = D.place;
+let chart = null;                                   // built on first use
+const apart = (la, lo) => 2 * RE * Math.asin(Math.sqrt(Math.sin((la - LAT) * RAD / 2) ** 2
+  + Math.cos(LAT * RAD) * Math.cos(la * RAD) * Math.sin((lo - LON) * RAD / 2) ** 2));                  // km
+function destination(bearing, km) {
+  const p = LAT * RAD, b = bearing * RAD, d = km / RE;
+  const q = Math.asin(Math.sin(p) * Math.cos(d) + Math.cos(p) * Math.sin(d) * Math.cos(b));
+  return [q / RAD, LON + Math.atan2(Math.sin(b) * Math.sin(d) * Math.cos(p), Math.cos(d) - Math.sin(p) * Math.sin(q)) / RAD];
+}
+// How near a satellite must pass to reach the mask: drawn only for one mask and satellites at much the same height.
+function reach() {
+  const heights = [...new Set(D.passes.map(p => p.norad))].map(n => (D.satellites[n] || {})["Period (Minutes)"])
+    .filter(Boolean).map(m => Math.cbrt(398600.4418 * (m * 60 / (2 * Math.PI)) ** 2) - 6378.137).sort((a, b) => a - b);
+  if (D.masks.length !== 1 || !heights.length || heights[heights.length - 1] > 1.3 * heights[0]) return null;
+  const h = heights[Math.floor(heights.length / 2)], e = D.masks[0] * RAD;
+  return { km: (Math.acos(RE / (RE + h) * Math.cos(e)) - e) * RE, height: h };
+}
+function buildMap() {
+  const circle = reach();
+  const far = Math.max(100, circle ? circle.km : 0, ...D.passes.flatMap(p => p.points.map(q => apart(q[3], q[4]))));
+  const perUnit = far * 1.15 / 190;                                                       // km per drawing unit
+  const atZero = 156.54303 * Math.cos(LAT * RAD);                                         // km per tile pixel, zoom 0
+  const z = Math.min(9, Math.max(0, Math.round(Math.log2(atZero / (1.1 * perUnit)))));
+  const s = atZero / 2 ** z / perUnit, size = 256 * 2 ** z;
+  const world = (la, lo) => { const y = Math.max(-85, Math.min(85, la)) * RAD / 2;
+    return [size * (lo + 180) / 360, size * (1 - Math.log(Math.tan(Math.PI / 4 + y)) / Math.PI) / 2]; };
+  const origin = world(LAT, LON);
+  // longitudes are taken within half a turn of the place, so a track can cross the date line
+  const at = (la, lo) => { const w = world(la, LON + ((lo - LON + 540) % 360 + 360) % 360 - 180);
+    return [(w[0] - origin[0]) * s, (w[1] - origin[1]) * s]; };
+  const line = pts => "M" + pts.map(q => at(q[0], q[1]).map(v => v.toFixed(1)).join(",")).join("L");
+  el(map, "rect", { x: -190, y: -190, width: 380, height: 380, class: "land" });
+  const half = 190 / s, n = 2 ** z;
+  for (let x = Math.floor((origin[0] - half) / 256); x <= Math.floor((origin[0] + half) / 256); x++)
+    for (let y = Math.max(0, Math.floor((origin[1] - half) / 256)); y <= Math.min(n - 1, Math.floor((origin[1] + half) / 256)); y++) {
+      const tile = el(map, "image", { href: `https://tile.openstreetmap.org/${z}/${(x % n + n) % n}/${y}.png`,
+        x: (x * 256 - origin[0]) * s, y: (y * 256 - origin[1]) * s, width: 256 * s + 0.3, height: 256 * s + 0.3 });
+      tile.addEventListener("error", () => tile.remove());      // leaves plain ground, not a broken picture
+    }
+  if (circle) {
+    const ring = el(map, "path", { d: line(Array.from({ length: 121 }, (_, i) => destination(i * 3, circle.km))) + "Z",
+      fill: "var(--hi)", "fill-opacity": 0.07, stroke: "var(--hi)", "stroke-dasharray": "4 4" });
+    el(ring, "title", {}, `About ${circle.km.toFixed(0)} km: where a satellite ${circle.height.toFixed(0)} km up rises above ${D.masks[0]}°`);
+  }
+  const ghosts = el(map, "g", {});
+  for (const p of D.passes) el(ghosts, "path", { d: line(p.points.map(q => [q[3], q[4]])), fill: "none", stroke: "var(--soft)", "stroke-width": 0.6 });
+  el(map, "circle", { r: 4, fill: "#b30000", stroke: "var(--bg)", "stroke-width": 1.5 });
+  const moving = el(map, "g", {});
+  const steps = [1, 2, 5].flatMap(k => [1, 10, 100, 1000].map(m => k * m)).sort((a, b) => a - b);
+  const length = steps.filter(v => v / perUnit <= 120).pop() || 1, bar = length / perUnit;
+  el(map, "path", { d: `M-180,172v6h${bar}v-6`, fill: "none", stroke: "var(--ink)", "stroke-width": 2 });
+  el(map, "text", { x: -180 + bar / 2, y: 170, "text-anchor": "middle" }, length + " km");
+  const credit = el(map, "a", { href: "https://www.openstreetmap.org/copyright", target: "_blank", rel: "noopener" });
+  el(credit, "text", { x: 186, y: 184, "text-anchor": "end" }, "© OpenStreetMap contributors");
+  return { at, line, ghosts, moving };
+}
+function under(p, t) {                              // the latitude and longitude below a satellite
+  const q = p.points; let i = 1;
+  while (i < q.length - 1 && q[i][0] < t) i++;
+  const a = q[i - 1], b = q[i], f = Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0] || 1)));
+  const turn = ((b[4] - a[4] + 540) % 360) - 180;
+  return [a[3] + f * (b[3] - a[3]), a[4] + f * turn];
+}
+function drawMap(now, t) {
+  chart.moving.replaceChildren();
+  for (const p of now) {
+    const [x, y] = chart.at(...under(p, t));
+    el(chart.moving, "path", { d: chart.line(p.points.map(q => [q[3], q[4]])), fill: "none", stroke: "var(--hi)", "stroke-width": 1.5, "stroke-opacity": 0.7 });
+    el(chart.moving, "circle", { cx: x, cy: y, r: 5, fill: "var(--hi)", stroke: "var(--bg)", "stroke-width": 2 });
+    if (now.length <= 6) el(chart.moving, "text", { x: x + 8, y: y + 4, class: "name" }, p.name);
+    const hit = el(chart.moving, "circle", { cx: x, cy: y, r: 12, class: "hit" });
+    el(hit, "title", {}, p.name + " · click for details");
+    pick(hit, p);
+  }
+}
+const showAll = () => {
+  ghost.style.display = $("all").checked ? "" : "none";
+  if (chart) chart.ghosts.style.display = ghost.style.display;
+};
 $("all").onchange = showAll; showAll();
 slider.oninput = () => draw(+slider.value);
+if (D.passes.length && D.passes[0].points[0].length > 4) {
+  const view = $("view"), choices = view.querySelectorAll("button"); view.hidden = false;
+  choices.forEach((b, i) => b.onclick = () => {
+    const wanted = i === 1;
+    if (wanted && !chart) { chart = buildMap(); showAll(); }
+    sky.style.display = wanted ? "none" : ""; map.toggleAttribute("hidden", !wanted);
+    choices.forEach((c, k) => c.setAttribute("aria-pressed", String(k === i)));
+    $("shows").textContent = wanted ? "Map shows" : "Sky plot shows";
+    draw(+slider.value);
+  });
+}
 $("next").onclick = () => { const t = +slider.value, p = D.passes.find(p => p.start > t + 1); if (p) draw(Math.min(D.length, Math.ceil(p.start / 10) * 10 + 10)); };
 const seek = e => { const b = strip.getBoundingClientRect(), x = (e.clientX - b.left) * W / b.width;
   draw(Math.round(Math.min(D.length, Math.max(0, (x - 30) / (W - 55) * D.length)) / 10) * 10); };
