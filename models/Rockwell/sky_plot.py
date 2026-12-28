@@ -491,7 +491,7 @@ const slider = $("time"); slider.max = D.length;
 const opening = Math.max(0, counts.indexOf(peak)) * 30, busiest = counts.includes(peak);
 function draw(t) {
   slider.value = t;
-  $("why").textContent = (busiest && t === opening ? " · busiest moment" : "") + (local ? " · local time is " + offset(t) : "");
+  $("why").textContent = (busiest && t === opening ? " · busiest moment" : "") + (local ? " · " + offset(t) : "");
   const now = up(t);
   live.replaceChildren(); $("now").replaceChildren();
   for (const p of now) {
