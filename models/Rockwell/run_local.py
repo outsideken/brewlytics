@@ -83,7 +83,8 @@ def run(location: dict, satellites: list, config: dict, orbits: pd.DataFrame, no
                                      now or datetime.now(timezone.utc), time_range)
     tables, summary = result["Tables"], result["Summary"]
     return {"Tables": tables, "Summary": summary,
-            "Page": plot["sky_plot_html"](tables["Windows"], tables["Tracks"], summary),
+            "Page": plot["sky_plot_html"](tables["Windows"], tables["Tracks"], summary,
+                                          json.loads((HERE / "basemap" / "natural_earth.json").read_text(encoding="utf-8"))),
             "Page Name": plot["page_name"](summary)}
 
 
