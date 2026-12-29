@@ -62,7 +62,8 @@ is a complete one.
 |---|---|
 | `Model` | What each satellite class needs and how it decides "in view", the defaults (elevation mask, observer sun elevation, time steps), the class an unlisted group runs as, and the age past which an orbit is flagged stale (`Max TLE Age (Days)`) |
 | `Admin` | Limits: the longest outlook, the most satellites that get a window each, the SECLAB levels and the highest one this run may use |
-| `Storage` | The two brew resource UUIDs (the ephemeris and the orbit file). The scripts don't read them; the brew **Retrieve** and **Persist** nodes do. **Replace the placeholders with your own** |
+| `Storage` | The brew resource UUIDs (the ephemeris, the orbit file and, for the plot's own map, `basemap/natural_earth.json`). The scripts don't read them; the brew **Retrieve** and **Persist** nodes do. **Replace the placeholders with your own** |
+| `Python Scripts` | Optional: the address each brew node loads its script from. The scripts don't read it |
 | `Orbits` | How the store behaves: the oldest an orbit may be before it is fetched again (12 h), how long unused rows are kept, the pause between requests, the timeout, the User-Agent and the two Celestrak URLs |
 | `Catalogue` | Named groups: a class, a SECLAB, the group's own limits (its elevation mask, off-nadir limit, sun elevation, minimum altitude), and either NORAD IDs or a Celestrak group to fetch, plus optional notes |
 | `Configuration Details` | Optional, and not a rule: the version, its date, what changed and who maintains it (see below) |
