@@ -41,3 +41,9 @@ def test_the_page_names_the_tile_server_only_inside_the_map_builder(run):
     assert re.findall(r"tile\.openstreetmap\.org", page) == ["tile.openstreetmap.org"]
     assert page.index("function buildMap()") < page.index("tile.openstreetmap.org") < page.index("function under(p, t)")
     assert "© OpenStreetMap contributors" in page and '<svg id="map"' in page
+
+
+def test_the_tab_names_the_area_and_the_page_can_save_a_picture(run):
+    page = run["Page"]
+    assert "<title>Rockwell Washington Monument</title>" in page
+    assert 'id="snapshot"' in page and "async function snapshot()" in page
