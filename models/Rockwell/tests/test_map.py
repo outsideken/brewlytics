@@ -47,3 +47,26 @@ def test_the_tab_names_the_area_and_the_page_can_save_a_picture(run):
     page = run["Page"]
     assert "<title>Rockwell Washington Monument</title>" in page
     assert 'id="snapshot"' in page and "async function snapshot()" in page
+
+
+def test_cutting_to_a_box_keeps_only_what_is_inside(plot):
+    square = [[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]]
+    cut = plot["cut_ring"](square, (5, -5, 20, 5))
+    assert {tuple(p) for p in cut} == {(5, 0), (10, 0), (10, 5), (5, 5)}
+    assert plot["cut_ring"](square, (20, 20, 30, 30)) == []
+    line = [[0, 0], [1, 0], [2, 0], [9, 0], [10, 0]]
+    assert plot["cut_line"](line, (1.5, -1, 2.5, 1)) == [[[1, 0], [2, 0], [9, 0]]]
+
+
+def test_the_area_is_followed_across_the_date_line(plot):
+    island = [[-179.5, -1.0], [-179.0, -1.0], [-179.0, 1.0], [-179.5, -1.0]]
+    basemap = {"land": [island], "lakes": [], "borders": [], "states": [], "places": [["East", -179.2, 0.0]]}
+    area = plot["area_basemap"](basemap, 0.0, 179.5, [])
+    assert area["land"] and all(179.5 < x < 181.5 for x, _ in area["land"][0])
+    assert area["places"] == [["East", -179.2, 0.0]]
+
+
+def test_the_example_page_draws_its_own_map(run):
+    data = run["Page"]
+    assert '"basemap": {"land": [[[' in data and '["Washington, D.C.", -77.01, 38.9]' in data
+    assert len(data) < 600_000                       # only the area goes into the page, not the world

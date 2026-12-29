@@ -15,9 +15,10 @@ Outputs
 outputs.resource : str                the page, one self-contained HTML file
 outputs.string : str                  the page's file name, as text (the same as outputs.resource)
 
-The page's "Map View" draws the ground under each satellite on OpenStreetMap
-tiles. They are the page's only request to another server, made when "Map View" is
-first pressed.
+inputs.resources[0] : str, optional   basemap/natural_earth.json. Its part around
+    the place goes into the page, and "Map View" draws it with nothing asked of any
+    server. Without it, "Map View" draws OpenStreetMap's tiles, the page's only
+    request to another server, made when "Map View" is first pressed.
 
 The page's footer names the configuration's "Version" and "Version Date" when
 the summary carries them.
@@ -26,6 +27,7 @@ from brewlytics import *
 
 import html
 import json
+import math
 import re
 from datetime import datetime, timedelta
 
@@ -163,7 +165,67 @@ def plain_html(data: dict) -> str:
                html.escape(data["source"])))
 
 
-def sky_plot_html(windows: pd.DataFrame, tracks: pd.DataFrame, summary: dict) -> str:
+def cut_ring(points: list, box: tuple) -> list:
+    """A polygon ring cut to a box (west, south, east, north), by Sutherland-Hodgman."""
+    for axis, limit, keep in ((0, box[0], 1), (1, box[1], 1), (0, box[2], -1), (1, box[3], -1)):
+        out = []
+        for a, b in zip(points[-1:] + points[:-1], points):
+            inside_a, inside_b = (a[axis] - limit) * keep >= 0, (b[axis] - limit) * keep >= 0
+            if inside_a != inside_b:
+                f = (limit - a[axis]) / (b[axis] - a[axis])
+                out.append([round(a[0] + f * (b[0] - a[0]), 2), round(a[1] + f * (b[1] - a[1]), 2)])
+            if inside_b:
+                out.append(b)
+        points = out
+        if not points:
+            break
+    return points
+
+
+def cut_line(points: list, box: tuple) -> list:
+    """The stretches of a line that touch a box, each with the point either side of it."""
+    runs, run = [], []
+    for a, b in zip(points, points[1:]):
+        if (min(a[0], b[0]) <= box[2] and max(a[0], b[0]) >= box[0]
+                and min(a[1], b[1]) <= box[3] and max(a[1], b[1]) >= box[1]):
+            run = run or [a]
+            run.append(b)
+        elif run:
+            runs.append(run)
+            run = []
+    return runs + ([run] if run else [])
+
+
+def area_basemap(basemap: dict, lat: float, lon: float, passes: list) -> dict:
+    """The part of the basemap around a place: far enough to fill the Map View for these passes."""
+    def away(q):                                           # km from the place to the ground under a satellite
+        north, east = math.radians(q[3] - lat), math.radians((q[4] - lon + 180) % 360 - 180)
+        h = math.sin(north / 2) ** 2 + math.cos(math.radians(lat)) * math.cos(math.radians(q[3])) * math.sin(east / 2) ** 2
+        return 2 * 6371 * math.asin(math.sqrt(h))
+
+    half = 2 * max([300.0] + [away(q) for p in passes for q in p["points"] if len(q) > 4])
+    south, north = lat - half / 111, lat + half / 111
+    widest = math.cos(math.radians(min(85.0, max(abs(south), abs(north)))))
+    wide = min(180.0, half / (111 * widest))
+    box = (lon - wide, max(-90.0, south), lon + wide, min(90.0, north))
+    out = {key: [] for key in ("land", "lakes", "borders", "states")}
+    for turn in (-360, 0, 360):                            # the box may reach across the date line
+        for key, paths in out.items():
+            for path in basemap[key]:
+                if turn and (min(x for x, _ in path) + turn > box[2] or max(x for x, _ in path) + turn < box[0]):
+                    continue
+                moved = [[round(x + turn, 2), y] for x, y in path] if turn else path
+                if key in ("land", "lakes"):
+                    cut = cut_ring(moved, box)
+                    paths.extend([cut] if len(cut) > 2 else [])
+                else:
+                    paths.extend(cut_line(moved, box))
+    out["places"] = [[name, x, y] for name, x, y in basemap["places"]
+                     if box[1] <= y <= box[3] and abs((x - lon + 180) % 360 - 180) <= wide]
+    return out
+
+
+def sky_plot_html(windows: pd.DataFrame, tracks: pd.DataFrame, summary: dict, basemap: dict = None) -> str:
     start = datetime.fromisoformat(summary["Start (UTC)"].replace("Z", "+00:00"))
     data = {
         "title": "%s over %s" % (", ".join(str(s) for s in summary["Provenance"]["Satellites"]),
@@ -185,6 +247,8 @@ def sky_plot_html(windows: pd.DataFrame, tracks: pd.DataFrame, summary: dict) ->
                   % (summary["ICOD (UTC)"], summary["Prediction Point"]["Note"],
                      configuration_label(summary["Provenance"].get("Configuration Details", {}))),
     }
+    if basemap:                                            # without one, Map View uses OpenStreetMap's tiles
+        data["basemap"] = area_basemap(basemap, *data["place"], data["passes"])
     parts = {"__TAB__": html.escape("Rockwell " + data["name"]), "__PLAIN__": plain_html(data),
              "__DATA__": json.dumps(data).replace("<", "\\u003c")}
     return re.sub("__TAB__|__PLAIN__|__DATA__", lambda m: parts[m.group()], PAGE)     # one pass: neither can fill the other
@@ -195,8 +259,8 @@ PAGE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TAB__</title>
 <style>
-:root { color-scheme:light; --bg:#ffffff; --ink:#1a1a1a; --soft:#666666; --grid:#d9d9d9; --ghost:#bdbdbd; --hi:#08519c; --tip-bg:#ffffff; }
-:root[data-theme="dark"] { color-scheme:dark; --bg:#141414; --ink:#f0f0f0; --soft:#a0a0a0; --grid:#3a3a3a; --ghost:#5a5a5a; --hi:#6baed6; --tip-bg:#262624; }
+:root { color-scheme:light; --bg:#ffffff; --ink:#1a1a1a; --soft:#666666; --grid:#d9d9d9; --ghost:#bdbdbd; --hi:#08519c; --tip-bg:#ffffff; --sea:#c6d4de; --land:#f7f6f2; --edge:#a6a6a6; }
+:root[data-theme="dark"] { color-scheme:dark; --bg:#141414; --ink:#f0f0f0; --soft:#a0a0a0; --grid:#3a3a3a; --ghost:#5a5a5a; --hi:#6baed6; --tip-bg:#262624; --sea:#0e1419; --land:#34342f; --edge:#6a6a64; }
 .tools { float:right; display:flex; gap:8px; align-items:stretch; }
 #snapshot svg { display:block; }
 body { margin:0; padding:24px; background:var(--bg); color:var(--ink); font:14px/1.4 system-ui, sans-serif; }
@@ -211,10 +275,14 @@ h1 { font-size:20px; margin:0; } .soft { color:var(--soft); }
 #now-time { margin-top:12px; }
 .count-row { display:flex; justify-content:space-between; align-items:center; gap:8px; min-height:30px; }
 #map { width:min(100%, 480px, max(260px, 100vh - 392px)); height:auto; border-radius:6px; }
-#map[hidden] { display:none; } #map .land { fill:var(--grid); }
+#map[hidden] { display:none; }
+#map .sea { fill:var(--sea); } #map .land { fill:var(--land); fill-rule:evenodd; }
+#map .state, #map .border { fill:none; stroke:var(--edge); stroke-linejoin:round; } #map .state { stroke-width:.5; }
+#map circle.town { fill:var(--soft); }
 /* the tiles are greyed to sit in the page's palette, and turned over for dark mode; the overlays use its colours */
 #map image { filter:grayscale(1) contrast(.9) brightness(1.04); }
 :root[data-theme="dark"] #map image { filter:grayscale(1) invert(1) contrast(.95) brightness(1.35); }
+#map text.town { fill:var(--soft); font-size:10px; }
 #map text, #map text.name { fill:var(--ink); stroke:var(--bg); stroke-width:3; paint-order:stroke; }
 #clock { font-size:28px; font-variant-numeric:tabular-nums; }
 table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
@@ -555,6 +623,30 @@ function reach() {
   const h = heights[Math.floor(heights.length / 2)], e = D.masks[0] * RAD;
   return { km: (Math.acos(RE / (RE + h) * Math.cos(e)) - e) * RE, height: h };
 }
+// Our own map: sea, land, lakes, borders and a few city names, from the part of Natural Earth in the page.
+function drawGround(ground, at) {
+  const trace = (paths, close) => paths.map(p => "M" + p.map(([lon, lat]) => {
+    const [x, y] = world(lat, lon); return x.toFixed(1) + "," + y.toFixed(1);
+  }).join("L") + close).join("");
+  // longitudes are already continuous around the place, so they are not wrapped again here
+  const world = (lat, lon) => { const near = at(lat, LON), turn = at.scale * (lon - LON); return [near[0] + turn, near[1]]; };
+  el(map, "rect", { x: -190, y: -190, width: 380, height: 380, class: "sea" });
+  el(map, "path", { d: trace(ground.land, "Z"), class: "land" });
+  el(map, "path", { d: trace(ground.lakes, "Z"), class: "sea" });
+  el(map, "path", { d: trace(ground.states, ""), class: "state" });
+  el(map, "path", { d: trace(ground.borders, ""), class: "border" });
+  const taken = [[-24, -10, 24, 10]];                       // the place's own dot, and then each name placed
+  let named = 0;
+  for (const [name, lon, lat] of ground.places) {
+    if (named === 9) break;
+    const [x, y] = at(lat, lon), box = [x - 4, y - 8, x + 8 + name.length * 5.6, y + 8];
+    if (box[0] < -186 || box[2] > 186 || box[1] < -186 || box[3] > 165) continue;
+    if (taken.some(t => box[0] < t[2] && box[2] > t[0] && box[1] < t[3] && box[3] > t[1])) continue;
+    taken.push(box); named++;
+    el(map, "circle", { cx: x, cy: y, r: 1.8, class: "town" });
+    el(map, "text", { x: x + 5, y: y + 3.5, class: "town" }, name);
+  }
+}
 function buildMap() {
   const circle = reach();
   const far = Math.max(100, circle ? circle.km : 0, ...D.passes.flatMap(p => p.points.map(q => apart(q[3], q[4]))));
@@ -570,15 +662,19 @@ function buildMap() {
   // longitudes are taken within half a turn of the place, so a track can cross the date line
   const at = (la, lo) => { const w = world(la, LON + ((lo - LON + 540) % 360 + 360) % 360 - 180);
     return [(w[0] - origin[0]) * s, (w[1] - origin[1]) * s]; };
+  at.scale = size / 360 * s;                                                          // units per degree east
   const line = pts => "M" + pts.map(q => at(q[0], q[1]).map(v => v.toFixed(1)).join(",")).join("L");
-  el(map, "rect", { x: -190, y: -190, width: 380, height: 380, class: "land" });
-  const half = 190 / s, n = 2 ** z;
-  for (let x = Math.floor((origin[0] - half) / 256); x <= Math.floor((origin[0] + half) / 256); x++)
-    for (let y = Math.max(0, Math.floor((origin[1] - half) / 256)); y <= Math.min(n - 1, Math.floor((origin[1] + half) / 256)); y++) {
-      const tile = el(map, "image", { href: `https://tile.openstreetmap.org/${z}/${(x % n + n) % n}/${y}.png`,
-        x: (x * 256 - origin[0]) * s, y: (y * 256 - origin[1]) * s, width: 256 * s + 0.3, height: 256 * s + 0.3 });
-      tile.addEventListener("error", () => tile.remove());      // leaves plain ground, not a broken picture
-    }
+  if (D.basemap) drawGround(D.basemap, at);
+  else {
+    el(map, "rect", { x: -190, y: -190, width: 380, height: 380, class: "land" });
+    const half = 190 / s, n = 2 ** z;
+    for (let x = Math.floor((origin[0] - half) / 256); x <= Math.floor((origin[0] + half) / 256); x++)
+      for (let y = Math.max(0, Math.floor((origin[1] - half) / 256)); y <= Math.min(n - 1, Math.floor((origin[1] + half) / 256)); y++) {
+        const tile = el(map, "image", { href: `https://tile.openstreetmap.org/${z}/${(x % n + n) % n}/${y}.png`,
+          x: (x * 256 - origin[0]) * s, y: (y * 256 - origin[1]) * s, width: 256 * s + 0.3, height: 256 * s + 0.3 });
+        tile.addEventListener("error", () => tile.remove());      // leaves plain ground, not a broken picture
+      }
+  }
   if (circle) {
     const ring = el(map, "path", { d: line(Array.from({ length: 121 }, (_, i) => destination(i * 3, circle.km))) + "Z",
       fill: "var(--hi)", "fill-opacity": 0.07, stroke: "var(--hi)", "stroke-dasharray": "4 4" });
@@ -592,8 +688,11 @@ function buildMap() {
   const length = steps.filter(v => v / perUnit <= 120).pop() || 1, bar = length / perUnit;
   el(map, "path", { d: `M-180,172v6h${bar}v-6`, fill: "none", stroke: "var(--ink)", "stroke-width": 2 });
   el(map, "text", { x: -180 + bar / 2, y: 170, "text-anchor": "middle" }, length + " km");
-  const credit = el(map, "a", { href: "https://www.openstreetmap.org/copyright", target: "_blank", rel: "noopener" });
-  el(credit, "text", { x: 186, y: 184, "text-anchor": "end" }, "© OpenStreetMap contributors");
+  if (D.basemap) el(map, "text", { x: 186, y: 184, "text-anchor": "end" }, "Map: Natural Earth");
+  else {
+    const credit = el(map, "a", { href: "https://www.openstreetmap.org/copyright", target: "_blank", rel: "noopener" });
+    el(credit, "text", { x: 186, y: 184, "text-anchor": "end" }, "© OpenStreetMap contributors");
+  }
   return { at, line, ghosts, moving };
 }
 function under(p, t) {                              // the latitude and longitude below a satellite
@@ -741,7 +840,12 @@ def page_name(summary: dict) -> str:
 # Runs in brew. A local runner sets SKY_PLOT_LIBRARY = True to load only the functions.
 if not globals().get("SKY_PLOT_LIBRARY"):
     _summary = json.loads(inputs.string)
-    _page = sky_plot_html(inputs.tables[0], inputs.tables[1], _summary)
+    _resource = (getattr(inputs, "resources", None) or [None])[0]         # basemap/natural_earth.json, if passed
+    _basemap = None
+    if _resource:
+        with open(_resource, encoding="utf-8") as _f:
+            _basemap = json.load(_f)
+    _page = sky_plot_html(inputs.tables[0], inputs.tables[1], _summary, _basemap)
     _name = page_name(_summary)
     with open(_name, "w", encoding="utf-8") as _f:
         _f.write(_page)
