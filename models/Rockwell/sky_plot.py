@@ -196,18 +196,53 @@ def cut_line(points: list, box: tuple) -> list:
     return runs + ([run] if run else [])
 
 
-def area_basemap(basemap: dict, lat: float, lon: float, passes: list) -> dict:
-    """The part of the basemap around a place: far enough to fill the Map View for these passes."""
-    def away(q):                                           # km from the place to the ground under a satellite
-        north, east = math.radians(q[3] - lat), math.radians((q[4] - lon + 180) % 360 - 180)
-        h = math.sin(north / 2) ** 2 + math.cos(math.radians(lat)) * math.cos(math.radians(q[3])) * math.sin(east / 2) ** 2
-        return 2 * 6371 * math.asin(math.sqrt(h))
+def ground_km(lat: float, lon: float, to_lat: float, to_lon: float) -> float:
+    """Distance over the ground (great circle, km)."""
+    north, east = math.radians(to_lat - lat), math.radians((to_lon - lon + 180) % 360 - 180)
+    h = math.sin(north / 2) ** 2 + math.cos(math.radians(lat)) * math.cos(math.radians(to_lat)) * math.sin(east / 2) ** 2
+    return 2 * 6371 * math.asin(math.sqrt(h))
 
-    half = 2 * max([300.0] + [away(q) for p in passes for q in p["points"] if len(q) > 4])
-    south, north = lat - half / 111, lat + half / 111
-    widest = math.cos(math.radians(min(85.0, max(abs(south), abs(north)))))
-    wide = min(180.0, half / (111 * widest))
-    box = (lon - wide, max(-90.0, south), lon + wide, min(90.0, north))
+
+def mask_reach(masks: list, passes: list, satellites: dict):
+    """How near a satellite must pass to rise above the mask: {"km", "height"}, or None.
+
+    Given only for one mask and satellites at much the same height.
+    """
+    orbits = {str(k): v for k, v in satellites.items()}
+    heights = sorted((398600.4418 * (m * 60 / (2 * math.pi)) ** 2) ** (1 / 3) - 6378.137
+                     for m in (orbits.get(str(n), {}).get("Period (Minutes)") for n in {p["norad"] for p in passes}) if m)
+    if len(masks) != 1 or not heights or heights[-1] > 1.3 * heights[0]:
+        return None
+    height, up = heights[len(heights) // 2], math.radians(masks[0])
+    return {"km": (math.acos(6371 / (6371 + height) * math.cos(up)) - up) * 6371, "height": height}
+
+
+def view_half_km(reach, masks: list, passes: list, lat: float, lon: float) -> float:
+    """From the centre of the Map View to the middle of an edge, km at the place's latitude.
+
+    The page draws to the same rule: the reach circle is as large as the sky plot's
+    mask ring (radius 160 x (90 - mask) / 90 in a view 190 from centre to edge), or,
+    with no circle, the farthest track just fits.
+    """
+    if reach:
+        return reach["km"] * 190 / (160 * (90 - masks[0]) / 90)
+    return 1.15 * max([100.0] + [ground_km(lat, lon, q[3], q[4]) for p in passes for q in p["points"] if len(q) > 4])
+
+
+def view_box(lat: float, lon: float, half: float) -> tuple:
+    """(west, south, east, north) of the square Map View, which is drawn in Web Mercator."""
+    lat = max(-85.0, min(85.0, lat))                              # the scale is unusable nearer a pole
+    turn = half * 1.02 / (6371 * math.cos(math.radians(lat)))       # radians of longitude, with a small margin
+    middle = math.asinh(math.tan(math.radians(lat)))                # the place's Mercator northing
+    south, north = (max(-89.0, min(89.0, math.degrees(math.atan(math.sinh(middle + d))))) for d in (-turn, turn))
+    wide = min(180.0, math.degrees(turn))
+    return lon - wide, south, lon + wide, north
+
+
+def area_basemap(basemap: dict, lat: float, lon: float, half: float) -> dict:
+    """The part of the basemap inside the Map View: `half` km from the place to the middle of an edge."""
+    box = view_box(lat, lon, half)
+    wide = (box[2] - box[0]) / 2
     out = {key: [] for key in ("land", "lakes", "borders", "states")}
     for turn in (-360, 0, 360):                            # the box may reach across the date line
         for key, paths in out.items():
@@ -247,8 +282,10 @@ def sky_plot_html(windows: pd.DataFrame, tracks: pd.DataFrame, summary: dict, ba
                   % (summary["ICOD (UTC)"], summary["Prediction Point"]["Note"],
                      configuration_label(summary["Provenance"].get("Configuration Details", {}))),
     }
+    data["reach"] = mask_reach(data["masks"], data["passes"], data["satellites"])
     if basemap:                                            # without one, Map View uses OpenStreetMap's tiles
-        data["basemap"] = area_basemap(basemap, *data["place"], data["passes"])
+        half = view_half_km(data["reach"], data["masks"], data["passes"], *data["place"])
+        data["basemap"] = area_basemap(basemap, *data["place"], half)
     parts = {"__TAB__": html.escape("Rockwell " + data["name"]), "__PLAIN__": plain_html(data),
              "__DATA__": json.dumps(data).replace("<", "\\u003c")}
     return re.sub("__TAB__|__PLAIN__|__DATA__", lambda m: parts[m.group()], PAGE)     # one pass: neither can fill the other
@@ -604,8 +641,8 @@ function draw(t) {
   cursor.setAttribute("x1", SX(t)); cursor.setAttribute("x2", SX(t));
   if (chart && !map.hidden) drawMap(now, t);
 }
-// The Map view: where each satellite is over the ground, on OpenStreetMap tiles. Nothing is asked of the
-// tile server until Map is first pressed, so a reader who never presses it tells it nothing about the place.
+// The Map view: where each satellite is over the ground, on the page's own map. A page made without one
+// uses OpenStreetMap tiles; nothing is asked of that server until Map View is first pressed.
 const map = $("map"), RE = 6371, RAD = Math.PI / 180, [LAT, LON] = D.place;
 let chart = null;                                   // built on first use
 const apart = (la, lo) => 2 * RE * Math.asin(Math.sqrt(Math.sin((la - LAT) * RAD / 2) ** 2
@@ -614,14 +651,6 @@ function destination(bearing, km) {
   const p = LAT * RAD, b = bearing * RAD, d = km / RE;
   const q = Math.asin(Math.sin(p) * Math.cos(d) + Math.cos(p) * Math.sin(d) * Math.cos(b));
   return [q / RAD, LON + Math.atan2(Math.sin(b) * Math.sin(d) * Math.cos(p), Math.cos(d) - Math.sin(p) * Math.sin(q)) / RAD];
-}
-// How near a satellite must pass to reach the mask: drawn only for one mask and satellites at much the same height.
-function reach() {
-  const heights = [...new Set(D.passes.map(p => p.norad))].map(n => (D.satellites[n] || {})["Period (Minutes)"])
-    .filter(Boolean).map(m => Math.cbrt(398600.4418 * (m * 60 / (2 * Math.PI)) ** 2) - 6378.137).sort((a, b) => a - b);
-  if (D.masks.length !== 1 || !heights.length || heights[heights.length - 1] > 1.3 * heights[0]) return null;
-  const h = heights[Math.floor(heights.length / 2)], e = D.masks[0] * RAD;
-  return { km: (Math.acos(RE / (RE + h) * Math.cos(e)) - e) * RE, height: h };
 }
 // Our own map: sea, land, lakes, borders and a few city names, from the part of Natural Earth in the page.
 function drawGround(ground, at) {
@@ -648,7 +677,7 @@ function drawGround(ground, at) {
   }
 }
 function buildMap() {
-  const circle = reach();
+  const circle = D.reach;                    // worked out by the script, which cuts the map to suit
   const far = Math.max(100, circle ? circle.km : 0, ...D.passes.flatMap(p => p.points.map(q => apart(q[3], q[4]))));
   // The circle is the sky plot's mask ring seen on the ground, so it is drawn the same size and stays put
   // when the view is switched. With no circle, the scale fits the tracks.
@@ -656,7 +685,8 @@ function buildMap() {
   const atZero = 156.54303 * Math.cos(LAT * RAD);                                         // km per tile pixel, zoom 0
   const z = Math.min(9, Math.max(0, Math.round(Math.log2(atZero / (1.1 * perUnit)))));
   const s = atZero / 2 ** z / perUnit, size = 256 * 2 ** z;
-  const world = (la, lo) => { const y = Math.max(-85, Math.min(85, la)) * RAD / 2;
+  const top = D.basemap ? 89 : 85;                        // there are no tiles beyond 85 degrees
+  const world = (la, lo) => { const y = Math.max(-top, Math.min(top, la)) * RAD / 2;
     return [size * (lo + 180) / 360, size * (1 - Math.log(Math.tan(Math.PI / 4 + y)) / Math.PI) / 2]; };
   const origin = world(LAT, LON);
   // longitudes are taken within half a turn of the place, so a track can cross the date line

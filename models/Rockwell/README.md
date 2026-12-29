@@ -132,6 +132,9 @@ every other key alone, so the request may carry what the rest of the model needs
 A script stops and names the problem if the request is not valid JSON, or lacks a key
 it needs (the Orbit Store needs only `Satellites`).
 
+For the plot's own map, persist `basemap/natural_earth.json` and pass it to the
+Sky Plot node as `inputs.resources[0]` (optional; see "What it does not do").
+
 The request may also set the period with `"Time Range":
 "2027-01-02T00:00:00Z|2027-01-02T23:59:59Z"`: start and end, each with a `Z` or
 an offset. A range that ends before it starts, or cannot be read, stops the run.

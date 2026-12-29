@@ -61,7 +61,7 @@ def test_cutting_to_a_box_keeps_only_what_is_inside(plot):
 def test_the_area_is_followed_across_the_date_line(plot):
     island = [[-179.5, -1.0], [-179.0, -1.0], [-179.0, 1.0], [-179.5, -1.0]]
     basemap = {"land": [island], "lakes": [], "borders": [], "states": [], "places": [["East", -179.2, 0.0]]}
-    area = plot["area_basemap"](basemap, 0.0, 179.5, [])
+    area = plot["area_basemap"](basemap, 0.0, 179.5, 300.0)
     assert area["land"] and all(179.5 < x < 181.5 for x, _ in area["land"][0])
     assert area["places"] == [["East", -179.2, 0.0]]
 
@@ -70,3 +70,16 @@ def test_the_example_page_draws_its_own_map(run):
     data = run["Page"]
     assert '"basemap": {"land": [[[' in data and '["Washington, D.C.", -77.01, 38.9]' in data
     assert len(data) < 600_000                       # only the area goes into the page, not the world
+
+
+@pytest.mark.parametrize("lat", [0.0, 38.9, 60.0, 78.22, -70.0])
+def test_the_cut_reaches_the_corners_of_the_map(plot, lat):
+    half = 1450.0
+    west, south, east, north = plot["view_box"](lat, 15.65, half)
+    # the corners as the page draws them: `half` either way in Web Mercator, at the scale of the place
+    across = half / (6371 * math.cos(math.radians(lat)))
+    middle = math.asinh(math.tan(math.radians(lat)))
+    for up in (-across, across):
+        corner = max(-89.0, min(89.0, math.degrees(math.atan(math.sinh(middle + up)))))
+        assert south - 1e-9 <= corner <= north + 1e-9
+    assert east - 15.65 >= min(180.0, math.degrees(across)) and 15.65 - west >= min(180.0, math.degrees(across))
