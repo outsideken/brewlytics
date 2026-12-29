@@ -168,6 +168,7 @@ def sky_plot_html(windows: pd.DataFrame, tracks: pd.DataFrame, summary: dict) ->
     data = {
         "title": "%s over %s" % (", ".join(str(s) for s in summary["Provenance"]["Satellites"]),
                                  summary["Location"]["Name"]),
+        "name": str(summary["Location"]["Name"]),
         "start": summary["Start (UTC)"],
         "zone": summary["Location"].get("Time Zone"),
         "length": seconds_from(start, summary["End (UTC)"]),
@@ -184,18 +185,20 @@ def sky_plot_html(windows: pd.DataFrame, tracks: pd.DataFrame, summary: dict) ->
                   % (summary["ICOD (UTC)"], summary["Prediction Point"]["Note"],
                      configuration_label(summary["Provenance"].get("Configuration Details", {}))),
     }
-    parts = {"__PLAIN__": plain_html(data), "__DATA__": json.dumps(data).replace("<", "\\u003c")}
-    return re.sub("__PLAIN__|__DATA__", lambda m: parts[m.group()], PAGE)     # one pass: neither can fill the other
+    parts = {"__TAB__": html.escape("Rockwell " + data["name"]), "__PLAIN__": plain_html(data),
+             "__DATA__": json.dumps(data).replace("<", "\\u003c")}
+    return re.sub("__TAB__|__PLAIN__|__DATA__", lambda m: parts[m.group()], PAGE)     # one pass: neither can fill the other
 
 
 PAGE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sky plot</title>
+<title>__TAB__</title>
 <style>
 :root { color-scheme:light; --bg:#ffffff; --ink:#1a1a1a; --soft:#666666; --grid:#d9d9d9; --ghost:#bdbdbd; --hi:#08519c; --tip-bg:#ffffff; }
 :root[data-theme="dark"] { color-scheme:dark; --bg:#141414; --ink:#f0f0f0; --soft:#a0a0a0; --grid:#3a3a3a; --ghost:#5a5a5a; --hi:#6baed6; --tip-bg:#262624; }
-#theme { float:right; }
+.tools { float:right; display:flex; gap:8px; align-items:stretch; }
+#snapshot svg { display:block; }
 body { margin:0; padding:24px; background:var(--bg); color:var(--ink); font:14px/1.4 system-ui, sans-serif; }
 main { max-width:960px; margin:0 auto; }
 h1 { font-size:20px; margin:0; } .soft { color:var(--soft); }
@@ -253,8 +256,8 @@ details { margin-top:24px; } footer { margin-top:24px; font-size:12px; }
 @media (max-width:840px) { .row { row-gap:8px; justify-content:center; } #strip { order:0; } #side { flex-basis:100%; } }
 @media (max-width:600px) {
   body { padding:16px; }
-  /* the theme button takes its own line, so the title has the full width */
-  #theme { float:none; display:block; margin:0 0 8px auto; } .logo { width:32px; height:32px; }
+  /* the buttons take their own line, so the title has the full width */
+  .tools { float:none; justify-content:flex-end; margin:0 0 8px; } .logo { width:32px; height:32px; }
   #passes table { font-size:12px; } #passes th, #passes td { padding-right:6px; }
   /* room for a finger on Why and Details */
   #notes p { margin:0; padding:6px 0; } #notes p button { padding:7px 10px; margin:-7px 0; }
@@ -262,7 +265,7 @@ details { margin-top:24px; } footer { margin-top:24px; font-size:12px; }
 </style></head><body><main>
 __PLAIN__
 <div id="app" hidden>
-<button id="theme" type="button"></button>
+<div class="tools"><button id="snapshot" type="button" title="Save a picture of the page (PNG)" aria-label="Save a picture of the page (PNG)"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5.5h2.5L6 3.5h4l1.5 2H14v7.5H2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8" cy="9" r="2.3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button id="theme" type="button"></button></div>
 <div class="head"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24.5" fill="none" stroke="var(--soft)" stroke-width="2"/><g fill="none" stroke="var(--soft)" stroke-opacity=".45" stroke-width="1.6"><circle cx="32" cy="32" r="15.9"/><path d="M7.5 32H56.5M32 7.5V56.5"/></g><g fill="none" stroke="var(--hi)" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"><path d="M11.5 41.25Q28.75 21.25 50 18.75"/><path d="M18.75 50Q33.75 37.5 47.5 48.75"/><path d="M15 21.25Q37.5 28.75 51.25 40"/></g><circle cx="17.8" cy="34.6" r="2.2" fill="var(--hi)" fill-opacity="0.35" stroke="var(--bg)" stroke-width="1"/><circle cx="23.7" cy="29.7" r="2.6" fill="var(--hi)" fill-opacity="0.5" stroke="var(--bg)" stroke-width="1"/><circle cx="29.8" cy="25.6" r="3" fill="var(--hi)" fill-opacity="0.7" stroke="var(--bg)" stroke-width="1"/><circle cx="36.0" cy="22.5" r="4" fill="var(--hi)" fill-opacity="1" stroke="var(--bg)" stroke-width="1"/></svg><div><h1 id="title"></h1><div class="soft" id="sub"></div></div></div>
 <div id="now-time"><div class="soft"><span id="shows">Sky view shows</span><span id="why"></span></div><div id="clock"></div><div class="count-row"><div class="soft" id="count"></div><span id="view" class="seg" role="group" aria-label="View" hidden><button type="button" aria-pressed="true">Sky View</button><button type="button" aria-pressed="false">Map View</button></span></div></div>
 <div class="row">
@@ -359,6 +362,7 @@ const add = (parent, tag, text) => { const e = parent.appendChild(document.creat
 let chosen = null;                        // the satellite in the box, so that it follows the clock
 const closeTip = () => { tip.hidden = true; chosen = null; };
 function startTip(title) {
+  tip.removeAttribute("style");
   tip.replaceChildren();
   add(tip, "b", title);
   const close = add(tip, "button", "\u00d7");
@@ -402,6 +406,15 @@ function openTip(n) {
   for (const c of n.caveats || []) { add(tip, "b", c.short); add(tip, "div", c.text); sourced(c.source); }
   if (n.names.length) add(tip, "div", n.names.join(", "));
 }
+// Put the box next to a point on the screen. A narrow screen keeps it pinned to the foot instead.
+function besideTip(x, y) {
+  if (window.matchMedia("(max-width:840px)").matches) return;
+  const from = $("notes").getBoundingClientRect(), width = 300;
+  tip.style.width = width + "px";
+  const left = x + 14 + width > document.documentElement.clientWidth ? x - 14 - width : x + 14;
+  const top = Math.max(8, Math.min(y - 20, window.innerHeight - tip.offsetHeight - 8));
+  Object.assign(tip.style, { left: left - from.left + "px", top: top - from.top + "px", right: "auto", bottom: "auto" });
+}
 for (const n of D.notes) {
   const line = add($("notes"), "p", n.short);
   const more = add(line, "button", n.more);
@@ -423,7 +436,9 @@ if (low > 0 && D.passes.every(p => p.points.every(q => q[2] > low - 0.5))) {
   el(band, "title", {}, `Below ${low}° elevation: too low to count · click for details`);
   const explain = e => { e.stopPropagation(); openTip({ short: `Grey ring: below ${low}° elevation`, names: [],
     text: `Elevation is the angle above the horizon. The outer edge is 0° (the horizon) and the dashed line is `
-      + `${low}°. A satellite between them is up, but too low to count, so it is not shown.` }); };
+      + `${low}°. A satellite between them is up, but too low to count, so it is not shown.` });
+    const box = band.getBoundingClientRect();          // a key press has no pointer, so use the ring itself
+    besideTip(e.clientX ?? box.left + box.width / 2, e.clientY ?? box.bottom - 20); };
   band.addEventListener("click", explain);
   band.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); explain(e); } });
 }
@@ -606,6 +621,75 @@ const showAll = () => {
 };
 $("all").onchange = showAll; showAll();
 slider.oninput = () => draw(+slider.value);
+// A picture of the page as it stands: heading, moment, the view being shown, who is in it, the timeline,
+// the notes and the source line. An SVG drawn on a canvas carries no style sheet and loads nothing, so each
+// element's colours are written into it and map tiles are read in first.
+const PAINT = ["fill", "fill-opacity", "stroke", "stroke-width", "stroke-opacity", "stroke-dasharray", "stroke-linejoin",
+  "opacity", "font-size", "font-weight", "font-family", "paint-order", "display", "visibility", "filter"];
+const dataURL = blob => new Promise((resolve, reject) => {
+  const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = reject; r.readAsDataURL(blob); });
+async function picture(node) {
+  const clone = node.cloneNode(true), box = node.getBoundingClientRect();
+  const from = [node, ...node.querySelectorAll("*")], to = [clone, ...clone.querySelectorAll("*")];
+  from.forEach((e, i) => { const cs = getComputedStyle(e);
+    to[i].setAttribute("style", PAINT.map(k => `${k}:${cs.getPropertyValue(k)}`).join(";")); });
+  await Promise.all([...clone.querySelectorAll("image")].map(async tile => {
+    try { tile.setAttribute("href", await dataURL(await (await fetch(tile.getAttribute("href"))).blob())); }
+    catch (e) { tile.remove(); }                       // the plain ground shows, as on the page
+  }));
+  clone.setAttribute("xmlns", NS); clone.setAttribute("width", box.width); clone.setAttribute("height", box.height);
+  const img = new Image();
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(clone));
+  await img.decode();
+  return { img, w: box.width, h: box.height };
+}
+async function snapshot() {
+  pause();
+  const view = await picture(map.hasAttribute("hidden") ? sky : map), line = await picture($("strip"));
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const PAD = 20, W = Math.max(line.w, view.w, 320), SCALE = 2, family = getComputedStyle(document.body).fontFamily;
+  const measure = document.createElement("canvas").getContext("2d");
+  const steps = [];                                     // what to draw, top to bottom, and how tall each is
+  const say = (text, size, weight, colour, gap = 0) => {
+    measure.font = `${weight} ${size}px ${family}`;
+    let row = "";
+    const rows = [];
+    for (const word of text.split(/\\s+/).filter(Boolean)) {
+      const next = row ? row + " " + word : word;
+      if (row && measure.measureText(next).width > W) { rows.push(row); row = word; } else row = next;
+    }
+    rows.concat(row).forEach((t, i, all) => steps.push({ h: size * 1.45 + (i === all.length - 1 ? gap : 0),
+      draw: (c, y) => { c.font = `${weight} ${size}px ${family}`; c.fillStyle = css(colour); c.fillText(t, PAD, y); } }));
+  };
+  const show = (p, gap = 8) => steps.push({ h: p.h + gap, draw: (c, y) => c.drawImage(p.img, PAD + (W - p.w) / 2, y, p.w, p.h) });
+  say($("title").textContent, 19, 600, "--ink");
+  say($("sub").textContent, 13, 400, "--soft", 8);
+  say($("shows").textContent + $("why").textContent, 13, 400, "--soft");
+  say($("clock").textContent, 24, 400, "--ink");
+  say($("count").textContent, 13, 400, "--soft", 6);
+  show(view);
+  for (const tr of $("now").rows) { const [name, el, az] = [...tr.cells].map(c => c.textContent);
+    say(`${name}  ·  elevation ${el}  ·  azimuth ${az}`, 13, 400, "--ink"); }
+  steps.push({ h: 8, draw: () => {} });
+  show(line);
+  for (const n of D.notes) say(n.short, 11.5, 400, "--soft");
+  say($("source").textContent, 11, 400, "--soft");
+  const H = PAD * 2 + steps.reduce((sum, step) => sum + step.h, 0);
+  const canvas = document.createElement("canvas");
+  canvas.width = (W + PAD * 2) * SCALE; canvas.height = H * SCALE;
+  const c = canvas.getContext("2d");
+  c.scale(SCALE, SCALE); c.fillStyle = css("--bg"); c.fillRect(0, 0, W + PAD * 2, H); c.textBaseline = "top";
+  let y = PAD;
+  for (const step of steps) { step.draw(c, y); y += step.h; }
+  const png = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(png);
+  a.download = `Rockwell ${D.name} ${new Date(T0 + slider.value * 1000).toISOString().slice(0, 16).replace(":", "")}Z.png`
+    .replace(/[\\/:*?"<>|]+/g, "-");
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+$("snapshot").onclick = () => snapshot().catch(e => alert("The picture could not be made: " + e));
 if (D.passes.length && D.passes[0].points[0].length > 4) {
   const view = $("view"), choices = view.querySelectorAll("button"); view.hidden = false;
   choices.forEach((b, i) => b.onclick = () => {
