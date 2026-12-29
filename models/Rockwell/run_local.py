@@ -4,16 +4,17 @@ brew chains three Python Scripts: ``orbit_store.py`` (keeps the orbits),
 ``rockwell.py`` (finds the passes) and ``sky_plot.py`` (draws them). This
 runs the last two on the orbit table you give it, with the same code brew runs.
 The scripts are loaded as libraries, so the run can start at a fixed time and
-the sample page is the same every time. h3 is switched off, as it is in brew's
-runtime, so the prediction is made at the point itself.
+the sample page is the same every time. h3 is switched off, so the prediction is
+made at the point itself whether or not h3 is installed. The plot is given the
+repository's basemap.
 
 A data folder holds:
 
 * ``location.json``: ``{"Name": ..., "Point": "POINT(lon lat)"}``;
 * ``satellites.json``: a list of catalogue group names, NORAD IDs and
   Celestrak group names;
-* ``config.json``: the model's rules (Model, Admin, Orbits, Catalogue) and the
-  optional ``Configuration Details``;
+* ``config.json``: the model's configuration; a local run reads Model, Admin,
+  Catalogue and the optional ``Configuration Details``;
 * ``orbits.csv``: the orbit store's output table (Celestrak GP columns plus
   Group, Fetched (UTC) and LAUNCH_DATE);
 * ``params.json`` (optional): ``{"Start (UTC)": "2026-12-14T22:40:00Z"}``, the
@@ -76,7 +77,7 @@ def read_json(folder: Path, name: str, default=None):
 def run(location: dict, satellites: list, config: dict, orbits: pd.DataFrame, now: datetime = None,
         time_range: str = None) -> dict:
     """The engine and the plot on these inputs: {"Tables", "Summary", "Page", "Page Name"}."""
-    sys.modules["h3"] = None                       # brew's runtime has no h3
+    sys.modules["h3"] = None                       # the same page with or without h3
     engine, plot = load_script("rockwell.py"), load_script("sky_plot.py")
     result = engine["rockwell"](location, satellites, config, orbits,
                                      engine["load_ephemeris"](str(ephemeris_path())),

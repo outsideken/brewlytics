@@ -4,7 +4,9 @@ The 46 satellites Celestrak lists as RASSVET, seen from the Washington
 Monument (38.8895° N, 77.0353° W) in the 24 hours from **14 December 2026,
 22:40 UTC**. Open
 [Sky_Plot_Washington_Monument_2026-12-14.html](Sky_Plot_Washington_Monument_2026-12-14.html)
-in a browser.
+in a browser. It has a Sky View and a Map View, a timeline, and a camera button
+that saves a picture; the [workflow's README](../../README.md#the-page) says
+what each part does.
 
 **This is a dated snapshot.** The orbits were fetched on 13 December 2026
 (23:31 UTC, the run's ICOD) and stored in [`orbits.csv`](orbits.csv); a run
