@@ -106,6 +106,16 @@ def test_the_store_file_round_trips(run, orbit_store, tmp_path):
     assert len(orbit_store["read_store"](None)) == 0
 
 
+def test_a_store_brew_saved_from_a_table_still_loads(run, orbit_store, tmp_path):
+    """brew puts each column's type on its name when it converts a table to CSV."""
+    path = tmp_path / "store.csv"
+    run(["RASSVET"])["Store"].to_csv(path, index=False)
+    plain = orbit_store["read_store"](str(path))
+    header, rows = path.read_text(encoding="utf-8").split("\n", 1)
+    path.write_text(",".join(name + "{string}" for name in header.split(",")) + "\n" + rows, encoding="utf-8")
+    assert orbit_store["read_store"](str(path)).equals(plain)
+
+
 def test_a_block_keeps_stored_rows_and_sends_no_more_requests(run, celestrak):
     store = run(["Named", 25544])["Store"]
     celestrak.mode = "403"
