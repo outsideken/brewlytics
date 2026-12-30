@@ -47,7 +47,9 @@ def test_the_engine_body_takes_the_request(ephemeris, inputs, tmp_path, monkeypa
     monkeypatch.chdir(tmp_path)
     given = dict(string=json.dumps(inputs["config"]), tables=[inputs["orbits"]],
                  resources=[str(run_local.ephemeris_path())])
-    plain = brew("rockwell.py", list=[json.dumps(request(Location=inputs["location"]))], **given)
-    again = brew("rockwell.py", list=[json.dumps(request(Location=inputs["location"], Extra="ignored"))], **given)
+    # A fixed period: the default one ends a day after the current minute, so two runs could differ.
+    asked = dict(Location=inputs["location"], **{"Time Range": "2026-12-14T00:00:00Z|2026-12-14T23:59:59Z"})
+    plain = brew("rockwell.py", list=[json.dumps(request(**asked))], **given)
+    again = brew("rockwell.py", list=[json.dumps(request(Extra="ignored", **asked))], **given)
     assert json.loads(plain.string)["Rows"] == json.loads(again.string)["Rows"]
     assert json.loads(plain.string)["Provenance"]["Satellites"] == ["RASSVET"]

@@ -62,10 +62,11 @@ flag named just above its brew body is set (`run_local.py` does this).
 One `.html` file, with the date and time shown at the top and a light and dark mode.
 
 * **Sky View** is the sky from the place: north up, east right, the centre
-  overhead. The grey ring is below the elevation mask; tap it to see the angle.
+  overhead. Where there is an elevation mask, the grey ring is the sky below it;
+  tap the ring to see the angle.
 * **Map View** shows the same moment on the ground: the point under each
-  satellite, its track and the circle inside which a satellite is high enough to
-  count.
+  satellite and its track. With one mask and satellites at much the same height,
+  it also draws the circle inside which a satellite is high enough to count.
 * **The timeline** shows how many satellites are in view over the whole period,
   so the gaps show at a glance. The slider, **Play** and **Next pass** move
   through it.
@@ -182,7 +183,7 @@ period far from the orbit data (`Max TLE Age (Days)`) gets a warning note.
    its file name is `outputs.string`.
 
 The brew nodes may be named anything. A model that loads its scripts at run time can
-keep their addresses in the configuration's `Python Scripts`, as the examples do:
+keep their addresses in the configuration's `Python Scripts`, as the catalogue example does:
 `The Orbit Store`, `Overwatch` (the key the author's model uses for `rockwell.py`)
 and `Sky Plot`. A model that loads from `main` runs whatever is merged there.
 
