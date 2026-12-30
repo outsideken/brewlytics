@@ -25,6 +25,10 @@ This repository is a work in progress.
         * [Bubble Map](models/d3js/Bubble%20Map/): located points → a bubble map. Example: USGS earthquakes. [Live](https://outsideken.github.io/brewlytics/bubble-map/usgs-earthquakes.html).
         * [Orthographic Globe](models/d3js/Orthographic%20Globe/): lines → a globe you can turn. Four examples: submarine cables (2018), tropical cyclones (2025), white storks (1991–2017), east Australian humpback whales (2008–2011). [The cables are live](https://outsideken.github.io/brewlytics/orthographic-globe/submarine-cables-2018.html).
     
+* Python Models
+    * [Python models](python-models/): small single-job models, each a folder named as in brew
+        * [Temporal Range](python-models/Temporal%20Range/): `today`, a date, a span or a duration → `start|end` in UTC
+
 * brewlytics Machine Learning
     * [Classify Ellipse Dataset Using a Trained 6-Class DecisionTreeClassifier](https://demo.brewlytics.com/app/#/build/cb916f8a-b83a-44b4-cbbc-499a3a3b6a27)
         * [The four scripts, in order](ml/Ellipse%20Decision%20Tree/): plot the classes, make the tagged dataset, train the tree, apply it

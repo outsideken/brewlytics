@@ -26,6 +26,7 @@ are for *Define Python Script*), plus their data and docs.
 | Folder | What |
 |---|---|
 | `models/` | Analytic workflows. `models/d3js/` holds workflows whose output is a d3.js page; [index](models/d3js/README.md). |
+| `python-models/` | Single-job Python Script models, one folder each, named after the model in brew (script, `README.md`, `tests/`). They know nothing about the workflows that use them. Each script's docstring gives its own raw `main` URL under "Source". [index](python-models/README.md). |
 | `ml/` | Machine-learning examples, one folder each. |
 | `submodels/` | Reusable sub-models and utilities, one folder each (script, `README.md`, data). |
 
@@ -163,6 +164,9 @@ Nothing is done until CI passes on the PR. The workflows in
 
 - **Repo rules** (`ci.yml`): Python 3.14 runs `tests/` at the repo root on
   every PR: no email addresses or home-folder paths in tracked files.
+- **Python models** (`ci.yml`): Python 3.10 (brew's runtime, by its
+  tracebacks) and 3.14 run each model's `tests/`. Add a new model's tests to
+  the job.
 - **Pages / build** (`pages.yml`): runs `site/build.sh` on every PR, so a
   missing published page or a broken landing-page link fails the PR. It
   deploys only from `main`.
