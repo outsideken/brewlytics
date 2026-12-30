@@ -9,4 +9,4 @@ README keeps the full name as its heading.
 
 | Model | What it does |
 |---|---|
-| [Temporal Range](Temporal%20Range/) | A word, a date or a span of dates → `start\|end` in UTC |
+| [Temporal Range](Temporal%20Range/) | A word, a date, a span or a duration → `start\|end` in UTC |

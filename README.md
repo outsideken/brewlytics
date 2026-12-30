@@ -27,7 +27,7 @@ This repository is a work in progress.
     
 * Python Models
     * [Python models](python-models/): small single-job models, each a folder named as in brew
-        * [Temporal Range](python-models/Temporal%20Range/): `today`, a date or a span of dates → `start|end` in UTC
+        * [Temporal Range](python-models/Temporal%20Range/): `today`, a date, a span or a duration → `start|end` in UTC
 
 * brewlytics Machine Learning
     * [Classify Ellipse Dataset Using a Trained 6-Class DecisionTreeClassifier](https://demo.brewlytics.com/app/#/build/cb916f8a-b83a-44b4-cbbc-499a3a3b6a27)

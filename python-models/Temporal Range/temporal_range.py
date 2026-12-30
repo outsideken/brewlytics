@@ -1,4 +1,4 @@
-"""Temporal Range: a word, a date or a span of dates -> "start|end" in UTC.
+"""Temporal Range: a word, a date, a span or a duration -> "start|end" in UTC.
 
 What it does
 ------------
@@ -23,6 +23,8 @@ inputs.string : str, optional
     - A span of days, ``2027-01-02 to 2027-01-04``: the start of the first to
       the end of the last. Either end may also be one of the words.
     - A full range, ``start|end``, each time with a "Z" or an offset.
+    - A duration from now: ``PT6H`` (hours), ``PT30M`` (minutes) or ``P3D``
+      (days). With a minus sign, ``-PT30M``, it is that long up to now.
     - Blank: the output is blank too, so the model that follows uses its own
       default.
 
@@ -36,22 +38,30 @@ outputs.string : str
 Raises
 ------
 ValueError
-    For text that is none of the above, a date that does not exist, or a range
-    that ends before it starts. Nothing is guessed.
+    For text that is none of the above, a date that does not exist, a range
+    that ends before it starts, or a duration of no time. Nothing is guessed.
 
 Notes
 -----
-Days are UTC days, from 00:00:00 to 23:59:59. No limit is put on the length of
-a range; a model that needs one applies its own.
+Days are UTC days, from 00:00:00 to 23:59:59. A duration is ISO 8601 with one
+number and one unit: days, hours or minutes. Other combinations are left to
+``start|end``.
+
+No limit is put on the length of a range; a model that needs one applies its
+own.
 """
 from brewlytics import *
 
+import re
 from datetime import date, datetime, timedelta, timezone
 
 ISO8601 = "%Y-%m-%dT%H:%M:%SZ"
 WORDS = {"yesterday": -1, "today": 0, "tomorrow": 1}
+# The ISO 8601 durations taken, in lower case: days, hours or minutes.
+DURATION = re.compile(r"(-?)p(?:(\d+)d|t(\d+)h|t(\d+)m)")
 ACCEPTED = ('yesterday, today, tomorrow, a date (2027-01-02), a span of days (2027-01-02 to 2027-01-04), '
-            'or "start|end" (2027-01-02T06:00:00Z|2027-01-02T18:00:00Z)')
+            '"start|end" (2027-01-02T06:00:00Z|2027-01-02T18:00:00Z), or a duration from now (PT6H, PT30M or P3D; '
+            'with a minus sign, the time up to now)')
 
 
 def refuse(text: str) -> ValueError:
@@ -88,8 +98,35 @@ def day_end(day: date) -> datetime:
     return day_start(day).replace(hour=23, minute=59, second=59)
 
 
-def bounds(text: str, today: date) -> tuple:
-    """Lower-case, non-blank text -> (start, end)."""
+def parse_duration(text: str) -> timedelta:
+    """"pt6h", "pt30m" or "p3d", perhaps with a minus sign -> a timedelta."""
+    match = DURATION.fullmatch(text)
+    if not match:
+        raise refuse(text)
+    sign, days, hours, minutes = match.groups()
+    try:
+        length = timedelta(days=int(days or 0), hours=int(hours or 0), minutes=int(minutes or 0))
+    except OverflowError:
+        raise refuse(text) from None
+    if not length:
+        raise ValueError("A duration of no time is not a temporal range: %r" % text)
+    return -length if sign else length
+
+
+def from_now(now: datetime, length: timedelta) -> tuple:
+    """(start, end) of a length counted from now; a negative length ends now."""
+    try:
+        other = now + length
+    except OverflowError:
+        raise ValueError("The duration runs past the calendar: %s" % length) from None
+    return min(now, other), max(now, other)
+
+
+def bounds(text: str, now: datetime) -> tuple:
+    """Lower-case, non-blank text and the time in UTC -> (start, end)."""
+    today = now.date()
+    if text.startswith(("p", "-p")):
+        return from_now(now, parse_duration(text))
     if "|" in text:
         parts = text.split("|")
         if len(parts) != 2:
@@ -106,7 +143,7 @@ def temporal_range(text, now: datetime) -> str:
     words = " ".join(str(text or "").lower().split())
     if not words:
         return ""
-    start, end = bounds(words, now.astimezone(timezone.utc).date())
+    start, end = bounds(words, now.astimezone(timezone.utc).replace(microsecond=0))
     if end <= start:
         raise ValueError("The temporal range ends before it starts: %r" % text)
     return "%s|%s" % (start.strftime(ISO8601), end.strftime(ISO8601))
