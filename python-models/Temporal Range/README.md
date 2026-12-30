@@ -13,7 +13,7 @@ Turns a word, a date, a span of dates or a duration into `start|end` in UTC.
 | `PT6H` | `2027-01-02T09:00:00Z\|2027-01-02T15:00:00Z` |
 | `-PT30M` | `2027-01-02T08:30:00Z\|2027-01-02T09:00:00Z` |
 | `P3D` | `2027-01-02T09:00:00Z\|2027-01-05T09:00:00Z` |
-| blank | blank |
+| blank | the same as `today` |
 
 Anything else stops the run with a message that lists what is accepted.
 
@@ -21,8 +21,8 @@ Anything else stops the run with a message that lists what is accepted.
 `PT30M` (minutes) or `P3D` (days), counted from now. A minus sign looks back.
 For anything finer, give `start|end`.
 
-**Blank means "no range".** The script doesn't choose one, so the model that
-follows applies its own default.
+**Blank means today**, so there is always a range. A workflow with its own
+default should use this model only when a range has been given.
 
 **Length is not limited.** A model with a maximum applies it itself.
 

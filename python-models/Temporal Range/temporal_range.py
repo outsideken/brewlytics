@@ -25,15 +25,14 @@ inputs.string : str, optional
     - A full range, ``start|end``, each time with a "Z" or an offset.
     - A duration from now: ``PT6H`` (hours), ``PT30M`` (minutes) or ``P3D``
       (days). With a minus sign, ``-PT30M``, it is that long up to now.
-    - Blank: the output is blank too, so the model that follows uses its own
-      default.
+    - Blank: the same as ``today``.
 
     Capitals and spaces around the text do not matter.
 
 Outputs
 -------
 outputs.string : str
-    ``YYYY-MM-DDTHH:MM:SSZ|YYYY-MM-DDTHH:MM:SSZ``, or ``""`` for a blank input.
+    ``YYYY-MM-DDTHH:MM:SSZ|YYYY-MM-DDTHH:MM:SSZ``. There is always a range.
 
 Raises
 ------
@@ -65,7 +64,7 @@ ACCEPTED = ('yesterday, today, tomorrow, a date (2027-01-02), a span of days (20
 
 
 def refuse(text: str) -> ValueError:
-    return ValueError("%r is not a temporal range. Give %s; or leave it blank." % (text, ACCEPTED))
+    return ValueError("%r is not a temporal range. Give %s; or leave it blank for today." % (text, ACCEPTED))
 
 
 def parse_day(text: str, today: date) -> date:
@@ -139,10 +138,8 @@ def bounds(text: str, now: datetime) -> tuple:
 
 
 def temporal_range(text, now: datetime) -> str:
-    """The input text -> "start|end", or "" for a blank input."""
-    words = " ".join(str(text or "").lower().split())
-    if not words:
-        return ""
+    """The input text -> "start|end"; a blank input is "today"."""
+    words = " ".join(str(text or "").lower().split()) or "today"
     start, end = bounds(words, now.astimezone(timezone.utc).replace(microsecond=0))
     if end <= start:
         raise ValueError("The temporal range ends before it starts: %r" % text)
@@ -157,4 +154,4 @@ _text = getattr(inputs, "string", None)
 outputs.string = temporal_range(_text, datetime.now(timezone.utc))
 
 print(f"Inputs.String: {_text!r}")
-print(f"Temporal Range: {outputs.string or '(blank: no range set)'}")
+print(f"Temporal Range: {outputs.string}")

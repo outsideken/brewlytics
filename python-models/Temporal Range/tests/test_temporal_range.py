@@ -54,8 +54,8 @@ def test_accepted(temporal_range, text, expected):
 
 
 @pytest.mark.parametrize("text", [None, "", "   ", "\n"])
-def test_blank_gives_blank(temporal_range, text):
-    assert temporal_range(text, NOW) == ""
+def test_blank_is_today(temporal_range, text):
+    assert temporal_range(text, NOW) == day("2027-01-01")
 
 
 @pytest.mark.parametrize("text", [
@@ -113,4 +113,7 @@ def test_the_docstring_gives_this_files_own_url():
 
 def test_the_script_writes_its_output(monkeypatch):
     assert run("2027-03-05", monkeypatch)[1].string == day("2027-03-05")
-    assert run(None, monkeypatch)[1].string == ""
+    before = datetime.now(timezone.utc).date()
+    blank = run(None, monkeypatch)[1].string
+    after = datetime.now(timezone.utc).date()
+    assert blank in (day(before.isoformat()), day(after.isoformat()))
