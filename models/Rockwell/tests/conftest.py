@@ -11,7 +11,7 @@ import pytest
 
 HERE = Path(__file__).resolve().parent.parent          # the workflow folder
 sys.path.insert(0, str(HERE))
-sys.modules["h3"] = None                                # brew's runtime has no h3
+sys.modules["h3"] = None                                # the same result with or without h3
 
 import run_local  # noqa: E402
 

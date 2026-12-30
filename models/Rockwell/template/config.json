@@ -1,8 +1,8 @@
 {
   "Configuration Details": {
-    "Version": "1.0",
-    "Version Date": "2026-12-20",
-    "Change Note": "First versioned copy",
+    "Version": "1.1",
+    "Version Date": "2026-12-29",
+    "Change Note": "Max outlook 72 hours; added the map file resource and the script addresses",
     "Maintainer": "Workflow owner",
     "Git Repository": "https://github.com/outsideken/brewlytics",
     "Config File": "models/Rockwell/template/config.json",
@@ -48,7 +48,7 @@
   },
   "Admin": {
     "Outlook (Hours)": 24,
-    "Max Outlook (Hours)": 48,
+    "Max Outlook (Hours)": 72,
     "Max Satellites For Windows": 1000,
     "SECLAB Levels": [
       "UNCLASSIFIED",
@@ -58,7 +58,13 @@
   },
   "Storage": {
     "Ephemeris UUID": "replace-with-your-ephemeris-resource-uuid",
-    "Orbit File UUID": "replace-with-your-orbit-file-resource-uuid"
+    "Orbit File UUID": "replace-with-your-orbit-file-resource-uuid",
+    "Map JSON UUID": "replace-with-your-map-resource-uuid"
+  },
+  "Python Scripts": {
+    "The Orbit Store": "https://raw.githubusercontent.com/outsideken/brewlytics/refs/heads/main/models/Rockwell/orbit_store.py",
+    "Overwatch": "https://raw.githubusercontent.com/outsideken/brewlytics/refs/heads/main/models/Rockwell/rockwell.py",
+    "Sky Plot": "https://raw.githubusercontent.com/outsideken/brewlytics/refs/heads/main/models/Rockwell/sky_plot.py"
   },
   "Orbits": {
     "Max Age (Hours)": 12,

@@ -1,8 +1,9 @@
 # Rockwell
 
 Give it a place and some satellites. It tells you when each one passes
-overhead, and draws the passes as a sky plot: the sky as seen from that
-place, with each pass a track from where it rises to where it sets. It is
+overhead, and draws the passes two ways: as a sky plot (the sky as seen from
+that place, with each pass a track from where it rises to where it sets) and as
+a map of the ground under each satellite. It is
 three brewlytics **Python Script** functionals, chained, whose last step
 writes one self-contained `.html` page to `outputs.resource`.
 
@@ -31,10 +32,11 @@ model's author sets, not in what the user types:
 * a satellite on a **dense** constellation (thousands of them) gets a count of
   how many are in view at once, not a window each.
 
-The user supplies two things only: **Satellites** (group names such as
+The user supplies two things: **Satellites** (group names such as
 `"Group A"`, NORAD IDs such as `25544`, or the name of any group Celestrak
 publishes) and a **Location** (a name and a `POINT(lon lat)`, and optionally a
-`Time Zone`).
+`Time Zone`). They may also set the period with a `Time Range` (see
+"Wire it in brew").
 
 ## The three scripts
 
@@ -48,13 +50,36 @@ The engine's `outputs.tables` come in the order `Windows`, `Tracks`,
 `Status`, `Gaps`, `Counts`, so the first two connect straight to the plot's
 `inputs.tables[0]` and `[1]`. A test guards the order.
 
+Where the runtime has the `h3` library, the engine predicts at the centre of
+the point's H3 cell (`H3 Resolution` in the configuration); without it, at the
+point itself. The run summary says which.
+
 Each script runs unchanged in brew and locally, and is a library when the
 flag named just above its brew body is set (`run_local.py` does this).
 
+## The page
+
+One `.html` file, with the date and time shown at the top and a light and dark mode.
+
+* **Sky View** is the sky from the place: north up, east right, the centre
+  overhead. Where there is an elevation mask, the grey ring is the sky below it;
+  tap the ring to see the angle.
+* **Map View** shows the same moment on the ground: the point under each
+  satellite and its track. With one mask and satellites at much the same height,
+  it also draws the circle inside which a satellite is high enough to count.
+* **The timeline** shows how many satellites are in view over the whole period,
+  so the gaps show at a glance. The slider, **Play** and **Next pass** move
+  through it.
+* **UTC | Local** appears when the Location has a `Time Zone`.
+* **Show all passes** draws every pass at once; **All passes (table)** lists them.
+* **Tap a satellite**, on the plot or in the list, for its details. The notes
+  beside the plot have a **Details** (or **Why**) link each.
+* **The camera button** saves a picture of the page as a PNG.
+
 ## The configuration (the model's rules)
 
-One JSON: five sections of rules, and an optional `Configuration Details` block
-that says which version they are. The scripts read it at run time, so changing a
+One JSON: the model's rules and the settings brew needs, with an optional
+`Configuration Details` block that says which version it is. The scripts read it at run time, so changing a
 rule never changes code. [`examples/catalogue/config.json`](examples/catalogue/config.json)
 is a complete one.
 
@@ -118,8 +143,10 @@ to `~/.skyfield-data/de440s.bsp`, or point the environment variable
 
 A data folder holds `location.json`, `satellites.json`, `config.json`,
 `orbits.csv` (the orbit store's output table) and, optionally, `params.json`
-with `{"Start (UTC)": "2026-12-14T22:40:00Z"}` to fix the start. `run_local.py`
-skips the orbit store, so a local run makes no network request.
+with `{"Start (UTC)": "2026-12-14T22:40:00Z"}` to fix the start, and optionally
+a `"Time Range"` as in the request. `run_local.py` skips the orbit store, so a
+local run makes no network request. It gives the plot the repository's own map, and
+switches `h3` off, so a run gives the same page on any machine.
 
 ## Wire it in brew
 
@@ -132,9 +159,6 @@ reads `Location` and `Satellites`, the plot reads neither) and leaves
 every other key alone, so the request may carry what the rest of the model needs.
 A script stops and names the problem if the request is not valid JSON, or lacks a key
 it needs (the Orbit Store needs only `Satellites`).
-
-For the plot's own map, persist `basemap/natural_earth.json` and pass it to the
-Sky Plot node as `inputs.resources[0]` (optional; see "What it does not do").
 
 The request may also set the period with `"Time Range":
 "2027-01-02T00:00:00Z|2027-01-02T23:59:59Z"`: start and end, each with a `Z` or
@@ -153,8 +177,15 @@ period far from the orbit data (`Max TLE Age (Days)`) gets a warning note.
    (a `.bsp` MIME-type node, from Retrieve) → `inputs.resources[0]`.
 3. **Sky Plot** script: the request may be passed as `inputs.list[0]` too (it is not
    read); the engine's `outputs.tables` → `inputs.tables`; its
-   `outputs.string` → `inputs.string`. The page is `outputs.resource`, and
+   `outputs.string` → `inputs.string`; for the plot's own map,
+   `basemap/natural_earth.json` (persisted once, then from Retrieve) →
+   `inputs.resources[0]` (optional). The page is `outputs.resource`, and
    its file name is `outputs.string`.
+
+The brew nodes may be named anything. A model that loads its scripts at run time can
+keep their addresses in the configuration's `Python Scripts`, as the catalogue example does:
+`The Orbit Store`, `Overwatch` (the key the author's model uses for `rockwell.py`)
+and `Sky Plot`. A model that loads from `main` runs whatever is merged there.
 
 The first run needs an empty store: Persist a header-only file
 (`NORAD_CAT_ID,Group,Fetched (UTC)`) once, so Retrieve has something to read.
@@ -208,5 +239,6 @@ The first run needs an empty store: Persist a header-only file
 | `run_local.py` | Runs the engine and the plot here on a data folder. |
 | `template/` | The smallest working input: one satellite, one place, plus `orbit_store_seed.csv`, the header-only file to Persist once so Retrieve has something to read. Start your own data here. |
 | `examples/` | `rassvet/` (data, sample page) and `catalogue/` (the full configuration). |
+| `basemap/` | `natural_earth.json`, the map behind Map View, and `build_basemap.py`, which remakes it. |
 | `tests/` | pytest suite; CI runs it on every pull request. The orbit store tests fake Celestrak, so nothing touches the network. |
 | `requirements*.txt` | What the scripts need, the reference pins and the floor pins (brew's runtime). |
