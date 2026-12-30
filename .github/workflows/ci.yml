@@ -23,6 +23,23 @@ jobs:
       - name: Test
         run: python -m pytest -v tests
 
+  python-models:
+    name: Python models (${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: python -m pip install pytest
+      - name: Test Temporal Range
+        run: python -m pytest -v "python-models/Temporal Range/tests"
+
   d3js-force-network-graph:
     name: d3js Force-Directed Network Graph (${{ matrix.name }})
     runs-on: ubuntu-latest
