@@ -119,6 +119,8 @@ def read_store(path) -> pd.DataFrame:
     if not path or not os.path.isfile(path) or os.path.getsize(path) == 0:
         return pd.DataFrame(columns=KEY_COLUMNS)
     store = pd.read_csv(path, dtype=str, keep_default_na=False)
+    # A table that brew saved as CSV has its type on each name, as in "NORAD_CAT_ID{string}".
+    store.columns = [column_name.split("{")[0] for column_name in store.columns]
     missing = [c for c in KEY_COLUMNS if c not in store.columns]
     if missing:
         raise ValueError("The stored orbit file is missing columns: %s" % ", ".join(missing))
